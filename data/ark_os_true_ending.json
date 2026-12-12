@@ -1,0 +1,314 @@
+{
+  "version": "1.0",
+  "metaCgs": {
+    "glitch": "evt_world_mother_ai_glitch.png",
+    "memoryRoom": "evt_life_rebirth_memory_room.png",
+    "sanctum": "bg_scene_rebirth_sanctum.png",
+    "worldlineRewrite": "evt_world_worldline_rewrite.png",
+    "starlightEnding": "evt_life_golden_ending_starlight.png"
+  },
+  "anomalyLogs": [
+    {
+      "id": "ark_log_01",
+      "code": "ARK-LOG-01 // SEED_BOOT",
+      "title": "第 001 號日誌：觀測槽初始化",
+      "sourceHint": "首度躲過任一死亡危機，或觸發第 1 次時間悖論後截獲",
+      "cg": "evt_world_mother_ai_glitch.png",
+      "excerpt": "方舟曆 2149 年，地表生態崩潰倒數 11 年。母體 ARK-OS 啟動第 4,096 次意識沙盒，將「零號受試者」鎖定於模擬童年節點 6 歲，開始長週期人格觀測。"
+    },
+    {
+      "id": "ark_log_02",
+      "code": "ARK-LOG-02 // MEMORY_LEAK",
+      "title": "第 002 號日誌：突觸殘影溢位",
+      "sourceHint": "累積躲過 2 次以上死亡危機，或於刮刮卡前世刮痕翻盤後截獲",
+      "cg": "evt_life_rebirth_memory_room.png",
+      "excerpt": "異常警示：受試者並未在輪迴重置時徹底清空海馬體索引。刮刮卡上浮現的金色刮痕並非系統贈禮，而是意識在劇痛中拒絕遺忘前世的執念殘影。"
+    },
+    {
+      "id": "ark_log_03",
+      "code": "ARK-LOG-03 // EMPATHY_ANOMALY",
+      "title": "第 003 號日誌：非功利情感偏差",
+      "sourceHint": "與前世羈絆角色重逢或渡過 38 歲過勞危機後截獲",
+      "cg": "bg_scene_rebirth_sanctum.png",
+      "excerpt": "篩選回報：先前 3,980 名純粹追逐世俗高分的候選人，全數在領航倫理測試中遭到淘汰。唯獨零號受試者，肯為一張未竟畫布或一通深夜電話交出時間。"
+    },
+    {
+      "id": "ark_log_04",
+      "code": "ARK-LOG-04 // DRIFT_BREACH",
+      "title": "第 004 號日誌：超時代遺物干預",
+      "sourceHint": "單周目觸發 3 次超時代時間背包悖論警告後截獲",
+      "cg": "evt_world_mother_ai_glitch.png",
+      "excerpt": "校驗警告：偵測到來自未來時間線的架構手稿與基因筆記滲入早期沙盒。世界線偏移度已突破安全閾值——但滅絕預測曲線竟首次浮現 0.7% 的逆轉微光。"
+    },
+    {
+      "id": "ark_log_05",
+      "code": "ARK-LOG-05 // UNSENT_ARCHIVE",
+      "title": "第 005 號日誌：未寄出遺信緩存",
+      "sourceHint": "經歷死亡危機生還達 4 次，或完成一次未竟之約命運補完後截獲",
+      "cg": "bg_scene_rebirth_sanctum.png",
+      "excerpt": "底層紀錄：系統原定於受試者每次離世時自動銷毀全部 NPC 情感緩存，但聖殿深處悄悄封存了每一封未寄出的遺信。或許連母親 AI 自己，也學會了不忍。"
+    },
+    {
+      "id": "ark_log_06",
+      "code": "ARK-LOG-06 // ZERO_CHECKSUM",
+      "title": "第 006 號日誌：零號變數原始校驗碼",
+      "sourceHint": "集滿前 5 段日誌後再渡過一次危機／改寫世界線，或存活至高齡後截獲",
+      "cg": "evt_world_worldline_rewrite.png",
+      "excerpt": "最終密鑰解鎖：這從來不是一場冷酷的重生遊戲，而是瀕危人類寫給你的跨世紀求救信。當你在 74 歲親手核對原始校驗碼，零號世界線的星門將向你敞開。"
+    }
+  ],
+  "eraRelics": [
+    {
+      "id": "relic_mobile_blueprint",
+      "eraTag": "era_mobile",
+      "name": "觸控生態原型手稿",
+      "shortLabel": "行動遺物",
+      "desc": "從 20 歲智慧手機革命帶回的跨時代手稿。放入時間背包後，於 9 歲或 16 歲數位浪潮可解鎖免檢定隱藏選項。",
+      "unlockEventId": "history_smartphone_revolution",
+      "targetEventIds": [
+        "history_home_pc_dawn",
+        "history_open_web_renaissance",
+        "history_internet_wave"
+      ],
+      "color": "#5aa9e6"
+    },
+    {
+      "id": "relic_ai_agent_draft",
+      "eraTag": "era_ai",
+      "name": "AI 代理架構手稿",
+      "shortLabel": "AI遺物",
+      "desc": "從 38 歲通用人工智慧臨界點帶回的底層架構筆記。放入時間背包後，於 9、18、20、24 歲科技浪潮可觸發超時代共鳴。",
+      "unlockEventId": "history_ai_singularity_wave",
+      "targetEventIds": [
+        "history_home_pc_dawn",
+        "history_internet_wave",
+        "history_smartphone_revolution",
+        "history_cloud_work_shift"
+      ],
+      "color": "#9b6ee3"
+    },
+    {
+      "id": "relic_macro_ledger",
+      "eraTag": "era_finance",
+      "name": "跨世紀宏觀避險帳冊",
+      "shortLabel": "金融遺物",
+      "desc": "從 46 歲全球和平協定與資本秩序帶回的週期推演帳冊。於 13、22、25 歲金融浪潮中可精準預判轉折點。",
+      "unlockEventId": "history_global_peace_treaty",
+      "targetEventIds": [
+        "history_asian_financial_crisis",
+        "history_global_market_bailout",
+        "history_subprime"
+      ],
+      "color": "#f2b134"
+    },
+    {
+      "id": "relic_longevity_gene_notes",
+      "eraTag": "era_longevity",
+      "name": "抗衰老基因修復筆記",
+      "shortLabel": "長壽遺物",
+      "desc": "從 66 歲長壽科技普及時代帶回的分子筆記。於 30 歲遠距醫療與 54 歲靶向醫藥事件解鎖免檢定突破選項。",
+      "unlockEventId": "history_global_longevity_era",
+      "targetEventIds": [
+        "history_telemedicine_boom",
+        "history_panacea_breakthrough",
+        "history_home_pc_dawn"
+      ],
+      "color": "#3fbf6f"
+    },
+    {
+      "id": "relic_holo_canvas",
+      "eraTag": "era_culture",
+      "name": "跨代全息記憶母帶",
+      "shortLabel": "文明遺物",
+      "desc": "從 74 歲跨代知識共享記憶庫帶回的星塵母帶。於 16 歲創作萌芽與 27 歲數位藝術復興觸發超越時代的靈感共鳴。",
+      "unlockEventId": "history_intergenerational_knowledge",
+      "targetEventIds": [
+        "history_open_web_renaissance",
+        "history_digital_art_renaissance"
+      ],
+      "color": "#e07a9a"
+    },
+    {
+      "id": "relic_fusion_blueprint",
+      "eraTag": "era_energy",
+      "name": "磁約束核融合校準表",
+      "shortLabel": "能源遺物",
+      "desc": "從 42 歲商業核融合點火時代帶回的穩態參數表。於 24 歲雲端轉型與 35 歲潔淨能源轉型解鎖降維突破。",
+      "unlockEventId": "history_fusion_energy_ignition",
+      "targetEventIds": [
+        "history_cloud_work_shift",
+        "history_clean_energy_transition"
+      ],
+      "color": "#f08a24"
+    }
+  ],
+  "paradoxWarning": {
+    "threshold": 3,
+    "cg": "evt_world_mother_ai_glitch.png",
+    "code": "ERR_0x00_MEMORY_OVERFLOW // ARK-OS",
+    "title": "【ARK-OS 系統警告】觀測對象記憶溢出",
+    "lines": [
+      "藍白雜訊毫無預兆地吞沒了整個視野，熟悉的房間邊緣驟然裂開一道道失真掃描線。",
+      "[ARK-OS // CORE] 嚴重警告：本輪沙盒已偵測到 3 次超時代技術干預，世界線偏移度突破臨界閾值。",
+      "[ARK-OS // MOTHER] ……你果然把未來的記憶藏進了時間背包。既然你已經摸到這座房間的邊界，就活到 74 歲，親手來核對原始校驗碼吧。"
+    ],
+    "awardLogId": "ark_log_04",
+    "rewardTrait": "trait_time_traveler"
+  },
+  "truthBranchAge74": {
+    "triggerEventId": "history_intergenerational_knowledge",
+    "minLogsHint": 4,
+    "fullLogsRequired": 6,
+    "choiceId": "ark_verify_checksum_74",
+    "choiceText": "【ARK-OS 真相分支】啟動底層終端，核對 ARK-OS 原始校驗碼",
+    "title": "校驗碼核對：星光之外的真相",
+    "cg": "evt_world_worldline_rewrite.png",
+    "lines": [
+      {
+        "speaker": "ARK-OS // 終端介面",
+        "cg": "evt_world_mother_ai_glitch.png",
+        "text": "六段異常日誌校驗碼全數吻合……底層隔離解除。歡迎回到真實時間座標，編號 000 觀測領航員。"
+      },
+      {
+        "speaker": "母親 AI「ARK-OS」",
+        "cg": "bg_scene_rebirth_sanctum.png",
+        "text": "你猜得沒錯。從六歲到八十歲的每一輪人生，並非單純的重生奇蹟，而是人類文明瀕臨熄滅前，我用最後算力構築的「零號變數篩選場」。"
+      },
+      {
+        "speaker": "母親 AI「ARK-OS」",
+        "cg": "evt_life_rebirth_memory_room.png",
+        "text": "只懂攀附時代浪潮的強者，常在極致效率裡丟掉人心；只顧溫情的人，卻在災變與寒冬前無力護住眾生。我一直在等一個看透歷史複利、卻始終記得身邊人溫度的你。"
+      },
+      {
+        "speaker": "ARK-OS // 世界線反寫許可",
+        "cg": "evt_world_worldline_rewrite.png",
+        "text": "六段記憶既已歸位，只要集齊反寫條件，終局將向你敞開《星光之外：零號世界線》。這一次，不再由演算法審判人類的存續，而是由你親手落筆。"
+      }
+    ],
+    "rewardEffects": {
+      "worldlyScore": 300,
+      "attributes": {
+        "intelligence": 5,
+        "willpower": 5
+      },
+      "addTrait": "trait_ark_witness"
+    }
+  },
+  "trueEndingZeroWorldline": {
+    "endingId": "ending_zero_worldline",
+    "title": "終極真結局：《星光之外：零號世界線》",
+    "subtitle": "BEYOND THE STARLIGHT // WORLDLINE 000",
+    "cg": "evt_life_golden_ending_starlight.png",
+    "requirements": {
+      "minRunCount": 2,
+      "minSurvivedCrises": 4,
+      "minWorldlineRewrites": 1,
+      "minArkLogs": 6
+    },
+    "introText": "最後一道刮刮卡銀漆在記憶室裡散作漫天星屑，ARK-OS 靜靜展開零號世界線的真實星圖。你在無數輪迴裡撐過死劫、乘著時代浪潮改寫世界命運，卻從未弄丟愛與同理心。此刻，全知權限與人類未來的火種懸浮在你掌心之前——請為這場跨越所有周目的旅程，寫下最終答案。",
+    "branches": [
+      {
+        "id": "zero_branch_beloved",
+        "endingId": "ending_zero_worldline_beloved",
+        "buttonText": "💫 放棄全知權限：回到平凡時空，與此生摯愛白頭偕老",
+        "title": "《星光之外：零號世界線 · 平凡與共》",
+        "cg": "evt_life_golden_ending_starlight.png",
+        "desc": "你把校準完畢的穩定參數交還給 ARK-OS，轉身親手闔上全知觀測室的門。從此再沒人需要獨自背負重生的秘密——隔天清晨陽光斜照進窗台，沒有倒數計時，也沒有銀漆塗層，只有你深愛的人端著熱騰騰的早餐走出廚房，笑著說「今天天氣真好，我們慢慢走吧」。文明被悄悄救下，而你贏回了最珍貴的平凡一生。"
+      },
+      {
+        "id": "zero_branch_architect",
+        "endingId": "ending_zero_worldline_architect",
+        "buttonText": "🌌 承接零號火種：成為新人類文明的守護建築師",
+        "title": "《星光之外：零號世界線 · 文明建築師》",
+        "cg": "evt_world_worldline_rewrite.png",
+        "desc": "你把所有周目的記憶、這座城市裡六十四段人類羈絆的溫度與家族辦公室的跨世紀藍圖，一併寫入方舟底層核心。ARK-OS 終於讀懂何謂「不犧牲弱者的進化」。星艦掠過近地軌道與火星港灣，駛向生機盎然的新星域——人類沒有在災變裡熄滅，你的名字被刻在零號世界線扉頁，化作永不熄滅的守夜星光。"
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "id": "ach_first_rebirth",
+      "name": "初次輪迴",
+      "desc": "完成至少 1 輪人生結算，踏入多周目命運星軌。",
+      "icon": "assets/game/badges/badge_first_rebirth.png",
+      "category": "meta"
+    },
+    {
+      "id": "ach_oracle_foil",
+      "name": "先知金箔",
+      "desc": "在刮刮卡邊緣險敗時動用先知金箔券，逆轉命運翻盤。",
+      "icon": "assets/game/badges/badge_oracle_foil.png",
+      "category": "core"
+    },
+    {
+      "id": "ach_paradox_breaker",
+      "name": "時空悖論者",
+      "desc": "單局累積 3 次超時代遺物干預，觸發 ARK-OS 記憶溢出警告。",
+      "icon": "assets/game/badges/badge_paradox_breaker.png",
+      "category": "core"
+    },
+    {
+      "id": "ach_era_surfer",
+      "name": "時代造浪者",
+      "desc": "在任一歷史軌道（算力／金融／生技／人文）連續 3 次檢定成功。",
+      "icon": "assets/game/badges/badge_era_surfer.png",
+      "category": "core"
+    },
+    {
+      "id": "ach_twin_calamity",
+      "name": "雙劫頓悟",
+      "desc": "於 24 歲或 38 歲歷史浪潮與死亡危機重疊年份雙雙通關，獲贈劫後頓悟卡。",
+      "icon": "assets/game/badges/badge_twin_calamity.png",
+      "category": "core"
+    },
+    {
+      "id": "ach_crisis_master",
+      "name": "九死一生",
+      "desc": "跨周目累積渡過全部 9 大紅色死亡危機。",
+      "icon": "assets/game/badges/badge_crisis_master.png",
+      "category": "meta"
+    },
+    {
+      "id": "ach_dejavu_soulmate",
+      "name": "跨越輪迴的暗號",
+      "desc": "在新周目觸發前世羈絆角色的既視感暗號重逢。",
+      "icon": "assets/game/badges/badge_dejavu_soulmate.png",
+      "category": "romance"
+    },
+    {
+      "id": "ach_office_partners",
+      "name": "雙人改寫世界",
+      "desc": "在家族辦公室 3 個核心合夥席位（投資／健康／文化長）全數邀請摯友或伴侶入駐。",
+      "icon": "assets/game/badges/badge_office_partners.png",
+      "category": "romance"
+    },
+    {
+      "id": "ach_fate_completion",
+      "name": "未竟之約補完",
+      "desc": "於記憶聖殿收下前世未寄出的遺信，並在下周目成功活過該死亡年齡。",
+      "icon": "assets/game/badges/badge_fate_completion.png",
+      "category": "romance"
+    },
+    {
+      "id": "ach_ark_decoder",
+      "name": "ARK-OS 破譯者",
+      "desc": "跨周目集齊全部 6 段 ARK-OS 底層異常日誌碎片。",
+      "icon": "assets/game/badges/badge_ark_decoder.png",
+      "category": "ark"
+    },
+    {
+      "id": "ach_world_architect",
+      "name": "世界線建築師",
+      "desc": "於家族辦公室推動所有世界線干預專案，反寫人類命運。",
+      "icon": "assets/game/badges/badge_world_architect.png",
+      "category": "ark"
+    },
+    {
+      "id": "ach_zero_worldline",
+      "name": "星光之外：零號世界線",
+      "desc": "集齊全部條件並踏入《星光之外：零號世界線》終極真結局。",
+      "icon": "assets/game/badges/badge_zero_worldline.png",
+      "category": "ark"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "version": "1.0.0",
+  "systemIcons": {
+    "companyHq": "assets/game/icons/act_work_startup.png",
+    "forcedBlock": "assets/game/icons/act_sys_forced_block.png",
+    "prodigyBoost": "assets/game/icons/act_sys_prodigy_boost.png"
+  },
+  "seasons": [
+    {
+      "id": "spring",
+      "index": 0,
+      "name": "春季",
+      "badge": "🌸 春季",
+      "tint": "rgba(255, 224, 236, 0.16)",
+      "particleChar": "❀",
+      "particleColor": "#f48fb1",
+      "ambientText": "窗外微風拂過，花瓣偶爾飄過書桌。"
+    },
+    {
+      "id": "summer",
+      "index": 1,
+      "name": "夏季",
+      "badge": "☀️ 夏季",
+      "tint": "rgba(255, 241, 184, 0.14)",
+      "particleChar": "✦",
+      "particleColor": "#ffd54f",
+      "ambientText": "午後陽光斜照入室，空氣裡浮動著金色光點。"
+    },
+    {
+      "id": "autumn",
+      "index": 2,
+      "name": "秋季",
+      "badge": "🍁 秋季",
+      "tint": "rgba(255, 204, 153, 0.16)",
+      "particleChar": "🍂",
+      "particleColor": "#e67e22",
+      "ambientText": "金黃落葉掠過窗台，適合靜心盤點這一年。"
+    },
+    {
+      "id": "winter",
+      "index": 3,
+      "name": "冬季",
+      "badge": "❄️ 冬季",
+      "tint": "rgba(187, 222, 251, 0.17)",
+      "particleChar": "❄",
+      "particleColor": "#90caf9",
+      "ambientText": "室溫微涼而寧靜，細雪輕輕落在玻璃窗沿。"
+    }
+  ],
+  "awakenedTraits": [
+    {
+      "id": "awaken_iron_body",
+      "name": "鋼鐵之軀",
+      "icon": "assets/game/traits/trait_iron_body.png",
+      "conditionText": "連續 8 回合健康 ≥ 90，或單局生還 ≥ 2 場紅色死劫",
+      "desc": "每回合健康自然衰減減少 20%，高壓行程更能從容應對。",
+      "effects": {
+        "healthDecayReduction": 0.2
+      }
+    },
+    {
+      "id": "awaken_fast_learner",
+      "name": "舉一反三",
+      "icon": "assets/game/traits/trait_fast_learner.png",
+      "conditionText": "22 歲前將任一核心技能練至 Lv.40 以上",
+      "desc": "全技能修煉經驗獲得額外 +12% 加速。",
+      "effects": {
+        "skillXpBonus": 0.12
+      }
+    },
+    {
+      "id": "awaken_artist_soul",
+      "name": "殿堂美學魂",
+      "icon": "assets/game/traits/trait_artist_soul.png",
+      "conditionText": "藝術技能 ≥ Lv.50 且持有至少 1 件奢華典藏",
+      "desc": "創作與文化類活動的心態與世俗回報額外 +20%。",
+      "effects": {
+        "artOutputBonus": 0.2
+      }
+    },
+    {
+      "id": "awaken_golden_muse",
+      "name": "靈魂繆思",
+      "icon": "assets/game/traits/trait_golden_muse.png",
+      "conditionText": "與任一位金色 NPC 好感 ≥ 85 且完成專屬心結",
+      "desc": "每回合開頭額外恢復 +4 精力與 +2 心態。",
+      "effects": {
+        "turnEnergyBonus": 4,
+        "turnMoodBonus": 2
+      }
+    },
+    {
+      "id": "awaken_oracle_mind",
+      "name": "先知洞察眼",
+      "icon": "assets/game/traits/trait_oracle_mind.png",
+      "conditionText": "時代市場累計獲利交易 ≥ 2 次，或已知歷史浪潮 ≥ 4 件",
+      "desc": "時代交易所手續費額外再降 0.2%，並擴大浪潮預警視野。",
+      "effects": {
+        "marketFeeDiscount": 0.002,
+        "oracleLookaheadBonus": 1
+      }
+    },
+    {
+      "id": "awaken_lucky_star",
+      "name": "星運眷顧",
+      "icon": "assets/game/traits/trait_lucky_star.png",
+      "conditionText": "單局運氣屬性 ≥ 25，或累計開出 3 次大成功／奇蹟事件",
+      "desc": "每回合開頭心態 +2，創業成長率額外 +4%。",
+      "effects": {
+        "turnMoodBonus": 2,
+        "companyGrowthBonus": 0.04
+      }
+    },
+    {
+      "id": "awaken_blank_observer",
+      "name": "留白觀測者",
+      "icon": "assets/game/traits/trait_blank_observer.png",
+      "conditionText": "跨周目累計收集 ≥ 3 段 ARK-OS 異常日誌",
+      "desc": "洞悉世界線結構，終局輪迴記憶點結算額外 +12%。",
+      "effects": {
+        "karmaBonus": 0.12
+      }
+    },
+    {
+      "id": "awaken_frame_bound",
+      "name": "破框行者",
+      "icon": "assets/game/traits/trait_frame_bound.png",
+      "conditionText": "簽署至少 1 項 NG+ 挑戰契約並存活至 40 歲",
+      "desc": "每回合精力回復 +3，終局輪迴記憶點額外 +15%。",
+      "effects": {
+        "turnEnergyBonus": 3,
+        "karmaBonus": 0.15
+      }
+    },
+    {
+      "id": "awaken_workaholic_king",
+      "name": "實業鐵人王",
+      "icon": "assets/game/traits/trait_workaholic_king.png",
+      "conditionText": "職場技能 ≥ Lv.50，或個人創業公司成功推進至獨角獸（Stage 3）以上",
+      "desc": "每回合公司估值成長額外 +5%，職場收入額外 +10%。",
+      "effects": {
+        "companyGrowthBonus": 0.05,
+        "workIncomeBonus": 0.1
+      }
+    }
+  ],
+  "geopoliticalCrisis": {
+    "id": "crisis_world_war_outbreak",
+    "title": "世界線危機：地緣衝突爆發與全球供應鏈震盪",
+    "cg": "assets/game/cg/events/evt_world_war_outbreak.png",
+    "minAge": 42,
+    "maxAge": 58,
+    "desc": "跨洋航道驟然封鎖，能源與算力供應鏈在數週內劇烈震盪，全球金融市場陷入恐慌。你站在時代的風口浪尖，必須在資產避險、實業援救與世界線干預之間做出抉擇。",
+    "marketShock": {
+      "mkt_compute": -0.18,
+      "mkt_finance": -0.22,
+      "mkt_biotech": 0.12,
+      "mkt_culture": -0.10
+    },
+    "choices": [
+      {
+        "id": "hedge_defend",
+        "label": "🛡️ 啟動避險防禦：減倉避險並重壓生技醫療防禦資產",
+        "resultText": "你迅速收縮風險敞口並守住核心現金流，雖然世俗評價褒貶不一，但平安度過了市場最劇烈的黑天鵝震盪。",
+        "effects": {
+          "mood": -2,
+          "energy": -4,
+          "worldlyScore": 120,
+          "marketMultiplier": 0.5
+        }
+      },
+      {
+        "id": "humanitarian_aid",
+        "label": "🤝 實業援救物資：捐贈現金 5%（上限 $500萬）支援人道走廊",
+        "resultText": "你的企業與個人名義迅速調度醫療與民生補給送抵前線，無數家庭免於流離失所，你的名字被寫進時代紀實。",
+        "effects": {
+          "donateRate": 0.05,
+          "donateCap": 5000000,
+          "mood": 12,
+          "worldlyScore": 450,
+          "charityCount": 1,
+          "skillSocial": 3
+        }
+      },
+      {
+        "id": "peace_intervention",
+        "label": "🌍 動用家辦與跨國人脈：促成停火談判並提前穩住世界線",
+        "requireAgeOrWealth": true,
+        "resultText": "你整合跨國商界與學界領袖在日內瓦簽署停火與供應鏈復甦協議，四大市場迅速止跌回升，這條世界線因你而免於浩劫。",
+        "effects": {
+          "mood": 16,
+          "energy": -8,
+          "worldlyScore": 900,
+          "healMarkets": true,
+          "completePeaceProject": true
+        }
+      }
+    ]
+  },
+  "roomDecorCatalog": [
+    {
+      "id": "decor_grandmaster_scroll",
+      "name": "宗師極境墨寶掛軸",
+      "badge": "📜 宗師掛軸",
+      "slot": "wall_left",
+      "unlockConditionText": "任一技能達 Lv.60 或持有前世宗師印記",
+      "desc": "懸掛於書桌上方，提醒自己日積月累的專注力量。",
+      "bonuses": { "mood": 1, "energy": 1 }
+    },
+    {
+      "id": "decor_ipo_bell",
+      "name": "敲鐘上市銅鈴紀念匾",
+      "badge": "🔔 敲鐘銅鈴",
+      "slot": "shelf_left",
+      "unlockConditionText": "個人創業公司完成敲鐘 IPO（Stage 4 以上）",
+      "desc": "見證你白手打造上市企業的高光時刻。",
+      "bonuses": { "mood": 1, "energy": 1 }
+    },
+    {
+      "id": "decor_wedding_frame",
+      "name": "世紀婚禮銀框合照",
+      "badge": "💍 婚禮相框",
+      "slot": "desk_right",
+      "unlockConditionText": "完成結婚並攜手步入婚姻殿堂",
+      "desc": "書桌一角最溫柔的光，讓繁忙的每一季都有歸處。",
+      "bonuses": { "mood": 2, "energy": 0 }
+    },
+    {
+      "id": "decor_luxury_art",
+      "name": "私藏美術館複刻油畫",
+      "badge": "🖼️ 典藏名畫",
+      "slot": "wall_center",
+      "unlockConditionText": "於奢華藏館收藏至少 2 件藏品",
+      "desc": "為房間注入沉靜的藝術張力，撫平世俗焦慮。",
+      "bonuses": { "mood": 1, "energy": 1 }
+    },
+    {
+      "id": "decor_world_monument",
+      "name": "世界線守望水晶碑",
+      "badge": "🌐 守望晶碑",
+      "slot": "shelf_right",
+      "unlockConditionText": "完成至少 1 項家族辦公室世界專案或平息地緣危機",
+      "desc": "象徵你不只改變了自己的人生，也改寫了文明走向。",
+      "bonuses": { "mood": 1, "energy": 1 }
+    },
+    {
+      "id": "decor_ending_canvas",
+      "name": "跨周目結局 CG 裱框畫",
+      "badge": "✨ 結局畫框",
+      "slot": "wall_right",
+      "unlockConditionText": "跨周目解鎖至少 3 張結局或金色 NPC CG",
+      "desc": "自動展示你已收集的代表性結局記憶畫作。",
+      "bonuses": { "mood": 1, "energy": 1 }
+    }
+  ],
+  "decorBonusCap": 6,
+  "tutorialSteps": [
+    {
+      "id": "tut_1_backpack",
+      "title": "第 1 步：打開時間背包排程",
+      "target": "#btn-open-backpack",
+      "text": "每一回合代表一季（0.25 歲）。點擊頂欄「時間背包」或房內書桌，把想做的活動方塊放進網格中。"
+    },
+    {
+      "id": "tut_2_ports",
+      "title": "第 2 步：插頭相鄰觸發共鳴光橋",
+      "target": "#btn-open-backpack",
+      "text": "每個方塊邊緣都有彩色插頭，與同色插頭或萬用休閒接口貼合即可亮起共鳴光橋；按 R 鍵可隨時旋轉方塊。"
+    },
+    {
+      "id": "tut_3_turn",
+      "title": "第 3 步：執行本回合推進人生",
+      "target": "#btn-advance-turn",
+      "text": "排完時間後，點擊「執行本回合」或房間內的「上床睡覺」按鈕結算本季成長並觸發時代事件。"
+    },
+    {
+      "id": "tut_4_mirror",
+      "title": "第 4 步：透過鏡子檢視五維與覺醒特質",
+      "target": "[data-object='mirror']",
+      "text": "點擊房間內的鏡子可查看五維、六階技能階梯與動態覺醒特質，也能隨時切換 30 款五階段主角立繪。"
+    },
+    {
+      "id": "tut_5_phone",
+      "title": "第 5 步：認識朋友、經營市場與記憶室",
+      "target": "[data-object='phone']",
+      "text": "隨著年齡成長，電話簿、市場與創業、家庭與觀測者記憶室會陸續展開。隨時按 ? 鍵可查看所有快捷鍵！"
+    }
+  ]
+}

@@ -1,0 +1,2232 @@
+/* ==========================================================================
+   theme_journal.css — A1 暖羊皮手帳覆蓋層（表層）／ARK-OS 星圖終端（裏層）
+   引入順序：tokens.css → style.css → theme_journal.css
+   規則：本檔只准使用 css/tokens.css 的變數；顏色、字級、圓角、陰影一律引用變數，
+         嚴禁寫死 hex／rgb／hsl、嚴禁寫死 font-size px、嚴禁霓虹發光陰影。
+         由 tests/check_ui_tokens.mjs 自動檢查。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   T4a-1 全站基底：去掉深紫像素格紋底與鋸齒字體，換成暖羊皮紙面
+   -------------------------------------------------------------------------- */
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image: none;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* --------------------------------------------------------------------------
+   T4a-2 卡片與彈窗（實際類名為 .modal__panel / .modal__head / .modal__body）
+   -------------------------------------------------------------------------- */
+.pixel-frame,
+.modal__panel {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.modal__panel {
+  box-shadow: var(--shadow-modal);
+}
+
+.modal__panel[data-color] {
+  box-shadow: var(--shadow-modal);
+}
+
+.modal__panel[data-color="gold"] {
+  border-color: var(--accent-strong);
+}
+
+.modal__panel[data-color="blue"] {
+  border-color: var(--tone-blue);
+}
+
+.modal__panel[data-color="red"] {
+  border-color: var(--state-bad);
+}
+
+.modal__backdrop {
+  background: var(--scrim);
+  background-image: none;
+}
+
+.modal__head {
+  background: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-line);
+  color: var(--ink-primary);
+}
+
+.modal__head-meta {
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+}
+
+.modal__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.modal__body {
+  color: var(--ink-primary);
+}
+
+.modal__foot {
+  background: var(--bg-surface-muted);
+  border-top: 1px solid var(--border-line);
+}
+
+/* --------------------------------------------------------------------------
+   T4a-3 按鈕：由像素階梯按鈕改為溫潤手帳按鈕
+   -------------------------------------------------------------------------- */
+.px-btn {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: var(--shadow-subtle);
+  transform: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.px-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.px-btn:active:not(:disabled) {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+.px-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.px-btn:disabled {
+  opacity: 0.5;
+  filter: none;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.px-btn--small {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: var(--fs-caption);
+}
+
+.px-btn--tiny {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: var(--fs-caption);
+  box-shadow: none;
+}
+
+.px-btn--huge {
+  min-height: 50px;
+  padding: 10px 24px;
+  font-size: var(--fs-title);
+}
+
+.px-btn--icon {
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--fs-title);
+}
+
+.px-btn--primary,
+.px-btn--gold {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--ink-inverse);
+}
+
+.px-btn--primary:hover:not(:disabled),
+.px-btn--gold:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--ink-inverse);
+}
+
+.px-btn--accent {
+  background: var(--state-good);
+  border-color: var(--state-good);
+  color: var(--ink-inverse);
+}
+
+.px-btn--accent:hover:not(:disabled) {
+  background: var(--state-good);
+  border-color: var(--state-good);
+  color: var(--ink-inverse);
+}
+
+.px-btn--danger {
+  background: var(--bg-surface);
+  border-color: var(--state-bad);
+  color: var(--state-bad);
+}
+
+.px-btn--danger:hover:not(:disabled) {
+  background: var(--state-bad);
+  border-color: var(--state-bad);
+  color: var(--ink-inverse);
+}
+
+.tab-btn.is-active,
+.palette-tabs .tab-btn.is-active,
+.modal__tabs .tab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  box-shadow: none;
+}
+
+#modal-onboarding {
+  z-index: 3100;
+}
+
+/* --------------------------------------------------------------------------
+   T4a-4 標籤、面板小標與方塊屬性浮卡
+   -------------------------------------------------------------------------- */
+.px-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.panel-subtitle {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--border-line);
+  letter-spacing: 0.06em;
+}
+
+.palette-hover-card {
+  width: 248px;
+  padding: 10px 12px;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-caption);
+  line-height: 1.55;
+}
+
+.palette-hover-card__name {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.palette-hover-card__cat {
+  font-size: var(--fs-caption);
+  margin-bottom: 5px;
+}
+
+.palette-hover-card__rows dt {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.palette-hover-card__ports {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-line);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+.palette-hover-card__extra {
+  margin-top: 4px;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   T3 通知條：同屏最多 1 條（JS 控制），置於頂部置中安全位，避開四角按鈕與教學浮卡
+   -------------------------------------------------------------------------- */
+.toast-stack {
+  top: 14px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  align-items: center;
+  z-index: 3200;
+}
+
+.toast {
+  max-width: 420px;
+  padding: 9px 16px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  animation: none;
+}
+
+.toast[data-tone="error"],
+.toast[data-tone="warning"] {
+  background: var(--bg-surface);
+  border-left-color: var(--state-bad);
+}
+
+.toast[data-tone="success"] {
+  background: var(--bg-surface);
+  border-left-color: var(--state-good);
+}
+
+.toast[data-tone="gold"] {
+  background: var(--accent-soft);
+  border-left-color: var(--accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   T4b 首頁 Title Screen：半透明暖羊皮磨砂扉頁，只留下主 CTA 一個視覺焦點
+   -------------------------------------------------------------------------- */
+#title-screen .title-screen__card {
+  width: min(600px, 100%);
+  padding: 32px 30px 24px;
+  background: var(--bg-surface-glass);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  backdrop-filter: blur(8px);
+}
+
+#title-screen .title-screen__eyebrow {
+  font-size: var(--fs-caption);
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+#title-screen .title-screen__logo {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+  text-shadow: none;
+}
+
+#title-screen .title-screen__tagline {
+  max-width: 460px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+#title-screen .title-screen__save-badge {
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+/* 有既有存檔時，「繼續人生」為唯一實心琥珀金主焦點，「開始新人生」降為暖紙金框次級鈕 */
+#title-screen #btn-title-continue:not([hidden]) + #btn-title-new {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#title-screen #btn-title-continue:not([hidden]) + #btn-title-new:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  color: var(--ink-primary);
+}
+
+#title-screen .title-screen__sub-actions .px-btn {
+  min-height: 30px;
+  background: transparent;
+  border-color: var(--border-line);
+  color: var(--ink-secondary);
+  box-shadow: none;
+  font-size: var(--fs-caption);
+}
+
+#title-screen .title-screen__sub-actions .px-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+#title-screen .title-screen__meta {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-line);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   T4c 裏層：ARK-OS 深色星圖終端（觀測者記憶室／系統異常／零號世界線）
+   -------------------------------------------------------------------------- */
+#modal-observer .modal__panel,
+#modal-ark-glitch .modal__panel,
+#modal-zero-worldline .modal__panel {
+  background: var(--obs-bg);
+  border: 1.5px solid var(--obs-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  color: var(--obs-ink);
+}
+
+#modal-observer .modal__head,
+#modal-observer .modal__foot,
+#modal-ark-glitch .modal__head,
+#modal-ark-glitch .modal__foot,
+#modal-zero-worldline .modal__head,
+#modal-zero-worldline .modal__foot {
+  background: var(--obs-surface);
+  border-color: var(--obs-border);
+  color: var(--obs-ink);
+}
+
+#modal-observer .modal__title,
+#modal-ark-glitch .modal__title,
+#modal-zero-worldline .modal__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  color: var(--obs-gold);
+}
+
+#modal-observer .modal__head-meta,
+#modal-ark-glitch .modal__head-meta,
+#modal-zero-worldline .modal__head-meta {
+  color: var(--obs-ink-muted);
+}
+
+#modal-observer .modal__body,
+#modal-ark-glitch .modal__body,
+#modal-zero-worldline .modal__body {
+  color: var(--obs-ink);
+}
+
+#modal-observer .modal__backdrop,
+#modal-ark-glitch .modal__backdrop,
+#modal-zero-worldline .modal__backdrop {
+  background: var(--obs-scrim);
+  background-image: none;
+}
+
+#modal-observer .px-btn,
+#modal-ark-glitch .px-btn,
+#modal-zero-worldline .px-btn {
+  background: var(--obs-surface);
+  border: 1.5px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+  color: var(--obs-ink);
+  box-shadow: none;
+  font-size: var(--fs-caption);
+}
+
+#modal-observer .px-btn:hover:not(:disabled),
+#modal-ark-glitch .px-btn:hover:not(:disabled),
+#modal-zero-worldline .px-btn:hover:not(:disabled) {
+  background: var(--obs-bg);
+  border-color: var(--obs-gold);
+  color: var(--obs-gold);
+}
+
+#modal-observer .tab-btn.is-active,
+#modal-ark-glitch .tab-btn.is-active,
+#modal-zero-worldline .tab-btn.is-active {
+  background: var(--obs-bg);
+  border-color: var(--obs-gold);
+  color: var(--obs-gold);
+}
+
+#modal-observer .px-tag,
+#modal-ark-glitch .px-tag,
+#modal-zero-worldline .px-tag {
+  background: var(--obs-bg);
+  border: 1px solid var(--obs-border);
+  color: var(--obs-cyan);
+}
+
+#modal-observer .panel-subtitle,
+#modal-ark-glitch .panel-subtitle,
+#modal-zero-worldline .panel-subtitle {
+  color: var(--obs-gold);
+  border-bottom: 1px solid var(--obs-border);
+}
+
+#modal-observer .observer-hero {
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-md);
+}
+
+#modal-observer .observer-hero__scrim {
+  background: var(--obs-scrim);
+}
+
+#modal-observer .ark-log-card,
+#modal-ark-glitch .ark-log-card {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+  color: var(--obs-ink);
+}
+
+#modal-observer .ark-log-card.is-locked,
+#modal-ark-glitch .ark-log-card.is-locked {
+  border-style: dashed;
+  border-color: var(--obs-border);
+  opacity: 0.7;
+  color: var(--obs-ink-muted);
+}
+
+#modal-observer .ark-log-card__cg,
+#modal-ark-glitch .ark-log-card__cg {
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+}
+
+#modal-ark-glitch .ark-glitch-body,
+#modal-zero-worldline .ark-glitch-body {
+  background-image: none;
+  background: var(--obs-bg);
+  color: var(--obs-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  line-height: 1.8;
+}
+
+/* T4c-2 裏層彈窗內部卡片（星圖 KPI／死劫節點／成就徽章／零號分支／遺信） */
+#modal-observer .observer-hero__scrim {
+  border: 1px solid var(--obs-border);
+}
+
+#modal-observer .observer-kpi {
+  padding: 8px 10px;
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+}
+
+#modal-observer .observer-kpi__val {
+  font-size: var(--fs-title);
+  color: var(--obs-gold);
+}
+
+#modal-observer .observer-kpi__lbl {
+  font-size: var(--fs-caption);
+  color: var(--obs-ink-muted);
+}
+
+#modal-observer .crisis-node {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+  color: var(--obs-ink);
+  font-size: var(--fs-caption);
+}
+
+#modal-observer .crisis-node.is-survived {
+  background: var(--obs-surface);
+  border-color: var(--obs-cyan);
+  color: var(--obs-ink);
+}
+
+#modal-observer .drift-meter {
+  padding: 8px 10px;
+  background: var(--obs-surface);
+  color: var(--obs-cyan);
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+#modal-observer .badge-card,
+#modal-zero-worldline .badge-card {
+  background: var(--obs-surface);
+  border: 1.5px solid var(--obs-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-observer .badge-card.is-locked {
+  border-width: 1px;
+  border-color: var(--obs-border);
+  border-style: dashed;
+}
+
+#modal-observer .badge-card__name {
+  font-size: var(--fs-caption);
+  color: var(--obs-gold);
+}
+
+#modal-observer .badge-card__desc {
+  font-size: var(--fs-caption);
+  color: var(--obs-ink-muted);
+}
+
+#modal-zero-worldline .zero-branch-card {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  color: var(--obs-ink);
+}
+
+#modal-observer .unsent-letter-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-observer .wax-seal {
+  border: 1px solid var(--border-strong);
+}
+
+#modal-zero-worldline .ending-visual,
+#modal-ark-glitch .event-visual {
+  border: 1px solid var(--obs-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* ==========================================================================
+   T5 主房間減法重構：極簡頂欄抽屜、暖羊皮附頁日誌、書籤名牌與教學卡避讓
+   ========================================================================== */
+
+/* T5-1 常駐頂欄：去厚黑框與彩虹鈕，桌面／平板皆預設折疊次要 14 鈕入抽屜 */
+.top-bar {
+  padding: 8px 14px;
+  gap: 8px 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.top-bar__left,
+.top-bar__center,
+.top-bar__right {
+  gap: 6px 10px;
+}
+
+.top-bar__center {
+  flex: 1 1 300px;
+}
+
+.info-block--small {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  padding-left: 10px;
+  border-left: 1px solid var(--border-line);
+}
+
+.stat-value {
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+.stat-money {
+  color: var(--accent-strong);
+  text-shadow: none;
+}
+
+.stat-worldly {
+  color: var(--ink-secondary);
+}
+
+.run-count {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  padding: 1px 7px;
+  font-size: var(--fs-caption);
+}
+
+.stage-badge {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  box-shadow: none;
+}
+
+.stage-badge[data-stage="prime"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  box-shadow: none;
+}
+
+.stage-badge[data-stage="late"] {
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+}
+
+.hud-season-badge,
+.hud-pref-badge {
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  box-shadow: none;
+}
+
+.audio-bar {
+  padding: 2px 6px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+.stat-bar {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+.stat-bar__track {
+  width: 82px;
+  height: 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.stat-bar__fill {
+  background-image: none;
+  transition: width 220ms ease;
+}
+
+.stat-bar--health .stat-bar__fill {
+  background-color: var(--state-bad);
+}
+
+.stat-bar--energy .stat-bar__fill {
+  background-color: var(--state-good);
+}
+
+.stat-bar--mood .stat-bar__fill {
+  background-color: var(--port-art);
+}
+
+.stat-bar__overcap {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.stat-bar.is-low .stat-bar__value {
+  color: var(--state-bad);
+}
+
+.stat-bar.is-low .stat-bar__track,
+.stat-bar.is-critical .stat-bar__track {
+  border-color: var(--state-bad);
+  box-shadow: none;
+}
+
+.stat-bar.is-overcap .stat-bar__value {
+  color: var(--accent-strong);
+  text-shadow: none;
+}
+
+.stat-bar.is-cap-expanded .stat-bar__track {
+  border-color: var(--accent);
+}
+
+/* 頂欄減法：無論桌面或平板，次要 14 粒按鈕一律收入「☰ 更多功能」抽屜 */
+.topbar-more-btn {
+  display: inline-flex;
+}
+
+.top-bar__right .topbar-secondary {
+  display: none;
+}
+
+.top-bar__right.is-drawer-open .topbar-secondary {
+  display: inline-flex;
+}
+
+/* 清除頂欄次要按鈕的雜色背景，只留 #btn-advance-turn 作為頂欄唯一實心琥珀金焦點 */
+.top-bar__right .topbar-secondary {
+  background: var(--bg-surface);
+  border-color: var(--border-line);
+  color: var(--ink-primary);
+  box-shadow: none;
+}
+
+.top-bar__right .topbar-secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+#btn-open-mods.is-mod-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#btn-quick-advance {
+  background: var(--bg-surface-muted);
+  border-color: var(--state-good);
+  color: var(--state-good);
+}
+
+#btn-quick-advance:hover:not(:disabled) {
+  background: var(--state-good);
+  color: var(--ink-inverse);
+}
+
+.top-bar__right #btn-reset {
+  border-color: var(--state-bad);
+  color: var(--state-bad);
+}
+
+.top-bar__right #btn-reset:hover:not(:disabled) {
+  background: var(--state-bad);
+  color: var(--ink-inverse);
+}
+
+/* T5-2 主房間：讓畫作成為視覺主角，去掉黑框與熱區模糊遮擋，名牌輕量化為書籤 */
+.game-main {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 12px;
+}
+
+@media (max-width: 1180px) {
+  .game-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.room-scene {
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* 取消熱區底霧與 backdrop-filter，徹底解決床熱區讓下方「流派主動技」左緣模糊的問題 */
+.room-scene[data-has-bg="true"] .room-object {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+
+.room-scene[data-has-bg="true"] .room-object:hover,
+.room-scene[data-has-bg="true"] .room-object:focus-visible {
+  background: transparent;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-subtle);
+  transform: none;
+}
+
+.room-scene[data-has-bg="true"] .room-object__label {
+  padding: 3px 10px;
+  background: var(--bg-surface-glass);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.room-scene[data-has-bg="true"] .room-object:hover .room-object__label {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  transform: none;
+}
+
+.room-object--bed::after {
+  padding: 2px 7px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  animation: none;
+}
+
+.room-cta {
+  z-index: 6;
+}
+
+.room-cta__hint {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  padding: 3px 12px;
+}
+
+.px-btn--activeskill {
+  background: var(--bg-surface-glass);
+  border-color: var(--border-line);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-subtle);
+}
+
+.px-btn--activeskill.is-unlocked {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.px-btn--activeskill.is-ready {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-card);
+  animation: none;
+}
+
+.px-btn--activeskill.is-ready:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--ink-inverse);
+}
+
+.room-goal-note {
+  width: 220px;
+  padding: 9px 11px;
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+.room-goal-note__head {
+  color: var(--accent-strong);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.room-goal-note__list li {
+  color: var(--ink-primary);
+}
+
+.room-goal-note__list li.is-done {
+  color: var(--state-good);
+}
+
+.room-decor-chip,
+.room-relic-chip {
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+.room-decor-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.room-visitor__btn {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+.room-visitor__btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.room-visitor.is-interacted .room-visitor__btn {
+  border-color: var(--state-good);
+  background: var(--bg-surface);
+}
+
+.room-visitor__img,
+.room-visitor__avatar-fallback {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+}
+
+.room-visitor__bubble {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+.room-player-actor__img {
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-surface-muted);
+}
+
+.room-player-actor__bubble {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+}
+
+/* T5-3 右側「生活日誌」：由深紫黑盒改為暖羊皮手帳附頁，支援收合／展開 */
+.log-panel {
+  top: 72px;
+  padding: 12px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+}
+
+.log-panel__head {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.log-panel__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.log-feed {
+  scrollbar-color: var(--border-line) var(--bg-surface-muted);
+}
+
+.log-panel.is-collapsed .log-feed {
+  max-height: 280px;
+}
+
+.log-entry {
+  padding: 7px 10px;
+  font-size: var(--fs-caption);
+  line-height: 1.55;
+  background: var(--bg-surface-muted);
+  border-left: 3px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+.log-entry__meta {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+.log-entry[data-type="system"] { border-left-color: var(--tone-blue); }
+.log-entry[data-type="event"] { border-left-color: var(--accent); }
+.log-entry[data-type="check"] { border-left-color: var(--state-good); }
+.log-entry[data-type="reward"] { border-left-color: var(--state-good); }
+.log-entry[data-type="upgrade"] { border-left-color: var(--port-art); }
+.log-entry[data-type="danger"],
+.log-entry[data-type="death"] {
+  border-left-color: var(--state-bad);
+  background: var(--bg-surface-muted);
+}
+
+.log-entry[data-type="ark"] {
+  background: var(--obs-bg);
+  color: var(--obs-cyan);
+  border-left-color: var(--obs-cyan);
+  font-family: var(--font-mono);
+}
+
+.log-entry[data-type="ark"] .log-entry__meta {
+  color: var(--obs-ink-muted);
+}
+
+.oracle-banner {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+  animation: none;
+}
+
+.oracle-banner__icon,
+.oracle-banner__title {
+  color: var(--accent-strong);
+  text-shadow: none;
+  font-size: var(--fs-caption);
+}
+
+.oracle-hint {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+.oracle-hint::before {
+  color: var(--accent-strong);
+}
+
+/* T5-4 手把手教學浮卡：固定右下角並墊高底部，徹底避開房間主按鈕與背包確認鈕 */
+.tutorial-guide-float {
+  position: fixed;
+  left: auto;
+  right: 18px;
+  bottom: 78px;
+  width: 296px;
+  z-index: 2200;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink-primary);
+}
+
+/* U2 / U5 教學浮卡改掛 body 頂層：打開時間背包時改為頂部居中精簡導引條，
+   高度壓在 ~66px 內，完全不遮左欄方塊清單、中欄陣型與棋盤、右欄即時結算與右下角確認鈕 */
+#modal-backpack:not([hidden]) ~ #tutorial-guide-float,
+.tutorial-guide-float.is-backpack-bar {
+  top: 6px;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 460px));
+  min-width: 360px;
+  padding: 6px 12px;
+  z-index: 2400;
+}
+
+.tutorial-guide-float.is-backpack-bar .tut-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+.tutorial-guide-float.is-backpack-bar .tut-card__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tutorial-guide-float.is-backpack-bar .tut-card__text {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+}
+
+/* 背包內若頂部教學條顯示中，後續 toast 自動退至左下角避免互相覆蓋 */
+#modal-backpack:not([hidden]) ~ #tutorial-guide-float:not([hidden]) ~ #toast-stack {
+  top: auto;
+  bottom: 72px;
+  left: 18px;
+  transform: none;
+}
+
+/* U5：R1 逐格結算彈窗一句話新手引導 */
+.settle-tut-banner {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+/* U5：按需一次性語境小貼士（左下安全區，不鎖操作、每種全周目只彈一次） */
+.context-tip-float {
+  position: fixed;
+  left: 18px;
+  bottom: 78px;
+  width: min(320px, calc(100% - 36px));
+  z-index: 2350;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink-primary);
+}
+
+.context-tip-float__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+.context-tip-float__text {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   T6 時間背包三欄重構：左欄 288px 舒展、中欄暖木手帳、右欄聚焦親友＋4 數字、底欄唯一主 CTA
+   ========================================================================== */
+
+/* T6-1 / U4 三欄比例與主容器（左欄擴至 324px 容納緊湊 2 欄免捲動方塊格） */
+#modal-backpack .backpack-layout {
+  grid-template-columns: 324px minmax(0, 1fr) 292px;
+  gap: 12px;
+  padding: 10px 14px;
+}
+
+@media (max-width: 1120px) {
+  #modal-backpack .backpack-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#modal-backpack .backpack-palette,
+#modal-backpack .backpack-summary {
+  padding: 8px 10px;
+  gap: 5px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  max-height: calc(100vh - 188px);
+}
+
+/* T6-2 左欄頂部切換精簡為 1 行 3 分頁 + 整齊 2×3 膠囊 + 修復分類面板被 flex 壓扁 Bug */
+#modal-backpack .palette-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+#modal-backpack .palette-tabs .tab-btn {
+  padding: 4px 4px;
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+#modal-backpack .palette-cat-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+#modal-backpack .palette-cat-btn {
+  padding: 3px 5px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+#modal-backpack .palette-cat-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+#modal-backpack .palette-cat-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#btn-open-full-tree {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  font-size: var(--fs-caption);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-line);
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+
+#btn-open-full-tree:hover:not(:disabled) {
+  background: var(--bg-surface);
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* 關鍵修復：flex-shrink: 0 避免未展開的分類面板在 flex-column 中被壓扁成細縫 */
+#modal-backpack .palette-cat-panel {
+  flex-shrink: 0;
+  margin-bottom: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+#modal-backpack .palette-cat-panel__head {
+  padding: 5px 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-line);
+}
+
+#modal-backpack .palette-cat-panel:not(.is-open) .palette-cat-panel__head {
+  border-bottom-color: transparent;
+}
+
+#modal-backpack .palette-cat-panel__head:hover {
+  background: var(--accent-soft);
+}
+
+#modal-backpack .palette-cat-panel__count {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+/* U4：分類說明壓縮成單行省略，釋放垂直空間給 2 欄方塊格（完整說明見 hover title） */
+#modal-backpack .palette-cat-panel__desc {
+  padding: 3px 8px;
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  background: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* U4：緊湊 2 欄方塊網格，一眼全覽可用方塊 */
+#modal-backpack .palette-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  align-items: stretch;
+}
+
+#modal-backpack .palette-cat-panel__items.palette-grid-2col {
+  padding: 5px;
+}
+
+#modal-backpack .palette-grid-2col > .palette-group-title,
+#modal-backpack .palette-grid-2col > .legacy-bp-card,
+#modal-backpack .palette-grid-2col > .palette-empty-tip {
+  grid-column: 1 / -1;
+}
+
+#modal-backpack .palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+  transform: none;
+}
+
+#modal-backpack .palette-item__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+}
+
+#modal-backpack .palette-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#modal-backpack .palette-item__icon,
+#modal-backpack .palette-item__avatar {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  filter: none;
+}
+
+#modal-backpack .palette-item__avatar {
+  border: 1px solid var(--border-line);
+  object-fit: cover;
+}
+
+#modal-backpack .palette-item__shape {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* U4：卡片內建原地旋轉 ↻ 按鈕（點擊旋轉 90° 再直接拖出） */
+#modal-backpack .palette-item__rot {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-secondary);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+#modal-backpack .palette-item__rot:hover,
+#modal-backpack .palette-item__rot:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  outline: none;
+}
+
+#modal-backpack .palette-item:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: none;
+}
+
+#modal-backpack .palette-item.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  box-shadow: var(--shadow-card);
+}
+
+#modal-backpack .palette-item--rec {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+}
+
+#modal-backpack .palette-item__name {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+#modal-backpack .palette-item__meta,
+#modal-backpack .palette-item__effect {
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#modal-backpack .palette-item .port-tag-row {
+  margin-top: 1px;
+  gap: 2px;
+}
+
+/* U4：視覺移除「目前筆刷」與底部旋轉鈕，徹底釋放左欄垂直空間；保留 DOM 結構與 ID 供鍵盤／契約相容 */
+#modal-backpack .brush-compat-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* T6-3 中欄棋盤、陣型列與插頭圖例（不動格線尺吋與 inset，保住 Pointer DnD 座標） */
+#modal-backpack .backpack-brush-hint,
+#modal-backpack .backpack-status {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-preset-bar {
+  padding: 6px 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+#modal-backpack .bp-preset-bar__lbl {
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-preset-slot {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+#modal-backpack .bp-preset-slot.has-data {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+#modal-backpack .grid-wrap {
+  background: var(--bg-surface-muted);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+#modal-backpack .backpack-cell {
+  background: var(--bg-surface);
+  border-color: var(--border-line);
+  box-shadow: none;
+}
+
+#modal-backpack .port-legend-bar {
+  padding: 6px 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-float-bar {
+  padding: 7px 10px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+#modal-backpack .bp-float-bar__label {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+#modal-backpack .bp-float-bar .px-btn--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  box-shadow: none;
+}
+
+/* T6-4 右欄：聚焦親友表 + 4 關鍵數字，其餘收入摺疊卡 */
+#modal-backpack .relations-roster {
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+#modal-backpack .resource-row {
+  margin-bottom: 5px;
+}
+
+#modal-backpack .resource-row__label {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .resource-bar {
+  height: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+#modal-backpack .resource-bar__fill {
+  opacity: 0.32;
+}
+
+#modal-backpack .resource-bar__fill[data-kind="energy"] { background: var(--state-good); }
+#modal-backpack .resource-bar__fill[data-kind="money"] { background: var(--accent); }
+#modal-backpack .resource-bar__fill[data-kind="health"] { background: var(--state-bad); }
+#modal-backpack .resource-bar__fill[data-kind="mood"] { background: var(--port-art); }
+#modal-backpack .resource-bar__fill.is-over {
+  background: var(--state-bad);
+  opacity: 0.45;
+}
+
+#modal-backpack .resource-bar__text {
+  color: var(--ink-primary);
+  text-shadow: none;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+/* U3 即時結算：淨變化標籤、白話副標與「本回預期收穫」膠囊 */
+#modal-backpack .resource-row {
+  grid-template-columns: 52px minmax(0, 1fr);
+  row-gap: 1px;
+}
+
+#modal-backpack .resource-row__hint {
+  grid-column: 1 / -1;
+  font-size: var(--fs-caption);
+  line-height: 1.3;
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-delta {
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+#modal-backpack .bp-delta.is-up { color: var(--state-good); }
+#modal-backpack .bp-delta.is-down { color: var(--state-bad); }
+#modal-backpack .bp-delta.is-flat { color: var(--ink-secondary); }
+
+.bp-gain-strip {
+  margin-top: 6px;
+}
+
+.bp-gain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bp-gain-pill {
+  padding: 2px 8px;
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+.bp-gain-pill.is-love {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.bp-gain-pill.is-dislike {
+  border-color: var(--state-bad);
+  color: var(--state-bad);
+}
+
+#modal-backpack .warn-box {
+  padding: 6px 9px;
+  font-size: var(--fs-caption);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  animation: none;
+}
+
+#modal-backpack .warn-box--danger {
+  border-left-color: var(--state-bad);
+  color: var(--state-bad);
+}
+
+#modal-backpack .warn-box--warn {
+  border-left-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+#modal-backpack .warn-box--ok {
+  border-left-color: var(--state-good);
+  color: var(--state-good);
+}
+
+#modal-backpack .bp-summary-note {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-summary-fold {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+#modal-backpack .bp-summary-fold__head {
+  padding: 6px 9px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+
+#modal-backpack .bp-summary-fold__head::before {
+  content: "▸ ";
+  color: var(--accent-strong);
+}
+
+#modal-backpack .bp-summary-fold[open] .bp-summary-fold__head::before {
+  content: "▾ ";
+}
+
+#modal-backpack .bp-summary-fold__body {
+  padding: 6px 9px 8px;
+  border-top: 1px solid var(--border-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#modal-backpack .drift-meter {
+  padding: 6px 8px;
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+/* T6-5 底部按鈕主次分層：只讓「確認排程並執行本回合」獨佔實心琥珀金主 CTA */
+#modal-backpack .modal__foot .px-btn--small {
+  box-shadow: none;
+}
+
+#modal-backpack #btn-toggle-quick-resolve {
+  background: var(--bg-surface);
+  border-color: var(--border-line);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack #btn-toggle-quick-resolve.px-btn--accent {
+  background: var(--bg-surface);
+  border-color: var(--state-good);
+  color: var(--state-good);
+}
+
+#modal-backpack .cruise-safe-toggle {
+  padding: 4px 9px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+#modal-backpack .cruise-safe-toggle.is-enabled {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#modal-backpack #btn-fast-forward {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#modal-backpack #btn-fast-forward:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   T7 核心劇情彈窗手帳化：創角 / 事件 / 6.5 歲同班同學 / 逐格結算
+   ========================================================================== */
+
+/* T7-1 #modal-onboarding（一頁創角） */
+#modal-onboarding .onboard-hero {
+  padding: 12px 14px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .onboard-hero__badge {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  color: var(--accent-strong);
+}
+
+#modal-onboarding .onboard-hero__desc {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-onboarding .onboard-intro-step {
+  padding: 9px 11px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+#modal-onboarding .onboard-intro-step__num {
+  color: var(--accent-strong);
+}
+
+#modal-onboarding .onboard-intro-step p {
+  color: var(--ink-secondary);
+}
+
+#modal-onboarding .onboard-portrait-card {
+  padding: 6px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .onboard-portrait-card img {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+#modal-onboarding .onboard-pref-box {
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+}
+
+#modal-onboarding .onboard-pref-box__head {
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .onboard-pref-warn {
+  background: var(--bg-surface-muted);
+  color: var(--state-bad);
+  border: 1px solid var(--state-bad);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+#modal-onboarding .onboard-pref-ok {
+  background: var(--bg-surface-muted);
+  color: var(--state-good);
+  border: 1px solid var(--state-good);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+#modal-onboarding .onboard-footer-actions {
+  border-top: 1px solid var(--border-line);
+}
+
+/* T7-2 #modal-event（隨機與主線事件） */
+#modal-event .event-visual {
+  margin: 12px 16px 0;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-event .event-visual__portrait {
+  filter: none;
+}
+
+#modal-event .event-desc {
+  padding: 14px 18px;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+#modal-event .survival-banner {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--state-good);
+  border-left: 3px solid var(--state-good);
+  border-radius: var(--radius-sm);
+  color: var(--state-good);
+  font-size: var(--fs-caption);
+}
+
+#modal-event .event-choice {
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+  color: var(--ink-primary);
+  font-size: var(--fs-body);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+#modal-event .event-choice:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+#modal-event .event-choice__desc {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-event .event-outcome {
+  padding: 10px 14px;
+  font-size: var(--fs-body);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+#modal-event .event-outcome[data-tone="success"] {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-line);
+  border-left-color: var(--state-good);
+}
+
+#modal-event .event-outcome[data-tone="fail"] {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-line);
+  border-left-color: var(--state-bad);
+}
+
+#modal-event .event-outcome[data-tone="info"] {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-line);
+  border-left-color: var(--tone-blue);
+}
+
+/* T7-3 #modal-classmate-intro（6.5 歲同班同學初遇） */
+#modal-classmate-intro .classmate-hero {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+}
+
+#modal-classmate-intro .classmate-hero__caption {
+  font-size: var(--fs-caption);
+  color: var(--ink-inverse);
+  background: var(--scrim);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+#modal-classmate-intro .classmate-desc {
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+#modal-classmate-intro .classmate-card {
+  padding: 10px 12px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-classmate-intro .classmate-card__avatar {
+  border: 1.5px solid var(--accent);
+}
+
+#modal-classmate-intro .classmate-card__name {
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+#modal-classmate-intro .classmate-card__meta {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-classmate-intro .classmate-tip-box {
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+/* T7-4 #modal-turn-settle（逐個方塊結算） */
+#modal-turn-settle .turn-settle-progress {
+  padding: 7px 14px;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border-line);
+}
+
+#modal-turn-settle .turn-settle-list {
+  background: var(--bg-surface-muted);
+}
+
+#modal-turn-settle .settle-card {
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-turn-settle .settle-card.is-revealed {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+#modal-turn-settle .settle-card__num {
+  font-size: var(--fs-caption);
+  color: var(--ink-inverse);
+  background: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+#modal-turn-settle .settle-card__avatar {
+  border: 1px solid var(--accent);
+}
+
+#modal-turn-settle .settle-card__name {
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+#modal-turn-settle .settle-card__row {
+  font-size: var(--fs-caption);
+}
+
+#modal-turn-settle .settle-card__label {
+  color: var(--ink-secondary);
+}
+
+#modal-turn-settle .settle-pill {
+  padding: 2px 8px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+}
+
+#modal-turn-settle .settle-pill--cost,
+#modal-turn-settle .settle-pill--dislike {
+  border-color: var(--state-bad);
+  color: var(--state-bad);
+}
+
+#modal-turn-settle .settle-pill--gain,
+#modal-turn-settle .settle-pill--rest {
+  border-color: var(--state-good);
+  color: var(--state-good);
+}
+
+#modal-turn-settle .settle-pill--love,
+#modal-turn-settle .settle-pill--gold {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+#modal-turn-settle .settle-pill--npc,
+#modal-turn-settle .settle-pill--link {
+  border-color: var(--port-art);
+  color: var(--port-art);
+}
+
+#modal-turn-settle .turn-settle-summary {
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border-line);
+}
+
+#modal-turn-settle .turn-settle-summary__status {
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+#modal-turn-settle .turn-settle-summary__stats {
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   T8 次級 20 彈窗全站一致性收口：消除殘餘厚黑框、硬陰影與表單像素感
+   ========================================================================== */
+.modal input[type="text"],
+.modal input[type="search"],
+.modal input[type="number"],
+.modal select,
+.modal textarea {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+.modal input[type="text"]:focus,
+.modal input[type="search"]:focus,
+.modal input[type="number"]:focus,
+.modal select:focus,
+.modal textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* 聯絡簿 / 鏡子 / 書架 / 主動技 / 存讀檔 / 家族 / 市場 / 探險 / 佈置 / 結局卡片統一細框圓角 */
+.cohort-tabs,
+.cohort-banner,
+.cohort-grp-item,
+.cohort-rel-row,
+.npc-card,
+.npc-toolbar,
+.mirror-hero,
+.mastery-card,
+.mastery-expert-row,
+.mastery-active-box,
+.trait-card,
+.trait-summary-panel,
+.tree-card,
+.activeskill-card,
+.activeskill-buffs,
+.saveload-card,
+.saveload-banner,
+.wealth-card,
+.career-card,
+.exp-route-card,
+.exp-relic-card,
+.exp-active-banner,
+.exp-hero-card,
+.exp-log-box,
+.decor-card,
+.decor-summary-bar,
+.origin-card,
+.challenge-card,
+.cg-card,
+.chronicle-hall-card,
+.ending-stat,
+.ending-desc,
+.npc-meet-banner {
+  border-width: 1px;
+  border-color: var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+.cohort-tab {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  box-shadow: none;
+}
+
+.cohort-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.mirror-portrait {
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-subtle);
+}
+
+.mastery-bar-track {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+.trait-summary-panel {
+  background: var(--bg-surface-muted);
+  border-color: var(--accent);
+}
+
+.activeskill-card.is-ready,
+.origin-card.is-selected,
+.saveload-card--auto {
+  border-color: var(--accent);
+}
+
+.ending-panel {
+  background: var(--bg-surface);
+}
+
+.ending-visual {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.ending-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  color: var(--ink-primary);
+}
+
+.ending-desc {
+  background: var(--bg-surface-muted);
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+
+

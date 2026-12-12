@@ -1,0 +1,17 @@
+# E2E temporary browser profiles & captured screenshots
+tests/.e2e_profile_*
+tests/.cdp_probe/
+tests/screenshots/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Large raw/tool artifacts
+assets/manus_raw/
+.manus/
+.trae/
+.trae-html-share-packages/
+.screenshots/

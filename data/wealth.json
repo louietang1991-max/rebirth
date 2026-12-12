@@ -1,0 +1,1206 @@
+{
+  "wealthTiers": [
+    {
+      "id": "tier_ordinary",
+      "tier": 1,
+      "title": "普通人家",
+      "badge": "🌱",
+      "minMoney": 0,
+      "color": "#8b95a5",
+      "perkDesc": "腳踏實地累積第一桶金的起點。"
+    },
+    {
+      "id": "tier_affluent",
+      "tier": 2,
+      "title": "小康中產",
+      "badge": "💼",
+      "minMoney": 100000,
+      "color": "#4ea8de",
+      "perkDesc": "告別日常焦慮，開始擁有閒錢佈局副業與入門超跑。"
+    },
+    {
+      "id": "tier_millionaire",
+      "tier": 3,
+      "title": "百萬新貴",
+      "badge": "🏎️",
+      "minMoney": 1000000,
+      "color": "#38b000",
+      "perkDesc": "踏入資產百萬俱樂部，可自由收藏名車、名錶與私人酒窖。"
+    },
+    {
+      "id": "tier_decamillionaire",
+      "tier": 4,
+      "title": "千萬富豪",
+      "badge": "🏰",
+      "minMoney": 10000000,
+      "color": "#2ec4b6",
+      "perkDesc": "晉身城市頂層圈子，別墅豪宅、直升機與黃金超跑隨心購入。"
+    },
+    {
+      "id": "tier_centimillionaire",
+      "tier": 5,
+      "title": "億萬大亨",
+      "badge": "✈️",
+      "minMoney": 100000000,
+      "color": "#f4a261",
+      "perkDesc": "身家破億！私人噴射機、雲端頂樓豪宅、古堡酒莊與億萬藍鑽觸手可及。"
+    },
+    {
+      "id": "tier_billionaire",
+      "tier": 6,
+      "title": "十億巨擘",
+      "badge": "🛥️",
+      "minMoney": 1000000000,
+      "color": "#ff9f1c",
+      "perkDesc": "躋身跨國富豪榜！超級遊艇、私人熱帶島嶼、歐洲皇室古堡與 F1 車隊任君挑選。"
+    },
+    {
+      "id": "tier_decabillionaire",
+      "tier": 7,
+      "title": "百億財閥",
+      "badge": "🏝️",
+      "minMoney": 10000000000,
+      "color": "#e76f51",
+      "perkDesc": "掌控跨產業資本帝國，群島渡假王國、都會摩天大廈與交響歌劇院盡入囊中。"
+    },
+    {
+      "id": "tier_centibillionaire",
+      "tier": 8,
+      "title": "千億全球首富",
+      "badge": "👑",
+      "minMoney": 100000000000,
+      "color": "#ffd166",
+      "perkDesc": "富可敵國的千億級世界首富！從地球莊園古堡到近地軌道飛船，這世上沒有你買不起的東西。"
+    },
+    {
+      "id": "tier_trillionaire",
+      "tier": 9,
+      "title": "兆元星際財團",
+      "badge": "🌌",
+      "minMoney": 1000000000000,
+      "color": "#c77dff",
+      "perkDesc": "超越主權國家的兆元級文明建築師，金錢已成為你改寫世界線的星辰燃料。"
+    }
+  ],
+  "luxuryCategories": [
+    "全部",
+    "名車艦隊",
+    "飛機與遊艇",
+    "豪宅莊園古堡",
+    "私人島嶼與地標",
+    "珠寶名錶與珍稀",
+    "藝術國寶與星際",
+    "養生與生命科學"
+  ],
+  "careers": [
+    {
+      "id": "career_elite",
+      "name": "金融／科技菁英",
+      "shape": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "cost": {
+        "energy": 24,
+        "mood": 8
+      },
+      "effects": {
+        "money": 65000,
+        "skills": {
+          "work": 3,
+          "invest": 2
+        },
+        "worldlyScore": 80
+      },
+      "desc": "佔地 2×3（6 格）的高壓高薪頂尖賽道，迅速累積資本、金融人脈與世俗分數（職場達 Lv.18 縮至 4 格）。"
+    },
+    {
+      "id": "career_corporate",
+      "name": "企業白領",
+      "shape": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost": {
+        "energy": 18,
+        "mood": 5
+      },
+      "effects": {
+        "money": 18000,
+        "skills": {
+          "work": 2
+        },
+        "worldlyScore": 35
+      },
+      "desc": "佔地 5 格的標準上班族節奏，收入與空閒時間取得平衡（職場達 Lv.18 縮至 4 格）。"
+    },
+    {
+      "id": "career_freelance",
+      "name": "自由職業者／教職",
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cost": {
+        "energy": 12,
+        "mood": 2
+      },
+      "effects": {
+        "money": 6000,
+        "skills": {
+          "work": 1
+        },
+        "worldlyScore": 15
+      },
+      "desc": "佔地 2×2（4 格）！收入平實，能騰出大量時間空間進行創業投資或陪伴重要夥伴。"
+    }
+  ],
+  "staff": [
+    {
+      "id": "staff_cio",
+      "name": "首席投資官（錢搵錢）",
+      "role": "家族資產操盤手",
+      "costMoney": 8000,
+      "passiveRate": 0.025,
+      "minGain": 5000,
+      "desc": "解鎖「錢搵錢」被動收入：每回合自動產生現金 2.5% 複利收益（保底 $5,000；若已結交陳秘書或設投資長合夥人再加乘）。｜破億後代管抽成 16% 利潤分成，縮減財富治理方塊約 20%",
+      "carryRate": 0.16,
+      "gridReductionPct": 20,
+      "carryDesc": "破億後代管抽成 16% 利潤分成，縮減財富治理方塊約 20%"
+    },
+    {
+      "id": "staff_butler",
+      "name": "資深大管家",
+      "role": "生活與行程總管",
+      "costMoney": 6000,
+      "desc": "時間背包額外 +1 欄擴容（成年最高 8×7 = 56 格），並自動外判免除日常「家務與通勤」！"
+    },
+    {
+      "id": "staff_doctor",
+      "name": "私人御醫團隊",
+      "role": "全天候健康監護",
+      "costMoney": 7000,
+      "desc": "健康上限 +30，每回合自動恢復健康 +8，且中晚年老化鎖死灰格數量減半！"
+    },
+    {
+      "id": "staff_pr",
+      "name": "公關與律政團隊",
+      "role": "聲望與危機公關",
+      "costMoney": 10000,
+      "desc": "每回合世俗分自動 +35，並讓修羅場衝突的好感懲罰減半！"
+    },
+    {
+      "id": "staff_quant_lab",
+      "name": "華爾街量化交易團隊",
+      "role": "高頻演算法套利中心",
+      "costMoney": 5000000,
+      "passiveRate": 0.03,
+      "minGain": 120000,
+      "desc": "全天候跨市場量化交易與套利，每回合額外產生現金 3% 複利收益（保底 $12萬）。｜破億後附加 10% 量化績效分成，強化防禦並再減治理格數",
+      "carryRate": 0.1,
+      "gridReductionPct": 15,
+      "carryDesc": "破億後附加 10% 量化績效分成，強化防禦並再減治理格數"
+    },
+    {
+      "id": "staff_ma_bankers",
+      "name": "頂級投行併購顧問團",
+      "role": "跨國併購與 IPO 承銷",
+      "costMoney": 250000000,
+      "passiveRate": 0.035,
+      "minGain": 1500000,
+      "eventMoneyMult": 1.35,
+      "desc": "全球頂尖投資銀行家為你操盤跨國併購：每回合額外產生 3.5% 收益（保底 $150萬），且時代／風口事件金錢回報 +30%。｜破億後附加 8% 投行績效分成，大幅減輕親管負擔",
+      "carryRate": 0.08,
+      "gridReductionPct": 15,
+      "carryDesc": "破億後附加 8% 投行績效分成，大幅減輕親管負擔"
+    },
+    {
+      "id": "staff_sovereign_fund",
+      "name": "主權級家族基金董事會",
+      "role": "千億財閥資本母艦",
+      "costMoney": 5000000000,
+      "passiveRate": 0.04,
+      "minGain": 25000000,
+      "worldlyBonus": 250,
+      "desc": "掌管跨國能源、算力與基礎建設主權母基金：每回合額外產生 4% 收益（保底 $2,500萬）與世俗分 +250。｜破億後附加 8% 主權基金 Carry（總封頂 36%），將治理格數壓至一半",
+      "carryRate": 0.08,
+      "gridReductionPct": 20,
+      "carryDesc": "破億後附加 8% 主權基金 Carry（總封頂 36%），將治理格數壓至一半"
+    },
+    {
+      "id": "staff_private_sec",
+      "name": "全球安保與私人撤離中心",
+      "role": "首富級維安防禦",
+      "costMoney": 1500000000,
+      "healthRegen": 5,
+      "moodRegen": 5,
+      "desc": "24 小時全天候防彈車隊與衛星醫療撤離保障，每回合額外恢復健康 +5、心態 +5，穩守帝國江山。"
+    }
+  ],
+  "luxuries": [
+    {
+      "id": "lux_supercar",
+      "category": "名車艦隊",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_supercar_crimson.png",
+      "name": "限量赤焰超跑",
+      "costMoney": 350000,
+      "worldlyScore": 180,
+      "passiveMood": 1,
+      "desc": "全球限量 99 台的 V12 手工赤焰超跑，踏出富豪人生的第一聲引擎咆哮。",
+      "capBonus": {
+        "mood": 3
+      },
+      "passiveRegen": {
+        "mood": 1
+      }
+    },
+    {
+      "id": "lux_classic_car",
+      "category": "名車艦隊",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_vintage_coupe.png",
+      "name": "傳奇古董老爺跑車",
+      "costMoney": 1200000,
+      "worldlyScore": 280,
+      "passiveMood": 1,
+      "desc": "拍賣行競逐而來的百年工業史經典藏品，車庫裡的時光藝術品。",
+      "capBonus": {
+        "mood": 4
+      },
+      "passiveRegen": {
+        "mood": 1
+      }
+    },
+    {
+      "id": "lux_armored_suv",
+      "category": "名車艦隊",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_car_armored_suv.png",
+      "name": "元首級防彈裝甲越野車",
+      "costMoney": 2800000,
+      "worldlyScore": 360,
+      "passiveMood": 1,
+      "desc": "B7 級軍規裝甲與奢華真皮座艙並存，穿梭任何大都會都如履平地。",
+      "capBonus": {
+        "health": 3,
+        "mood": 3
+      },
+      "passiveRegen": {
+        "mood": 1
+      }
+    },
+    {
+      "id": "lux_obsidian_limo",
+      "category": "名車艦隊",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_car_limo_obsidian.png",
+      "name": "黑曜石星空頂訂製禮車",
+      "costMoney": 6500000,
+      "worldlyScore": 520,
+      "passiveMood": 2,
+      "desc": "附專屬司機與星穹車頂的行動會客室，出席晚宴與峰會的絕對焦點。",
+      "capBonus": {
+        "energy": 4,
+        "mood": 5
+      },
+      "passiveRegen": {
+        "energy": 1,
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_gold_hypercar",
+      "category": "名車艦隊",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_car_hyper_gold.png",
+      "name": "全球孤品 24K 黃金終極超跑",
+      "costMoney": 38000000,
+      "worldlyScore": 1100,
+      "passiveMood": 2,
+      "desc": "為你單獨開模打造的全球唯一車款，車身鑲嵌真金拉絲與碳纖單體殼。",
+      "capBonus": {
+        "mood": 6
+      },
+      "passiveRegen": {
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_f1_team_car",
+      "category": "名車艦隊",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_car_f1_collector.png",
+      "name": "收購 F1 冠軍車隊與賽車殿堂",
+      "costMoney": 1800000000,
+      "worldlyScore": 4200,
+      "passiveMood": 3,
+      "passiveWorldly": 80,
+      "desc": "不只買賽車，直接買下整支一級方程式冠軍車隊與風洞研發基地！",
+      "capBonus": {
+        "energy": 6,
+        "mood": 8
+      },
+      "passiveRegen": {
+        "energy": 2,
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_helicopter",
+      "category": "飛機與遊艇",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_estate_helicopter.png",
+      "name": "屋頂起降雙引擎私人直升機",
+      "costMoney": 28000000,
+      "worldlyScore": 950,
+      "passiveMood": 2,
+      "desc": "從市中心摩天樓停機坪 10 分鐘直飛海濱莊園，從此不知塞車為何物。",
+      "capBonus": {
+        "energy": 6,
+        "mood": 4
+      },
+      "passiveRegen": {
+        "energy": 1,
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_jet",
+      "category": "飛機與遊艇",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_private_jet.png",
+      "name": "灣流 G800 旗艦私人噴射機",
+      "costMoney": 120000000,
+      "worldlyScore": 2200,
+      "passiveMood": 3,
+      "passiveWorldly": 40,
+      "desc": "航程橫跨全球的超遠程私人噴射機，配有主臥套房與機上米其林廚房。",
+      "capBonus": {
+        "energy": 10,
+        "mood": 6
+      },
+      "passiveRegen": {
+        "energy": 3,
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_private_sub",
+      "category": "飛機與遊艇",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_estate_submarine.png",
+      "name": "萬米深海私人全景探索潛艇",
+      "costMoney": 280000000,
+      "worldlyScore": 2800,
+      "passiveMood": 3,
+      "desc": "球型藍寶石耐壓艙，隨時下潛馬里亞納海溝與沉船遺址共進晚餐。",
+      "capBonus": {
+        "mood": 8,
+        "health": 4
+      },
+      "passiveRegen": {
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_superyacht",
+      "category": "飛機與遊艇",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_yacht.png",
+      "name": "140 公尺三層甲板超級遊艇",
+      "costMoney": 650000000,
+      "worldlyScore": 3600,
+      "passiveMood": 4,
+      "passiveWorldly": 60,
+      "desc": "自帶雙停機坪、無邊際泳池與潛艇庫的海上移動宮殿，巡航地中海與摩納哥。",
+      "capBonus": {
+        "mood": 12,
+        "energy": 6
+      },
+      "passiveRegen": {
+        "energy": 2,
+        "mood": 4
+      }
+    },
+    {
+      "id": "lux_airbus_palace",
+      "category": "飛機與遊艇",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_private_jet.png",
+      "name": "雙層寬體空中行宮專機（A380 訂製）",
+      "costMoney": 2500000000,
+      "worldlyScore": 5500,
+      "passiveMood": 4,
+      "passiveWorldly": 100,
+      "desc": "將雙層巨無霸客機改造成飛行皇宮，內含私人劇院、健身房與十二間貴賓套房。",
+      "capBonus": {
+        "energy": 14,
+        "mood": 10
+      },
+      "passiveRegen": {
+        "energy": 4,
+        "mood": 4
+      }
+    },
+    {
+      "id": "lux_villa",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_estate_penthouse_key.png",
+      "name": "山頂無邊際海景別墅",
+      "costMoney": 25000000,
+      "worldlyScore": 900,
+      "passiveMood": 2,
+      "desc": "俯瞰整座港灣夜景與日出的私密懸崖別墅，四季恆溫泳池直連客廳。",
+      "capBonus": {
+        "health": 6,
+        "mood": 6
+      },
+      "passiveRegen": {
+        "health": 2,
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_sky_penthouse",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_estate_penthouse_key.png",
+      "name": "全球金融中心雲端頂層複式豪宅",
+      "costMoney": 180000000,
+      "worldlyScore": 2500,
+      "passiveMood": 3,
+      "passiveWorldly": 45,
+      "desc": "360 度環景落地窗矗立雲端，與紐約中央公園及維港天際線平起平坐。",
+      "capBonus": {
+        "energy": 6,
+        "mood": 8
+      },
+      "passiveRegen": {
+        "energy": 2,
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_ski_chalet",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_estate_ski_chalet.png",
+      "name": "阿爾卑斯私人雪山滑雪莊園",
+      "costMoney": 320000000,
+      "worldlyScore": 3000,
+      "passiveMood": 3,
+      "desc": "獨享整條私人纜車雪道與戶外溫泉池，冬日避世的極致浪漫。",
+      "capBonus": {
+        "health": 10,
+        "mood": 10
+      },
+      "passiveRegen": {
+        "health": 3,
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_chateau",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_estate_vineyard.png",
+      "name": "法國波爾多百年古堡酒莊",
+      "costMoney": 850000000,
+      "worldlyScore": 4000,
+      "passiveMood": 4,
+      "passiveWorldly": 70,
+      "desc": "坐擁百頃特級園葡萄田與十七世紀地下酒窖，每年僅為你與摯友裝瓶私釀。",
+      "capBonus": {
+        "health": 10,
+        "mood": 12
+      },
+      "passiveRegen": {
+        "health": 3,
+        "mood": 4
+      }
+    },
+    {
+      "id": "lux_royal_castle",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_estate_concert_hall.png",
+      "name": "歐洲皇室傳世中世紀古堡領地",
+      "costMoney": 4500000000,
+      "worldlyScore": 7500,
+      "passiveMood": 5,
+      "passiveWorldly": 140,
+      "desc": "連同護城河、千頃獵場森林與文藝復興壁畫長廊一併買下的真實王室城堡！",
+      "capBonus": {
+        "health": 12,
+        "mood": 14
+      },
+      "passiveRegen": {
+        "health": 3,
+        "mood": 5
+      }
+    },
+    {
+      "id": "lux_grand_estate",
+      "category": "豪宅莊園古堡",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_estate_thoroughbred.png",
+      "name": "千頃傳世莊園連純血賽馬場與高球場",
+      "costMoney": 8000000000,
+      "worldlyScore": 9800,
+      "passiveMood": 5,
+      "passiveWorldly": 180,
+      "desc": "莊園大到必須開直升機巡視，內建錦標賽級高球場與奪冠純血名馬牧場。",
+      "capBonus": {
+        "health": 14,
+        "energy": 8,
+        "mood": 14
+      },
+      "passiveRegen": {
+        "health": 4,
+        "energy": 2,
+        "mood": 5
+      }
+    },
+    {
+      "id": "lux_private_island",
+      "category": "私人島嶼與地標",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_island_deed.png",
+      "name": "加勒比海私人熱帶島嶼與深水港",
+      "costMoney": 3200000000,
+      "worldlyScore": 6800,
+      "passiveMood": 5,
+      "passiveWorldly": 130,
+      "desc": "白沙灘、珊瑚礁、私人跑道與獨立淡化電網一應俱全的永久產權夢幻海島。",
+      "capBonus": {
+        "health": 15,
+        "mood": 15
+      },
+      "passiveRegen": {
+        "health": 4,
+        "mood": 5
+      }
+    },
+    {
+      "id": "lux_private_concert_palace",
+      "category": "私人島嶼與地標",
+      "tierLabel": "百億財閥",
+      "sprite": "lux_estate_concert_hall.png",
+      "name": "以你命名的世界級歌劇院與交響殿堂",
+      "costMoney": 12000000000,
+      "worldlyScore": 12000,
+      "passiveMood": 6,
+      "passiveWorldly": 240,
+      "desc": "請普立茲克獎建築大師設計，隨時邀維也納愛樂只為你與身邊人演奏一曲。",
+      "capBonus": {
+        "mood": 16
+      },
+      "passiveRegen": {
+        "mood": 6
+      }
+    },
+    {
+      "id": "lux_archipelago_kingdom",
+      "category": "私人島嶼與地標",
+      "tierLabel": "百億財閥",
+      "sprite": "lux_island_deed.png",
+      "name": "南太平洋私人火山群島渡假王國",
+      "costMoney": 18000000000,
+      "worldlyScore": 16000,
+      "passiveMood": 7,
+      "passiveWorldly": 320,
+      "desc": "坐擁七座相連翡翠島嶼與水下玻璃別墅群，地球上完全屬於你的世外桃源。",
+      "capBonus": {
+        "health": 16,
+        "energy": 10,
+        "mood": 18
+      },
+      "passiveRegen": {
+        "health": 4,
+        "energy": 3,
+        "mood": 7
+      }
+    },
+    {
+      "id": "lux_landmark_tower",
+      "category": "私人島嶼與地標",
+      "tierLabel": "百億財閥",
+      "sprite": "lux_estate_vip_card.png",
+      "name": "整棟買下國際金融中心地標摩天大廈",
+      "costMoney": 25000000000,
+      "worldlyScore": 20000,
+      "passiveMood": 6,
+      "passiveWorldly": 400,
+      "desc": "整座城市最高天際線頂端亮起你的家族徽章，連樓下大道都以你命名！",
+      "capBonus": {
+        "energy": 8,
+        "mood": 12
+      },
+      "passiveRegen": {
+        "energy": 2,
+        "mood": 6
+      }
+    },
+    {
+      "id": "lux_patek_watch",
+      "category": "珠寶名錶與珍稀",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_item_patek_moonphase.png",
+      "name": "百達翡麗大師弦音月相萬年曆",
+      "costMoney": 4500000,
+      "worldlyScore": 480,
+      "passiveMood": 1,
+      "desc": "錶王級雙面複雜機芯，戴在腕間的不只是時間，而是跨世代傳承。",
+      "capBonus": {
+        "mood": 3
+      },
+      "passiveRegen": {
+        "mood": 1
+      }
+    },
+    {
+      "id": "lux_whisky_vault",
+      "category": "珠寶名錶與珍稀",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_item_whisky_50yr.png",
+      "name": "50 年孤桶蘇格蘭威士忌私人酒窖",
+      "costMoney": 9000000,
+      "worldlyScore": 650,
+      "passiveMood": 2,
+      "desc": "整桶封存半世紀的琥珀瓊漿，只於重大人生勝利之夜開瓶共飲。",
+      "capBonus": {
+        "mood": 5
+      },
+      "passiveRegen": {
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_emerald_suite",
+      "category": "珠寶名錶與珍稀",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_item_emerald_necklace.png",
+      "name": "皇室拍賣哥倫比亞祖母綠珠寶套組",
+      "costMoney": 45000000,
+      "worldlyScore": 1300,
+      "passiveMood": 2,
+      "desc": "無油木佐礦區頂級祖母綠項鍊與冠冕，為摯愛加冕的絕世珍寶。",
+      "capBonus": {
+        "mood": 6
+      },
+      "passiveRegen": {
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_stradivarius",
+      "category": "珠寶名錶與珍稀",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_art_stradivarius_violin.png",
+      "name": "1715 年史特拉第瓦里絕世名琴",
+      "costMoney": 65000000,
+      "worldlyScore": 1600,
+      "passiveMood": 2,
+      "desc": "黃金時期手工名琴，拉響第一個音符便令整個音樂廳鴉雀無聲。",
+      "capBonus": {
+        "mood": 8
+      },
+      "passiveRegen": {
+        "mood": 2
+      }
+    },
+    {
+      "id": "lux_diamond",
+      "category": "珠寶名錶與珍稀",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_crown_diamond.png",
+      "name": "「深海之心」億萬頂級皇冠藍鑽",
+      "costMoney": 150000000,
+      "worldlyScore": 2400,
+      "passiveMood": 3,
+      "passiveWorldly": 50,
+      "desc": "蘇富比世紀拍賣會天價落槌的豔彩無瑕藍鑽，星光折射如深海銀河。",
+      "capBonus": {
+        "mood": 10
+      },
+      "passiveRegen": {
+        "mood": 3
+      }
+    },
+    {
+      "id": "lux_painting",
+      "category": "藝術國寶與星際",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_oil_painting.png",
+      "name": "星際名畫傳世真跡",
+      "costMoney": 480000000,
+      "worldlyScore": 3500,
+      "passiveMood": 4,
+      "passiveWorldly": 75,
+      "desc": "掛在私人美術館核心展廳的博物館級真跡，據說某位畫家曾凝視了它整晚。",
+      "capBonus": {
+        "mood": 12
+      },
+      "passiveRegen": {
+        "mood": 4
+      }
+    },
+    {
+      "id": "lux_imperial_relic",
+      "category": "藝術國寶與星際",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_art_imperial_seal.png",
+      "name": "跨世紀博物館級傳世玉璽與國寶專館",
+      "costMoney": 2200000000,
+      "worldlyScore": 5200,
+      "passiveMood": 4,
+      "passiveWorldly": 110,
+      "desc": "集結歷代青花瓷、傳國工藝玉璽與古星圖，向全球學者免費開放的私人博物館。",
+      "capBonus": {
+        "mood": 14
+      },
+      "passiveRegen": {
+        "mood": 4
+      }
+    },
+    {
+      "id": "lux_moon_rock_museum",
+      "category": "藝術國寶與星際",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_art_moon_rock.png",
+      "name": "阿波羅月球岩石與億年隕石天文廳",
+      "costMoney": 6000000000,
+      "worldlyScore": 8800,
+      "passiveMood": 5,
+      "passiveWorldly": 160,
+      "desc": "珍藏真實月球玄武岩與太陽系誕生初期鐵隕石，在家中即可觸碰宇宙尺度的歷史。",
+      "capBonus": {
+        "mood": 16
+      },
+      "passiveRegen": {
+        "mood": 5
+      }
+    },
+    {
+      "id": "lux_orbital_spaceship",
+      "category": "藝術國寶與星際",
+      "tierLabel": "千億全球首富",
+      "sprite": "lux_space_capsule.png",
+      "name": "私人近地軌道飛船與月球環繞航線",
+      "costMoney": 50000000000,
+      "worldlyScore": 35000,
+      "passiveMood": 10,
+      "passiveWorldly": 600,
+      "desc": "千億首富的終極浪漫！擁有專屬可重複回收運載火箭與軌道太空艙，週末帶摯愛看地球升起。",
+      "capBonus": {
+        "energy": 12,
+        "mood": 18
+      },
+      "passiveRegen": {
+        "energy": 3,
+        "mood": 8
+      }
+    },
+    {
+      "id": "lux_wellness_chef",
+      "category": "養生與生命科學",
+      "tierLabel": "百萬新貴",
+      "sprite": "lux_item_tea_puer_cake.png",
+      "name": "私人米其林營養師與膳食團隊",
+      "costMoney": 5000000,
+      "worldlyScore": 420,
+      "passiveMood": 0,
+      "capBonus": {
+        "health": 8,
+        "energy": 6
+      },
+      "passiveRegen": {
+        "health": 2,
+        "energy": 2
+      },
+      "desc": "依每日代謝指標量身打造頂級營養膳食，從餐桌開始穩固體能與續航底盤。"
+    },
+    {
+      "id": "lux_wellness_hyperbaric",
+      "category": "養生與生命科學",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_estate_doctor_crest.png",
+      "name": "宅邸醫療級高壓氧艙與恆溫水療中心",
+      "costMoney": 22000000,
+      "worldlyScore": 820,
+      "passiveMood": 0,
+      "capBonus": {
+        "energy": 12,
+        "health": 8
+      },
+      "passiveRegen": {
+        "energy": 4
+      },
+      "desc": "將職業運動員級別的高壓氧修復與礦物水療搬進自宅，迅速洗去高強度排程疲勞。"
+    },
+    {
+      "id": "lux_wellness_sleep_pod",
+      "category": "養生與生命科學",
+      "tierLabel": "千萬富豪",
+      "sprite": "lux_art_astronomy_orrery.png",
+      "name": "神經科學深層睡眠工程艙",
+      "costMoney": 45000000,
+      "worldlyScore": 1250,
+      "passiveMood": 3,
+      "capBonus": {
+        "energy": 15,
+        "mood": 10
+      },
+      "passiveRegen": {
+        "energy": 5,
+        "mood": 3
+      },
+      "desc": "精準調節腦波與褪黑節律的深睡工程艙，讓每晚四小時睡眠擁有翻倍修復力。"
+    },
+    {
+      "id": "lux_wellness_swiss_clinic",
+      "category": "養生與生命科學",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_estate_ski_chalet.png",
+      "name": "瑞士阿爾卑斯細胞療養院終身黑卡",
+      "costMoney": 180000000,
+      "worldlyScore": 2600,
+      "passiveMood": 0,
+      "capBonus": {
+        "health": 18
+      },
+      "passiveRegen": {
+        "health": 5
+      },
+      "ageDecayReduction": 0.25,
+      "specialPerkText": "45 歲後年齡健康衰減 -25%",
+      "desc": "每年定期赴阿爾卑斯雪峰下接受細胞抗衰療程，顯著減緩中晚年體能下滑。"
+    },
+    {
+      "id": "lux_wellness_med_jet",
+      "category": "養生與生命科學",
+      "tierLabel": "億萬大亨",
+      "sprite": "lux_private_jet.png",
+      "name": "全天候飛行加護病房與私人醫療專機",
+      "costMoney": 450000000,
+      "worldlyScore": 3400,
+      "passiveMood": 0,
+      "capBonus": {
+        "health": 15,
+        "energy": 10
+      },
+      "passiveRegen": {},
+      "healthCrisisDiffReduction": 2,
+      "specialPerkText": "健康類死劫檢定難度 -2、住院醫藥費與鎖格減半",
+      "desc": "配備完整手術室與跨洲急診專家團隊的空中 ICU，在任何危機關頭搶回黃金生機。"
+    },
+    {
+      "id": "lux_wellness_iceland_spa",
+      "category": "養生與生命科學",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_island_deed.png",
+      "name": "冰島私人地熱極光長壽莊園",
+      "costMoney": 1200000000,
+      "worldlyScore": 5000,
+      "passiveMood": 5,
+      "capBonus": {
+        "health": 20,
+        "mood": 20
+      },
+      "passiveRegen": {
+        "health": 4,
+        "mood": 5
+      },
+      "desc": "獨享火山地熱溫泉與極光穹頂的北歐長壽避世莊園，身心靈同步重啟。"
+    },
+    {
+      "id": "lux_wellness_gene_lab",
+      "category": "養生與生命科學",
+      "tierLabel": "十億巨擘",
+      "sprite": "lux_universal_panacea.png",
+      "name": "私人抗衰老端粒與再生醫學實驗室",
+      "costMoney": 8000000000,
+      "worldlyScore": 11000,
+      "passiveMood": 0,
+      "capBonus": {
+        "health": 28,
+        "energy": 20
+      },
+      "passiveRegen": {
+        "health": 6,
+        "energy": 5
+      },
+      "desc": "由頂尖基因工程與幹細胞學者組建的個人再生實驗室，突破凡人百歲生理天花板。"
+    },
+    {
+      "id": "lux_wellness_longevity_inst",
+      "category": "養生與生命科學",
+      "tierLabel": "百億財閥",
+      "sprite": "lux_art_meteorite_stand.png",
+      "name": "全球長壽科學研究院冠名與專屬首席醫療團",
+      "costMoney": 45000000000,
+      "worldlyScore": 30000,
+      "passiveMood": 0,
+      "capBonus": {
+        "health": 35,
+        "energy": 25,
+        "mood": 25
+      },
+      "passiveRegen": {
+        "health": 8,
+        "energy": 6
+      },
+      "ageDecayReduction": 0.35,
+      "longevityAgingShield": true,
+      "specialPerkText": "年齡健康衰減再 -35%、延長晚年黃金狀態（高齡鎖格再減半）",
+      "desc": "資助跨國長壽科學院並享有全球最高規格的生物年齡逆轉方案，八十歲仍精力充沛如壯年。"
+    },
+    {
+      "id": "lux_wonder_orbital_shuttle",
+      "category": "藝術國寶與星際",
+      "tierLabel": "千億首富",
+      "sprite": "lux_space_capsule.png",
+      "name": "私人低軌太空梭與軌道渡假艙",
+      "costMoney": 60000000000,
+      "worldlyScore": 45000,
+      "passiveMood": 8,
+      "capBonus": {
+        "energy": 15,
+        "mood": 20
+      },
+      "passiveRegen": {
+        "energy": 4,
+        "mood": 6
+      },
+      "desc": "專屬往返近地軌道的私人載人太空梭與觀星渡假艙，在四百公里高空俯瞰蔚藍弧線。"
+    },
+    {
+      "id": "lux_wonder_private_museum",
+      "category": "藝術國寶與星際",
+      "tierLabel": "千億首富",
+      "sprite": "lux_oil_painting.png",
+      "name": "全球私人美術館與文藝復興典藏館",
+      "costMoney": 90000000000,
+      "worldlyScore": 68000,
+      "passiveMood": 10,
+      "capBonus": {
+        "mood": 25
+      },
+      "passiveRegen": {
+        "mood": 8
+      },
+      "desc": "橫跨歐亞兩洲的私人殿堂美術館，永久典藏跨世紀大師真跡，以你的姓氏銘刻文化史冊。"
+    },
+    {
+      "id": "lux_wonder_island_kingdom",
+      "category": "私人島嶼與地標",
+      "tierLabel": "千億首富",
+      "sprite": "lux_island_deed.png",
+      "name": "主權級私人列島王國與深水母港",
+      "costMoney": 150000000000,
+      "worldlyScore": 110000,
+      "passiveMood": 12,
+      "capBonus": {
+        "health": 20,
+        "mood": 20
+      },
+      "passiveRegen": {
+        "health": 4,
+        "mood": 6
+      },
+      "desc": "坐擁獨立領空、機場、醫院與生態保護區的私人列島群，成為名副其實的海上世外桃源。"
+    },
+    {
+      "id": "lux_wonder_quantum_constellation",
+      "category": "藝術國寶與星際",
+      "tierLabel": "兆級傳奇",
+      "sprite": "lux_art_astronomy_orrery.png",
+      "name": "近地私人量子通訊衛星星座",
+      "costMoney": 250000000000,
+      "worldlyScore": 180000,
+      "passiveMood": 10,
+      "capBonus": {
+        "energy": 25,
+        "mood": 15
+      },
+      "passiveRegen": {
+        "energy": 6
+      },
+      "desc": "由百餘顆低軌量子加密衛星構成的全球私有通訊網，將跨洲金融與科研延遲壓至毫秒級。"
+    },
+    {
+      "id": "lux_wonder_gene_sanctuary",
+      "category": "養生與生命科學",
+      "tierLabel": "兆級傳奇",
+      "sprite": "lux_universal_panacea.png",
+      "name": "全球跨世代基因修復與生命聖殿",
+      "costMoney": 350000000000,
+      "worldlyScore": 260000,
+      "passiveMood": 10,
+      "capBonus": {
+        "health": 40,
+        "energy": 30,
+        "mood": 20
+      },
+      "passiveRegen": {
+        "health": 10,
+        "energy": 8,
+        "mood": 6
+      },
+      "ageDecayReduction": 0.3,
+      "longevityAgingShield": true,
+      "specialPerkText": "年齡健康衰減再 -30%、全維上限大幅突破，守護全家族長壽巔峰",
+      "desc": "集結全球最頂尖再生醫學、基因編輯與精準免疫學的終極生命聖殿，讓時間在你面前慢下腳步。"
+    },
+    {
+      "id": "lux_wonder_century_trust",
+      "category": "私人島嶼與地標",
+      "tierLabel": "兆級傳奇",
+      "sprite": "lux_art_imperial_seal.png",
+      "name": "百年世紀家族主權信託基金",
+      "costMoney": 500000000000,
+      "worldlyScore": 400000,
+      "passiveMood": 15,
+      "passiveWorldly": 800,
+      "capBonus": {
+        "health": 25,
+        "energy": 25,
+        "mood": 25
+      },
+      "passiveRegen": {
+        "health": 6,
+        "energy": 6,
+        "mood": 8
+      },
+      "specialPerkText": "每回合額外世俗分 +800，銘刻跨越數個世代的家族傳承豐碑",
+      "desc": "橫跨百年法律與多國主權保障的終極家族信託，將你的名字、財富與文明願景永久留存後世。"
+    }
+  ],
+  "celebrities": [
+    {
+      "id": "celeb_tech",
+      "name": "科技教父",
+      "costMoney": 6000,
+      "effects": {
+        "attributes": {
+          "intelligence": 4
+        },
+        "skills": {
+          "invest": 3
+        },
+        "worldlyScore": 80
+      },
+      "desc": "包場閉門長談未來十年算力與科技趨勢。"
+    },
+    {
+      "id": "celeb_artist",
+      "name": "當代藝術巨匠",
+      "costMoney": 5000,
+      "effects": {
+        "skills": {
+          "art": 5
+        },
+        "attributes": {
+          "charisma": 3
+        }
+      },
+      "desc": "一對一鑑賞與創作對談，大幅拉高藝術造詣與精神境界。"
+    },
+    {
+      "id": "celeb_economist",
+      "name": "諾貝爾經濟學家",
+      "costMoney": 8000,
+      "effects": {
+        "skills": {
+          "invest": 5,
+          "work": 3
+        },
+        "attributes": {
+          "intelligence": 2
+        },
+        "worldlyScore": 100
+      },
+      "desc": "私人晚宴推演全球宏觀經濟與資產配置。"
+    },
+    {
+      "id": "celeb_director",
+      "name": "傳奇電影導演",
+      "costMoney": 5000,
+      "effects": {
+        "attributes": {
+          "charisma": 5
+        },
+        "skills": {
+          "art": 3
+        },
+        "mood": 15
+      },
+      "desc": "暢談敘事、鏡頭與人生留白，令人神清氣爽。"
+    }
+  ],
+  "worldProjects": [
+    {
+      "id": "world_stop_war",
+      "name": "跨國和平斡旋（阻止戰爭）",
+      "costMoney": 500000000,
+      "worldlyScore": 500,
+      "altSkillReq": {
+        "skill": "social",
+        "level": 75,
+        "costMoney": 5000000,
+        "label": "人脈社交 Lv.75+ 外交斡旋（僅需 $500 萬經費）"
+      },
+      "desc": "動用龐大資本或頂尖跨國外交人脈促成停火協議，改寫世界動盪歷史線。"
+    },
+    {
+      "id": "world_panacea",
+      "name": "投資研發「萬能藥」",
+      "costMoney": 1500000000,
+      "worldlyScore": 300,
+      "altSkillReq": {
+        "skill": "study",
+        "level": 75,
+        "costMoney": 15000000,
+        "label": "學習研究 Lv.75+ 學界領銜（僅需 $1,500 萬經費）"
+      },
+      "desc": "資助或親自主導頂尖醫學團隊攻克全球疫情；可在後續疾病類死亡危機中自動救命，並讓全體已認識 NPC 好感 +15！"
+    },
+    {
+      "id": "world_save_earth",
+      "name": "近地軌道清潔能源計畫（拯救地球）",
+      "costMoney": 5000000000,
+      "worldlyScore": 400,
+      "altSkillReq": {
+        "skill": "work",
+        "level": 75,
+        "costMoney": 30000000,
+        "label": "職場經營 Lv.75+ 全球產業聯盟（僅需 $3,000 萬經費）"
+      },
+      "desc": "動員百億資本或發起全球產業聯盟逆轉行星生態崩潰的終極豪賭——據說某個深層系統對此出現了劇烈波動。"
+    }
+  ]
+}

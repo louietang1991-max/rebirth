@@ -1,0 +1,86 @@
+name: Rebirth Life E2E CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-verify:
+    name: 語法檢查、資源驗證與瀏覽器 E2E 測試
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: 確認 Chrome 執行檔（Linux CI）
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+          fi
+          which google-chrome || which chromium-browser || which chromium
+
+      - name: 1. JS 語法檢查（node --check）
+        run: |
+          for f in js/*.js tests/e2e.mjs; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: 2. JSON 結構與音畫資源完整性驗證
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dataDir = path.join(process.cwd(), "data");
+            const files = fs.readdirSync(dataDir).filter((f) => f.endsWith(".json"));
+            const parsed = {};
+            for (const f of files) parsed[f] = JSON.parse(fs.readFileSync(path.join(dataDir, f), "utf8"));
+
+            const ids = new Set();
+            for (const ev of parsed["events.json"]) {
+              if (!ev.id || ids.has(ev.id)) throw new Error("Duplicate/missing event id: " + ev.id);
+              ids.add(ev.id);
+            }
+            const dj = parsed["dejavu_and_letters.json"].npcs || {};
+            for (const n of parsed["npcs.json"]) {
+              if (!dj[n.id]) throw new Error("Missing dejavu entry: " + n.id);
+            }
+            const manifest = parsed["assets_manifest.json"];
+            for (const rel of [...(manifest.badges || []), ...(manifest.audio?.bgm || []), ...(manifest.audio?.sfx || [])]) {
+              const full = path.join(process.cwd(), rel.replace(/^\.\//, ""));
+              if (!fs.existsSync(full)) throw new Error("Missing asset: " + rel);
+            }
+            console.log("JSON & Assets OK:", { jsonFiles: files.length, events: ids.size, npcs: parsed["npcs.json"].length });
+          '
+
+      - name: 2.5 視覺憲法 Token 靜態檢查（禁止寫死色碼／字級／霓虹陰影）
+        run: node tests/check_ui_tokens.mjs
+
+      - name: 3. 執行瀏覽器端對端（E2E）自動化測試並擷取畫面
+        run: node tests/e2e.mjs --screenshots
+
+      - name: 4. 上傳 E2E 執行截圖 Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots-${{ github.run_number }}
+          path: tests/screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 14

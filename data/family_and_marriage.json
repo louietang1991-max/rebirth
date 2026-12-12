@@ -1,0 +1,980 @@
+{
+  "version": 1,
+  "description": "Batch C 戀愛深化、四檔婚禮（豪宅／海島／父母線／修羅場聯動）、64 位 NPC 依戀膨脹（U／H 型）、首富紅顏私邸減格與子女養成系統主資料檔。",
+  "romanceStages": {
+    "ambiguous": {
+      "minAffection": 60,
+      "label": "曖昧心動",
+      "color": "#f472b6"
+    },
+    "dating": {
+      "minAffection": 70,
+      "requireConfess": true,
+      "label": "熱戀交往",
+      "color": "#ec4899"
+    },
+    "engaged": {
+      "minAffection": 85,
+      "minAge": 22,
+      "label": "訂婚同居",
+      "color": "#f59e0b"
+    },
+    "married": {
+      "minAffection": 90,
+      "minAge": 22,
+      "label": "合法伴侶",
+      "color": "#ef4444"
+    }
+  },
+  "attachmentStyles": {
+    "independent": {
+      "id": "independent",
+      "label": "獨立通達型",
+      "shortLabel": "獨立",
+      "badgeColor": "#38bdf8",
+      "datingShape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "marriedShape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "extraOmniSides": [
+        "S"
+      ],
+      "synergyBonusMult": 1,
+      "spouseBuffMult": 1,
+      "exposureSensitivity": 0.7,
+      "divorceAlimonyRate": 0.15,
+      "embraceEdgeBonuses": {},
+      "desc": "保有各自節奏與空間；戀愛後佔 4 格、婚後佔 5 格，便於留出棋盤衝刺事業與多元人脈。"
+    },
+    "affectionate": {
+      "id": "affectionate",
+      "label": "甜蜜黏人型",
+      "shortLabel": "黏人",
+      "badgeColor": "#f472b6",
+      "datingShape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "marriedShape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "extraOmniSides": [
+        "N",
+        "S"
+      ],
+      "synergyBonusMult": 1.2,
+      "spouseBuffMult": 1.15,
+      "exposureSensitivity": 1.15,
+      "divorceAlimonyRate": 0.25,
+      "embraceEdgeBonuses": {
+        "2": 0.08
+      },
+      "desc": "渴望朝夕相伴；戀愛膨脹至 8 格、婚後 9 格，附帶雙面萬用接口並提高同行共鳴收益。"
+    },
+    "possessive": {
+      "id": "possessive",
+      "label": "高佔有慾型",
+      "shortLabel": "佔有慾",
+      "badgeColor": "#c084fc",
+      "datingShape": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "marriedShape": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "extraOmniSides": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "synergyBonusMult": 1.4,
+      "spouseBuffMult": 1.35,
+      "exposureSensitivity": 1.8,
+      "divorceAlimonyRate": 0.38,
+      "embraceEdgeBonuses": {
+        "2": 0.15,
+        "3": 0.3
+      },
+      "desc": "深情且渴望佔據你的全部空閒；膨脹為 11 格 U 型／12 格 H 型環抱方塊，活動嵌入凹槽貼合 2 邊 +15%、3 邊以上 +30%，並提供最強枕邊人光環。"
+    }
+  },
+  "npcAttachmentMap": {
+    "golden_npc_vienna": "possessive",
+    "golden_npc_j": "independent",
+    "golden_npc_joyce": "affectionate",
+    "golden_npc_klay": "affectionate",
+    "npc_chloe_trajectories": "independent",
+    "golden_npc_ethan": "independent",
+    "golden_npc_rachel": "independent",
+    "golden_npc_nora": "affectionate",
+    "golden_npc_dave": "affectionate",
+    "npc_chloe_liubai": "affectionate",
+    "npc_mandy": "affectionate",
+    "npc_vicky": "independent",
+    "golden_npc_karen": "possessive",
+    "golden_npc_terry": "possessive",
+    "orig_tang_zihao": "independent",
+    "orig_lin_yuchen": "affectionate",
+    "orig_zhou_bocheng": "independent",
+    "orig_xu_nianqi": "affectionate",
+    "orig_he_peixuan": "independent",
+    "orig_chen_kexin": "affectionate",
+    "orig_zhang_shaofeng": "independent",
+    "orig_ye_jiaying": "possessive",
+    "orig_lu_zhiyuan": "independent",
+    "orig_shen_qinglan": "possessive",
+    "orig_gao_minghao": "affectionate",
+    "orig_fang_ruoxi": "independent",
+    "orig_zhong_wenbo": "independent",
+    "orig_liang_yiting": "affectionate",
+    "orig_han_jinyan": "independent",
+    "orig_wu_shuyu": "affectionate",
+    "orig_gu_chengze": "independent",
+    "orig_zhuang_wanqing": "possessive",
+    "orig_zhao_tianyou": "independent",
+    "orig_xu_manling": "possessive",
+    "orig_cheng_haoxuan": "independent",
+    "orig_lu_yonglin": "affectionate",
+    "orig_deng_zixian": "independent",
+    "orig_luo_ziqi": "affectionate",
+    "orig_huo_junting": "possessive",
+    "orig_bai_yunshu": "possessive",
+    "orig_song_jiahao": "affectionate",
+    "orig_jiang_jingtong": "independent",
+    "orig_wen_zhaoming": "independent",
+    "orig_fu_peishan": "independent",
+    "orig_guan_shugen": "independent",
+    "orig_su_wanyun": "affectionate",
+    "orig_mo_yanqing": "independent",
+    "orig_ma_meifeng": "affectionate",
+    "orig_yan_wuyan": "possessive",
+    "orig_qin_lanxin": "affectionate",
+    "golden_npc_linche": "possessive",
+    "npc_suqing": "affectionate",
+    "npc_ahao": "affectionate",
+    "npc_chen": "affectionate",
+    "apex_su_yingxue": "affectionate",
+    "apex_lin_xingyao": "independent",
+    "apex_lu_zhenxiao": "independent",
+    "apex_gu_tingchuan": "affectionate",
+    "apex_isabella_vale": "possessive",
+    "apex_chen_mohan": "independent",
+    "apex_victoria_roth": "possessive",
+    "apex_princess_astrid": "affectionate",
+    "apex_pres_alexander": "independent",
+    "apex_elena_von": "independent"
+  },
+  "weddingTiers": [
+    {
+      "id": "registry",
+      "name": "溫馨登記與家宴",
+      "venueName": "市政婚姻登記處與溫馨家宴廳",
+      "cost": 50000,
+      "discountLuxuryIds": [],
+      "discountMultiplier": 1,
+      "cg": "./assets/game/cg/events/cg_wedding_warm.png",
+      "effects": {
+        "mood": 25,
+        "worldly": 800,
+        "allMetNpcAffection": 3
+      },
+      "desc": "簽下名字與至親好友圍坐家宴，沒有繁文縟節，只有最踏實的笑聲與祝福，輕鬆翻開人生新頁。"
+    },
+    {
+      "id": "hotel",
+      "name": "五星級酒店盛大婚宴",
+      "venueName": "君悅海景五星酒店大宴會廳",
+      "cost": 1200000,
+      "discountLuxuryIds": [],
+      "discountMultiplier": 1,
+      "cg": "./assets/game/cg/events/cg_wedding_warm.png",
+      "effects": {
+        "mood": 35,
+        "worldly": 3500,
+        "allMetNpcAffection": 6
+      },
+      "desc": "海景宴會廳的水晶吊燈照亮百桌賓客，昔日同窗、職場夥伴與商界好友齊聚舉杯，見證你們並肩成家。"
+    },
+    {
+      "id": "luxury_estate",
+      "name": "私人古堡莊園世紀婚禮",
+      "venueName": "私人古堡莊園草坪殿堂",
+      "cost": 30000000,
+      "discountLuxuryIds": [
+        "lux_villa",
+        "lux_ski_chalet",
+        "lux_chateau",
+        "lux_royal_castle",
+        "lux_grand_estate"
+      ],
+      "discountMultiplier": 0.5,
+      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "effects": {
+        "mood": 50,
+        "worldly": 18000,
+        "allMetNpcAffection": 12
+      },
+      "desc": "古堡花海長廊配古典酒莊煙火夜宴，寫下名流圈佳話；若已持有任一別墅、莊園或古堡即享 5 折自家場地優惠。"
+    },
+    {
+      "id": "private_island",
+      "name": "私人海島包機夢幻婚禮",
+      "venueName": "專屬熱帶海島與超級遊艇港灣",
+      "cost": 150000000,
+      "discountLuxuryIds": [
+        "lux_private_island",
+        "lux_archipelago_kingdom",
+        "lux_superyacht"
+      ],
+      "discountMultiplier": 0.4,
+      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "effects": {
+        "mood": 60,
+        "worldly": 45000,
+        "allMetNpcAffection": 18
+      },
+      "desc": "專機接送全球至交登島歡慶三天三夜，漫天海面煙火照亮星夜；持有海島、群島或超艇即享 4 折優惠。"
+    }
+  ],
+  "parentsBonus": {
+    "weddingRedPacket": 200000,
+    "weddingMoodBonus": 10,
+    "weddingWorldlyBonus": 600,
+    "birthRedPacket": 150000,
+    "birthChildBondBonus": 15
+  },
+  "spouseBuffsBySkill": {
+    "study": {
+      "label": "知性同行",
+      "turnMoodRegen": 4,
+      "turnEnergyRegen": 2,
+      "checkBonus": 2,
+      "childTalentBonus": 8,
+      "desc": "每回合心態 +4、事件檢定 +2，子女學習與啟蒙成長更快。"
+    },
+    "work": {
+      "label": "事業支柱",
+      "turnMoodRegen": 2,
+      "turnEnergyRegen": 6,
+      "workIncomeMult": 0.15,
+      "childTalentBonus": 6,
+      "desc": "每回合精力 +6、職場收入 +15%，替你穩固家庭與事業後方。"
+    },
+    "invest": {
+      "label": "家族掌櫃",
+      "turnMoodRegen": 2,
+      "investRateBonus": 0.12,
+      "luxuryDiscount": 0.08,
+      "childTalentBonus": 7,
+      "desc": "每回合投資收益 +12%、奢侈品購置享 92 折，精準打理家業資產。"
+    },
+    "social": {
+      "label": "社交賢內助",
+      "turnMoodRegen": 3,
+      "npcAffectionMult": 0.25,
+      "crisisDiffReduction": 2,
+      "childTalentBonus": 6,
+      "desc": "人脈好感增益 +25%、危機檢定難度 -2，替你周旋各方關係。"
+    },
+    "art": {
+      "label": "靈魂繆斯",
+      "turnMoodRegen": 8,
+      "worldlyMult": 0.15,
+      "childTalentBonus": 8,
+      "desc": "每回合心態 +8、世俗聲望收益 +15%，讓日常處處充滿靈感與溫度。"
+    }
+  },
+  "secretPartnerConfig": {
+    "unlockNetWorth": 1000000000,
+    "unlockWithFamilyOffice": true,
+    "minAffection": 75,
+    "maxPartners": 3,
+    "baseUpkeepPerTurn": 180000,
+    "estateUpkeepMultiplier": 0.35,
+    "unassignedShape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "assignableEstateIds": [
+      "lux_villa",
+      "lux_sky_penthouse",
+      "lux_ski_chalet",
+      "lux_chateau",
+      "lux_royal_castle",
+      "lux_grand_estate",
+      "lux_private_island",
+      "lux_archipelago_kingdom",
+      "lux_superyacht"
+    ],
+    "baseExposurePerPartner": 0.14,
+    "socialMitigationPerLevel": 0.0025,
+    "prStaffReduction": 0.35,
+    "maxExposureChance": 0.72,
+    "shurabaPenalty": {
+      "spouseAffection": -24,
+      "partnerLoyalty": -20,
+      "mood": -18,
+      "worldly": -1200,
+      "hushMoneyRate": 0.06,
+      "hushMoneyMin": 5000000
+    }
+  },
+  "childConfig": {
+    "maxChildren": 2,
+    "minParentAge": 23,
+    "maxParentAge": 55,
+    "singleAdoptMinAge": 30,
+    "singleAdoptMinMoney": 5000000,
+    "companionAgeRange": [
+      0,
+      12
+    ],
+    "nannyUpkeepPerTurn": 80000,
+    "backpackBlock": {
+      "normalShape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "withNannyShape": [
+        [
+          1,
+          1
+        ]
+      ],
+      "portSide": "omni"
+    },
+    "turnGrowth": {
+      "accompaniedTalent": 7,
+      "accompaniedBond": 8,
+      "nannyAccompaniedMult": 0.65,
+      "unaccompaniedTalent": 2,
+      "unaccompaniedBond": -4,
+      "nannyUnaccompaniedBond": -1
+    },
+    "prodigyThreshold": 85,
+    "legacyBondThreshold": 80,
+    "legacyTurnCashBase": 120000,
+    "legacyTurnWorldly": 160,
+    "legacyFamilyOfficeBonusPct": 0.08,
+    "milestones": [
+      {
+        "id": "birth",
+        "childAge": 0,
+        "title": "新生命降臨",
+        "cg": "./assets/game/cg/events/cg_child_birth.png"
+      },
+      {
+        "id": "enlightenment",
+        "childAge": 4,
+        "title": "抓周與天賦啟蒙",
+        "cg": "./assets/game/cg/events/cg_child_daily.png"
+      },
+      {
+        "id": "teen",
+        "childAge": 14,
+        "title": "青春期岔路抉擇",
+        "cg": "./assets/game/cg/events/cg_child_daily.png"
+      },
+      {
+        "id": "career",
+        "childAge": 22,
+        "title": "成年畢業與立業",
+        "cg": "./assets/game/cg/events/cg_child_graduate.png"
+      },
+      {
+        "id": "legacy",
+        "childAge": 30,
+        "title": "三代同堂與反哺",
+        "cg": "./assets/game/cg/events/cg_family_generations.png"
+      }
+    ],
+    "careerTitlesBySkill": {
+      "study": {
+        "normal": "大學青年學者",
+        "prodigy": "頂尖科學院院士候選人"
+      },
+      "work": {
+        "normal": "跨國企業事業部總監",
+        "prodigy": "新世代產業巨頭創辦人"
+      },
+      "invest": {
+        "normal": "主權基金首席操盤手",
+        "prodigy": "全球資本傳奇合夥人"
+      },
+      "social": {
+        "normal": "國際公益與外交顧問",
+        "prodigy": "跨洲峰會領袖策劃人"
+      },
+      "art": {
+        "normal": "國際策展人與獨立藝術家",
+        "prodigy": "殿堂級藝術拍賣奇才"
+      }
+    },
+    "namePool": {
+      "M": [
+        "林星宇",
+        "林澄川",
+        "林致遠",
+        "林景明",
+        "林子謙",
+        "林安辰",
+        "林煦陽",
+        "林知行"
+      ],
+      "F": [
+        "林星澄",
+        "林若初",
+        "林語微",
+        "林清禾",
+        "林知夏",
+        "林念安",
+        "林映雪",
+        "林書瑤"
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "fm_confess_success",
+      "category": "romance",
+      "title": "心跳告白：確定彼此的心意",
+      "cg": "./assets/game/cg/events/cg_proposal_sunset.png",
+      "overlayNpcRole": "target",
+      "body": "海面被夕陽染成碎金，晚風吹動長椅旁的樹影。你鼓起勇氣握住 {{targetName}} 的手，把壓在心底許久的心意一字一句說了出來。對方先是一怔，隨即眼角泛紅笑著反握住你——從這天起，你們正式步入熱戀。",
+      "choices": [
+        {
+          "id": "embrace",
+          "label": "緊緊相擁約定走更遠",
+          "effects": {
+            "mood": 12,
+            "affection": 5
+          },
+          "successText": "晚風裡滿是溫柔的心跳聲，你們並肩看完了整場日落，從此日子裡多了一個想分享所有瑣事的人。"
+        }
+      ]
+    },
+    {
+      "id": "fm_engage_proposal",
+      "category": "romance",
+      "title": "星空露台求婚：訂下白首之約",
+      "cg": "./assets/game/cg/events/cg_proposal_night.png",
+      "overlayNpcRole": "target",
+      "body": "高空露台燈火如河，城市喧囂遠遠落在腳下。你在星光裡打開絨布戒盒，望著 {{targetName}} 許下白首之約。對方眼眶微濕，笑著伸出無名指任你套上戒指——兩人的未來從今晚起正式相繫，只待擇日步入禮堂。",
+      "choices": [
+        {
+          "id": "ring",
+          "label": "戴上戒指籌備婚禮",
+          "effects": {
+            "mood": 16,
+            "worldly": 350,
+            "affection": 6
+          },
+          "successText": "戒圈貼合指節的那一刻，周遭燈火彷彿都靜了下來，你們笑著開始討論婚禮賓客與新家的模樣。"
+        }
+      ]
+    },
+    {
+      "id": "fm_engage_meet_parents",
+      "category": "romance",
+      "title": "見家長的晚餐：長輩的認可與囑託",
+      "cg": "./assets/game/cg/events/cg_wedding_warm.png",
+      "overlayNpcRole": "target",
+      "body": "週末你帶著 {{targetName}} 回到老家吃團圓飯，飯廳裡飄著拿手好菜的香氣。父母看著你們自然替彼此夾菜的默契，眉眼舒展得藏不住笑意，飯後悄悄將沉甸甸的紅封放進你們手心，叮囑往後順逆都要互相扶持。",
+      "choices": [
+        {
+          "id": "thank_parents",
+          "label": "向雙親敬茶真心致謝",
+          "effects": {
+            "mood": 12,
+            "money": 50000,
+            "affection": 4
+          },
+          "successText": "長輩接過熱茶笑得合不攏嘴，這段感情正式得到家人的滿心祝福，屋裡滿是踏實的煙火氣。"
+        }
+      ]
+    },
+    {
+      "id": "fm_showdown_night",
+      "category": "shuraba",
+      "title": "攤牌之夜：婚姻前的情感清算",
+      "cg": "./assets/game/cg/events/cg_proposal_night.png",
+      "overlayNpcRole": "target",
+      "body": "夜色凝重，在向 {{targetName}} 正式求婚前，你必須面對同時存在的多段戀人關係（目前共有 {{loverCount}} 位戀人）。手機螢幕還不斷亮起未讀訊息，今夜的選擇將決定這場婚姻的起點是坦蕩祝福，還是修羅場風暴。",
+      "choices": [
+        {
+          "id": "honest_farewell",
+          "label": "真誠告別退回摯友（無罰）",
+          "mode": "honest",
+          "successText": "你逐一約見坦誠致歉並體面劃清界線，雖有幾分惆悵，但至少沒讓任何人在蒙蔽裡受傷。"
+        },
+        {
+          "id": "conceal_gamble",
+          "label": "強行隱瞞試圖蒙混（社交檢定）",
+          "mode": "conceal",
+          "successText": "你試圖用圓滑話術把這幾條平行線悄然收口，只希望今晚的秘密永遠不會在某場酒會上撞穿。"
+        }
+      ]
+    },
+    {
+      "id": "fm_wedding_registry",
+      "category": "wedding",
+      "title": "溫馨登記與家宴：攜手步入婚姻",
+      "cg": "./assets/game/cg/events/cg_wedding_warm.png",
+      "overlayNpcRole": "spouse",
+      "body": "晨光透過窗簾灑在 {{venueName}}，你與 {{spouseName}} 並肩簽下婚姻證書，隨後在溫馨家宴裡向至親好友逐桌敬茶。沒有浮誇排場與喧鬧鎂光燈，只有最踏實的笑聲、碰杯聲與真心祝福。{{parentsNote}}",
+      "choices": [
+        {
+          "id": "toast",
+          "label": "舉杯致詞銘記今天",
+          "effects": {},
+          "successText": "杯盞輕碰，親人的祝福把小廳填得暖融融的，你們從今天起正式擁有了屬於彼此的家。"
+        }
+      ]
+    },
+    {
+      "id": "fm_wedding_hotel",
+      "category": "wedding",
+      "title": "五星級酒店盛大婚宴：眾星雲集",
+      "cg": "./assets/game/cg/events/cg_wedding_warm.png",
+      "overlayNpcRole": "spouse",
+      "body": "{{venueName}} 水晶吊燈流光溢彩，弦樂響起時你牽著 {{spouseName}} 步過鮮花長毯。舊日同窗、職場夥伴與商界好友齊齊起立鼓掌，香檳塔映出你們眼底的星光，見證這場眾星雲集的成家盛典。{{parentsNote}}",
+      "choices": [
+        {
+          "id": "toast",
+          "label": "步入舞池共舞開舞曲",
+          "effects": {},
+          "successText": "聚光燈追隨著你們旋轉的身影，全場掌聲雷動，這一晚的輝煌與溫柔將長留彼此記憶。"
+        }
+      ]
+    },
+    {
+      "id": "fm_wedding_estate",
+      "category": "wedding",
+      "title": "古堡莊園世紀婚禮：傳世榮光",
+      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "overlayNpcRole": "spouse",
+      "body": "萬枝鮮花鋪滿 {{venueName}} 的百年草坪，你在交響樂聲與漫天煙火裡攜手 {{spouseName}} 交換誓言。各國名流舉杯致賀，明晨各大媒體的頭版頭條早已預留給這場載入社交史的世紀聯姻。{{parentsNote}}",
+      "choices": [
+        {
+          "id": "toast",
+          "label": "在煙火下許永恆誓言",
+          "effects": {},
+          "successText": "金色煙火在古堡夜空次第綻放，你緊握 {{spouseName}} 的雙手，誓言比世間所有頭銜都更長久。"
+        }
+      ]
+    },
+    {
+      "id": "fm_wedding_island",
+      "category": "wedding",
+      "title": "私人海島包機夢幻婚禮：傳奇盛典",
+      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "overlayNpcRole": "spouse",
+      "body": "私人包機載著全球至交飛越海洋降落在 {{venueName}}，白沙碧浪與超級遊艇並排見證你與 {{spouseName}} 的終身盟約。三天三夜的慶典、星海晚宴與海面煙火，寫就一段足以流傳數十載的傳奇佳話。{{parentsNote}}",
+      "choices": [
+        {
+          "id": "toast",
+          "label": "與至愛共迎海島晨曦",
+          "effects": {},
+          "successText": "慶典散場後的清晨格外安靜，你們赤腳踩過微涼白沙迎接第一道日出，世界再大也不及身旁這人。"
+        }
+      ]
+    },
+    {
+      "id": "fm_anniversary_5y",
+      "category": "marriage",
+      "title": "結婚週年紀念日：歲月靜好",
+      "cg": "./assets/game/cg/events/cg_proposal_sunset.png",
+      "overlayNpcRole": "spouse",
+      "body": "翻過日曆才驚覺，你與 {{spouseName}} 竟已攜手走過第 {{anniversaryYears}} 年。兩人特地空出傍晚重遊當年約會的老地方，街景換了模樣，彼此眼裡的溫柔卻比初見時更沉靜、更篤定。",
+      "choices": [
+        {
+          "id": "celebrate_quiet",
+          "label": "互贈手寫卡享二人世界",
+          "effects": {
+            "mood": 14,
+            "worldly": 250
+          },
+          "successText": "你們在安靜的小館讀著彼此手寫的卡片，笑談當年糗事，心底湧上千金難換的安定與感恩。"
+        },
+        {
+          "id": "celebrate_gala",
+          "label": "大辦派對款待親友（-$15萬）",
+          "effects": {
+            "money": -150000,
+            "mood": 18,
+            "worldly": 1200
+          },
+          "successText": "好友齊聚為你們的婚姻舉杯慶賀，滿場笑聲與祝福讓這段長年相守更添耀眼光彩。"
+        }
+      ]
+    },
+    {
+      "id": "fm_married_daily_warmth",
+      "category": "marriage",
+      "title": "深夜留燈：枕邊人的溫柔守候",
+      "cg": "./assets/game/cg/events/cg_child_daily.png",
+      "overlayNpcRole": "spouse",
+      "body": "結束一整日奔波推開家門，玄關依舊為你留著一盞昏黃暖燈。{{spouseName}} 沒多問外頭的輸贏，只是端出一杯剛溫好的熱茶，靜靜坐到身旁聽你把積了一天的疲憊慢慢倒出來。",
+      "choices": [
+        {
+          "id": "rest",
+          "label": "傾訴心事安穩歇一晚",
+          "effects": {
+            "mood": 10,
+            "energy": 8
+          },
+          "successText": "熱茶暖胃、燈火暖心，緊繃許久的神經徹底鬆了下來，這大概就是家最讓人眷戀的模樣。"
+        }
+      ]
+    },
+    {
+      "id": "fm_divorce_settlement",
+      "category": "marriage",
+      "title": "協議離婚：各自踏上新旅程",
+      "cg": "./assets/game/cg/events/cg_proposal_night.png",
+      "overlayNpcRole": "spouse",
+      "body": "冷白燈光的律師樓會議室裡，你與 {{spouseName}} 平靜簽下離婚協議，並依約完成財產分割（支付贍養費 {{alimonyText}}）。兩枚戒指並排放在桌上，這段婚姻終究畫下句點，而門外的人生還得繼續往前走。",
+      "choices": [
+        {
+          "id": "part_ways",
+          "label": "收起舊戒重整新生活",
+          "effects": {
+            "mood": -12
+          },
+          "successText": "你們禮貌地道了聲保重便各自推門離去。心口空了一塊，但往後的路總得自己慢慢走順。"
+        }
+      ]
+    },
+    {
+      "id": "fm_secret_partner_estate",
+      "category": "secret_partner",
+      "title": "私邸贈鑰：金屋安排妥當",
+      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "overlayNpcRole": "partner",
+      "body": "夜色掩映下，你把 {{venueName}} 的門禁卡放進 {{partnerName}} 掌心。擁有一方私密靜謐的專屬居所後，對方不再頻頻打擾你的日常棋局，望向你的眼神反倒多了幾分默契與體貼。",
+      "choices": [
+        {
+          "id": "confirm",
+          "label": "約好下週低調前往相聚",
+          "effects": {
+            "mood": 8
+          },
+          "successText": "你們心照不宣地收好門卡，這段藏在聚光燈之外的私密溫存，暫時找到了安穩的落腳處。"
+        }
+      ]
+    },
+    {
+      "id": "fm_billionaire_shuraba",
+      "category": "shuraba",
+      "title": "豪門修羅場：贍養費與輿論風暴",
+      "cg": "./assets/game/cg/events/cg_proposal_night.png",
+      "overlayNpcRole": "spouse",
+      "body": "清晨八卦頭條炸開——狗仔長鏡頭竟拍到你深夜進出 {{partnerName}} 私邸的畫面，照片第一時間傳進正宮 {{spouseName}} 手機！客廳空氣瞬間降到冰點，門外長槍短炮的媒體正等著看這場豪門風暴怎麼收場。{{prNote}}",
+      "choices": [
+        {
+          "id": "hush_fund",
+          "label": "砸珠寶與公關平息（-{{hushCostText}}）",
+          "mode": "pay",
+          "successText": "重金買斷版面加上誠意賠禮，總算暫時壓下漫天流言，只是客廳裡那道裂痕一時半刻難以撫平。"
+        },
+        {
+          "id": "social_talk",
+          "label": "憑頂級社交手腕硬扛安撫",
+          "mode": "talk",
+          "successText": "你深吸一口氣準備直面正宮怒火與外界質問，這一仗若圓不回來，代價恐怕遠不止臉面。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_birth",
+      "category": "child",
+      "title": "新生命降臨：歡迎 {{childName}} 來到世界",
+      "cg": "./assets/game/cg/events/cg_child_birth.png",
+      "overlayNpcRole": "spouse",
+      "body": "清脆嘹亮的啼哭聲劃破清晨產房，你的孩子 {{childName}} 平安來到這個世界。望著搖籃裡那隻緊緊攥住你食指的小手，你心頭一軟——往後十二年，無論世界多忙，都要替這條新生命留出時間。{{parentsNote}}",
+      "choices": [
+        {
+          "id": "promise",
+          "label": "輕抱孩子許下守護承諾",
+          "effects": {
+            "mood": 20,
+            "worldly": 600
+          },
+          "successText": "小傢伙在你懷裡安靜打了個哈欠——你輕輕拍著繈褓，從今天起，你的人生多了一份最甜蜜的牽掛。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_enlightenment",
+      "category": "child",
+      "title": "四歲抓周與天賦啟蒙：{{childName}} 的初露鋒芒",
+      "cg": "./assets/game/cg/events/cg_child_daily.png",
+      "overlayNpcRole": "spouse",
+      "body": "剛滿四歲的 {{childName}} 盤腿坐在書房地毯上，對滿地玩具興致缺缺，偏偏抓起「{{talentLabel}}」相關教具擺弄得專注忘我，眼裡閃著藏不住的靈氣。這顆剛發芽的天賦種子，你打算怎麼引導？",
+      "choices": [
+        {
+          "id": "personal_guide",
+          "label": "親自陪玩啟蒙（天賦+8 親密+8）",
+          "childDelta": {
+            "talentScore": 8,
+            "bond": 8
+          },
+          "effects": {
+            "energy": -6,
+            "mood": 8
+          },
+          "successText": "你每晚抽空蹲在地毯上陪孩子一步步探索，書房裡的笑聲成了 {{childName}} 最早也最暖的啟蒙記憶。"
+        },
+        {
+          "id": "elite_class",
+          "label": "重金聘名師培養（-$12萬 天賦+12）",
+          "childDelta": {
+            "talentScore": 12,
+            "bond": 3
+          },
+          "effects": {
+            "money": -120000,
+            "mood": 4
+          },
+          "successText": "頂級私塾的系統訓練讓 {{childName}} 進境飛快，只是週末行程排得滿滿的，孩子偶爾會回頭望著你的背影。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_teen",
+      "category": "child",
+      "title": "青春期岔路抉擇：十四歲的 {{childName}}",
+      "cg": "./assets/game/cg/events/cg_child_daily.png",
+      "overlayNpcRole": "spouse",
+      "body": "轉眼間 {{childName}} 已經十四歲，房門開始習慣輕輕帶上，不再需要你時刻貼身牽手（親子方塊退場）。這晚面對升學主流與內心熱愛的拉鋸，孩子猶豫著敲響書房門，想聽聽你的真心建議。",
+      "choices": [
+        {
+          "id": "respect_dream",
+          "label": "尊重志向當後盾（天賦+9 親密+10）",
+          "childDelta": {
+            "talentScore": 9,
+            "bond": 10
+          },
+          "effects": {
+            "mood": 10
+          },
+          "successText": "你沒搬出過來人的說教，只是告訴 {{childName}} 儘管去闖、家裡永遠替你托底。孩子眼眶發亮，用力點了點頭。"
+        },
+        {
+          "id": "strict_plan",
+          "label": "安排精英賽道（天賦+13 親密-4）",
+          "childDelta": {
+            "talentScore": 13,
+            "bond": -4
+          },
+          "effects": {
+            "worldly": 400
+          },
+          "successText": "你替孩子排定嚴格的精英升學表，成績與履歷一路領跑，只是此後飯桌上兩人交心的話少了一些。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_career",
+      "category": "child",
+      "title": "成年畢業與立業：{{childName}} 展翅高飛",
+      "cg": "./assets/game/cg/events/cg_child_graduate.png",
+      "overlayNpcRole": "spouse",
+      "body": "二十二歲的 {{childName}} 身穿學士袍站在櫻花林蔭道前，迎著微風朝你用力揮手。憑藉多年累積與自己的闖勁，孩子正式踏上「{{careerTitle}}」之路{{prodigyNote}}。望著那個獨當一面的背影，你眼角忍不住發熱。",
+      "choices": [
+        {
+          "id": "bless_future",
+          "label": "獻上畢業花束與祝福",
+          "effects": {
+            "mood": 18,
+            "worldly": 2200
+          },
+          "successText": "你把花束遞進 {{childName}} 懷裡，輕拍著已經高過自己肩頭的孩子，知道雛鷹終於能飛向更遼闊的天空。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_legacy",
+      "category": "child",
+      "title": "三代同堂與晚年反哺：家業薪火相傳",
+      "cg": "./assets/game/cg/events/cg_family_generations.png",
+      "overlayNpcRole": "spouse",
+      "body": "三十而立的 {{childName}} 帶著家人回到庭院長桌，親手張羅了一整桌熱氣騰騰的團圓宴。{{legacyNote}}暖黃燈火映著三代人的笑臉，半生風霜與打拚在這一晚全數化作最溫柔圓滿的回響。",
+      "choices": [
+        {
+          "id": "toast_legacy",
+          "label": "舉杯共慶三代同堂",
+          "effects": {
+            "mood": 22,
+            "health": 6,
+            "worldly": 3500
+          },
+          "successText": "滿桌笑語盈盈，孩子向你鄭重敬酒感謝一路栽培——薪火相傳的踏實感，勝過世間所有浮名。"
+        }
+      ]
+    },
+    {
+      "id": "fm_child_nanny_report",
+      "category": "child",
+      "title": "頂級保姆週報：家政團隊的細緻照料",
+      "cg": "./assets/game/cg/events/cg_child_daily.png",
+      "overlayNpcRole": "spouse",
+      "body": "家政保姆團隊送來詳盡週報：{{childName}} 的膳食營養、作息與課後接送都打理得滴水不漏，替你的時間背包騰出寶貴空間；只是臨睡前小傢伙仍拉著你的衣角，小聲問週末能不能由你親自講完那本繪本。",
+      "choices": [
+        {
+          "id": "bedtime_story",
+          "label": "放下手機今晚親自講故事",
+          "childDelta": {
+            "bond": 5
+          },
+          "effects": {
+            "mood": 6
+          },
+          "successText": "你把手機調成靜音靠在床頭，壓低嗓音替 {{childName}} 念完最後一頁，看著孩子安心睡著的睫毛，一整天的倦意瞬間消散。"
+        }
+      ]
+    },
+    {
+      "id": "fm_parents_grandchild_joy",
+      "category": "family",
+      "title": "含飴弄孫：父母的欣慰笑容",
+      "cg": "./assets/game/cg/events/cg_family_generations.png",
+      "overlayNpcRole": "spouse",
+      "body": "週末午後客廳格外熱鬧，年邁雙親笑得合不攏嘴，盯著 {{childName}} 邁開小步子滿屋跑來跑去，手裡還不停忙著切水果、遞小餅乾。過往曾經操勞或緊繃的歲月，在這一刻被童聲徹底治癒。",
+      "choices": [
+        {
+          "id": "take_photo",
+          "label": "拍下三代全家福珍藏書房",
+          "childDelta": {
+            "bond": 6
+          },
+          "effects": {
+            "mood": 14,
+            "worldly": 500
+          },
+          "successText": "快門鎖住了三代人最燦爛的笑容，你把相框擺在書桌最顯眼的位置，每次抬頭都能看見這份圓滿。"
+        }
+      ]
+    }
+  ]
+}

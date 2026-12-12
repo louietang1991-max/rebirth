@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "description": "Batch D：時代金融市場（4大賽道指數＋前世先知浪潮預警＋多空交易）與個人創業企業（6賽道5階段＋背包經營方塊＋IPO／併購／子女接班）",
+  "marketUnlockAge": 18,
+  "shortUnlockInvestLevel": 30,
+  "shortUnlockMoney": 1000000,
+  "baseTradeFeeRate": 0.015,
+  "minTradeFeeRate": 0.002,
+  "maxHistoryLength": 16,
+  "indices": [
+    {
+      "id": "mkt_compute",
+      "name": "算力與科技指數",
+      "shortName": "算力科技",
+      "track": "compute",
+      "icon": "💻",
+      "color": "#3b82f6",
+      "basePrice": 100,
+      "minPrice": 20,
+      "maxPrice": 12000,
+      "driftPerTurn": 0.032,
+      "volatility": 0.14,
+      "dividendYield": 0.005,
+      "maxPositionValue": 20000000000,
+      "desc": "追蹤從撥接網路、智慧手機到通用 AI 算力的核心科技賽道，高波動高彈性。"
+    },
+    {
+      "id": "mkt_finance",
+      "name": "金融與資本指數",
+      "shortName": "金融資本",
+      "track": "finance",
+      "icon": "🏦",
+      "color": "#f59e0b",
+      "basePrice": 100,
+      "minPrice": 25,
+      "maxPrice": 9000,
+      "driftPerTurn": 0.024,
+      "volatility": 0.11,
+      "dividendYield": 0.014,
+      "maxPositionValue": 25000000000,
+      "desc": "連結銀行、房產周期與跨境資本秩序，股息穩定但危機期易急殺。"
+    },
+    {
+      "id": "mkt_biotech",
+      "name": "生技與能源指數",
+      "shortName": "生技能源",
+      "track": "biotech",
+      "icon": "🧬",
+      "color": "#10b981",
+      "basePrice": 100,
+      "minPrice": 25,
+      "maxPrice": 10000,
+      "driftPerTurn": 0.028,
+      "volatility": 0.12,
+      "dividendYield": 0.008,
+      "maxPositionValue": 20000000000,
+      "desc": "涵蓋遠距醫療、潔淨能源、可控核融合與長壽靶向藥物，中長線爆發力強。"
+    },
+    {
+      "id": "mkt_culture",
+      "name": "人文與星際指數",
+      "shortName": "人文星際",
+      "track": "culture",
+      "icon": "🛰️",
+      "color": "#a855f7",
+      "basePrice": 100,
+      "minPrice": 30,
+      "maxPrice": 11000,
+      "driftPerTurn": 0.026,
+      "volatility": 0.095,
+      "dividendYield": 0.01,
+      "maxPositionValue": 20000000000,
+      "desc": "結合數位藝術復興、近地軌道商業化與火星殖民航太經濟，慢牛穩健。"
+    }
+  ],
+  "historyEventImpacts": {
+    "history_home_pc_dawn": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.24, "hint": "家用電腦普及在即，算力科技將迎來首波主升段" },
+    "history_asian_financial_crisis": { "indexId": "mkt_finance", "direction": "bear", "shockPct": -0.26, "hint": "亞洲金融風暴臨近，金融資本指數恐急跌，適合逃頂或做空" },
+    "history_open_web_renaissance": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.26, "hint": "寬頻社群與內容創作爆發，科技類股看漲" },
+    "history_internet_wave": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.36, "hint": "網際網路黃金浪潮即將全面點燃，算力科技迎來大行情" },
+    "history_smartphone_revolution": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.34, "hint": "智慧手機革命顛覆生態，算力科技將大幅領漲" },
+    "history_global_market_bailout": { "indexId": "mkt_finance", "direction": "bull", "shockPct": 0.30, "hint": "全球量化寬鬆救市在即，金融資本將暴力反彈" },
+    "history_cloud_work_shift": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.28, "hint": "雲端協作與平台經濟普及，科技指數看多" },
+    "history_subprime": { "indexId": "mkt_finance", "direction": "bear", "shockPct": -0.34, "hint": "全球次貸與樓市風暴一觸即發，金融指數面臨重挫（做空良機）" },
+    "history_digital_art_renaissance": { "indexId": "mkt_culture", "direction": "bull", "shockPct": 0.32, "hint": "跨界數位藝術席捲拍賣場，人文星際指數強勢看漲" },
+    "history_telemedicine_boom": { "indexId": "mkt_biotech", "direction": "bull", "shockPct": 0.30, "hint": "遠距醫療與智慧健康需求激增，生技能源迎來主升段" },
+    "history_ai_bubble": { "indexId": "mkt_finance", "direction": "bear", "shockPct": -0.24, "hint": "AI 資本泡沫短線過熱，金融資本將出現劇烈估值回調" },
+    "history_clean_energy_transition": { "indexId": "mkt_biotech", "direction": "bull", "shockPct": 0.32, "hint": "全球潔淨能源公約將簽署，生技能源類股全面看漲" },
+    "history_ai_singularity_wave": { "indexId": "mkt_compute", "direction": "bull", "shockPct": 0.42, "hint": "通用人工智慧臨界點將至，算力科技將創歷史新高" },
+    "history_fusion_energy_ignition": { "indexId": "mkt_biotech", "direction": "bull", "shockPct": 0.40, "hint": "商業可控核融合即將點火，生技能源迎來世紀大牛市" },
+    "history_global_peace_treaty": { "indexId": "mkt_finance", "direction": "bull", "shockPct": 0.28, "hint": "跨境資本新秩序落地，金融資本穩步上攻" },
+    "history_orbit": { "indexId": "mkt_culture", "direction": "bull", "shockPct": 0.38, "hint": "近地軌道商業化元年開啟，人文星際板塊大幅重估" },
+    "history_panacea_breakthrough": { "indexId": "mkt_biotech", "direction": "bull", "shockPct": 0.36, "hint": "萬靈靶向醫藥臨床突破，生技能源將迎來暴漲" },
+    "history_mars_colony_launch": { "indexId": "mkt_culture", "direction": "bull", "shockPct": 0.40, "hint": "火星殖民啟航帶動軌道經濟，人文星際長線大漲" },
+    "history_global_longevity_era": { "indexId": "mkt_biotech", "direction": "bull", "shockPct": 0.30, "hint": "全球長壽科技普及，生技能源維持強勢多頭" },
+    "history_intergenerational_knowledge": { "indexId": "mkt_culture", "direction": "bull", "shockPct": 0.25, "hint": "跨代記憶庫全面商轉，人文星際溫和上行" }
+  },
+  "companyConfig": {
+    "minFoundAge": 20,
+    "minFoundMoney": 200000,
+    "initialCapital": 200000,
+    "delegateCeoMinStage": 3,
+    "delegateCeoUpkeep": 450000,
+    "ipoMinStage": 3,
+    "ipoMinValuation": 1000000000,
+    "cofounderMinAffection": 60,
+    "cofounderGrowthBonus": 0.25,
+    "backpackPlacedGrowthBonus": 0.32,
+    "backpackSynergyBonus": 0.30,
+    "neglectDecayPerTurn": 0.08,
+    "maxNeglectTurnsBeforeRestructure": 5,
+    "childSuccessorDividendMult": 1.65,
+    "sectors": [
+      {
+        "id": "sector_ai_lab",
+        "name": "AI 算力實驗室",
+        "linkedIndexId": "mkt_compute",
+        "primarySkill": "study",
+        "color": "#3b82f6",
+        "defaultNames": ["星辰智算", "零界神經科技", "光錐演算法"],
+        "baseGrowthRate": 0.22,
+        "cashFlowRate": 0.025,
+        "desc": "以算力與演算法研發為核心，估值爆發力最高，受學習技能與科技行情加成。"
+      },
+      {
+        "id": "sector_consumer",
+        "name": "新消費品牌集團",
+        "linkedIndexId": "mkt_culture",
+        "primarySkill": "social",
+        "color": "#f97316",
+        "defaultNames": ["晨光生活美學", "琥珀選物集團", "雲端慢旅品牌"],
+        "baseGrowthRate": 0.17,
+        "cashFlowRate": 0.042,
+        "desc": "現金流最穩健的消費品牌，受社交人脈與配偶光環推動，每回合分紅豐厚。"
+      },
+      {
+        "id": "sector_quant_fund",
+        "name": "量化對沖與資本",
+        "linkedIndexId": "mkt_finance",
+        "primarySkill": "invest",
+        "color": "#eab308",
+        "defaultNames": ["方舟量化資本", "星圖資產管理", "赤道宏觀基金"],
+        "baseGrowthRate": 0.20,
+        "cashFlowRate": 0.036,
+        "desc": "結合金融市場動能與投資技能，多空環境下都能穩步擴大資產管理規模。"
+      },
+      {
+        "id": "sector_biotech",
+        "name": "生技與長壽醫療",
+        "linkedIndexId": "mkt_biotech",
+        "primarySkill": "study",
+        "color": "#10b981",
+        "defaultNames": ["生命之樹生技", "蔚藍再生醫學", "長青基因工坊"],
+        "baseGrowthRate": 0.21,
+        "cashFlowRate": 0.028,
+        "desc": "前期研發投入高、中後期專利變現驚人，與生技能源指數深度連動。"
+      },
+      {
+        "id": "sector_creative_studio",
+        "name": "獨立文創與互動媒體",
+        "linkedIndexId": "mkt_culture",
+        "primarySkill": "art",
+        "color": "#a855f7",
+        "defaultNames": ["留白映畫社", "軌跡策展機構", "像素詩篇工作室"],
+        "baseGrowthRate": 0.18,
+        "cashFlowRate": 0.034,
+        "desc": "承載藝術與文化 IP 的精品公司，額外產出大量世俗聲望與心態正向回饋。"
+      },
+      {
+        "id": "sector_orbital",
+        "name": "軌道航太承包商",
+        "linkedIndexId": "mkt_culture",
+        "primarySkill": "work",
+        "color": "#06b6d4",
+        "defaultNames": ["微光軌道工業", "蒼穹推進系統", "極星航太集團"],
+        "baseGrowthRate": 0.23,
+        "cashFlowRate": 0.022,
+        "desc": "面向近地軌道與火星殖民的硬核航太製造業，後期估值上限最高。"
+      }
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "label": "車庫種子輪",
+        "minValuation": 0,
+        "shape": [[1, 1], [1, 1]],
+        "delegatedShape": [[1, 1], [1, 1]],
+        "ports": { "E": "invest_home", "N": "study_work" },
+        "dividendMult": 0.4,
+        "worldlyPerTurn": 40
+      },
+      {
+        "stage": 2,
+        "label": "A 輪成長期",
+        "minValuation": 5000000,
+        "shape": [[1, 1], [1, 1]],
+        "delegatedShape": [[1, 1], [1, 1]],
+        "ports": { "E": "invest_home", "N": "study_work" },
+        "dividendMult": 0.75,
+        "worldlyPerTurn": 120
+      },
+      {
+        "stage": 3,
+        "label": "獨角獸擴張",
+        "minValuation": 50000000,
+        "shape": [[1, 1, 1]],
+        "delegatedShape": [[1, 1]],
+        "ports": { "E": "invest_home", "N": "study_work", "S": "social" },
+        "dividendMult": 1.0,
+        "worldlyPerTurn": 350
+      },
+      {
+        "stage": 4,
+        "label": "IPO 上市公司",
+        "minValuation": 1000000000,
+        "shape": [[1, 1]],
+        "delegatedShape": [[1, 1]],
+        "ports": { "E": "invest_home", "N": "study_work", "S": "social" },
+        "dividendMult": 1.35,
+        "worldlyPerTurn": 900
+      },
+      {
+        "stage": 5,
+        "label": "跨國控股帝國",
+        "minValuation": 50000000000,
+        "shape": [],
+        "delegatedShape": [],
+        "ports": { "E": "invest_home", "N": "study_work", "S": "social" },
+        "dividendMult": 1.8,
+        "worldlyPerTurn": 2200
+      }
+    ]
+  },
+  "ventureEvents": [
+    {
+      "id": "ve_angel_offer",
+      "minStage": 1,
+      "maxStage": 2,
+      "title": "創投機構登門洽談增資",
+      "cg": "evt_life_startup_garage.png",
+      "body": "一線風險投資合夥人看中「{{companyName}}」的成長曲線，提出以高溢價入股 12% 並注入豐厚現金流。",
+      "choices": [
+        { "id": "accept_vc", "label": "接受增資（股權 -12%，估值 +35%，公司現金注入）", "valuationMult": 1.35, "ownershipDelta": -12, "cashBonus": 1500000 },
+        { "id": "keep_control", "label": "婉拒稀釋，靠自有節奏深耕（股權不變，估值 +12%）", "valuationMult": 1.12, "ownershipDelta": 0, "cashBonus": 0 }
+      ]
+    },
+    {
+      "id": "ve_price_war",
+      "minStage": 2,
+      "maxStage": 4,
+      "title": "同業巨頭發動補貼價格戰",
+      "cg": "evt_world_financial_crash.png",
+      "body": "市場競爭對手聯手削價搶客，「{{companyName}}」面臨短期毛利與市佔雙重壓力。",
+      "choices": [
+        { "id": "counter_invest", "label": "斥資補貼硬剛到底（花費 $200萬，估值 +22%，世俗分 +300）", "valuationMult": 1.22, "cashCost": 2000000, "worldlyBonus": 300 },
+        { "id": "niche_pivot", "label": "聚焦高毛利核心客群（零花費，估值穩健 +6%）", "valuationMult": 1.06, "cashCost": 0, "worldlyBonus": 80 }
+      ]
+    },
+    {
+      "id": "ve_ipo_bell",
+      "minStage": 3,
+      "maxStage": 4,
+      "title": "敲響交易所上市鐘聲！",
+      "cg": "evt_life_ipo_bell.png",
+      "body": "歷經數年打磨，「{{companyName}}」正式在主板掛牌敲鐘，開盤市值突破 {{valuationText}}，成為全城矚目的新世代傳奇！",
+      "choices": [
+        { "id": "celebrate_ipo", "label": "與團隊及親友舉杯慶賀（心態 +25，世俗分 +2,500）", "moodBonus": 25, "worldlyBonus": 2500 }
+      ]
+    },
+    {
+      "id": "ve_global_merger",
+      "minStage": 4,
+      "maxStage": 5,
+      "title": "跨國併購整合完成",
+      "cg": "evt_life_family_office_deal.png",
+      "body": "「{{companyName}}」完成對海外關鍵供應鏈的控股收購，正式邁入跨國控股集團序列，不再佔用你的個人日常排程。",
+      "choices": [
+        { "id": "embrace_empire", "label": "將股權納入家族辦公室永續傳承（世俗分 +5,000）", "moodBonus": 18, "worldlyBonus": 5000 }
+      ]
+    }
+  ]
+}

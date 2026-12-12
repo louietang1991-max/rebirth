@@ -1,0 +1,377 @@
+{
+  "version": "1.0.0",
+  "description": "Batch D：18種主支線結局與10位金色NPC專屬轉折／終局CG（共34張完整註冊，另有林澈獨立劇情線）、5種輪迴出生家境、6種挑戰契約與輪迴記憶點計價表",
+  "karmaRules": {
+    "perYearSurvived": 2,
+    "newEndingBonus": 80,
+    "goldenQuestBonus": 35,
+    "prodigyChildBonus": 40,
+    "ipoSuccessBonus": 45,
+    "challengeClearBonus": 90,
+    "retroactivePerRun": 60,
+    "retroactivePerAchievement": 30,
+    "retroactivePerEnding": 50
+  },
+  "endingsCatalog": [
+    {
+      "id": "ending_zero_worldline",
+      "category": "true",
+      "title": "《星光之外：零號世界線》",
+      "cg": "./assets/game/cg/endings/cg_end_ark_awakening.png",
+      "hint": "於第 2 周目以上突破至少 4 場死劫、完成世界線干預並收集 6 段 ARK-OS 異常日誌，踏入零號世界線終極抉擇。",
+      "desc": "你親手撕開方舟測試的輪迴邊界，把數十載愛恨與智慧寫進真實星圖。從此人類不再困於倒數計時，而是循著你定下的零號座標，穩穩駛向星光之外的全新紀元。"
+    },
+    {
+      "id": "ending_true_ark_navigator",
+      "category": "true",
+      "title": "真結局：方舟領航員",
+      "cg": "./assets/game/cg/endings/cg_end_true_ark_navigator.png",
+      "hint": "活到 80 歲、完成全部金色 NPC 的核心心結，並抵抗世俗高分誘惑（世俗分 < 80,000）。",
+      "desc": "你抵住了名利與世俗高分的誘惑，把最珍貴的時間留給傾聽與治癒每一顆真實的靈魂。母親 AI 緩緩熄去冰冷的評分條——你以最純粹的人性，通過了方舟領航員的終極試煉。"
+    },
+    {
+      "id": "ending_earth_saved",
+      "category": "world",
+      "title": "文明守望者：重塑地球",
+      "cg": "./assets/game/cg/endings/cg_end_earth_saved.png",
+      "hint": "於單局中完成全部 3 項世界線干預專案（終結戰火、萬靈醫藥與能源革新）並安享晚年。",
+      "desc": "你動用半生累積的資本、科學洞察與跨國人脈，逐一扭轉戰火、絕症與能源枯竭的命運軌跡。八十歲那年望向蔚藍海面，整顆星球正因你暗中撥動的齒輪重獲生機。"
+    },
+    {
+      "id": "ending_gm_study",
+      "category": "grandmaster",
+      "title": "宗師結局：格物致知・世紀學神",
+      "cg": "./assets/game/cg/endings/cg_end_scholar_legacy.png",
+      "hint": "將「學習」修煉至 Lv.100 宗師極境並活至 80 歲。",
+      "desc": "一輩子與真理為伴，你的核心論文寫進全球教科書，專利改變無數人的日常，三代門生遍布世界各地的頂尖實驗室。你合上筆記本時，思想的火種早已照亮下一個百年。"
+    },
+    {
+      "id": "ending_gm_art",
+      "category": "grandmaster",
+      "title": "宗師結局：留白與軌跡・殿堂巨擘",
+      "cg": "./assets/game/cg/endings/cg_end_world_artist.png",
+      "hint": "將「藝術」修煉至 Lv.100 宗師極境並活至 80 歲。",
+      "desc": "從舊城畫室一路走到五大美術館終身回顧展，你的作品成了跨越世代的情感座標。在喧囂急躁的時代裡，你替無數陌生人留下一面能安靜呼吸的留白之牆。"
+    },
+    {
+      "id": "ending_gm_work",
+      "category": "grandmaster",
+      "title": "宗師結局：產業定海神針",
+      "cg": "./assets/game/cg/endings/cg_end_worldly_emperor.png",
+      "hint": "將「職場」修煉至 Lv.100 宗師極境並活至 80 歲。",
+      "desc": "你以無可取代的組織魄力與實戰手腕橫跨數輪產業盛衰，把一家家瀕危企業帶出泥淖，也把無數新人帶成中流砥柱。退場那天，整個商界仍把你的原則奉為定海神針。"
+    },
+    {
+      "id": "ending_gm_invest",
+      "category": "grandmaster",
+      "title": "宗師結局：資本星辰掌舵者",
+      "cg": "./assets/game/cg/endings/cg_end_worldly_emperor.png",
+      "hint": "將「投資」修煉至 Lv.100 宗師極境並活至 80 歲。",
+      "desc": "別人追逐浪花時，你早已看穿海底暗流。幾十年來每一次危機與狂熱都在你的風控紀律下化為複利階梯，你親手構築的跨代資本帝國，成為投資史上難以複製的星辰傳奇。"
+    },
+    {
+      "id": "ending_gm_social",
+      "category": "grandmaster",
+      "title": "宗師結局：四海之內皆知己",
+      "cg": "./assets/game/cg/endings/cg_end_philanthropist_dawn.png",
+      "hint": "將「社交」修煉至 Lv.100 宗師極境並活至 80 歲。",
+      "desc": "這輩子你最引以為傲的從不是帳面數字，而是通訊錄裡橫跨階層與國界的真心交情。你在無數人最無助時遞過一把傘，晚年回望，四海之內皆是你曾點亮過的燈火。"
+    },
+    {
+      "id": "ending_philanthropist_dawn",
+      "category": "life",
+      "title": "破曉微光：大愛慈善家",
+      "cg": "./assets/game/cg/endings/cg_end_philanthropist_dawn.png",
+      "hint": "單局累計投入至少 5 次公益／慈善行動或資助世界專案並活至 80 歲。",
+      "desc": "你沒有讓龐大財富沉睡在冰冷的金庫裡，而是把它化成偏鄉醫院、寒門獎學金與潔淨水源。晨曦照進窗台時，世上成千上萬個素昧平生的家庭，正因你的善念迎來嶄新一天。"
+    },
+    {
+      "id": "ending_worldly_emperor",
+      "category": "wealth",
+      "title": "商業帝皇：控股王座",
+      "cg": "./assets/game/cg/endings/cg_end_worldly_emperor.png",
+      "hint": "個人創業成功敲鐘 IPO（或跨國控股）且淨資產破百億並活至 80 歲。",
+      "desc": "從白手起家的窄小工位一路敲響跨國交易所開盤鐘，你親手把一個點子鍛造成百億千億控股帝國。你的名字被工整寫入經濟史冊，成為世代創業者仰望的商海王座。"
+    },
+    {
+      "id": "ending_family_harmony",
+      "category": "family",
+      "title": "萬家燈火：三代同堂",
+      "cg": "./assets/game/cg/endings/cg_end_family_hearth.png",
+      "hint": "完成父母關係修復（或三代同堂反哺），守住圓滿家園活至 80 歲。",
+      "desc": "你沒有讓忙碌與野心把家拆散，而是守住了父母餐桌上的熱湯，也陪著孩子長成獨當一面的大人。八十歲庭院燈火映著三代人的笑臉，這是你穿越數世後最捨不得放下的珍寶。"
+    },
+    {
+      "id": "ending_hermit_mountain",
+      "category": "life",
+      "title": "松風歸隱：山林隱士",
+      "cg": "./assets/game/cg/endings/cg_end_hermit_mountain.png",
+      "hint": "保持低世俗慾望（世俗分 < 80,000）、高心態（≥ 75）與簡樸資產（< $5 億），遠離喧囂活至 80 歲。",
+      "desc": "你在喧鬧的世界裡早早看淡浮名，辭別寫字樓與名利場，把餘生安放在山風、茶煙與一屋子好書之間。沒有鎂光燈追逐，卻每一天都活得通透、鬆弛而完全屬於自己。"
+    },
+    {
+      "id": "ending_lone_traveler",
+      "category": "life",
+      "title": "天涯行者：獨行旅人",
+      "cg": "./assets/game/cg/endings/cg_end_lone_traveler.png",
+      "hint": "保持未婚無固定戀人、世俗分未達 100,000、心態 ≥ 60 且結識 ≥ 18 位旅伴，自由獨行至人生終點。",
+      "desc": "你始終沒讓自己長久停泊在任何一座港口，卻在旅途裡遇見過無數閃閃發光的靈魂。走完八十年光陰回頭翻看護照與舊車票，這顆星球的山海風霜都已安靜裝進你的行囊。"
+    },
+    {
+      "id": "ending_time_loop_cards",
+      "category": "meta",
+      "title": "算牌先知：時間循環的執牌者",
+      "cg": "./assets/game/cg/endings/cg_end_time_loop_cards.png",
+      "hint": "於第 3 周目以上裝備超時代遺物並累積世界線偏移 ≥ 6，在命運牌桌中安然走到終點。",
+      "desc": "幾輪人生下來，你早已摸清每一張刮刮卡背後的機率與每一次歷史浪潮的節拍。在世界線悄然偏移的縫隙裡，你從容走到終點，含笑洗好牌堆，準備迎接下一場局。"
+    },
+    {
+      "id": "ending_bankrupt_rain",
+      "category": "tragedy",
+      "title": "驟雨長街：千金散盡",
+      "cg": "./assets/game/cg/endings/cg_end_bankrupt_rain.png",
+      "hint": "曾經歷大起大落或於 80 歲時現金歸零且資產低迷（< $1,000）。",
+      "desc": "見過高樓宴客的風光，也跌進過帳戶歸零的冷雨長街。八十歲的夜色裡你望著霓虹倒影輕輕嘆了口氣——有些關於貪婪、風險與取捨的代價，只好留待下一次輪迴重算。"
+    },
+    {
+      "id": "ending_overwork_hospital",
+      "category": "tragedy",
+      "title": "白衣病房：積勞成疾",
+      "cg": "./assets/game/cg/endings/cg_end_overwork_hospital.png",
+      "hint": "於 80 歲前因過勞、健康歸零或心源性危機提前離世。",
+      "desc": "你把時間背包塞得密不透風，總以為再撐完這一個案子就能好好休息。直到監護儀拉出一道刺耳平直線，你才忽然想起，這輩子竟然忘了替自己留出一格喘息的空白。"
+    },
+    {
+      "id": "ending_worldly_trap",
+      "category": "life",
+      "title": "黃金囚籠：世俗的誘惑",
+      "cg": "./assets/game/cg/endings/cg_end_worldly_emperor.png",
+      "hint": "世俗分 ≥ 100,000 卻未解開所有金色心結或世界使命，於繁華中迎來終局。",
+      "desc": "你在表層世界贏盡頭銜、掌聲與令人稱羨的資產，活成了世人眼中無可挑剔的贏家。然而帷幕落下那刻你隱約感到一絲空洞——或許在追逐分數的路上，你錯過了方舟真正的考題。"
+    },
+    {
+      "id": "ending_ordinary",
+      "category": "life",
+      "title": "夕陽長椅：平凡而安穩的一生",
+      "cg": "./assets/game/cg/endings/cg_end_quiet_sunset_bench.png",
+      "hint": "平平安安走完 6 至 80 歲的日常歲月。",
+      "desc": "沒有寫進頭條的驚天傳奇，也沒有大起大落的豪賭。你平平安安走過從六歲到八十歲的尋常煙火，黃昏微風裡坐在熟悉長椅上回望一生，覺得能這樣安穩無憾，便已勝過萬千浮華。"
+    }
+  ],
+  "goldenNpcCgGallery": [
+    {
+      "npcId": "golden_npc_vienna",
+      "name": "Vienna",
+      "turningCg": "./assets/game/cg/endings/cg_vienna_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_vienna_ending.png"
+    },
+    {
+      "npcId": "golden_npc_j",
+      "name": "J (Jayden)",
+      "turningCg": "./assets/game/cg/endings/cg_j_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_j_ending.png"
+    },
+    {
+      "npcId": "golden_npc_joyce",
+      "name": "Joyce",
+      "turningCg": "./assets/game/cg/endings/cg_joyce_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_joyce_ending.png"
+    },
+    {
+      "npcId": "golden_npc_klay",
+      "name": "Klay",
+      "turningCg": "./assets/game/cg/endings/cg_klay_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_klay_ending.png"
+    },
+    {
+      "npcId": "golden_npc_ethan",
+      "name": "陳醫生 / Ethan Chan",
+      "turningCg": "./assets/game/cg/endings/cg_ethan_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_ethan_ending.png"
+    },
+    {
+      "npcId": "golden_npc_rachel",
+      "name": "黃詠詩 / Rachel Wong",
+      "turningCg": "./assets/game/cg/endings/cg_rachel_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_rachel_ending.png"
+    },
+    {
+      "npcId": "golden_npc_nora",
+      "name": "Nora",
+      "turningCg": "./assets/game/cg/endings/cg_nora_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_nora_ending.png"
+    },
+    {
+      "npcId": "golden_npc_dave",
+      "name": "Dave",
+      "turningCg": "./assets/game/cg/endings/cg_dave_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_dave_ending.png"
+    },
+    {
+      "npcId": "golden_npc_karen",
+      "name": "許嘉琳 / Karen",
+      "turningCg": "./assets/game/cg/endings/cg_karen_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_karen_ending.png"
+    },
+    {
+      "npcId": "golden_npc_terry",
+      "name": "方卓霖 / Terry",
+      "turningCg": "./assets/game/cg/endings/cg_terry_turning.png",
+      "endingCg": "./assets/game/cg/endings/cg_terry_ending.png"
+    }
+  ],
+  "origins": [
+    {
+      "id": "origin_classic",
+      "name": "經典普通人家",
+      "badge": "🌱 預設",
+      "karmaCost": 0,
+      "desc": "最熟悉的現代普通人家起點，保有完整父母親情線與均衡初始五維，靜待你以雙手改寫命運。",
+      "effects": {
+        "moneyDelta": 0,
+        "attrBonus": {},
+        "skillBonus": {}
+      }
+    },
+    {
+      "id": "origin_humble",
+      "name": "寒門逆襲起點",
+      "badge": "🔥 韌性",
+      "karmaCost": 0,
+      "desc": "開局零用錢減半、凡事得靠自己打拚，卻磨出意志 +4、體魄 +2 與職場 +3，本局結算輪迴點 +20%。",
+      "effects": {
+        "moneyMult": 0.5,
+        "attrBonus": {
+          "willpower": 4,
+          "body": 2
+        },
+        "skillBonus": {
+          "work": 3
+        },
+        "karmaMult": 1.2
+      }
+    },
+    {
+      "id": "origin_scholar",
+      "name": "書香門第世家",
+      "badge": "📚 學脈",
+      "karmaCost": 150,
+      "desc": "成長於書架滿牆的學者世家，開局智力 +4、學習 +6、藝術 +3，父母和諧度額外 +15。",
+      "effects": {
+        "moneyDelta": 8000,
+        "attrBonus": {
+          "intelligence": 4
+        },
+        "skillBonus": {
+          "study": 6,
+          "art": 3
+        },
+        "parentsHarmonyDelta": 15
+      }
+    },
+    {
+      "id": "origin_merchant",
+      "name": "商賈實業之家",
+      "badge": "💼 資本",
+      "karmaCost": 250,
+      "desc": "自幼耳濡目染商海門道，開局握有 $100,000 啟動金，魅力 +3、投資 +6、職場 +4，早人一步看見商機。",
+      "effects": {
+        "moneyDelta": 100000,
+        "attrBonus": {
+          "charisma": 3
+        },
+        "skillBonus": {
+          "invest": 6,
+          "work": 4
+        }
+      }
+    },
+    {
+      "id": "origin_stargate_orphan",
+      "name": "星門孤兒院天才",
+      "badge": "✨ 異稟",
+      "karmaCost": 300,
+      "desc": "孤身獨立長大（不承擔父母線負擔），開局運氣 +5、智力 +3、心態 +10，並額外獲贈 1 張先知金箔券。",
+      "effects": {
+        "moneyDelta": 20000,
+        "attrBonus": {
+          "luck": 5,
+          "intelligence": 3
+        },
+        "skillBonus": {
+          "study": 4,
+          "social": 3
+        },
+        "extraOracleFoil": 1,
+        "skipParentsBurden": true
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "chal_self_made",
+      "name": "白手起家契約",
+      "badge": "⚖️ ×1.5點",
+      "karmaMult": 1.5,
+      "desc": "開局現金壓低至 $500 且禁用前世宗師起始等級紅利，白手重登巔峰後通關輪迴點 ×1.5。",
+      "modifiers": {
+        "capStartMoney": 500,
+        "disableSealStartLevel": true
+      }
+    },
+    {
+      "id": "chal_time_compression",
+      "name": "時間壓縮契約",
+      "badge": "⏳ -6格/+30%經驗",
+      "karmaMult": 1.4,
+      "desc": "每回合額外固定鎖死 6 格時間背包，逼出極致取捨，但全技能成長效率額外 +30%。",
+      "modifiers": {
+        "extraLockedCells": 6,
+        "skillGainMult": 1.3
+      }
+    },
+    {
+      "id": "chal_pure_love",
+      "name": "純愛一生契約",
+      "badge": "💗 專一/+40%好感",
+      "karmaMult": 1.3,
+      "desc": "禁止多戀人與首富紅顏，一生只守 1 位靈魂伴侶，但所有互動好感增幅額外 +40%。",
+      "modifiers": {
+        "singleRomanceOnly": true,
+        "affectionGainMult": 1.4
+      }
+    },
+    {
+      "id": "chal_iron_cards",
+      "name": "鐵人算牌契約",
+      "badge": "🃏 禁棄卡",
+      "karmaMult": 1.35,
+      "desc": "禁止主動廢棄刮刮卡，必須把每張卡的 20 格算牌走到盡頭，通關額外獲贈 2 張先知金箔券。",
+      "modifiers": {
+        "forbidDiscardCard": true,
+        "clearBonusFoil": 2
+      }
+    },
+    {
+      "id": "chal_founder_rush",
+      "name": "商海爭霸契約",
+      "badge": "🚀 估值×1.35",
+      "karmaMult": 1.35,
+      "desc": "個人創業公司成長率與 IPO 估值 ×1.35，向 45 歲前敲鐘上市的極速紀錄發起衝刺。",
+      "modifiers": {
+        "companyGrowthMult": 1.35
+      }
+    },
+    {
+      "id": "chal_fast_burn",
+      "name": "極速燃燒契約",
+      "badge": "⚡ 高壓/+25%收益",
+      "karmaMult": 1.4,
+      "desc": "每回合精力額外消耗 6 點，以極致燃燒換取金錢收入與世俗分數收益全面 +25%。",
+      "modifiers": {
+        "extraEnergyDrain": 6,
+        "incomeMult": 1.25
+      }
+    }
+  ]
+}

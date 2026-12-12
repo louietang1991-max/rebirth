@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="重生人生模擬《人生》：時間背包、刮刮卡、跨周目記憶的像素風多周目人生遊戲。">
+  <title>重生人生｜人生模擬</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/theme_journal.css">
+</head>
+<body>
+  <!-- ============================= 全螢幕首頁（Title Screen） ============================= -->
+  <section id="title-screen" class="title-screen" aria-label="重生人生首頁" hidden>
+    <div class="title-screen__backdrop" aria-hidden="true"></div>
+    <div class="title-screen__card pixel-frame">
+      <div class="title-screen__eyebrow">REBIRTH LIFE · 多周目時間背包人生模擬</div>
+      <h1 class="title-screen__logo">重生人生</h1>
+      <p class="title-screen__tagline">
+        回到 6 歲那年的溫暖房間，將每日光陰拼入「時間背包」；與 64 位生命過客並肩同行，刮開命運伏筆，改寫跨越世紀的人生軌跡。
+      </p>
+      <div id="title-save-badge" class="title-screen__save-badge" hidden></div>
+      <div class="title-screen__actions">
+        <button id="btn-title-continue" class="px-btn px-btn--huge px-btn--gold" type="button" hidden>▶ 繼續目前人生</button>
+        <button id="btn-title-new" class="px-btn px-btn--huge px-btn--primary" type="button">✨ 開始新人生</button>
+        <div class="title-screen__sub-actions">
+          <button id="btn-title-load" class="px-btn px-btn--small" type="button" title="手動多槽位存檔、讀取舊進度與 JSON 整機備份">💾 存檔中心（讀取舊進度）</button>
+          <button id="btn-title-gallery" class="px-btn px-btn--small" type="button">🖼️ 結局與 CG 圖鑑</button>
+          <button id="btn-title-observer" class="px-btn px-btn--small px-btn--observer" type="button">🌌 觀測者星圖</button>
+        </div>
+      </div>
+      <div class="title-screen__meta" id="title-meta-summary"></div>
+    </div>
+  </section>
+
+  <div id="app" class="app">
+    <!-- ============================= 常駐頂欄 ============================= -->
+    <header id="top-bar" class="top-bar">
+      <div class="top-bar__left">
+        <div class="info-block">
+          <span id="tb-age" class="stat-value">年齡 6</span>
+          <span id="tb-stage-badge" class="stage-badge">求學期</span>
+        </div>
+        <div class="info-block info-block--small">
+          <span id="tb-turn">第 1 回合</span>
+          <span id="tb-time-unit">每回合 = 半年</span>
+        </div>
+        <div class="info-block info-block--small">
+          <span id="tb-runcount" class="run-count">第 1 周目</span>
+          <span id="hud-season-badge" class="hud-season-badge" title="當前季節">🌸 春季</span>
+          <button id="hud-pref-badge" class="hud-pref-badge" type="button" hidden title="本世偏好（點擊調整）"></button>
+        </div>
+        <div class="info-block">
+          <span id="tb-money" class="stat-value stat-money">$500</span>
+          <span id="tb-worldly" class="stat-value stat-worldly">世俗分: 0</span>
+        </div>
+      </div>
+
+      <div class="top-bar__center">
+        <div class="bar-group">
+          <div class="stat-bar stat-bar--health" id="bar-health" role="meter" aria-label="健康" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <span class="stat-bar__label">健康</span>
+            <span class="stat-bar__track"><span class="stat-bar__fill" style="width:100%"></span></span>
+            <span class="stat-bar__value">100</span>
+          </div>
+          <div class="stat-bar stat-bar--energy" id="bar-energy" role="meter" aria-label="精力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <span class="stat-bar__label">精力</span>
+            <span class="stat-bar__track"><span class="stat-bar__fill" style="width:100%"></span></span>
+            <span class="stat-bar__value">100</span>
+          </div>
+          <div class="stat-bar stat-bar--mood" id="bar-mood" role="meter" aria-label="心態" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+            <span class="stat-bar__label">心態</span>
+            <span class="stat-bar__track"><span class="stat-bar__fill" style="width:80%"></span></span>
+            <span class="stat-bar__value">80</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar__right">
+        <div id="audio-controls" class="audio-bar" aria-label="背景音樂與音效控制">
+          <button id="btn-audio-mute" class="px-btn px-btn--tiny" type="button" title="切換靜音">🔊</button>
+          <input id="audio-volume" class="audio-slider" type="range" min="0" max="100" value="55" aria-label="主音量">
+        </div>
+        <button id="btn-open-title" class="px-btn px-btn--small" type="button" title="返回首頁選單（新遊戲／讀取進度／圖鑑）">🏠 首頁</button>
+        <button id="btn-open-backpack" class="px-btn px-btn--small" type="button" title="開啟時間背包排程 (B)">時間背包</button>
+        <button id="btn-topbar-more" class="px-btn px-btn--small topbar-more-btn" type="button" aria-expanded="false" aria-label="展開或收合更多功能選單">☰ 更多功能</button>
+        <button id="btn-open-decor" class="px-btn px-btn--small topbar-secondary" type="button" title="房間佈置、成就陳列架與四季特效 (D)">🏡 房間佈置</button>
+        <button id="btn-open-onboarding" class="px-btn px-btn--small topbar-secondary" type="button" title="主角姓名、五階段立繪與新手導覽 (I)">✨ 啟程／導覽</button>
+        <button id="btn-open-parents" class="px-btn px-btn--small px-btn--parents topbar-secondary" type="button" title="查看父母關係、家庭和諧 Buff 與陪伴進度">👨‍👩‍👧 雙親羈絆</button>
+        <button id="btn-open-family" class="px-btn px-btn--small px-btn--family topbar-secondary" type="button" title="婚姻配偶、首富紅顏私邸與子女養成傳承 (F)">💍 家庭與子女</button>
+        <button id="btn-open-pets" class="px-btn px-btn--small px-btn--pets topbar-secondary" type="button" title="18 歲起領養貓狗毛孩、查看照料需求與彩虹橋紀念冊">🐾 毛孩之家</button>
+        <button id="btn-open-venture" class="px-btn px-btn--small px-btn--venture topbar-secondary" type="button" title="時代金融市場、先知預警與個人創業 IPO (M)">📈 市場與創業</button>
+        <button id="btn-open-wealth" class="px-btn px-btn--small px-btn--gold topbar-secondary" type="button" title="家族辦公室、名車莊園、名人與世界大事">🏛️ 家族辦公室</button>
+        <button id="btn-open-expedition" class="px-btn px-btn--small px-btn--gold topbar-secondary" type="button" title="高風險長週期探險與考古路線・6 大傳世遺物秘藏 (E)">🧭 探險與遺物</button>
+        <button id="btn-open-observer" class="px-btn px-btn--small px-btn--observer topbar-secondary" type="button" title="觀測者記憶室：星圖、12枚徽章、遺信與真結局 (O)">🌌 記憶室</button>
+        <button id="btn-open-saveload" class="px-btn px-btn--small px-btn--saveload topbar-secondary" type="button" title="多槽位手動存檔、讀檔與 JSON 整機備份 (S)">💾 存／讀檔</button>
+        <button id="btn-open-shortcuts" class="px-btn px-btn--tiny topbar-secondary" type="button" title="檢視全域鍵盤快捷鍵 (?)">⌨️ ?</button>
+        <button id="btn-open-mods" class="px-btn px-btn--tiny topbar-secondary" type="button" title="社群 Mod 管理與視覺化創作工坊">🧩 Mod</button>
+        <button id="btn-quick-advance" class="px-btn px-btn--small px-btn--accent topbar-secondary" type="button">沿用上回並推進</button>
+        <button id="btn-advance-turn" class="px-btn px-btn--small px-btn--primary" type="button" title="上床睡覺，執行本回合">執行本回合</button>
+        <button id="btn-reset" class="px-btn px-btn--small px-btn--danger topbar-secondary" type="button">重開測試</button>
+      </div>
+    </header>
+
+    <!-- ============================= 主畫面 ============================= -->
+    <main class="game-main">
+      <section id="room-scene" class="room-scene" aria-label="人生房間">
+        <div id="room-season-layer" class="room-season-layer" aria-hidden="true"></div>
+        <div id="room-decor-wall" class="room-decor-wall" aria-label="房間成就陳列架" hidden></div>
+        <div class="room-wall" aria-hidden="true">
+          <div class="room-window">
+            <div class="room-window__sky"></div>
+          </div>
+          <div class="room-shelf-deco room-shelf-deco--a"></div>
+          <div class="room-shelf-deco room-shelf-deco--b"></div>
+          <div class="room-poster"></div>
+        </div>
+
+        <div class="room-grid">
+          <button class="room-object room-object--bookshelf" type="button" data-object="bookshelf" title="書架：技能、詞條與前世紀錄" aria-label="書架：查看技能、詞條與前世紀錄">
+            <span class="room-object__art" data-art="bookshelf" aria-hidden="true"></span>
+            <span class="room-object__label">書架</span>
+          </button>
+
+          <button class="room-object room-object--mirror" type="button" data-object="mirror" title="鏡子：五維屬性與技能宗師" aria-label="鏡子：查看五維屬性與技能宗師">
+            <span class="room-object__art" data-art="mirror" aria-hidden="true"></span>
+            <span class="room-object__label">鏡子</span>
+          </button>
+
+          <button class="room-object room-object--phone" type="button" data-object="phone" title="電話簿：NPC 聯絡簿與好感任務" aria-label="電話簿：查看 NPC 聯絡簿與好感任務">
+            <span class="room-object__art" data-art="phone" aria-hidden="true"></span>
+            <span class="room-object__label">電話簿</span>
+          </button>
+
+          <button class="room-object room-object--bed" type="button" data-object="bed" title="床：執行本回合" aria-label="床：上床睡覺，執行本回合">
+            <span class="room-object__art" data-art="bed" aria-hidden="true"></span>
+            <span class="room-object__label">床 · 執行本回合</span>
+          </button>
+
+          <button class="room-object room-object--desk" type="button" data-object="desk" title="書檯：時間背包排程編輯器" aria-label="書檯：開啟時間背包排程編輯器">
+            <span class="room-object__art" data-art="desk" aria-hidden="true"></span>
+            <span class="room-object__label">書檯</span>
+          </button>
+
+          <button class="room-object room-object--drawer" type="button" data-object="drawer" title="抽屜：跨周目刮刮卡記憶圖鑑" aria-label="抽屜：瀏覽跨周目刮刮卡記憶圖鑑">
+            <span class="room-object__art" data-art="drawer" aria-hidden="true"></span>
+            <span class="room-object__label">抽屜 · 卡簿</span>
+          </button>
+        </div>
+
+        <div class="room-rug" aria-hidden="true"></div>
+
+        <div id="room-player-layer" class="room-player-layer" aria-label="主角所在位置（漫步動畫已停用）"></div>
+        <div id="room-pet-layer" class="room-pet-layer" aria-label="房間內漫步的毛孩夥伴"></div>
+        <div id="room-visitors-layer" class="room-visitors-layer" aria-label="房間內來訪的親友與家人" hidden></div>
+        <aside id="room-goal-note" class="room-goal-note" aria-label="本階段小目標" hidden></aside>
+        <aside id="npc-meet-banner" class="npc-meet-banner pixel-frame" aria-label="新結識人物通知" hidden></aside>
+
+        <div class="room-cta">
+          <div class="room-cta__row">
+            <button id="btn-room-activeskill" class="px-btn px-btn--huge px-btn--activeskill" type="button" title="施放五大流派專屬主動技（技能達 Lv.40 解鎖）">
+              ⚡ 流派主動技
+            </button>
+            <button id="btn-room-advance" class="px-btn px-btn--huge px-btn--primary" type="button" title="上床睡覺，執行本回合">
+              🌙 上床睡覺 · 執行本回合
+            </button>
+          </div>
+          <div id="room-turn-hint" class="room-cta__hint">先把方塊放進時間背包，再按這裡結束本回合。</div>
+        </div>
+      </section>
+
+      <!-- 底部：前世先知提示 + 生活日誌 -->
+      <section class="log-panel" aria-label="生活日誌">
+        <div class="oracle-banner" id="oracle-banner" hidden>
+          <span class="oracle-banner__icon" aria-hidden="true">✦</span>
+          <span class="oracle-banner__title">前世先知提示</span>
+          <div id="oracle-list" class="oracle-banner__list"></div>
+        </div>
+        <div class="log-panel__head">
+          <h2 class="log-panel__title">生活日誌</h2>
+          <button id="btn-toggle-log" class="px-btn px-btn--tiny" type="button">展開</button>
+        </div>
+        <ul id="log-feed" class="log-feed" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================= 時間背包 ============================= -->
+  <div id="modal-backpack" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-backpack-title" hidden>
+    <div class="modal__backdrop" data-close="backpack"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-backpack-title" class="modal__title">🧳 時間背包排程編輯器</h2>
+        <div class="modal__head-meta" id="backpack-head-meta"></div>
+        <button class="px-btn px-btn--icon" type="button" data-close="backpack" aria-label="關閉時間背包">×</button>
+      </header>
+
+      <div class="backpack-layout">
+        <!-- 左：調色盤 -->
+        <aside class="backpack-palette">
+          <div class="palette-tabs" role="tablist">
+            <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-bp-tab="available">可用方塊</button>
+            <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bp-tab="tree">🔒 技能樹解鎖</button>
+            <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bp-tab="relics">⏳ 超時代遺物</button>
+          </div>
+          <div id="palette-cat-tabs" class="palette-cat-tabs" role="tablist" aria-label="方塊分類篩選">
+            <button class="palette-cat-btn is-active" type="button" data-bp-cat="all">📋 全部</button>
+            <button class="palette-cat-btn" type="button" data-bp-cat="recommended">⭐ 推薦</button>
+            <button class="palette-cat-btn" type="button" data-bp-cat="growth">📘 成長</button>
+            <button class="palette-cat-btn" type="button" data-bp-cat="rest">🌿 休養</button>
+            <button class="palette-cat-btn" type="button" data-bp-cat="npc">👥 親友</button>
+            <button class="palette-cat-btn" type="button" data-bp-cat="special">🏛️ 專項</button>
+          </div>
+          <button id="btn-open-full-tree" class="px-btn px-btn--tiny" type="button">🌳 查看完整技能樹圖鑑</button>
+          <div id="block-palette" class="block-palette"></div>
+          <!-- U4：移除視覺冗餘「目前筆刷」與底部旋轉鈕，改由卡片內建 ↻ 旋轉；保留 DOM ID 供無障礙／快捷鍵／既有契約相容 -->
+          <div class="brush-compat-sr" aria-hidden="true">
+            <div class="panel-subtitle">目前筆刷</div>
+            <div id="brush-info" class="brush-info">
+              <span class="brush-info__empty">點選左側方塊，或拖曳方塊到網格中。</span>
+            </div>
+            <button id="btn-rotate" class="px-btn px-btn--small px-btn--accent" type="button">旋轉 (R)</button>
+          </div>
+        </aside>
+
+        <!-- 中：網格 -->
+        <section class="backpack-board">
+          <div class="backpack-toolbar">
+            <span id="backpack-brush-hint" class="backpack-brush-hint">尚未選擇方塊</span>
+            <span id="backpack-status" class="backpack-status"></span>
+          </div>
+          <div id="backpack-preset-bar" class="bp-preset-bar" aria-label="時間背包 3 組自訂陣型記憶槽"></div>
+          <div class="grid-wrap">
+            <div id="backpack-grid" class="backpack-grid" role="grid" aria-label="時間背包網格"></div>
+            <div id="block-layer" class="block-layer" aria-hidden="true"></div>
+            <div id="link-layer" class="link-layer" aria-hidden="true"></div>
+          </div>
+          <div id="port-legend-bar" class="port-legend-bar" aria-label="插頭配對圖例">
+            <span class="port-legend-item"><i class="port-dot port-dot--art"></i>藝術(活動左↔人右)</span>
+            <span class="port-legend-item"><i class="port-dot port-dot--study_work"></i>學工(活動上↔人下)</span>
+            <span class="port-legend-item"><i class="port-dot port-dot--social"></i>社交(活動下↔人上)</span>
+            <span class="port-legend-item"><i class="port-dot port-dot--invest_home"></i>投家(活動右↔人左)</span>
+            <span class="port-legend-item"><i class="port-dot port-dot--omni"></i>休閒萬用(四邊)</span>
+            <span class="port-legend-tip">按 R 或右鍵旋轉方塊（插頭同步轉動）· 先放先得</span>
+          </div>
+          <div id="bp-float-bar" class="bp-float-bar" hidden></div>
+        </section>
+
+        <!-- 右：結算 -->
+        <aside id="backpack-summary" class="backpack-summary">
+          <div class="panel-subtitle">即時結算</div>
+        </aside>
+      </div>
+
+      <footer class="modal__foot">
+        <div class="foot-actions">
+          <button id="btn-apply-last" class="px-btn px-btn--small" type="button">沿用上回合配置</button>
+          <button id="btn-clear-non-mandatory" class="px-btn px-btn--small" type="button">清空非強制</button>
+        </div>
+        <div class="foot-actions foot-actions--right">
+          <button id="btn-toggle-quick-resolve" class="px-btn px-btn--small" type="button" title="第 1 周目滿 40 歲或第 2 周目起解鎖：跳過常規刮卡動畫加速結算">⚡ 極速結算：關</button>
+          <label id="wrap-auto-safe-minor" class="cruise-safe-toggle" title="開啟後，智慧巡航遇見純白色日常小事件將自動選擇安全選項繼續推進；歷史／死劫／風口／宗師／大考／危機仍會立即煞車">
+            <input id="chk-auto-safe-minor" type="checkbox" />
+            <span>🛡️ 小事件自動選安全項</span>
+          </label>
+          <button id="btn-fast-forward" class="px-btn px-btn--small px-btn--gold" type="button" title="自動套用排程並智慧巡航至下次重大事件、傳世藍圖落成、遠征險情或紅燈警示">⏩ 智慧巡航</button>
+          <button id="btn-confirm-backpack" class="px-btn px-btn--primary" type="button">確認排程並執行本回合（上床睡覺）</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 中央病變灰格治療 ============================= -->
+  <div id="modal-lesion" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-lesion-title" hidden>
+    <div class="modal__backdrop" data-close="lesion"></div>
+    <div class="modal__panel pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-lesion-title" class="modal__title">🫀 中央病變灰格：治療介入</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="lesion" aria-label="關閉病變治療面板">×</button>
+      </header>
+      <div id="lesion-content" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= NPC 聯絡簿 ============================= -->
+  <div id="modal-phone" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-phone-title" hidden>
+    <div class="modal__backdrop" data-close="phone"></div>
+    <div class="modal__panel pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-phone-title" class="modal__title">📞 NPC 聯絡簿與好感任務</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="phone" aria-label="關閉聯絡簿">×</button>
+      </header>
+      <div id="phone-content" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= 書架 ============================= -->
+  <div id="modal-bookshelf" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-bookshelf-title" hidden>
+    <div class="modal__backdrop" data-close="bookshelf"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-bookshelf-title" class="modal__title">📚 技能、詞條與前世紀錄</h2>
+        <div class="modal__tabs" role="tablist">
+          <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-bs-tab="skills">技能與詞條</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bs-tab="mastery">🎓 私教與師承</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bs-tab="tree">🌳 技能樹圖鑑</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bs-tab="history">前世紀錄</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-bs-tab="logs">人生記錄</button>
+        </div>
+        <button class="px-btn px-btn--icon" type="button" data-close="bookshelf" aria-label="關閉書架">×</button>
+      </header>
+      <div id="bookshelf-content" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= 抽屜 / 卡簿 ============================= -->
+  <div id="modal-drawer" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-drawer-title" hidden>
+    <div class="modal__backdrop" data-close="drawer"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-drawer-title" class="modal__title">🗂 跨周目刮刮卡記憶圖鑑</h2>
+        <div class="modal__head-meta" id="drawer-meta"></div>
+        <button class="px-btn px-btn--icon" type="button" data-close="drawer" aria-label="關閉卡簿">×</button>
+      </header>
+      <div id="drawer-content" class="modal__body modal__body--split">
+        <div class="card-book">
+          <div id="drawer-grid" class="drawer-grid"></div>
+          <div id="drawer-legend" class="drawer-legend"></div>
+        </div>
+        <div class="card-list-panel">
+          <div class="panel-subtitle">卡簿目錄</div>
+          <div id="drawer-card-list" class="drawer-card-list"></div>
+          <div class="panel-subtitle">本輪用卡</div>
+          <div id="drawer-run-info" class="drawer-run-info"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= 鏡子 ============================= -->
+  <div id="modal-mirror" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-mirror-title" hidden>
+    <div class="modal__backdrop" data-close="mirror"></div>
+    <div class="modal__panel pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-mirror-title" class="modal__title">🪞 五維屬性與技能宗師</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="mirror" aria-label="關閉鏡子">×</button>
+      </header>
+      <div id="mirror-content" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= 刮刮卡 ============================= -->
+  <div id="modal-scratchcard" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="scratch-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel modal__panel--scratch pixel-frame">
+      <header class="modal__head">
+        <h2 id="scratch-title" class="modal__title">🎰 刮刮卡檢定</h2>
+        <span class="px-tag px-tag--muted">本回合必須完成檢定</span>
+      </header>
+      <div class="scratch-layout">
+        <div class="scratch-main">
+          <p id="scratch-desc" class="scratch-desc"></p>
+          <div id="scratch-formula" class="scratch-formula"></div>
+          <div id="scratch-meta-bar" class="scratch-meta-bar" hidden></div>
+          <div class="scratch-topline">
+            <span id="scratch-card-id" class="px-tag px-tag--gold">卡 #001</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-auto-scratch" class="px-btn px-btn--small px-btn--accent" type="button" hidden>⚡ 盲刮一格</button>
+              <button id="btn-discard-card" class="px-btn px-btn--small px-btn--danger" type="button">棄卡開新卡</button>
+            </div>
+          </div>
+          <div id="scratch-grid" class="scratch-grid" role="grid" aria-label="4 × 5 刮刮卡"></div>
+        </div>
+        <aside id="scratch-stats" class="scratch-stats">
+          <div class="panel-subtitle">算牌提示</div>
+        </aside>
+      </div>
+      <div id="scratch-result" class="scratch-result" data-state="rolling" hidden></div>
+    </div>
+  </div>
+
+  <!-- ============================= 逐個方塊結算動畫 ============================= -->
+  <div id="modal-turn-settle" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="turn-settle-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel pixel-frame turn-settle-panel">
+      <header class="modal__head">
+        <h2 id="turn-settle-title" class="modal__title">📦 本回合時間背包・逐格結算</h2>
+        <span id="turn-settle-mult" class="px-tag px-tag--gold">發揮度 ×1.0</span>
+      </header>
+      <div class="turn-settle-progress" id="turn-settle-progress">正在逐個方塊結算本回合付出與收穫…</div>
+      <div id="turn-settle-list" class="turn-settle-list"></div>
+      <div id="turn-settle-summary" class="turn-settle-summary" hidden></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-settle-skip" class="px-btn px-btn--small" type="button">⏩ 跳過動畫</button>
+        <button id="btn-settle-continue" class="px-btn px-btn--primary" type="button" disabled>結算中…</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 6.5 歲小學同班同學初遇事件 ============================= -->
+  <div id="modal-classmate-intro" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="classmate-intro-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel pixel-frame classmate-intro-panel">
+      <header class="modal__head">
+        <h2 id="classmate-intro-title" class="modal__title">🏫 小學開學半年：認識了新同班同學！</h2>
+        <span class="px-tag px-tag--gold">人脈解鎖</span>
+      </header>
+      <div id="classmate-intro-body" class="modal__body"></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-classmate-intro-ok" class="px-btn px-btn--gold" type="button">✨ 記進電話簿，開始學習親友方塊與插頭 →</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 事件 / 死亡危機 ============================= -->
+  <div id="modal-event" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="event-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div id="event-panel" class="modal__panel pixel-frame event-panel" data-color="white">
+      <header class="modal__head">
+        <h2 id="event-title" class="modal__title">事件</h2>
+        <span id="event-type-tag" class="px-tag">事件</span>
+      </header>
+      <div id="event-visual" class="event-visual" hidden></div>
+      <p id="event-desc" class="event-desc"></p>
+      <div id="event-survival" class="survival-banner" hidden></div>
+      <div id="event-choices" class="event-choices"></div>
+      <div id="event-outcome" class="event-outcome" hidden></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-event-continue" class="px-btn px-btn--primary" type="button" hidden>繼續</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 結局 ============================= -->
+  <div id="modal-ending" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="ending-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel pixel-frame ending-panel">
+      <span id="ending-kind" class="ending-kind">結局</span>
+      <h2 id="ending-title" class="ending-title">中途殞落</h2>
+      <div id="ending-visual" class="ending-visual" hidden></div>
+      <p id="ending-desc" class="ending-desc"></p>
+      <div id="ending-unsent-letter" class="ending-unsent-letter" hidden></div>
+      <div id="ending-stats" class="ending-stats"></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-ending-observer" class="px-btn px-btn--small px-btn--observer" type="button">🌌 觀測者記憶室</button>
+        <button id="btn-ending-zero" class="px-btn px-btn--small px-btn--gold" type="button" hidden>✦ 進入零號世界線</button>
+        <button id="btn-next-run" class="px-btn px-btn--primary px-btn--huge" type="button">開啟第 2 周目</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 家族辦公室 ============================= -->
+  <div id="modal-wealth" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-wealth-title" hidden>
+    <div class="modal__backdrop" data-close="wealth"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="modal-wealth-title" class="modal__title">🏛️ 家族辦公室與富豪帝國</h2>
+        <div class="modal__tabs" role="tablist">
+          <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-wealth-tab="staff">團隊聘僱</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-wealth-tab="partners">🤝 伴侶合夥席位</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-wealth-tab="luxury">名車莊園收藏</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-wealth-tab="celebrity">邀請名人</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-wealth-tab="world">世界線大事</button>
+        </div>
+        <button class="px-btn px-btn--icon" type="button" data-close="wealth" aria-label="關閉家族辦公室">×</button>
+      </header>
+      <div id="wealth-content" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= 22歲擇業分叉 ============================= -->
+  <div id="modal-career" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="career-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="career-title" class="modal__title">💼 22 歲人生分叉路：選擇你的職業賽道</h2>
+        <span class="px-tag px-tag--gold">決定上班方塊形狀與收入</span>
+      </header>
+      <div class="modal__body">
+        <p style="margin:0 0 12px;">踏入黃金衝刺期，你選擇的職業將直接決定每回合強制「上班」方塊佔用的時間空間與薪資回報！</p>
+        <div id="career-choices" class="career-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= VN 視覺小說對話劇場 ============================= -->
+  <div id="modal-dialogue" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogue-title" hidden>
+    <div class="modal__backdrop" data-close="dialogue"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame dialogue-panel">
+      <header class="modal__head">
+        <h2 id="dialogue-title" class="modal__title">🎭 角色互動劇情</h2>
+        <span id="dialogue-meta" class="px-tag px-tag--gold"></span>
+        <button class="px-btn px-btn--icon" type="button" data-close="dialogue" aria-label="關閉劇情對話">×</button>
+      </header>
+      <div id="dialogue-stage" class="dialogue-stage">
+        <img id="dialogue-bg" class="dialogue-stage__bg" alt="" hidden>
+        <img id="dialogue-sprite" class="dialogue-stage__sprite" alt="" hidden>
+        <div class="dialogue-stage__box">
+          <div id="dialogue-speaker" class="dialogue-stage__speaker"></div>
+          <div id="dialogue-text" class="dialogue-stage__text"></div>
+          <div id="dialogue-progress" class="dialogue-stage__progress"></div>
+        </div>
+      </div>
+      <div id="dialogue-choices" class="dialogue-choices" hidden></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-dialogue-next" class="px-btn px-btn--primary" type="button">下一句 ▶</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= #08 觀測者記憶室 ============================= -->
+  <div id="modal-observer" class="modal" role="dialog" aria-modal="true" aria-labelledby="observer-title" hidden>
+    <div class="modal__backdrop" data-close="observer"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame observer-panel">
+      <header class="modal__head">
+        <h2 id="observer-title" class="modal__title">🌌 觀測者記憶室 · 跨周目星圖聖殿</h2>
+        <div class="modal__tabs" role="tablist">
+          <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-obs-tab="starchart">周目星圖</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-obs-tab="badges">🏆 12 成就徽章</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-obs-tab="letters">✉️ 未竟之約遺信</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-obs-tab="ark">🖥️ ARK-OS 日誌</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-obs-tab="family">💍 家族圖鑑</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-obs-tab="endings">🖼️ 結局與 CG 圖鑑</button>
+        </div>
+        <button class="px-btn px-btn--icon" type="button" data-close="observer" aria-label="關閉觀測者記憶室">×</button>
+      </header>
+      <div id="observer-content" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions">
+          <button id="btn-export-sharecard" class="px-btn px-btn--small px-btn--accent" type="button">📸 生成分享圖卡 (PNG)</button>
+        </div>
+        <div class="foot-actions foot-actions--right">
+          <button id="btn-enter-zero-worldline" class="px-btn px-btn--primary" type="button" hidden>🌌 進入《星光之外：零號世界線》</button>
+          <button class="px-btn px-btn--small" type="button" data-close="observer">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= #02/#07 ARK-OS 悖論警告 / 真相校驗 ============================= -->
+  <div id="modal-ark-glitch" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="ark-glitch-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel pixel-frame ark-glitch-panel">
+      <header class="modal__head ark-glitch-head">
+        <h2 id="ark-glitch-title" class="modal__title">🖥️ [ARK-OS // 系統異常]</h2>
+        <span id="ark-glitch-code" class="px-tag">ERR_0x00</span>
+      </header>
+      <div id="ark-glitch-visual" class="event-visual" hidden></div>
+      <div id="ark-glitch-body" class="ark-glitch-body"></div>
+      <footer class="modal__foot modal__foot--end ark-glitch-foot">
+        <button id="btn-ark-glitch-close" class="px-btn px-btn--primary" type="button">確認並寫入觀測記憶</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= #08 零號世界線真結局分支 ============================= -->
+  <div id="modal-zero-worldline" class="modal modal--mandatory" role="dialog" aria-modal="true" aria-labelledby="zero-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame zero-panel">
+      <header class="modal__head ark-glitch-head">
+        <h2 id="zero-title" class="modal__title">🌌 《星光之外：零號世界線》</h2>
+        <span class="px-tag px-tag--gold">終極真結局</span>
+      </header>
+      <div id="zero-visual" class="ending-visual" style="margin:14px 16px 10px;"></div>
+      <div id="zero-body" class="modal__body"></div>
+      <footer class="modal__foot modal__foot--end">
+        <button id="btn-zero-cancel" class="px-btn px-btn--small" type="button">暫時返回記憶室</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 重開確認 ============================= -->
+  <!-- ============================= 父母線 · 雙親羈絆 ============================= -->
+  <div id="modal-parents" class="modal" role="dialog" aria-modal="true" aria-labelledby="parents-title" hidden>
+    <div class="modal__backdrop" data-close="parents"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="parents-title" class="modal__title">👨‍👩‍👧 雙親羈絆 · 家庭和諧檔案</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="parents" aria-label="關閉">×</button>
+      </header>
+      <div id="parents-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button id="btn-parents-go-backpack" class="px-btn px-btn--small px-btn--primary" type="button">🎒 前往時間背包安排陪伴</button>
+          <button class="px-btn px-btn--small" type="button" data-close="parents">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 毛孩之家 · 寵物系統 ============================= -->
+  <div id="modal-pets" class="modal" role="dialog" aria-modal="true" aria-labelledby="pets-title" hidden>
+    <div class="modal__backdrop" data-close="pets"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="pets-title" class="modal__title">🐾 毛孩之家 · 領養、陪伴與彩虹橋</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="pets" aria-label="關閉毛孩之家">×</button>
+      </header>
+      <div id="pets-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button id="btn-pets-go-backpack" class="px-btn px-btn--small px-btn--primary" type="button">🎒 前往時間背包排程陪伴毛孩</button>
+          <button class="px-btn px-btn--small" type="button" data-close="pets">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch C：家庭與子女中心 ============================= -->
+  <div id="modal-family" class="modal" role="dialog" aria-modal="true" aria-labelledby="family-title" hidden>
+    <div class="modal__backdrop" data-close="family"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="family-title" class="modal__title">💍 家庭與子女 · 婚姻、紅顏私邸與世代傳承</h2>
+        <div class="modal__tabs" role="tablist">
+          <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-family-tab="marriage">💍 婚姻與紅顏</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-family-tab="children">👶 子女與傳承</button>
+        </div>
+        <button class="px-btn px-btn--icon" type="button" data-close="family" aria-label="關閉家庭中心">×</button>
+      </header>
+      <div id="family-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions">
+          <button id="btn-family-open-phone" class="px-btn px-btn--small" type="button">📞 前往聯絡簿互動</button>
+        </div>
+        <div class="foot-actions foot-actions--right">
+          <button id="btn-family-go-backpack" class="px-btn px-btn--small px-btn--primary" type="button">🎒 前往時間背包陪伴家人</button>
+          <button class="px-btn px-btn--small" type="button" data-close="family">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch C：四檔婚禮籌辦彈窗 ============================= -->
+  <div id="modal-wedding" class="modal" role="dialog" aria-modal="true" aria-labelledby="wedding-title" hidden>
+    <div class="modal__backdrop" data-close="wedding"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="wedding-title" class="modal__title">💒 婚禮籌辦 · 選擇儀式規格</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="wedding" aria-label="關閉婚禮籌辦">×</button>
+      </header>
+      <div id="wedding-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="wedding">稍後決定</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch D：時代金融市場與個人創業 ============================= -->
+  <div id="modal-venture" class="modal" role="dialog" aria-modal="true" aria-labelledby="venture-title" hidden>
+    <div class="modal__backdrop" data-close="venture"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="venture-title" class="modal__title">📈 時代金融市場與個人創業中心</h2>
+        <div class="modal__tabs" role="tablist">
+          <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-venture-tab="market">📈 時代交易所</button>
+          <button class="px-btn px-btn--tiny tab-btn" type="button" role="tab" data-venture-tab="company">🚀 個人創業與上市</button>
+        </div>
+        <button class="px-btn px-btn--icon" type="button" data-close="venture" aria-label="關閉市場與創業">×</button>
+      </header>
+      <div id="venture-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="venture">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch D：NG+ 輪迴起點與挑戰契約 ============================= -->
+  <div id="modal-origin" class="modal" role="dialog" aria-modal="true" aria-labelledby="origin-title" hidden>
+    <div class="modal__backdrop" data-close="origin"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="origin-title" class="modal__title">🌀 New Game+ 輪迴起點與挑戰契約</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="origin" aria-label="關閉輪迴構築">×</button>
+      </header>
+      <div id="origin-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="origin">返回</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <!-- ============================= Batch 0：存檔與讀檔中心 ============================= -->
+  <!-- ============================= Batch A：五大流派主動技快捷施放中心 ============================= -->
+  <div id="modal-activeskills" class="modal" role="dialog" aria-modal="true" aria-labelledby="activeskills-title" hidden>
+    <div class="modal__backdrop" data-close="activeskills"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="activeskills-title" class="modal__title">⚡ 五大流派主動技 · 宗師奧義</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="activeskills" aria-label="關閉主動技視窗">×</button>
+      </header>
+      <div id="activeskills-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions">
+          <button id="btn-activeskills-open-mastery" class="px-btn px-btn--small px-btn--accent" type="button">🎓 查看六階質變與私教</button>
+        </div>
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="activeskills">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-saveload" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveload-title" hidden>
+    <div class="modal__backdrop" data-close="saveload"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="saveload-title" class="modal__title">💾 存檔與讀檔中心 · 跨裝置備份</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="saveload" aria-label="關閉存檔與讀檔中心">×</button>
+      </header>
+      <div id="saveload-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions">
+          <button id="btn-export-backup" class="px-btn px-btn--small px-btn--accent" type="button">📤 匯出整機備份 (.json)</button>
+          <button id="btn-import-backup" class="px-btn px-btn--small" type="button">📥 匯入備份檔 (.json)</button>
+          <input id="input-import-backup" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="saveload">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch E：主角設定與啟程總覽 ============================= -->
+  <div id="modal-onboarding" class="modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" hidden>
+    <div class="modal__backdrop" data-close="onboarding"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="onboarding-title" class="modal__title">✨ 主角設定 · 五階段立繪與啟程導覽</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="onboarding" aria-label="關閉主角設定">×</button>
+      </header>
+      <div id="onboarding-modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= Batch E：房間佈置與成就陳列架 ============================= -->
+  <div id="modal-room-decor" class="modal" role="dialog" aria-modal="true" aria-labelledby="room-decor-title" hidden>
+    <div class="modal__backdrop" data-close="room-decor"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="gold">
+      <header class="modal__head">
+        <h2 id="room-decor-title" class="modal__title">🏡 活著的房間 · 四季氛圍與成就陳列架</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="room-decor" aria-label="關閉房間佈置">×</button>
+      </header>
+      <div id="room-decor-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="room-decor">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= Batch E：地緣衝突世界線危機 ============================= -->
+  <div id="modal-geo-crisis" class="modal" role="dialog" aria-modal="true" aria-labelledby="geo-crisis-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame" data-color="red">
+      <header class="modal__head">
+        <h2 id="geo-crisis-title" class="modal__title">🌍 世界線危機 · 地緣衝突與供應鏈震盪</h2>
+      </header>
+      <div id="geo-crisis-modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============================= Batch E：全域鍵盤快捷鍵說明 ============================= -->
+  <!-- ============================= Batch G：探險與考古路線＋6 大傳世遺物 ============================= -->
+  <div id="modal-expedition" class="modal" role="dialog" aria-modal="true" aria-labelledby="expedition-title" hidden>
+    <div class="modal__backdrop" data-close="expedition"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="expedition-title" class="modal__title">🧭 秘境探險與傳世遺物秘藏</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="expedition" aria-label="關閉探險與遺物視窗">×</button>
+      </header>
+      <div id="expedition-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="expedition">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-shortcuts" class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" hidden>
+    <div class="modal__backdrop" data-close="shortcuts"></div>
+    <div class="modal__panel pixel-frame">
+      <header class="modal__head">
+        <h2 id="shortcuts-title" class="modal__title">⌨️ 全域鍵盤快捷鍵清單</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="shortcuts" aria-label="關閉快捷鍵清單">×</button>
+      </header>
+      <div id="shortcuts-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="shortcuts">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= 社群 Mod 管理與視覺化創作工坊 ============================= -->
+  <div id="modal-mods" class="modal" role="dialog" aria-modal="true" aria-labelledby="mods-modal-title" hidden>
+    <div class="modal__backdrop" data-close="mods"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame">
+      <header class="modal__head">
+        <h2 id="mods-modal-title" class="modal__title">🧩 Mod 管理與視覺化創作工坊</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="mods" aria-label="關閉 Mod 工坊視窗">×</button>
+      </header>
+      <div class="modal__tabs" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:2px solid var(--ink);background:#f6efe2;">
+        <button class="px-btn px-btn--tiny is-active" type="button" data-mods-tab="installed">📦 已安裝 Mod</button>
+        <button class="px-btn px-btn--tiny" type="button" data-mods-tab="editor">🎨 視覺化創作工坊</button>
+        <button class="px-btn px-btn--tiny" type="button" data-mods-tab="json">💻 JSON 原始碼</button>
+        <button class="px-btn px-btn--tiny" type="button" data-mods-tab="guide">📖 創作手冊</button>
+      </div>
+      <div id="mods-modal-body" class="modal__body"></div>
+      <footer class="modal__foot">
+        <div class="foot-actions foot-actions--right">
+          <button class="px-btn px-btn--small" type="button" data-close="mods">關閉</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal__backdrop" data-close="confirm"></div>
+    <div class="modal__panel modal__panel--small pixel-frame" data-color="red">
+      <header class="modal__head">
+        <h2 id="confirm-title" class="modal__title">確認重置</h2>
+        <button class="px-btn px-btn--icon" type="button" data-close="confirm" aria-label="取消">×</button>
+      </header>
+      <p style="margin:0 0 16px;">確定要清除所有週目、卡簿記憶與本局存檔，重新開始嗎？<br>此動作無法復原。</p>
+      <div class="foot-actions foot-actions--right">
+        <button id="btn-confirm-cancel" class="px-btn px-btn--small" type="button">取消</button>
+        <button id="btn-confirm-reset" class="px-btn px-btn--small px-btn--danger" type="button">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首周目互動導覽浮卡：掛在 body 頂層，避免被 #room-scene 的 overflow/堆疊順序吃掉 -->
+  <aside id="tutorial-guide-float" class="tutorial-guide-float pixel-frame" aria-label="首周目互動導覽" hidden></aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

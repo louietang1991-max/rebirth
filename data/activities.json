@@ -1,0 +1,3477 @@
+[
+  {
+    "id": "mandatory_school_class",
+    "name": "上課",
+    "treeGroup": "mandatory",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "minAge": 6,
+    "maxAge": 21.5,
+    "stages": [
+      "student"
+    ],
+    "isMandatory": true,
+    "canOutsource": false,
+    "rotatable": false,
+    "color": "#5C7AEA",
+    "cost": {
+      "energy": 14,
+      "mood": 3
+    },
+    "effects": {
+      "skills": {
+        "study": 2
+      },
+      "attributes": {
+        "intelligence": 1
+      },
+      "worldlyScore": 10
+    },
+    "checkSkill": "study",
+    "checkAttr": "intelligence",
+    "desc": "學生時代每天必做的課程（不可外判）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "mandatory_chores",
+    "name": "家務與通勤",
+    "treeGroup": "mandatory",
+    "category": "mandatory",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "minAge": 6,
+    "maxAge": 34.9,
+    "stages": [
+      "student",
+      "prime"
+    ],
+    "isMandatory": true,
+    "canOutsource": true,
+    "outsourceCost": 300,
+    "rotatable": false,
+    "color": "#8D8D96",
+    "cost": {
+      "energy": 8,
+      "mood": 3
+    },
+    "effects": {},
+    "desc": "日常雜務與交通消耗，賺錢後可花 $300 外判移除。",
+    "maxCompanions": 1,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "mandatory_homework",
+    "name": "寫功課",
+    "treeGroup": "mandatory",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 12,
+    "maxAge": 18.5,
+    "stages": [
+      "student"
+    ],
+    "isMandatory": true,
+    "canOutsource": false,
+    "rotatable": false,
+    "color": "#6E85B7",
+    "cost": {
+      "energy": 6,
+      "mood": 3
+    },
+    "effects": {
+      "skills": {
+        "study": 1
+      },
+      "worldlyScore": 5
+    },
+    "checkSkill": "study",
+    "checkAttr": "willpower",
+    "desc": "中學升學壓力下的課後作業（12–18 歲必做，不可外判）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "mandatory_work_shift",
+    "name": "上班",
+    "treeGroup": "mandatory",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 22,
+    "maxAge": 60,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "isMandatory": true,
+    "canOutsource": true,
+    "outsourceCost": 8000,
+    "rotatable": false,
+    "color": "#7A6F9B",
+    "cost": {
+      "energy": 18,
+      "mood": 5
+    },
+    "effects": {
+      "money": 1200,
+      "skills": {
+        "work": 2
+      },
+      "worldlyScore": 25
+    },
+    "checkSkill": "work",
+    "checkAttr": "willpower",
+    "desc": "出社會後維持生計的本職工作（可花 $8,000 財務自由外判）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "mandatory_health_care",
+    "name": "慢性病復健",
+    "treeGroup": "mandatory",
+    "category": "mandatory",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 55,
+    "maxAge": 80,
+    "stages": [
+      "late"
+    ],
+    "isMandatory": true,
+    "canOutsource": true,
+    "outsourceCost": 2000,
+    "rotatable": false,
+    "color": "#9E7B7B",
+    "cost": {
+      "energy": 10,
+      "money": 100
+    },
+    "effects": {
+      "health": 2
+    },
+    "desc": "中晚年期維持身體機能的必要復健，可花 $2,000 請私人看護。",
+    "maxCompanions": 0,
+    "ports": {}
+  },
+  {
+    "id": "vanilla_act_self_study",
+    "name": "挑燈自習",
+    "treeGroup": "tutoring",
+    "tier": 1,
+    "parentId": null,
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#4A90E2",
+    "cost": {
+      "energy": 7,
+      "mood": 3
+    },
+    "effects": {
+      "skills": {
+        "study": 3
+      },
+      "worldlyScore": 8
+    },
+    "desc": "單格填縫自習；相鄰「上課」或「寫功課」學習經驗 +20%。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_tutor_math",
+    "name": "數理補習班",
+    "treeGroup": "tutoring",
+    "tier": 2,
+    "parentId": "vanilla_act_self_study",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "maxAge": 22,
+    "stages": [
+      "student"
+    ],
+    "rotatable": true,
+    "color": "#3A7BD5",
+    "unlock": {
+      "costMoney": 200,
+      "desc": "需 10 歲以上並支付學費 $200 解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 150,
+      "mood": 4
+    },
+    "effects": {
+      "skills": {
+        "study": 6
+      },
+      "attributes": {
+        "intelligence": 2
+      },
+      "worldlyScore": 18
+    },
+    "checkSkill": "study",
+    "checkAttr": "intelligence",
+    "desc": "花錢補強數理邏輯；相鄰「上課／寫功課」經驗 +20%。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_tutor_lang",
+    "name": "語文外語補習班",
+    "treeGroup": "tutoring",
+    "tier": 2,
+    "parentId": "vanilla_act_self_study",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 10,
+    "maxAge": 25,
+    "stages": [
+      "student",
+      "prime"
+    ],
+    "rotatable": true,
+    "color": "#2E86DE",
+    "unlock": {
+      "costMoney": 200,
+      "desc": "需 10 歲以上並支付學費 $200 解鎖"
+    },
+    "cost": {
+      "energy": 11,
+      "money": 150,
+      "mood": 3
+    },
+    "effects": {
+      "skills": {
+        "study": 4,
+        "social": 2
+      },
+      "attributes": {
+        "charisma": 1,
+        "intelligence": 1
+      },
+      "worldlyScore": 16
+    },
+    "checkSkill": "study",
+    "checkAttr": "charisma",
+    "desc": "提升語文表達與外語能力；相鄰「上課／寫功課」經驗 +20%。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_tutor_elite",
+    "name": "名校私教衝刺",
+    "treeGroup": "tutoring",
+    "tier": 3,
+    "parentId": "act_tutor_math",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "minAge": 14,
+    "maxAge": 22,
+    "stages": [
+      "student"
+    ],
+    "rotatable": true,
+    "color": "#1E56A0",
+    "unlock": {
+      "costMoney": 600,
+      "requireExamScore": 16,
+      "desc": "需考試檢定曾達 16 分以上，並花費 $600 解鎖"
+    },
+    "cost": {
+      "energy": 15,
+      "money": 400,
+      "mood": 6
+    },
+    "effects": {
+      "skills": {
+        "study": 10
+      },
+      "attributes": {
+        "intelligence": 3
+      },
+      "worldlyScore": 45
+    },
+    "checkSkill": "study",
+    "checkAttr": "intelligence",
+    "desc": "頂尖一對一衝刺班，極大幅提升學業與世俗分數，並開放雙向共鳴接口。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_study_research",
+    "name": "頂尖學術研究與國際期刊發表",
+    "icon": "assets/game/icons/act_study_math_lab.png",
+    "treeGroup": "tutoring",
+    "tier": 4,
+    "parentId": "act_tutor_elite",
+    "category": "academic",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 20,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#0D47A1",
+    "unlock": {
+      "costMoney": 6000,
+      "requireSkill": {
+        "key": "study",
+        "value": 35
+      },
+      "requireActivity": {
+        "id": "act_tutor_elite",
+        "count": 2
+      },
+      "desc": "需完成名校私教衝刺 2 次、學習技能 ≥ 35，並投入 $6,000 研究經費解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "money": 400,
+      "mood": 4
+    },
+    "effects": {
+      "money": 8000,
+      "skills": {
+        "study": 10
+      },
+      "attributes": {
+        "intelligence": 3
+      },
+      "worldlyScore": 85
+    },
+    "checkSkill": "study",
+    "checkAttr": "intelligence",
+    "desc": "主持跨國實驗室課題並於頂級期刊發表核心論文，兼具研究津貼與極致學術成長，是成年後衝擊學習宗師的旗艦方塊。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_sport_jog",
+    "name": "慢跑",
+    "treeGroup": "sports",
+    "tier": 1,
+    "parentId": null,
+    "category": "health",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#3FBF6F",
+    "cost": {
+      "energy": 9
+    },
+    "effects": {
+      "health": 5,
+      "mood": 4,
+      "attributes": {
+        "body": 1
+      }
+    },
+    "desc": "最樸實的免費有氧運動，穩定維持健康與體魄。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_sport_swim",
+    "name": "游泳",
+    "treeGroup": "sports",
+    "tier": 2,
+    "parentId": "act_sport_jog",
+    "category": "health",
+    "shape": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 8,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#26A69A",
+    "unlock": {
+      "costMoney": 150,
+      "desc": "需 8 歲以上，支付場館證 $150 解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 80
+    },
+    "effects": {
+      "health": 9,
+      "mood": 5,
+      "attributes": {
+        "body": 2
+      }
+    },
+    "desc": "三格長條體能訓練；與朋友方塊相鄰等於一起游，好感與成效雙加成！",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_sport_basketball",
+    "name": "打籃球",
+    "treeGroup": "sports",
+    "tier": 2,
+    "parentId": "act_sport_jog",
+    "category": "health",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 10,
+    "maxAge": 45,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#FF7043",
+    "unlock": {
+      "costMoney": 150,
+      "requireActivity": {
+        "id": "act_sport_jog",
+        "count": 1
+      },
+      "desc": "需進行過慢跑 1 次，並花費 $150 購買裝備解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "money": 30
+    },
+    "effects": {
+      "health": 8,
+      "mood": 7,
+      "skills": {
+        "social": 2
+      },
+      "attributes": {
+        "body": 2,
+        "charisma": 1
+      }
+    },
+    "desc": "熱血團隊運動，兼顧體魄健康與球場社交，與朋友同場相鄰更有默契加成！",
+    "maxCompanions": 3,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_sport_gym",
+    "name": "健身房重訓",
+    "treeGroup": "sports",
+    "tier": 3,
+    "parentId": "act_sport_basketball",
+    "category": "health",
+    "shape": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 16,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#2E7D32",
+    "unlock": {
+      "costMoney": 400,
+      "requireActivity": {
+        "id": "act_sport_jog",
+        "count": 2
+      },
+      "desc": "需 16 歲以上、慢跑達 2 次，並付會費 $400 解鎖"
+    },
+    "cost": {
+      "energy": 16,
+      "money": 150
+    },
+    "effects": {
+      "health": 13,
+      "mood": 6,
+      "attributes": {
+        "body": 3,
+        "charisma": 2
+      }
+    },
+    "desc": "高效塑造體魄，體魄 ≥ 18 可擴容至 8×8 時間背包；支援雙人朋友共練。",
+    "eraTag": "era_longevity",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_singing",
+    "name": "唱歌",
+    "treeGroup": "culture",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#AB47BC",
+    "cost": {
+      "energy": 5
+    },
+    "effects": {
+      "mood": 6,
+      "skills": {
+        "art": 2
+      }
+    },
+    "desc": "隨口哼唱的單格藝術起點，與朋友相鄰同唱可觸發共鳴加成。",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_hobby_class",
+    "name": "綜合興趣班",
+    "treeGroup": "culture",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "maxAge": 18,
+    "stages": [
+      "student"
+    ],
+    "rotatable": true,
+    "color": "#9C27B0",
+    "unlock": {
+      "costMoney": 200,
+      "desc": "花費 $200 報名綜合興趣班解鎖"
+    },
+    "cost": {
+      "energy": 11,
+      "money": 120
+    },
+    "effects": {
+      "mood": 6,
+      "skills": {
+        "art": 3
+      },
+      "attributes": {
+        "intelligence": 1,
+        "charisma": 1
+      }
+    },
+    "desc": "多才多藝的兒時啟蒙課，累積藝術基礎以開啟進階專項。",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_art_watercolor",
+    "name": "水彩畫",
+    "treeGroup": "culture",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#EC407A",
+    "unlock": {
+      "costMoney": 150,
+      "desc": "花費 $150 購置水彩畫具解鎖"
+    },
+    "cost": {
+      "energy": 8,
+      "money": 40
+    },
+    "effects": {
+      "mood": 7,
+      "skills": {
+        "art": 3
+      },
+      "attributes": {
+        "charisma": 1
+      }
+    },
+    "desc": "繪畫進階線起點（水彩 → 素描 → 油畫），支援與朋友寫生共伴。",
+    "maxCompanions": 1,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_art_sketch",
+    "name": "素描",
+    "treeGroup": "culture",
+    "tier": 2,
+    "parentId": "act_art_watercolor",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#D81B60",
+    "unlock": {
+      "costMoney": 250,
+      "requireActivity": {
+        "id": "act_art_watercolor",
+        "count": 2
+      },
+      "desc": "需完成水彩畫 2 次，並花費 $250 解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "money": 60
+    },
+    "effects": {
+      "mood": 6,
+      "skills": {
+        "art": 4
+      },
+      "attributes": {
+        "willpower": 1,
+        "charisma": 1
+      }
+    },
+    "desc": "鍛鍊光影結構的素描訓練，可接續進階油畫創作。",
+    "maxCompanions": 1,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_art_oil",
+    "name": "油畫創作",
+    "treeGroup": "culture",
+    "tier": 3,
+    "parentId": "act_art_sketch",
+    "category": "art",
+    "shape": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 14,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#AD1457",
+    "unlock": {
+      "costMoney": 500,
+      "requireActivity": {
+        "id": "act_art_sketch",
+        "count": 2
+      },
+      "desc": "需完成素描 2 次，並花費 $500 購置畫架解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "money": 180
+    },
+    "effects": {
+      "mood": 10,
+      "skills": {
+        "art": 6
+      },
+      "attributes": {
+        "charisma": 2
+      },
+      "worldlyScore": 22
+    },
+    "desc": "畫作邁向成熟的殿堂級藝術，與朋友在畫室相伴更有靈感，並開放雙向共鳴接口。",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_art_exhibition",
+    "name": "國際雙年展與個人美術館策展",
+    "icon": "assets/game/icons/act_art_painting.png",
+    "treeGroup": "culture",
+    "tier": 4,
+    "parentId": "act_art_oil",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 26,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#880E4F",
+    "unlock": {
+      "costMoney": 8000,
+      "requireSkill": {
+        "key": "art",
+        "value": 35
+      },
+      "requireActivity": {
+        "id": "act_art_oil",
+        "count": 2
+      },
+      "desc": "需完成油畫創作 2 次、藝術技能 ≥ 35，並投入 $8,000 策展經費解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 600
+    },
+    "effects": {
+      "money": 26000,
+      "mood": 10,
+      "skills": {
+        "art": 6,
+        "social": 2
+      },
+      "attributes": {
+        "charisma": 2
+      },
+      "worldlyScore": 90
+    },
+    "checkSkill": "art",
+    "checkAttr": "charisma",
+    "desc": "受邀參與威尼斯與巴塞爾等國際雙年展並籌辦個人回顧展，讓作品成為跨越世代的美學座標。",
+    "eraTag": "era_culture",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_music_piano",
+    "name": "鋼琴",
+    "treeGroup": "culture",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#7E57C2",
+    "unlock": {
+      "costMoney": 300,
+      "desc": "支付 $300 學琴費解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "money": 150
+    },
+    "effects": {
+      "mood": 7,
+      "skills": {
+        "art": 4
+      },
+      "attributes": {
+        "charisma": 1,
+        "intelligence": 1
+      }
+    },
+    "desc": "器樂進階線起點（鋼琴 → 小提琴），培養樂理與氣質。",
+    "maxCompanions": 1,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_music_violin",
+    "name": "小提琴",
+    "treeGroup": "culture",
+    "tier": 2,
+    "parentId": "act_music_piano",
+    "category": "art",
+    "shape": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#5E35B1",
+    "unlock": {
+      "costMoney": 450,
+      "requireActivity": {
+        "id": "act_music_piano",
+        "count": 2
+      },
+      "desc": "需練習鋼琴 2 次，並花費 $450 購入小提琴解鎖"
+    },
+    "cost": {
+      "energy": 11,
+      "money": 150
+    },
+    "effects": {
+      "mood": 8,
+      "skills": {
+        "art": 5
+      },
+      "attributes": {
+        "charisma": 2,
+        "willpower": 1
+      },
+      "worldlyScore": 18
+    },
+    "desc": "講求音準與耐心的弦樂進階修行，與朋友合奏收益加倍並開放藝術／社交雙接口。",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_music_guitar",
+    "name": "結他彈唱",
+    "treeGroup": "culture",
+    "tier": 2,
+    "parentId": "act_singing",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "minAge": 12,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#673AB7",
+    "unlock": {
+      "costMoney": 350,
+      "requireActivity": {
+        "id": "act_singing",
+        "count": 2
+      },
+      "desc": "需唱歌 2 次並花費 $350 購入結他解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "money": 40
+    },
+    "effects": {
+      "mood": 11,
+      "skills": {
+        "art": 5,
+        "social": 1
+      },
+      "attributes": {
+        "charisma": 2
+      }
+    },
+    "desc": "極具感染力的三格自彈自唱，與朋友相鄰聚會氣氛拉滿！",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "S": "social"
+    }
+  },
+  {
+    "id": "vanilla_act_rest",
+    "name": "深度睡眠休息",
+    "treeGroup": "entertainment",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "color": "#52B788",
+    "cost": {},
+    "effects": {
+      "energy": 25,
+      "health": 5,
+      "mood": 6
+    },
+    "desc": "最基礎的恢復活動，可避免過勞 Debuff（下回合鎖 4 格）。主要補體力，心態回穩有限。",
+    "maxCompanions": 0,
+    "ports": {}
+  },
+  {
+    "id": "act_ent_mobile",
+    "name": "打手遊",
+    "treeGroup": "entertainment",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 8,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#4DD0E1",
+    "cost": {
+      "energy": 3
+    },
+    "effects": {
+      "mood": 8
+    },
+    "desc": "單格輕度娛樂防過勞，也可與朋友開黑小聚。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_ent_pc",
+    "name": "電腦遊戲",
+    "treeGroup": "entertainment",
+    "tier": 2,
+    "parentId": "act_ent_mobile",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#00ACC1",
+    "unlock": {
+      "costMoney": 300,
+      "requireActivity": {
+        "id": "act_ent_mobile",
+        "count": 1
+      },
+      "desc": "需打手遊 1 次，並花費 $300 升級設備解鎖"
+    },
+    "cost": {
+      "energy": 5,
+      "money": 50
+    },
+    "effects": {
+      "mood": 15,
+      "attributes": {
+        "intelligence": 1
+      }
+    },
+    "desc": "雙格沉浸式電子遊戲，與朋友組隊雙排好感度與心態雙提升。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_ent_chess",
+    "name": "下棋",
+    "treeGroup": "entertainment",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#8D6E63",
+    "cost": {
+      "energy": 5
+    },
+    "effects": {
+      "mood": 8,
+      "attributes": {
+        "intelligence": 1
+      }
+    },
+    "desc": "免費的動腦娛樂（下棋 → 桌遊 → 密室逃脫），可與朋友對弈。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_ent_boardgame",
+    "name": "桌遊聚會",
+    "treeGroup": "entertainment",
+    "tier": 2,
+    "parentId": "act_ent_chess",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 12,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#F08A24",
+    "unlock": {
+      "costMoney": 150,
+      "requireActivity": {
+        "id": "act_ent_chess",
+        "count": 1
+      },
+      "desc": "需下棋 1 次，並花費 $150 解鎖桌遊聚會"
+    },
+    "cost": {
+      "energy": 8,
+      "money": 100
+    },
+    "effects": {
+      "mood": 16,
+      "skills": {
+        "social": 2
+      },
+      "attributes": {
+        "charisma": 1
+      }
+    },
+    "desc": "2×2 歡樂聚會活動，相鄰朋友方塊好感度 +30%、成效 +20%。",
+    "maxCompanions": 3,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_ent_escape",
+    "name": "密室逃脫",
+    "treeGroup": "entertainment",
+    "tier": 3,
+    "parentId": "act_ent_boardgame",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 14,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#E65100",
+    "unlock": {
+      "costMoney": 300,
+      "requireActivity": {
+        "id": "act_ent_boardgame",
+        "count": 1
+      },
+      "desc": "需參加桌遊聚會 1 次，並花費 $300 解鎖密室逃脫"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 200
+    },
+    "effects": {
+      "mood": 22,
+      "skills": {
+        "social": 3
+      },
+      "attributes": {
+        "intelligence": 2,
+        "charisma": 1
+      }
+    },
+    "desc": "T 形大型實境解謎！與朋友一起挑戰可大幅深化情誼與機智。",
+    "maxCompanions": 3,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "vanilla_act_cafe",
+    "name": "咖啡廳與午後談心",
+    "treeGroup": "entertainment",
+    "tier": 2,
+    "parentId": "vanilla_act_rest",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 14,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#A1887F",
+    "unlock": {
+      "costMoney": 100,
+      "desc": "需 14 歲以上並花費 $100 解鎖咖啡廳日常"
+    },
+    "cost": {
+      "money": 150
+    },
+    "effects": {
+      "mood": 10,
+      "energy": 8
+    },
+    "desc": "悠閒恢復精力與心態；極適合緊鄰朋友方塊（相鄰加成後才是高效率的心態補給）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_soc_call",
+    "name": "打電話聊天",
+    "treeGroup": "social",
+    "tier": 1,
+    "parentId": null,
+    "category": "social",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#64B5F6",
+    "cost": {
+      "energy": 5
+    },
+    "effects": {
+      "mood": 4,
+      "skills": {
+        "social": 2
+      }
+    },
+    "desc": "社交線起手式（打電話 → 傳訊息 → 吃飯 → 看戲 → 唱 K）。",
+    "maxCompanions": 1,
+    "ports": {
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_soc_msg",
+    "name": "傳訊息聯繫",
+    "treeGroup": "social",
+    "tier": 1,
+    "parentId": null,
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#42A5F5",
+    "unlock": {
+      "costMoney": 50,
+      "desc": "需 10 歲以上並支付 $50 通訊費解鎖"
+    },
+    "cost": {
+      "energy": 3,
+      "money": 20
+    },
+    "effects": {
+      "mood": 5,
+      "skills": {
+        "social": 2
+      },
+      "attributes": {
+        "charisma": 1
+      }
+    },
+    "desc": "低精力消耗的輕量高頻互動，緊貼朋友方塊即可一起聊天。",
+    "maxCompanions": 1,
+    "ports": {
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_soc_dinner",
+    "name": "約吃飯",
+    "treeGroup": "social",
+    "tier": 2,
+    "parentId": "act_soc_call",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#2196F3",
+    "unlock": {
+      "costMoney": 100,
+      "requireActivity": {
+        "id": "act_soc_call",
+        "count": 1
+      },
+      "desc": "需打過電話 1 次並花費 $100 解鎖約吃飯"
+    },
+    "cost": {
+      "energy": 7,
+      "money": 120
+    },
+    "effects": {
+      "mood": 10,
+      "skills": {
+        "social": 5
+      },
+      "attributes": {
+        "charisma": 1
+      },
+      "worldlyScore": 8
+    },
+    "desc": "飯局聯絡感情，和朋友擺在一起代表共進晚餐，支援社交／藝術雙向共鳴！",
+    "maxCompanions": 2,
+    "ports": {
+      "S": "social",
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_soc_movie",
+    "name": "看戲／電影",
+    "treeGroup": "social",
+    "tier": 3,
+    "parentId": "act_soc_dinner",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 12,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#1E88E5",
+    "unlock": {
+      "costMoney": 200,
+      "requireActivity": {
+        "id": "act_soc_dinner",
+        "count": 1
+      },
+      "desc": "需約吃飯 1 次並花費 $200 解鎖看戲"
+    },
+    "cost": {
+      "energy": 8,
+      "money": 180
+    },
+    "effects": {
+      "mood": 15,
+      "skills": {
+        "social": 4,
+        "art": 2
+      },
+      "attributes": {
+        "charisma": 1
+      }
+    },
+    "desc": "兼具休息與文藝交流的約會行程，四向萬用接口並支援雙人同行。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_soc_ktv",
+    "name": "唱 K 聚會",
+    "treeGroup": "social",
+    "tier": 3,
+    "parentId": "act_soc_movie",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 16,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#1565C0",
+    "unlock": {
+      "costMoney": 350,
+      "requireActivity": {
+        "id": "act_soc_movie",
+        "count": 1
+      },
+      "desc": "需看戲 1 次並花費 $350 解鎖唱 K"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 250
+    },
+    "effects": {
+      "mood": 18,
+      "skills": {
+        "social": 6,
+        "art": 2
+      },
+      "attributes": {
+        "charisma": 2
+      },
+      "worldlyScore": 14
+    },
+    "desc": "社交線頂點 2×2 聚會！極大幅釋放壓力並深化所有相鄰朋友關係。",
+    "maxCompanions": 3,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_travel_hike",
+    "name": "行山／郊遊",
+    "treeGroup": "travel",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#58B368",
+    "cost": {
+      "energy": 8
+    },
+    "effects": {
+      "health": 4,
+      "mood": 8,
+      "attributes": {
+        "body": 1
+      }
+    },
+    "desc": "親近自然的免費起步（行山 → 露營 → 國內短旅 → 海外自由行），可與朋友結伴。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_travel_camp",
+    "name": "露營探險",
+    "treeGroup": "travel",
+    "tier": 2,
+    "parentId": "act_travel_hike",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 12,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#3E8E41",
+    "unlock": {
+      "costMoney": 200,
+      "requireActivity": {
+        "id": "act_travel_hike",
+        "count": 1
+      },
+      "desc": "需行山 1 次，並花費 $200 購置露營裝備解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 150
+    },
+    "effects": {
+      "health": 6,
+      "mood": 14,
+      "attributes": {
+        "willpower": 1,
+        "body": 1
+      }
+    },
+    "desc": "L 形帳篷與營火夜話，和朋友一起看星空能大幅拉近距離。",
+    "maxCompanions": 3,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_travel_domestic",
+    "name": "國內短旅",
+    "treeGroup": "travel",
+    "tier": 2,
+    "parentId": "act_travel_camp",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 16,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#2E7D6B",
+    "unlock": {
+      "costMoney": 400,
+      "requireActivity": {
+        "id": "act_travel_camp",
+        "count": 1
+      },
+      "desc": "需露營 1 次，並籌備 $400 旅費解鎖國內短旅"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 400
+    },
+    "effects": {
+      "mood": 20,
+      "attributes": {
+        "charisma": 2
+      }
+    },
+    "desc": "2×2 跨城放鬆之旅，與朋友同行會成為難忘的人生回憶。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_travel_overseas",
+    "name": "海外自由行",
+    "treeGroup": "travel",
+    "tier": 3,
+    "parentId": "act_travel_domestic",
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 18,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#00897B",
+    "unlock": {
+      "costMoney": 900,
+      "requireActivity": {
+        "id": "act_travel_domestic",
+        "count": 1
+      },
+      "desc": "需國內短旅 1 次，並花費 $900 規劃護照與機票解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "money": 1000
+    },
+    "effects": {
+      "mood": 28,
+      "attributes": {
+        "charisma": 3,
+        "intelligence": 2
+      }
+    },
+    "desc": "T 形深度環遊體驗！放棄賺錢也要帶重視的人去看看世界。",
+    "eraTag": "era_energy",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_read_books",
+    "name": "看課外書",
+    "treeGroup": "writing",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#8E7CC3",
+    "cost": {
+      "energy": 5
+    },
+    "effects": {
+      "mood": 5,
+      "attributes": {
+        "intelligence": 1
+      },
+      "skills": {
+        "study": 1
+      }
+    },
+    "desc": "閱讀文學與哲學（看書 → 寫日記／散文 → 獨立出版），不加世俗分卻深化心靈。",
+    "maxCompanions": 1,
+    "ports": {
+      "W": "art",
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_write_diary",
+    "name": "寫日記／散文",
+    "treeGroup": "writing",
+    "tier": 2,
+    "parentId": "act_read_books",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#735CDD",
+    "unlock": {
+      "costMoney": 80,
+      "requireActivity": {
+        "id": "act_read_books",
+        "count": 2
+      },
+      "desc": "需看課外書 2 次，並花費 $80 購置筆記鋼筆解鎖"
+    },
+    "cost": {
+      "energy": 7
+    },
+    "effects": {
+      "mood": 7,
+      "skills": {
+        "art": 3
+      },
+      "attributes": {
+        "intelligence": 1
+      }
+    },
+    "desc": "將日常軌跡化為文字留白，往精神光譜邁進。",
+    "maxCompanions": 0,
+    "ports": {
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_write_indie",
+    "name": "獨立創作／出版",
+    "treeGroup": "writing",
+    "tier": 3,
+    "parentId": "act_write_diary",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 16,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#5B3CC4",
+    "unlock": {
+      "costMoney": 300,
+      "requireActivity": {
+        "id": "act_write_diary",
+        "count": 2
+      },
+      "desc": "需寫日記／散文 2 次，並花費 $300 排版印製解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 80
+    },
+    "effects": {
+      "money": 350,
+      "mood": 10,
+      "skills": {
+        "art": 5
+      },
+      "attributes": {
+        "charisma": 2,
+        "willpower": 2
+      }
+    },
+    "desc": "寫出屬於自己的《軌跡》與《留白》——低世俗分高心靈成就，可邀兩位朋友共讀校對並開放雙向接口。",
+    "eraTag": "era_culture",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_volunteer",
+    "name": "社區志工",
+    "treeGroup": "social",
+    "tier": 1,
+    "parentId": null,
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "minAge": 12,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "coOpWithFriend": true,
+    "color": "#66BB6A",
+    "cost": {
+      "energy": 10
+    },
+    "effects": {
+      "mood": 8,
+      "skills": {
+        "social": 4
+      },
+      "attributes": {
+        "charisma": 2,
+        "willpower": 1
+      },
+      "charityCount": 1
+    },
+    "desc": "不追求世俗回報的公益陪伴，累積慈善計次並可與朋友一起服務。",
+    "maxCompanions": 2,
+    "ports": {
+      "S": "social"
+    }
+  },
+  {
+    "id": "vanilla_act_part_time",
+    "name": "兼職打工",
+    "treeGroup": "career",
+    "tier": 1,
+    "parentId": null,
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 16,
+    "maxAge": 34.9,
+    "stages": [
+      "student",
+      "prime"
+    ],
+    "rotatable": true,
+    "color": "#FFA726",
+    "cost": {
+      "energy": 18,
+      "mood": 5
+    },
+    "effects": {
+      "money": 650,
+      "skills": {
+        "work": 3
+      },
+      "worldlyScore": 20
+    },
+    "checkSkill": "work",
+    "checkAttr": "willpower",
+    "desc": "累積第一桶金與職場經驗的 2×2 打工方塊。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_freelance",
+    "highStress": true,
+    "name": "接案副業",
+    "treeGroup": "career",
+    "tier": 2,
+    "parentId": "vanilla_act_part_time",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "minAge": 18,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#FB8C00",
+    "unlock": {
+      "costMoney": 300,
+      "requireSkill": {
+        "key": "work",
+        "value": 5
+      },
+      "desc": "需職場技能 ≥ 5，並投入 $300 添購設備解鎖"
+    },
+    "cost": {
+      "energy": 16,
+      "mood": 6
+    },
+    "effects": {
+      "money": 1600,
+      "skills": {
+        "work": 4
+      },
+      "worldlyScore": 42
+    },
+    "checkSkill": "work",
+    "checkAttr": "intelligence",
+    "desc": "高效率三格接案，累積資產用於解鎖進階興趣或外判雜務。",
+    "eraTag": "era_mobile",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "vanilla_act_invest",
+    "highStress": true,
+    "name": "金融炒股",
+    "treeGroup": "career",
+    "tier": 2,
+    "parentId": "vanilla_act_part_time",
+    "category": "finance",
+    "shape": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "minAge": 20,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#EF5350",
+    "unlock": {
+      "costMoney": 500,
+      "desc": "需 20 歲以上並繳納開戶資金 $500 解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "money": 800,
+      "mood": 7
+    },
+    "effects": {
+      "money": 2500,
+      "skills": {
+        "invest": 4
+      },
+      "worldlyScore": 65
+    },
+    "checkSkill": "invest",
+    "checkAttr": "luck",
+    "desc": "高風險高報酬資本運作，檢定成績直接放大投資收益。",
+    "eraTag": "era_finance",
+    "maxCompanions": 1,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "vanilla_act_business_expand",
+    "highStress": true,
+    "name": "商業擴張",
+    "treeGroup": "career",
+    "tier": 3,
+    "parentId": "vanilla_act_invest",
+    "category": "business",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "minAge": 22,
+    "maxAge": 34.9,
+    "stages": [
+      "prime"
+    ],
+    "rotatable": true,
+    "color": "#C62828",
+    "unlock": {
+      "costMoney": 1000,
+      "requireSkill": {
+        "key": "work",
+        "value": 8
+      },
+      "desc": "需職場技能 ≥ 8（22 歲後），並籌措 $1,000 啟動商業版圖"
+    },
+    "cost": {
+      "energy": 18,
+      "money": 1000,
+      "mood": 8
+    },
+    "effects": {
+      "money": 120000,
+      "skills": {
+        "work": 6,
+        "invest": 3
+      },
+      "worldlyScore": 150
+    },
+    "checkSkill": "invest",
+    "checkAttr": "charisma",
+    "desc": "佔地 2×3 的極高世俗成就與財富引擎——也是金色 NPC 的抉擇試金石。",
+    "eraTag": "era_ai",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_kid_resell",
+    "name": "校園絕版卡片倒賣",
+    "treeGroup": "career",
+    "tier": 1,
+    "parentId": null,
+    "category": "work",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 10,
+    "maxAge": 20,
+    "stages": [
+      "student"
+    ],
+    "rotatable": true,
+    "color": "#F59F00",
+    "cost": {
+      "energy": 6,
+      "mood": 1
+    },
+    "effects": {
+      "money": 2500,
+      "skills": {
+        "invest": 2,
+        "social": 1
+      },
+      "worldlyScore": 15
+    },
+    "checkSkill": "invest",
+    "checkAttr": "charisma",
+    "desc": "憑重生記憶精準囤積未來絕版球星卡與限定盲盒，輕鬆賺到童年第一桶金。",
+    "maxCompanions": 1,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_domain_flip",
+    "highStress": true,
+    "name": "搶註網域與開源外包",
+    "treeGroup": "career",
+    "tier": 2,
+    "parentId": "act_kid_resell",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 14,
+    "maxAge": 30,
+    "stages": [
+      "student",
+      "prime"
+    ],
+    "rotatable": true,
+    "color": "#F08C00",
+    "unlock": {
+      "costMoney": 2000,
+      "desc": "需 14 歲以上並投入啟動金 $2,000 解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "mood": 4
+    },
+    "effects": {
+      "money": 15000,
+      "moneyRate": 0.015,
+      "skills": {
+        "invest": 3,
+        "work": 2
+      },
+      "worldlyScore": 30
+    },
+    "checkSkill": "invest",
+    "checkAttr": "intelligence",
+    "desc": "搶先註冊未來科技巨頭的黃金網域並承接海外專案，開啟資本滾雪球（附資金複利 +1.5%）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_quant_script",
+    "highStress": true,
+    "name": "跨市場量化套利腳本",
+    "treeGroup": "career",
+    "tier": 2,
+    "parentId": "act_domain_flip",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 16,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#E67700",
+    "unlock": {
+      "costMoney": 12000,
+      "desc": "需 16 歲以上並投入伺服器與保證金 $12,000 解鎖"
+    },
+    "cost": {
+      "energy": 11,
+      "mood": 5
+    },
+    "effects": {
+      "money": 55000,
+      "moneyRate": 0.02,
+      "skills": {
+        "invest": 4,
+        "study": 2
+      },
+      "worldlyScore": 50
+    },
+    "checkSkill": "invest",
+    "checkAttr": "intelligence",
+    "desc": "自寫低延遲價差套利機器人，24 小時在股市與期貨市場收割波動（固定收益 + 資金複利 2%）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "study_work",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_early_crypto",
+    "highStress": true,
+    "name": "早期比特幣挖礦與囤幣",
+    "treeGroup": "career",
+    "tier": 3,
+    "parentId": "act_quant_script",
+    "category": "work",
+    "shape": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "minAge": 18,
+    "maxAge": 36,
+    "stages": [
+      "student",
+      "prime"
+    ],
+    "rotatable": true,
+    "color": "#D9480F",
+    "unlock": {
+      "costMoney": 50000,
+      "desc": "需 18 歲以上並投入礦機與冷錢包 $50,000 解鎖"
+    },
+    "cost": {
+      "energy": 10,
+      "mood": 5
+    },
+    "effects": {
+      "money": 320000,
+      "moneyRate": 0.028,
+      "skills": {
+        "invest": 4
+      },
+      "worldlyScore": 90
+    },
+    "checkSkill": "invest",
+    "checkAttr": "intelligence",
+    "desc": "重生者的夢幻暴富密碼！在幾美分時代瘋狂掃貨並鎖進冷錢包（固定收益 + 資金複利 2.8%）。",
+    "maxCompanions": 1,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_mobile_studio",
+    "highStress": true,
+    "name": "爆款 App／獨立遊戲帝國",
+    "treeGroup": "career",
+    "tier": 3,
+    "parentId": "act_domain_flip",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 20,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#C92A2A",
+    "unlock": {
+      "costMoney": 250000,
+      "desc": "需 20 歲以上並投入研發資金 $250,000 解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "mood": 6
+    },
+    "effects": {
+      "money": 2000000,
+      "moneyRate": 0.025,
+      "skills": {
+        "work": 4,
+        "art": 3
+      },
+      "worldlyScore": 140
+    },
+    "checkSkill": "work",
+    "checkAttr": "intelligence",
+    "desc": "搶在智慧手機大潮爆發前推出現象級國民應用，全球億級用戶源源不絕進帳（複利 +2.5%）。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "W": "art"
+    }
+  },
+  {
+    "id": "act_angel_vc",
+    "highStress": true,
+    "name": "獨角獸天使投資創投基金",
+    "treeGroup": "career",
+    "tier": 4,
+    "parentId": "act_early_crypto",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "minAge": 22,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#9C36B5",
+    "unlock": {
+      "costMoney": 3000000,
+      "desc": "需 22 歲以上並出資 $3,000,000 成立天使基金解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "mood": 6
+    },
+    "effects": {
+      "money": 18000000,
+      "moneyRate": 0.03,
+      "skills": {
+        "invest": 5,
+        "social": 2
+      },
+      "worldlyScore": 260
+    },
+    "checkSkill": "invest",
+    "checkAttr": "charisma",
+    "desc": "拿著未來十年的獨角獸名單精準領投種子輪，百倍退出回報滾動加速（複利 +3%）。",
+    "maxCompanions": 2,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_hedge_fund",
+    "highStress": true,
+    "name": "跨國宏觀對沖基金",
+    "treeGroup": "career",
+    "tier": 4,
+    "parentId": "act_angel_vc",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 25,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#6741D9",
+    "unlock": {
+      "costMoney": 30000000,
+      "desc": "需 25 歲以上並注資 $3,000 萬成立避險基金解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "mood": 7
+    },
+    "effects": {
+      "money": 140000000,
+      "moneyRate": 0.035,
+      "skills": {
+        "invest": 6,
+        "work": 3
+      },
+      "worldlyScore": 420
+    },
+    "checkSkill": "invest",
+    "checkAttr": "willpower",
+    "desc": "做多牛市、狙擊泡沫、收割匯率與大宗商品週期，進軍十億至百億富豪俱樂部（複利 +3.5%）。",
+    "maxCompanions": 2,
+    "ports": {
+      "E": "invest_home",
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_unicorn_ipo",
+    "highStress": true,
+    "name": "科技獨角獸世紀敲鐘 IPO",
+    "treeGroup": "career",
+    "tier": 5,
+    "parentId": "act_hedge_fund",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 28,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#3B5BDB",
+    "unlock": {
+      "costMoney": 500000000,
+      "desc": "需 28 歲以上並投入 $5 億主導上市承銷解鎖"
+    },
+    "cost": {
+      "energy": 15,
+      "mood": 8
+    },
+    "effects": {
+      "money": 1200000000,
+      "moneyRate": 0.04,
+      "skills": {
+        "invest": 6,
+        "social": 4
+      },
+      "worldlyScore": 680
+    },
+    "checkSkill": "invest",
+    "checkAttr": "charisma",
+    "desc": "手握多家全球超級獨角獸原始股權於紐交所與港交所接連敲鐘，一舉衝破百億財閥門檻（複利 +4%）。",
+    "maxCompanions": 2,
+    "ports": {
+      "E": "invest_home",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_ai_compute_empire",
+    "highStress": true,
+    "name": "AI 算力中心與晶片帝國",
+    "treeGroup": "career",
+    "tier": 5,
+    "parentId": "act_unicorn_ipo",
+    "category": "work",
+    "shape": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 30,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#0C8599",
+    "eraTag": "era_ai",
+    "unlock": {
+      "costMoney": 4000000000,
+      "desc": "需 30 歲以上並投入 $40 億興建超算叢集解鎖"
+    },
+    "cost": {
+      "energy": 14,
+      "mood": 8
+    },
+    "effects": {
+      "money": 5500000000,
+      "moneyRate": 0.045,
+      "skills": {
+        "invest": 7,
+        "work": 5
+      },
+      "worldlyScore": 980
+    },
+    "checkSkill": "invest",
+    "checkAttr": "intelligence",
+    "desc": "壟斷全球次世代 AI 訓練晶片與超算中心算力租金，財富直衝千億級全球首富（複利 +4.5%）。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "study_work",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_sovereign_ma",
+    "highStress": true,
+    "name": "全球主權併購與星際財團",
+    "treeGroup": "career",
+    "tier": 6,
+    "parentId": "act_ai_compute_empire",
+    "category": "work",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 32,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#E6B800",
+    "eraTag": "era_finance",
+    "unlock": {
+      "costMoney": 25000000000,
+      "desc": "需 32 歲以上並動用 $250 億主權併購基金解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "mood": 8
+    },
+    "effects": {
+      "money": 15000000000,
+      "moneyRate": 0.05,
+      "skills": {
+        "invest": 7,
+        "social": 5
+      },
+      "worldlyScore": 1500
+    },
+    "checkSkill": "invest",
+    "checkAttr": "willpower",
+    "desc": "橫掃跨國能源、航運、半導體與商業航天股權，35 歲前登頂千億首富、問鼎兆元財團（複利 +5%）。",
+    "maxCompanions": 3,
+    "ports": {
+      "E": "invest_home",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_accompany_parents",
+    "name": "陪伴父母 · 家常晚飯",
+    "treeGroup": "social",
+    "tier": 1,
+    "parentId": null,
+    "category": "social",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 6,
+    "maxAge": 67,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#E8590C",
+    "cost": {
+      "energy": 6,
+      "mood": 0
+    },
+    "effects": {
+      "mood": 6,
+      "health": 2,
+      "skills": {
+        "social": 1
+      },
+      "parentsAccompany": 1
+    },
+    "checkSkill": "social",
+    "checkAttr": "charisma",
+    "desc": "在時間背包裡留出位置回家陪爸媽吃飯聊天。30 歲前累計陪伴可揭開兩人冷戰真相並修復關係；修復後仍需定期陪伴，才能守護雙親平安活到你 60 多歲。",
+    "maxCompanions": 1,
+    "ports": {
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_family_reunion_trip",
+    "name": "陪父母慢活出遊與體檢",
+    "treeGroup": "social",
+    "tier": 2,
+    "parentId": "act_accompany_parents",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 18,
+    "maxAge": 67,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#D9480F",
+    "unlock": {
+      "costMoney": 2000,
+      "desc": "需 18 歲以上並準備 $2,000 旅費解鎖（仍需投入時間背包 3 格）"
+    },
+    "cost": {
+      "energy": 9,
+      "mood": 0
+    },
+    "effects": {
+      "mood": 10,
+      "health": 5,
+      "skills": {
+        "social": 2
+      },
+      "parentsAccompany": 2
+    },
+    "checkSkill": "social",
+    "checkAttr": "charisma",
+    "desc": "帶爸媽去作全身體檢並在郊外溫泉小住，一次累計 2 點陪伴進度，大幅紓緩父母心結並延年益壽。",
+    "maxCompanions": 2,
+    "ports": {
+      "E": "invest_home",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_charity_volunteer",
+    "name": "社區公益志工與義診捐助",
+    "treeGroup": "social",
+    "tier": 1,
+    "parentId": null,
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "minAge": 15,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#E84393",
+    "cost": {
+      "energy": 8,
+      "money": 500
+    },
+    "effects": {
+      "mood": 10,
+      "skills": {
+        "social": 4
+      },
+      "worldlyScore": 30,
+      "charityCount": 1
+    },
+    "checkSkill": "social",
+    "checkAttr": "charisma",
+    "desc": "利用閒暇投入舊區義診、物資發放與公益募捐。參與慈善後將解鎖【公益星火圈】特殊人物群組並觸發專屬群體劇情！",
+    "maxCompanions": 3,
+    "ports": {
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_charity_scholarship",
+    "name": "寒門獎學金與偏鄉助學",
+    "icon": "assets/game/icons/act_study_scholarship.png",
+    "treeGroup": "social",
+    "tier": 2,
+    "parentId": "act_charity_volunteer",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 24,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#D81B60",
+    "unlock": {
+      "costMoney": 5000,
+      "requireActivity": {
+        "id": "act_charity_volunteer",
+        "count": 2
+      },
+      "desc": "需完成社區公益志工 2 次，並投入 $5,000 助學啟動金解鎖"
+    },
+    "cost": {
+      "energy": 9,
+      "money": 2500
+    },
+    "effects": {
+      "mood": 10,
+      "skills": {
+        "social": 2,
+        "study": 1
+      },
+      "worldlyScore": 55,
+      "charityCount": 2
+    },
+    "checkSkill": "social",
+    "checkAttr": "charisma",
+    "desc": "在偏鄉學校設立長期獎學金與圖書角，一次累計 2 次慈善紀錄，讓更多寒門子弟看見遠方。",
+    "maxCompanions": 2,
+    "ports": {
+      "S": "social",
+      "N": "study_work"
+    }
+  },
+  {
+    "id": "act_charity_foundation",
+    "name": "私人慈善基金會與人道援助",
+    "icon": "assets/game/icons/act_world_peace.png",
+    "treeGroup": "social",
+    "tier": 3,
+    "parentId": "act_charity_scholarship",
+    "category": "social",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "minAge": 32,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#C2185B",
+    "unlock": {
+      "costMoney": 30000,
+      "requireActivity": {
+        "id": "act_charity_scholarship",
+        "count": 2
+      },
+      "desc": "需設立寒門獎學金 2 次，並注資 $30,000 成立慈善基金會解鎖"
+    },
+    "cost": {
+      "energy": 11,
+      "money": 12000
+    },
+    "effects": {
+      "mood": 12,
+      "skills": {
+        "social": 3
+      },
+      "attributes": {
+        "charisma": 2
+      },
+      "worldlyScore": 120,
+      "charityCount": 3
+    },
+    "checkSkill": "social",
+    "checkAttr": "charisma",
+    "desc": "以制度化基金推動跨國潔淨水源、偏鄉醫療與急難救助，一次累計 3 次慈善紀錄，是邁向「大愛慈善家」的旗艦行動。",
+    "maxCompanions": 3,
+    "ports": {
+      "S": "social",
+      "E": "invest_home"
+    }
+  },
+  {
+    "id": "act_pet_care_light",
+    "name": "陪伴毛孩 · 餵食鏟屎與擼貓",
+    "treeGroup": "leisure",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 18,
+    "requireLivingPet": true,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "color": "#F59F00",
+    "cost": {
+      "energy": 3
+    },
+    "effects": {
+      "mood": 4,
+      "petCarePoints": 1
+    },
+    "desc": "只需 1 格時間即可餵食、換水與溫柔擼毛（提供 1 點陪伴值，剛好滿足 1 隻貓咪；可放多個以滿足多隻毛孩）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_pet_care_walk",
+    "name": "帶毛孩散步放電與深度陪伴",
+    "treeGroup": "leisure",
+    "tier": 1,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 18,
+    "requireLivingPet": true,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "color": "#E67700",
+    "cost": {
+      "energy": 6
+    },
+    "effects": {
+      "health": 3,
+      "mood": 7,
+      "attributes": {
+        "body": 1
+      },
+      "petCarePoints": 3
+    },
+    "desc": "佔 2 格的完整遛狗與多寵互動時光（一次提供 3 點陪伴值，可輕鬆照顧 1 隻狗＋1 隻貓，或 3 隻貓；多隻狗狗請多放幾塊！）。",
+    "maxCompanions": 1,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  },
+  {
+    "id": "act_read_poetry",
+    "name": "靜夜讀詩與美學札記",
+    "icon": "assets/game/icons/act_read_poetry.png",
+    "treeGroup": "writing",
+    "tier": 1,
+    "parentId": null,
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 14,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "color": "#7E57C2",
+    "cost": {
+      "energy": 5
+    },
+    "effects": {
+      "mood": 7,
+      "skills": {
+        "art": 2
+      },
+      "attributes": {
+        "charisma": 1
+      }
+    },
+    "desc": "輕巧 2 格的留白靜讀時光，在喧囂日程中穩住心境並滋養美學靈感。",
+    "maxCompanions": 1,
+    "ports": {
+      "W": "art",
+      "N": "omni"
+    }
+  },
+  {
+    "id": "act_create_column",
+    "name": "時代深度專欄執筆",
+    "icon": "assets/game/icons/act_create_column.png",
+    "treeGroup": "writing",
+    "tier": 2,
+    "parentId": "act_read_poetry",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 20,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#5E35B1",
+    "unlock": {
+      "costMoney": 600,
+      "requireSkill": {
+        "key": "art",
+        "value": 12
+      },
+      "desc": "需藝術技能 ≥ 12，並準備 $600 成立個人專欄解鎖"
+    },
+    "cost": {
+      "energy": 9
+    },
+    "effects": {
+      "money": 1800,
+      "mood": 6,
+      "skills": {
+        "art": 4,
+        "social": 2
+      },
+      "worldlyScore": 35
+    },
+    "checkSkill": "art",
+    "checkAttr": "intelligence",
+    "desc": "以細膩觀察書寫時代變遷，兼顧稿費收入、公眾影響力與文化底蘊。",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_create_bestseller",
+    "name": "殿堂級暢銷巨著出版",
+    "icon": "assets/game/icons/act_create_bestseller.png",
+    "treeGroup": "writing",
+    "tier": 4,
+    "parentId": "act_create_column",
+    "category": "art",
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "minAge": 26,
+    "stages": [
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "color": "#4527A0",
+    "unlock": {
+      "costMoney": 8000,
+      "requireSkill": {
+        "key": "art",
+        "value": 35
+      },
+      "desc": "需藝術技能 ≥ 35，並投入 $8,000 進行全球多語種發行解鎖"
+    },
+    "cost": {
+      "energy": 12,
+      "money": 500
+    },
+    "effects": {
+      "money": 32000,
+      "mood": 12,
+      "skills": {
+        "art": 6,
+        "social": 3
+      },
+      "worldlyScore": 110
+    },
+    "checkSkill": "art",
+    "checkAttr": "charisma",
+    "desc": "跨語種巡迴簽書與版稅長尾收益，讓思想與藝術生命流傳數十載。",
+    "eraTag": "era_culture",
+    "maxCompanions": 2,
+    "ports": {
+      "W": "art",
+      "S": "social"
+    }
+  },
+  {
+    "id": "act_travel_camera",
+    "name": "底片紀實漫遊與攝影集",
+    "icon": "assets/game/icons/act_travel_camera.png",
+    "treeGroup": "leisure",
+    "tier": 2,
+    "parentId": null,
+    "category": "leisure",
+    "shape": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "minAge": 18,
+    "stages": [
+      "student",
+      "prime",
+      "late"
+    ],
+    "rotatable": true,
+    "isRestOrLeisure": true,
+    "coOpWithFriend": true,
+    "color": "#00897B",
+    "unlock": {
+      "costMoney": 1500,
+      "desc": "需 18 歲以上並添購 $1,500 底片相機與旅費解鎖"
+    },
+    "cost": {
+      "energy": 7,
+      "money": 600
+    },
+    "effects": {
+      "mood": 16,
+      "health": 4,
+      "skills": {
+        "art": 3,
+        "social": 2
+      },
+      "attributes": {
+        "luck": 1
+      }
+    },
+    "desc": "帶著相機與摯友或伴侶記錄城市街景與四季光影，萬用接口可與任何人共鳴。",
+    "maxCompanions": 2,
+    "ports": {
+      "N": "omni",
+      "E": "omni",
+      "S": "omni",
+      "W": "omni"
+    }
+  }
+]

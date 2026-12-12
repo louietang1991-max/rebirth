@@ -1,0 +1,643 @@
+{
+  "config": {
+    "maxEquippedRelics": 3,
+    "minExpeditionAge": 30,
+    "earlyUnlockMoney": 5000000,
+    "perilCg": "assets/game/cg/events/evt_expedition_peril.png",
+    "discoveryCg": "assets/game/cg/events/evt_expedition_discovery.png",
+    "retreatMoodPenalty": 8,
+    "maxRewindCharges": 2
+  },
+  "teamTiers": [
+    {
+      "id": "standard",
+      "name": "標準考古探索隊",
+      "desc": "基礎嚮導與補給配置，啟動成本最低但對極端險情防護有限。",
+      "costMult": 1,
+      "riskReduction": 0
+    },
+    {
+      "id": "veteran",
+      "name": "資深考古領隊團",
+      "desc": "聘請經驗豐富的跨國遺跡學者與醫療隨隊，大幅降低機關與氣候傷害。",
+      "costMult": 1.45,
+      "riskReduction": 18
+    },
+    {
+      "id": "elite",
+      "name": "頂級科研與武裝護衛團",
+      "desc": "衛星遙測、無人機勘探與退役特勤全程護航，將極高險秘境壓至可控區間。",
+      "costMult": 2.1,
+      "riskReduction": 35
+    }
+  ],
+  "routes": [
+    {
+      "id": "exp_loulan",
+      "name": "絲路樓蘭古道",
+      "region": "塔克拉瑪干大漠深處",
+      "riskLabel": "中高險",
+      "baseRisk": 42,
+      "totalTurns": 4,
+      "minAge": 20,
+      "costMoney": 3000000,
+      "minHealth": 50,
+      "minEnergy": 40,
+      "lockCells": 6,
+      "terrain": "desert",
+      "relicId": "relic_loulan_astrolabe",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_jet",
+          "label": "私人噴射機空投補給",
+          "riskReduction": 15
+        },
+        {
+          "id": "lux_wellness_med_jet",
+          "label": "飛行加護病房待命",
+          "riskReduction": 18
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_doctor",
+          "label": "私人御醫隨隊",
+          "riskReduction": 10
+        }
+      ],
+      "desc": "穿過流沙吞沒的千年絲路商道與風蝕雅丹迷宮，日落後氣溫驟降，沙層深處埋著古樓蘭祭司遺落的青銅星盤——傳說凝視其星軌者，連夢境都會成為推演世界的書房。"
+    },
+    {
+      "id": "exp_kunlun",
+      "name": "崑崙冰川秘境",
+      "region": "海拔六千米永凍雪峰",
+      "riskLabel": "高險",
+      "baseRisk": 56,
+      "totalTurns": 6,
+      "minAge": 28,
+      "costMoney": 25000000,
+      "minHealth": 65,
+      "minEnergy": 50,
+      "lockCells": 8,
+      "terrain": "glacier",
+      "relicId": "relic_kunlun_jade",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_wellness_med_jet",
+          "label": "高原醫療專機撤離鏈",
+          "riskReduction": 22
+        },
+        {
+          "id": "lux_wellness_hyperbaric",
+          "label": "高壓氧艙行前適應",
+          "riskReduction": 12
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_doctor",
+          "label": "私人御醫高原監控",
+          "riskReduction": 12
+        }
+      ],
+      "desc": "深入海拔六千米、零下四十度的永凍冰裂谷與斷崖古觀遺址。稀薄空氣與隨時傾瀉的雪崩吞噬過無數探險隊，只因地脈冰心裡傳聞封存著能延緩歲月的長生玉髓。"
+    },
+    {
+      "id": "exp_mariana",
+      "name": "馬里亞納沉城",
+      "region": "西太平洋萬米海溝斷層",
+      "riskLabel": "極高險",
+      "baseRisk": 72,
+      "totalTurns": 6,
+      "minAge": 30,
+      "costMoney": 80000000,
+      "minHealth": 70,
+      "minEnergy": 55,
+      "lockCells": 8,
+      "terrain": "abyss",
+      "relicId": "relic_atlantis_compass",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_submarine",
+          "label": "私人深海潛艇直接下潛",
+          "riskReduction": 35
+        },
+        {
+          "id": "lux_superyacht",
+          "label": "超級遊艇母艦支援",
+          "riskReduction": 15
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_doctor",
+          "label": "減壓艙醫療官",
+          "riskReduction": 10
+        }
+      ],
+      "desc": "下潛至陽光徹底消失的西太平洋萬米海溝斷層，耐壓艙外是足以碾碎鋼鐵的漆黑水壓。聲納在熱泉煙柱後描繪出一座玄武岩沉城，傳聞其中沉睡著預知時代潮汐的古羅盤。"
+    },
+    {
+      "id": "exp_persia",
+      "name": "波斯失落王陵",
+      "region": "札格羅斯山脈地下玄宮",
+      "riskLabel": "高險",
+      "baseRisk": 54,
+      "totalTurns": 5,
+      "minAge": 25,
+      "costMoney": 18000000,
+      "minHealth": 55,
+      "minEnergy": 45,
+      "lockCells": 7,
+      "terrain": "tomb",
+      "relicId": "relic_persian_scepter",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_jet",
+          "label": "私人包機直飛營地",
+          "riskReduction": 14
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_security",
+          "label": "全球安保反盜墓警戒",
+          "riskReduction": 20
+        }
+      ],
+      "desc": "沿札格羅斯山脈乾燥峽谷潛入阿契美尼德失落王陵，避開層層流沙暗閘與盯緊訊號的國際盜墓傭兵，只為從坍塌玄宮中尋回象徵萬國朝拜的翼獅紅寶石黃金權杖。"
+    },
+    {
+      "id": "exp_nile",
+      "name": "尼羅河隱秘金字塔",
+      "region": "撒哈拉邊境未記載古墓群",
+      "riskLabel": "高險",
+      "baseRisk": 58,
+      "totalTurns": 5,
+      "minAge": 26,
+      "costMoney": 30000000,
+      "minHealth": 60,
+      "minEnergy": 50,
+      "lockCells": 7,
+      "terrain": "pyramid",
+      "relicId": "relic_pharaoh_scarab",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_wellness_hyperbaric",
+          "label": "體能高壓氧恢復支援",
+          "riskReduction": 14
+        },
+        {
+          "id": "lux_jet",
+          "label": "跨洲醫療與物資空運",
+          "riskReduction": 14
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_doctor",
+          "label": "古墓瘴毒血清團隊",
+          "riskReduction": 12
+        }
+      ],
+      "desc": "循撒哈拉邊境未曾入冊的地下斜道，叩開塵封四千年的太陽神地下祭室。乾燥熱風裡飄浮著古老封墓孢子，而石棺深處那枚微溫的太陽聖甲蟲，據說蘊藏永不枯竭的烈陽生機。"
+    },
+    {
+      "id": "exp_amazon",
+      "name": "亞馬遜星曆遺跡",
+      "region": "南美未勘測原始雨林盆地",
+      "riskLabel": "極高險",
+      "baseRisk": 76,
+      "totalTurns": 8,
+      "minAge": 35,
+      "costMoney": 200000000,
+      "minHealth": 75,
+      "minEnergy": 60,
+      "lockCells": 10,
+      "terrain": "jungle",
+      "relicId": "relic_maya_obsidian_stele",
+      "mitigationLuxuries": [
+        {
+          "id": "lux_jet",
+          "label": "私人噴射機前線空投",
+          "riskReduction": 16
+        },
+        {
+          "id": "lux_wellness_med_jet",
+          "label": "雨林重傷緊急空中撤離",
+          "riskReduction": 20
+        }
+      ],
+      "mitigationStaff": [
+        {
+          "id": "staff_security",
+          "label": "全球安保叢林護衛",
+          "riskReduction": 18
+        }
+      ],
+      "desc": "歷時八回合深入未勘測的毒瘴雨林與黑曜石階梯金字塔群，穿過連日山洪與叢林伏險，只為發掘那座銘刻著異常時間紀元、甚至隱約閃爍 ARK-OS 殘碼的遠古星曆石碑。"
+    }
+  ],
+  "relics": [
+    {
+      "id": "relic_loulan_astrolabe",
+      "routeId": "exp_loulan",
+      "name": "樓蘭星盤殘片",
+      "abilityName": "夢中學習",
+      "icon": "assets/game/relics/relic_loulan_astrolabe.png",
+      "auctionPrice": 80000000,
+      "worldlyScore": 1800,
+      "shortRule": "不放學習方塊仍每回合自動夢中學習（學習+5、智力+1）｜個人企業研發估值增速+35%",
+      "desc": "以青金石與古青銅細密鑲嵌的樓蘭星盤殘片，星環轉動間仍泛著冷冽星輝。每逢深夜入眠，它會在潛意識深處替持有者靜靜推演知識脈絡與研發靈感。",
+      "giftNpcId": "apex_elena_von",
+      "giftNpcName": "艾琳娜・馮",
+      "giftNpcTitle": "世界最強大腦科學家",
+      "crossSystemDesc": "【跨系統聯動】裝備時個人創業企業研發增速 +35%；出土可選擇贈予「艾琳娜・馮」直接結識並大幅推進心結。",
+      "effects": {
+        "dreamStudy": true,
+        "dreamStudySkillPoints": 5,
+        "dreamStudyIntelligence": 1,
+        "enterpriseRdBonus": 0.35
+      }
+    },
+    {
+      "id": "relic_kunlun_jade",
+      "routeId": "exp_kunlun",
+      "name": "崑崙長生玉髓",
+      "abilityName": "延年益壽",
+      "icon": "assets/game/relics/relic_kunlun_jade.png",
+      "auctionPrice": 350000000,
+      "worldlyScore": 3600,
+      "shortRule": "自然壽命延至 96 歲、老化鎖格減半、每回合健康+4｜降低過勞健康損耗 20%",
+      "desc": "自崑崙萬年永凍冰脈中孕育而出的溫潤玉髓，觸手微涼卻內蘊沛然生機。隨身佩戴能顯著延緩細胞衰老與過勞損耗，將自然壽命邊界一路推往九十六歲。",
+      "giftNpcId": "apex_lu_zhenxiao",
+      "giftNpcName": "陸震霄",
+      "giftNpcTitle": "奧運多金運動員",
+      "crossSystemDesc": "【跨系統聯動】裝備時過勞消耗 -20%；出土可贈予「陸震霄」直接結識並大幅推進好感與心結。",
+      "effects": {
+        "maxLifespanAge": 96,
+        "agingLockHalved": true,
+        "turnHealthRegen": 4,
+        "overworkReduction": 0.2
+      }
+    },
+    {
+      "id": "relic_atlantis_compass",
+      "routeId": "exp_mariana",
+      "name": "亞特蘭提斯深海羅盤",
+      "abilityName": "潮汐預知",
+      "icon": "assets/game/relics/relic_atlantis_compass.png",
+      "auctionPrice": 600000000,
+      "worldlyScore": 4800,
+      "shortRule": "浪潮預警+2回合、投資+15%｜金融市場額外顯示下回合四大板塊漲跌預告訊號",
+      "desc": "自萬米海溝玄武岩神殿打撈出的奧利哈鋼羅盤，錶盤刻滿早已失傳的潮汐刻度。每當全球資本浪潮轉向前兩回合，那枚古銅指針總會提前發出細密震顫。",
+      "giftNpcId": "apex_victoria_roth",
+      "giftNpcName": "維多利亞・羅斯柴爾德",
+      "giftNpcTitle": "全球女首富",
+      "crossSystemDesc": "【跨系統聯動】裝備時金融市場解鎖「下回合板塊漲跌預告」；出土可贈予「維多利亞・羅斯柴爾德」直通百億權貴圈。",
+      "effects": {
+        "marketAlertExtraTurns": 2,
+        "investReturnBonus": 0.15,
+        "tidalEdgeSavePerYear": 1,
+        "marketNextTurnSignal": true
+      }
+    },
+    {
+      "id": "relic_persian_scepter",
+      "routeId": "exp_persia",
+      "name": "波斯萬國黃金權杖",
+      "abilityName": "萬人景仰",
+      "icon": "assets/game/relics/relic_persian_scepter.png",
+      "auctionPrice": 250000000,
+      "worldlyScore": 3200,
+      "shortRule": "同伴上限+1、NPC好感+25%、名流門檻-25%｜每局1次重大危機免檢定斡旋",
+      "desc": "波斯失落王陵出土的翼獅紅寶石黃金權杖，歷經兩千年依然流光懾人。持杖者舉手投足自帶從容威儀與跨階層號召力，關鍵危局甚至能憑一言化解干戈。",
+      "giftNpcId": "apex_princess_astrid",
+      "giftNpcName": "阿斯特麗德公主",
+      "giftNpcTitle": "歐洲王室公主",
+      "crossSystemDesc": "【跨系統聯動】每局解鎖 1 次「黃金權杖免檢定斡旋」直接化險為夷；出土可贈予「阿斯特麗德公主」建立王室邦誼。",
+      "effects": {
+        "companionCapBonus": 1,
+        "npcAffectionMult": 1.25,
+        "celebrityThresholdDiscount": 0.25,
+        "scepterMediationCharges": 1
+      }
+    },
+    {
+      "id": "relic_pharaoh_scarab",
+      "routeId": "exp_nile",
+      "name": "法老太陽神聖甲蟲",
+      "abilityName": "不滅精力",
+      "icon": "assets/game/relics/relic_pharaoh_scarab.png",
+      "auctionPrice": 400000000,
+      "worldlyScore": 4200,
+      "shortRule": "精力上限+30、回精+12、主動技冷卻-1｜高密度行程過勞損耗-20%",
+      "desc": "從尼羅河地下祭室帶出的太陽神聖甲蟲護符，四千年後掌心握起仍帶著沙漠正午般的餘溫。它能替持有者源源補充精力、減輕過勞，並大幅縮短絕技冷卻。",
+      "giftNpcId": "apex_su_yingxue",
+      "giftNpcName": "蘇映雪",
+      "giftNpcTitle": "殿堂影后",
+      "crossSystemDesc": "【跨系統聯動】高密度背包過勞損耗 -20%；出土可贈予「蘇映雪」直通頂流影視圈並推進專屬心結。",
+      "effects": {
+        "energyCapBonus": 30,
+        "turnEnergyRegen": 12,
+        "ultimateCooldownReduction": 1,
+        "overworkReduction": 0.2
+      }
+    },
+    {
+      "id": "relic_maya_obsidian_stele",
+      "routeId": "exp_amazon",
+      "name": "瑪雅星曆黑曜石碑",
+      "abilityName": "逆時回響",
+      "icon": "assets/game/relics/relic_maya_obsidian_stele.png",
+      "auctionPrice": 1200000000,
+      "worldlyScore": 8500,
+      "shortRule": "每局2次回溯、解鎖ARK-OS異常日誌、死劫難度-3｜企業估值成長額外+15%",
+      "desc": "雨林深處掘出的鏡面黑曜石碑，斜光照過時石紋竟顯露出與 ARK-OS 完全吻合的校驗碼。催動其回響之力，足以將整條世界線強行逆捲回上一個回合。",
+      "giftNpcId": "apex_pres_alexander",
+      "giftNpcName": "亞歷山大・史特靈",
+      "giftNpcTitle": "大國總統",
+      "crossSystemDesc": "【跨系統聯動】企業成長 +15% 並推進觀測者裂痕；出土可贈予「亞歷山大・史特靈」直達最高元首圈。",
+      "effects": {
+        "timeRewindCharges": 2,
+        "deathCrisisDiffReduction": 3,
+        "unlockArkLog": true,
+        "enterpriseRdBonus": 0.15
+      }
+    }
+  ],
+  "antiques": [
+    {
+      "id": "ant_silk_coin",
+      "name": "絲路雙面金幣袋",
+      "value": 1800000,
+      "worldly": 80
+    },
+    {
+      "id": "ant_jade_bi",
+      "name": "古冰川螭龍玉璧",
+      "value": 4500000,
+      "worldly": 160
+    },
+    {
+      "id": "ant_coral_vase",
+      "name": "深海鎏金雙耳瓶",
+      "value": 9500000,
+      "worldly": 260
+    },
+    {
+      "id": "ant_persian_goblet",
+      "name": "阿契美尼德黃金聖杯",
+      "value": 6200000,
+      "worldly": 200
+    },
+    {
+      "id": "ant_nile_papyrus",
+      "name": "祭司星象金箔莎草卷",
+      "value": 7800000,
+      "worldly": 240
+    },
+    {
+      "id": "ant_maya_mask",
+      "name": "翡翠鑲嵌太陽祭司面具",
+      "value": 18000000,
+      "worldly": 420
+    },
+    {
+      "id": "ant_bronze_mirror",
+      "name": "星宿銘文神獸銅鏡",
+      "value": 3200000,
+      "worldly": 120
+    },
+    {
+      "id": "ant_crystal_lens",
+      "name": "遠古光學水晶星鏡",
+      "value": 12500000,
+      "worldly": 340
+    }
+  ],
+  "perils": [
+    {
+      "id": "peril_sandstorm",
+      "terrains": [
+        "desert"
+      ],
+      "title": "黑沙暴吞沒羅盤座標",
+      "desc": "百米高的漆黑沙牆毫無預兆地橫壓天際，狂風扯斷營帳鋼釘、吞沒羅盤與衛星訊號。能見度歸零之際，前方好不容易露出的古遺址入口正被流沙一寸寸重新掩埋。",
+      "difficulty": 11,
+      "pushFailDamage": {
+        "health": 16,
+        "energy": 14,
+        "money": 400000
+      },
+      "cautiousCost": {
+        "energy": 10,
+        "money": 300000
+      }
+    },
+    {
+      "id": "peril_desert_mirage",
+      "terrains": [
+        "desert"
+      ],
+      "title": "地下暗河塌陷陷阱",
+      "desc": "古城地基下方原是乾涸的空心鹽鹼暗河洞穴。隊伍才剛踏進主殿迴廊，腳下青磚便發出沉悶碎裂聲並連鎖塌陷，深不見底的黑洞瞬間橫亙在退路與主墓之間。",
+      "difficulty": 12,
+      "pushFailDamage": {
+        "health": 18,
+        "energy": 12,
+        "money": 500000
+      },
+      "cautiousCost": {
+        "energy": 12,
+        "money": 400000
+      }
+    },
+    {
+      "id": "peril_glacier_crevasse",
+      "terrains": [
+        "glacier"
+      ],
+      "title": "萬年冰裂谷雪崩",
+      "desc": "頭頂萬年冰川突然傳來悶雷般的脆裂巨響，數萬噸雪塊順著陡峭峽谷轟然傾瀉，直撲隊伍剛架好的裝備索道與補給營地——只剩短短數十秒決定生路。",
+      "difficulty": 13,
+      "pushFailDamage": {
+        "health": 22,
+        "energy": 16,
+        "money": 1200000
+      },
+      "cautiousCost": {
+        "energy": 14,
+        "money": 900000
+      }
+    },
+    {
+      "id": "peril_altitude_hypoxia",
+      "terrains": [
+        "glacier"
+      ],
+      "title": "極寒暴風雪與高原缺氧",
+      "desc": "暴風雪把氣溫一夜拉低至零下四十五度，主力發電機在狂風裡突然熄火。帳內氧氣濃度與體溫同步滑落，幾名隊員嘴唇發紫，若不即刻處置全隊都將陷入失溫危機。",
+      "difficulty": 13,
+      "pushFailDamage": {
+        "health": 20,
+        "energy": 18,
+        "money": 1500000
+      },
+      "cautiousCost": {
+        "energy": 12,
+        "money": 1100000
+      }
+    },
+    {
+      "id": "peril_abyss_leak",
+      "terrains": [
+        "abyss"
+      ],
+      "title": "深海耐壓艙微裂警報",
+      "desc": "水深八千米的極端水壓讓耐壓艙外殼傳來金屬呻吟，紅燈刺耳閃爍著微裂警報；偏偏就在此刻，前方聲納銀幕清晰浮現出傳說中的沉城神殿正門——進退都在一念之間。",
+      "difficulty": 15,
+      "pushFailDamage": {
+        "health": 26,
+        "energy": 18,
+        "money": 4000000
+      },
+      "cautiousCost": {
+        "energy": 14,
+        "money": 2500000
+      }
+    },
+    {
+      "id": "peril_thermal_vent",
+      "terrains": [
+        "abyss"
+      ],
+      "title": "海底熱泉噴發與強暗流",
+      "desc": "海溝底部的海底熱泉毫無預警劇烈噴發，滾燙含硫礦物煙柱配合狂暴暗流將潛航器狠狠掀偏，推進器劇烈震盪、舷窗外漆黑如墨，隨時可能撞上鋒利玄武岩壁。",
+      "difficulty": 14,
+      "pushFailDamage": {
+        "health": 24,
+        "energy": 16,
+        "money": 3200000
+      },
+      "cautiousCost": {
+        "energy": 13,
+        "money": 2000000
+      }
+    },
+    {
+      "id": "peril_tomb_trap",
+      "terrains": [
+        "tomb"
+      ],
+      "title": "波斯流沙閘門機關",
+      "desc": "領隊剛解開王陵石碑上的阿契美尼德楔形暗鎖，穹頂便傳來齒輪咬合的轟鳴——數噸重的花崗岩閘門開始緩緩降落，兩側壁孔同時傾瀉出足以淹沒整條通道的細沙。",
+      "difficulty": 13,
+      "pushFailDamage": {
+        "health": 18,
+        "energy": 15,
+        "money": 900000
+      },
+      "cautiousCost": {
+        "energy": 11,
+        "money": 700000
+      }
+    },
+    {
+      "id": "peril_raider_ambush",
+      "terrains": [
+        "tomb",
+        "pyramid"
+      ],
+      "title": "黑市盜墓武裝伏擊",
+      "desc": "一路暗中追蹤探險隊衛星訊號的國際黑市盜墓武裝搶先封鎖了峽谷出口，探照燈刺眼地掃過營地，對講機裡傳來冷硬威脅：要嘛交出全部測繪圖紙，要嘛把命留下。",
+      "difficulty": 14,
+      "pushFailDamage": {
+        "health": 22,
+        "energy": 14,
+        "money": 2200000
+      },
+      "cautiousCost": {
+        "energy": 12,
+        "money": 1800000
+      }
+    },
+    {
+      "id": "peril_pyramid_miasma",
+      "terrains": [
+        "pyramid"
+      ],
+      "title": "千年封室毒菌與石橋坍塌",
+      "desc": "撬開密封四千年的祭室石門瞬間，一股刺鼻的千年休眠毒菌塵霧迎面撲出，防毒濾芯迅速告警；同時承重樑因氣壓驟變發出斷裂聲，腳下跨越深井的石橋開始劇烈龜裂。",
+      "difficulty": 14,
+      "pushFailDamage": {
+        "health": 21,
+        "energy": 16,
+        "money": 1400000
+      },
+      "cautiousCost": {
+        "energy": 12,
+        "money": 1000000
+      }
+    },
+    {
+      "id": "peril_jungle_fever",
+      "terrains": [
+        "jungle"
+      ],
+      "title": "雨林未知瘴疫與暴雨山洪",
+      "desc": "連日傾盆暴雨沖毀了原定撤離河道，營地半數乾糧與藥箱在山洪中受潮毀損。潮濕悶熱的雨林瘴氣裡，數名核心隊員相繼突發高燒囈語，整支隊伍面臨斷糧斷援絕境。",
+      "difficulty": 15,
+      "pushFailDamage": {
+        "health": 25,
+        "energy": 18,
+        "money": 5000000
+      },
+      "cautiousCost": {
+        "energy": 15,
+        "money": 3200000
+      }
+    },
+    {
+      "id": "peril_obsidian_collapse",
+      "terrains": [
+        "jungle"
+      ],
+      "title": "黑曜石祭壇重力機關",
+      "desc": "當探照燈照亮黑曜石祭壇核心，石面竟泛起不屬於古代文明的藍白微光與低頻震顫。四周巨石像是被某種底層機制喚醒般轟然合攏，出口正以肉眼可見的速度收窄！",
+      "difficulty": 16,
+      "pushFailDamage": {
+        "health": 28,
+        "energy": 20,
+        "money": 6500000
+      },
+      "cautiousCost": {
+        "energy": 16,
+        "money": 4000000
+      }
+    },
+    {
+      "id": "peril_generic_bridge",
+      "terrains": [
+        "desert",
+        "glacier",
+        "abyss",
+        "tomb",
+        "pyramid",
+        "jungle"
+      ],
+      "title": "古遺址斷橋強渡",
+      "desc": "橫跨百米深淵的千年古石橋早已風化殘缺，只剩半截窄得僅容單人側身的懸空石樑。狂風在谷底呼嘯，而對岸幽暗的拱門正是通往核心藏室的唯一捷徑。",
+      "difficulty": 13,
+      "pushFailDamage": {
+        "health": 19,
+        "energy": 14,
+        "money": 1000000
+      },
+      "cautiousCost": {
+        "energy": 12,
+        "money": 800000
+      }
+    }
+  ]
+}

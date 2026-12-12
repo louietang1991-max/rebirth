@@ -1,0 +1,1037 @@
+{
+  "maxLevel": 100,
+  "maxGrandmastersPerRun": 1,
+  "secondarySkillCapAfterGrandmaster": 89,
+  "rebirthCatchupMult": 1.15,
+  "rebirthCatchupRatio": 0.6,
+  "sameTurnStackDecay": [
+    1,
+    0.6,
+    0.35,
+    0.18,
+    0.1
+  ],
+  "turnRawSoftCap": 11.2,
+  "turnRawOverflowRate": 0.12,
+  "maxTotalBoostMult": 2.85,
+  "maxNpcPassiveMult": 0.45,
+  "npcActiveTurnBonusPerMentor": 0.25,
+  "maxNpcActiveTurnBonus": 0.5,
+  "skillRawScale": {
+    "study": 1.08,
+    "work": 1.56,
+    "invest": 0.56,
+    "social": 1.02,
+    "art": 1.12
+  },
+  "tiers": [
+    {
+      "min": 0,
+      "max": 20,
+      "label": "入門",
+      "badge": "Lv.1 入門",
+      "efficiency": 0.32,
+      "color": "#6b7280"
+    },
+    {
+      "min": 20,
+      "max": 40,
+      "label": "熟練",
+      "badge": "Lv.2 熟練",
+      "efficiency": 0.165,
+      "color": "#2563eb"
+    },
+    {
+      "min": 40,
+      "max": 60,
+      "label": "精通",
+      "badge": "Lv.3 精通",
+      "efficiency": 0.092,
+      "color": "#059669"
+    },
+    {
+      "min": 60,
+      "max": 75,
+      "label": "專家",
+      "badge": "Lv.4 專家",
+      "efficiency": 0.056,
+      "color": "#d97706"
+    },
+    {
+      "min": 75,
+      "max": 90,
+      "label": "大師",
+      "badge": "Lv.5 大師",
+      "efficiency": 0.033,
+      "color": "#7c3aed"
+    },
+    {
+      "min": 90,
+      "max": 100,
+      "label": "宗師",
+      "badge": "Lv.6 宗師",
+      "efficiency": 0.02,
+      "color": "#dc2626"
+    }
+  ],
+  "skillsMeta": {
+    "study": {
+      "name": "學習研究",
+      "icon": "📚",
+      "desc": "學術深造、邏輯推演與跨領域研究能力。"
+    },
+    "work": {
+      "name": "職場經營",
+      "icon": "💼",
+      "desc": "專案執行、組織領導與企業規模化實力。"
+    },
+    "invest": {
+      "name": "投資金融",
+      "icon": "📈",
+      "desc": "資產定價、周期判斷與資本複利運籌能力。"
+    },
+    "social": {
+      "name": "人脈社交",
+      "icon": "🤝",
+      "desc": "跨圈溝通、談判影響力與資源整合手腕。"
+    },
+    "art": {
+      "name": "藝術創作",
+      "icon": "🎨",
+      "desc": "審美感知、音樂繪畫文字創作與文化影響力。"
+    }
+  },
+  "experts": [
+    {
+      "id": "exp_study_1",
+      "skill": "study",
+      "tier": 1,
+      "name": "名校私塾金牌導師",
+      "minAge": 12,
+      "hireCost": 25000,
+      "upkeepPerTurn": 800,
+      "growthBonus": 0.35,
+      "desc": "一對一拆解難題與知識框架，顯著提升學習效率（學習成長 +35%）。"
+    },
+    {
+      "id": "exp_study_2",
+      "skill": "study",
+      "tier": 2,
+      "name": "常春藤終身講座教授",
+      "minAge": 18,
+      "hireCost": 1800000,
+      "upkeepPerTurn": 25000,
+      "growthBonus": 0.65,
+      "desc": "引進頂尖實驗室與前沿研究方法，突破學術中後期瓶頸（學習成長 +65%）。"
+    },
+    {
+      "id": "exp_study_3",
+      "skill": "study",
+      "tier": 3,
+      "name": "諾貝爾級私人智庫首席",
+      "minAge": 25,
+      "hireCost": 85000000,
+      "upkeepPerTurn": 450000,
+      "growthBonus": 1.05,
+      "desc": "專屬跨學科學者團隊日夜對談，助你衝擊 100 級學術宗師（學習成長 +105%）。"
+    },
+    {
+      "id": "exp_work_1",
+      "skill": "work",
+      "tier": 1,
+      "name": "資深職涯教練",
+      "minAge": 16,
+      "hireCost": 30000,
+      "upkeepPerTurn": 1000,
+      "growthBonus": 0.35,
+      "desc": "手把手傳授專案拆解與向上管理心法（職場成長 +35%）。"
+    },
+    {
+      "id": "exp_work_2",
+      "skill": "work",
+      "tier": 2,
+      "name": "前世界五百強營運長顧問",
+      "minAge": 22,
+      "hireCost": 2200000,
+      "upkeepPerTurn": 30000,
+      "growthBonus": 0.65,
+      "desc": "導入跨國企業治理與戰略複盤，大幅拉升實戰管理火候（職場成長 +65%）。"
+    },
+    {
+      "id": "exp_work_3",
+      "skill": "work",
+      "tier": 3,
+      "name": "傳奇商業教父私人導師",
+      "minAge": 28,
+      "hireCost": 100000000,
+      "upkeepPerTurn": 550000,
+      "growthBonus": 1.05,
+      "desc": "與締造數家兆元帝國的傳奇舵手閉門授課，直衝 100 級商業宗師（職場成長 +105%）。"
+    },
+    {
+      "id": "exp_invest_1",
+      "skill": "invest",
+      "tier": 1,
+      "name": "資深基金分析師私教",
+      "minAge": 14,
+      "hireCost": 35000,
+      "upkeepPerTurn": 1200,
+      "growthBonus": 0.35,
+      "desc": "系統化學習財報估值、倉位管理與風控紀律（投資成長 +35%）。"
+    },
+    {
+      "id": "exp_invest_2",
+      "skill": "invest",
+      "tier": 2,
+      "name": "華爾街量化對沖合夥人",
+      "minAge": 20,
+      "hireCost": 3000000,
+      "upkeepPerTurn": 40000,
+      "growthBonus": 0.65,
+      "desc": "傳授宏觀周期、衍生品對沖與跨市場套利實戰（投資成長 +65%）。"
+    },
+    {
+      "id": "exp_invest_3",
+      "skill": "invest",
+      "tier": 3,
+      "name": "奧馬哈神諭級投資大師",
+      "minAge": 26,
+      "hireCost": 120000000,
+      "upkeepPerTurn": 650000,
+      "growthBonus": 1.05,
+      "desc": "一對一洞悉全球資本暗流與主權級博弈，攀登 100 級投資宗師（投資成長 +105%）。"
+    },
+    {
+      "id": "exp_social_1",
+      "skill": "social",
+      "tier": 1,
+      "name": "高階溝通與談判講師",
+      "minAge": 12,
+      "hireCost": 22000,
+      "upkeepPerTurn": 800,
+      "growthBonus": 0.35,
+      "desc": "訓練談吐氣場、共情技巧與關鍵場合破冰能力（社交成長 +35%）。"
+    },
+    {
+      "id": "exp_social_2",
+      "skill": "social",
+      "tier": 2,
+      "name": "國際公關與危機斡旋專家",
+      "minAge": 20,
+      "hireCost": 1800000,
+      "upkeepPerTurn": 25000,
+      "growthBonus": 0.65,
+      "desc": "掌握頂級沙龍社交禮儀、跨國談判與輿論斡旋（社交成長 +65%）。"
+    },
+    {
+      "id": "exp_social_3",
+      "skill": "social",
+      "tier": 3,
+      "name": "前元首級外交特使顧問",
+      "minAge": 28,
+      "hireCost": 90000000,
+      "upkeepPerTurn": 500000,
+      "growthBonus": 1.05,
+      "desc": "傳授大國斡旋與頂級人脈網布局，衝擊 100 級社交宗師（社交成長 +105%）。"
+    },
+    {
+      "id": "exp_art_1",
+      "skill": "art",
+      "tier": 1,
+      "name": "學院派藝術私塾導師",
+      "minAge": 10,
+      "hireCost": 20000,
+      "upkeepPerTurn": 700,
+      "growthBonus": 0.35,
+      "desc": "扎實打磨構圖、樂理、文筆與創作審美（藝術成長 +35%）。"
+    },
+    {
+      "id": "exp_art_2",
+      "skill": "art",
+      "tier": 2,
+      "name": "國際雙年展策展大師",
+      "minAge": 18,
+      "hireCost": 1600000,
+      "upkeepPerTurn": 22000,
+      "growthBonus": 0.65,
+      "desc": "打開世界級畫廊、交響廳與出版視野，跨越創作瓶頸（藝術成長 +65%）。"
+    },
+    {
+      "id": "exp_art_3",
+      "skill": "art",
+      "tier": 3,
+      "name": "殿堂級國寶藝術宗師",
+      "minAge": 24,
+      "hireCost": 80000000,
+      "upkeepPerTurn": 420000,
+      "growthBonus": 1.05,
+      "desc": "入室承襲跨越時代的審美哲學與創作心法，邁向 100 級藝術宗師（藝術成長 +105%）。"
+    }
+  ],
+  "npcSkillMentors": {
+    "golden_npc_ethan": {
+      "skill": "study",
+      "title": "醫學研究導師"
+    },
+    "npc_chloe_liubai": {
+      "skill": "study",
+      "title": "深度閱讀夥伴"
+    },
+    "orig_lin_yuchen": {
+      "skill": "study",
+      "title": "學術寫作學霸"
+    },
+    "orig_zhou_bocheng": {
+      "skill": "study",
+      "title": "奧數邏輯神童"
+    },
+    "orig_xu_manling": {
+      "skill": "study",
+      "title": "田野調查研究員"
+    },
+    "orig_jiang_jingtong": {
+      "skill": "study",
+      "title": "臨床科研專家"
+    },
+    "orig_mo_yanqing": {
+      "skill": "study",
+      "title": "博學書院先生"
+    },
+    "golden_npc_linche": {
+      "skill": "study",
+      "title": "清冷學神前輩"
+    },
+    "npc_suqing": {
+      "skill": "study",
+      "title": "沉靜研習摯友"
+    },
+    "golden_npc_j": {
+      "skill": "work",
+      "title": "高壓專案王牌"
+    },
+    "npc_chloe_trajectories": {
+      "skill": "work",
+      "title": "策略軌跡規劃師"
+    },
+    "golden_npc_rachel": {
+      "skill": "work",
+      "title": "實幹營運主管"
+    },
+    "golden_npc_karen": {
+      "skill": "work",
+      "title": "跨部門協調高手"
+    },
+    "orig_gu_chengze": {
+      "skill": "work",
+      "title": "科技架構領袖"
+    },
+    "orig_zhao_tianyou": {
+      "skill": "work",
+      "title": "硬核工程師"
+    },
+    "orig_lu_yonglin": {
+      "skill": "work",
+      "title": "職人料理主理人"
+    },
+    "orig_deng_zixian": {
+      "skill": "work",
+      "title": "商事律師合夥人"
+    },
+    "orig_fu_peishan": {
+      "skill": "work",
+      "title": "跨國法務總監"
+    },
+    "orig_guan_shugen": {
+      "skill": "work",
+      "title": "匠心工藝老匠人"
+    },
+    "npc_chen": {
+      "skill": "work",
+      "title": "金牌總裁秘書"
+    },
+    "orig_wu_shuyu": {
+      "skill": "invest",
+      "title": "商業策略分析師"
+    },
+    "orig_cheng_haoxuan": {
+      "skill": "invest",
+      "title": "量化交易鬼才"
+    },
+    "orig_huo_junting": {
+      "skill": "invest",
+      "title": "私募併購教父"
+    },
+    "orig_wen_zhaoming": {
+      "skill": "invest",
+      "title": "家族信託掌舵人"
+    },
+    "orig_tang_zihao": {
+      "skill": "invest",
+      "title": "新興賽道探險家"
+    },
+    "orig_zhang_shaofeng": {
+      "skill": "invest",
+      "title": "紀律風控執行官"
+    },
+    "golden_npc_joyce": {
+      "skill": "social",
+      "title": "跨圈人氣核心"
+    },
+    "golden_npc_klay": {
+      "skill": "social",
+      "title": "派對氣氛製造機"
+    },
+    "golden_npc_dave": {
+      "skill": "social",
+      "title": "豪爽義氣兄弟"
+    },
+    "npc_vicky": {
+      "skill": "social",
+      "title": "陽光社群達人"
+    },
+    "golden_npc_terry": {
+      "skill": "social",
+      "title": "頂流公關操盤手"
+    },
+    "orig_chen_kexin": {
+      "skill": "social",
+      "title": "高情商社交女王"
+    },
+    "orig_gao_minghao": {
+      "skill": "social",
+      "title": "跨界資源串聯人"
+    },
+    "orig_fang_ruoxi": {
+      "skill": "social",
+      "title": "環球旅伴領隊"
+    },
+    "orig_liang_yiting": {
+      "skill": "social",
+      "title": "熱血社團隊長"
+    },
+    "orig_han_jinyan": {
+      "skill": "social",
+      "title": "辯論談判高手"
+    },
+    "orig_zhuang_wanqing": {
+      "skill": "social",
+      "title": "菁英沙龍女主人"
+    },
+    "orig_song_jiahao": {
+      "skill": "social",
+      "title": "名流圈外交家"
+    },
+    "orig_ma_meifeng": {
+      "skill": "social",
+      "title": "社區人脈百事通"
+    },
+    "orig_yan_wuyan": {
+      "skill": "social",
+      "title": "仗義守護前輩"
+    },
+    "npc_ahao": {
+      "skill": "social",
+      "title": "街頭死黨哥們"
+    },
+    "golden_npc_vienna": {
+      "skill": "art",
+      "title": "靈感美學繆思"
+    },
+    "golden_npc_nora": {
+      "skill": "art",
+      "title": "獨立藝術創作者"
+    },
+    "npc_mandy": {
+      "skill": "art",
+      "title": "視覺設計總監"
+    },
+    "orig_xu_nianqi": {
+      "skill": "art",
+      "title": "溫柔插畫才女"
+    },
+    "orig_he_peixuan": {
+      "skill": "art",
+      "title": "天賦音樂作曲家"
+    },
+    "orig_ye_jiaying": {
+      "skill": "art",
+      "title": "古典美學策展人"
+    },
+    "orig_lu_zhiyuan": {
+      "skill": "art",
+      "title": "行旅攝影師"
+    },
+    "orig_shen_qinglan": {
+      "skill": "art",
+      "title": "油畫雕塑新銳"
+    },
+    "orig_zhong_wenbo": {
+      "skill": "art",
+      "title": "暢銷散文作家"
+    },
+    "orig_luo_ziqi": {
+      "skill": "art",
+      "title": "舞台演藝巨星"
+    },
+    "orig_bai_yunshu": {
+      "skill": "art",
+      "title": "高訂文化鑑賞家"
+    },
+    "orig_su_wanyun": {
+      "skill": "art",
+      "title": "詩詞書法雅士"
+    },
+    "orig_qin_lanxin": {
+      "skill": "art",
+      "title": "水墨丹青畫師"
+    },
+    "apex_su_yingxue": {
+      "skill": "art",
+      "title": "三金影后美學導師"
+    },
+    "apex_lin_xingyao": {
+      "skill": "art",
+      "title": "殿堂天后聲樂導師"
+    },
+    "apex_lu_zhenxiao": {
+      "skill": "work",
+      "title": "奧運多金冠軍鍛鍊師"
+    },
+    "apex_gu_tingchuan": {
+      "skill": "social",
+      "title": "國際影帝公關魅力導師"
+    },
+    "apex_isabella_vale": {
+      "skill": "art",
+      "title": "巴黎高訂時尚美學導師"
+    },
+    "apex_chen_mohan": {
+      "skill": "art",
+      "title": "坎城金棕櫚史詩大導"
+    },
+    "apex_victoria_roth": {
+      "skill": "invest",
+      "title": "全球女首富資本導師"
+    },
+    "apex_princess_astrid": {
+      "skill": "social",
+      "title": "歐洲王室宮廷外交導師"
+    },
+    "apex_pres_alexander": {
+      "skill": "work",
+      "title": "大國總統戰略決策導師"
+    },
+    "apex_elena_von": {
+      "skill": "study",
+      "title": "雙諾貝爾獎量子腦科學導師"
+    }
+  },
+  "grandmasterSeal": {
+    "startLevel": 5,
+    "growthBonus": 0.15,
+    "label": "前世宗師印記",
+    "desc": "單局將技能修煉至 Lv.100 封神後永久烙印於靈魂，日後每局開局自帶 Lv.5 且該技能成長速度永久 +15%。"
+  },
+  "perks": {
+    "study": [
+      {
+        "level": 20,
+        "name": "博聞強記",
+        "desc": "全事件檢定 +1，每回合心態自然回復 +2。",
+        "effects": {
+          "checkBonus": 1,
+          "turnMoodRegen": 2
+        }
+      },
+      {
+        "level": 40,
+        "name": "專利論文發表",
+        "desc": "解鎖主動技【前沿突破·專利發表會】，每回合專利授權費 +$35萬。",
+        "effects": {
+          "turnPassiveMoney": 100000,
+          "unlockActiveSkill": true
+        }
+      },
+      {
+        "level": 60,
+        "name": "降維解題思維",
+        "desc": "全事件檢定再 +3、所有死劫難度 -2。",
+        "effects": {
+          "checkBonus": 3,
+          "crisisDiffReduction": 2
+        }
+      },
+      {
+        "level": 75,
+        "name": "學界首席泰斗",
+        "desc": "每回合研究授權分紅 +$450萬，世俗分獲取 +25%。",
+        "effects": {
+          "turnPassiveMoney": 1500000,
+          "worldlyMultBonus": 0.25
+        }
+      },
+      {
+        "level": 90,
+        "name": "諾獎級前沿洞察",
+        "desc": "全事件檢定再 +4、死劫難度再 -2、每回合分紅 +$2；秘境遠征風險自然降低 12%。",
+        "effects": {
+          "checkBonus": 4,
+          "crisisDiffReduction": 2,
+          "turnPassiveMoney": 6500000,
+          "expeditionRiskReduction": 12
+        }
+      },
+      {
+        "level": 100,
+        "name": "世紀學神宗師",
+        "desc": "世俗分再 +35%、每回合心態 +8；免擺親子方塊亦令子女每回合天賦自動 +5 且親密不流失，開啟 Lv.100 專屬《世紀學神》宗師結局並銘刻前世宗師印記！",
+        "effects": {
+          "worldlyMultBonus": 0.35,
+          "turnMoodRegen": 8,
+          "passiveChildTalentBonus": 5,
+          "grandmasterEnding": "ending_gm_study"
+        }
+      }
+    ],
+    "work": [
+      {
+        "level": 20,
+        "name": "高效作業流程",
+        "desc": "工作與事業現金收入 +25%，活動精力消耗 -10%。",
+        "effects": {
+          "workIncomeMultBonus": 0.25,
+          "energyCostMult": 0.9
+        }
+      },
+      {
+        "level": 40,
+        "name": "高管股權分紅",
+        "desc": "解鎖主動技【跨國併購·帝國總動員】，工作收入再 +40%、每回合股息 +$80萬。",
+        "effects": {
+          "workIncomeMultBonus": 0.4,
+          "turnPassiveMoney": 250000,
+          "unlockActiveSkill": true
+        }
+      },
+      {
+        "level": 60,
+        "name": "頂級團隊全權委派",
+        "desc": "時間背包內強制上班與家務可「免費外判」，每回合精力回復 +6。",
+        "effects": {
+          "freeOutsourceMandatory": true,
+          "turnEnergyRegen": 6
+        }
+      },
+      {
+        "level": 75,
+        "name": "跨國控股董事",
+        "desc": "工作收入再 +65%、每回合集團股息 +$1、世俗分 +20%。",
+        "effects": {
+          "workIncomeMultBonus": 0.65,
+          "turnPassiveMoney": 3600000,
+          "worldlyMultBonus": 0.2
+        }
+      },
+      {
+        "level": 90,
+        "name": "商業帝國總舵手",
+        "desc": "每回合集團股息 +$6,000萬、所有死劫難度 -2；免擺企業方塊亦不荒廢且自動維持 75% 估值成長。",
+        "effects": {
+          "turnPassiveMoney": 20000000,
+          "crisisDiffReduction": 2,
+          "autoManageCompany": true
+        }
+      },
+      {
+        "level": 100,
+        "name": "傳奇商業教父宗師",
+        "desc": "工作收入再 +80%、每回合精力 +12；破億資產免擺治理方塊亦可穩健增值、家族辦公室合夥席位收益 +35%，開啟 Lv.100 專屬《商業教父》宗師結局並銘刻前世宗師印記！",
+        "effects": {
+          "workIncomeMultBonus": 0.8,
+          "turnEnergyRegen": 12,
+          "autoGovernWealth": true,
+          "partnerSeatYieldBonus": 0.35,
+          "grandmasterEnding": "ending_gm_work"
+        }
+      }
+    ],
+    "invest": [
+      {
+        "level": 20,
+        "name": "風險估值定價",
+        "desc": "投資複利加成上限突破至 +65%，聘僱／私教花費享 95 折。",
+        "effects": {
+          "investRateCap": 0.65,
+          "tradeDiscount": 0.05
+        }
+      },
+      {
+        "level": 40,
+        "name": "宏觀複利飛輪",
+        "desc": "解鎖主動技【宏觀狙擊·周期抄底令】，複利加成上限 +90%、奢華藏品與專案 9 折。",
+        "effects": {
+          "investRateCap": 0.9,
+          "luxuryDiscount": 0.1,
+          "unlockActiveSkill": true
+        }
+      },
+      {
+        "level": 60,
+        "name": "主權資本視野",
+        "desc": "複利加成上限 +115%，每回合資產配置分紅 +$800萬。",
+        "effects": {
+          "investRateCap": 1.15,
+          "turnPassiveMoney": 2400000
+        }
+      },
+      {
+        "level": 75,
+        "name": "華爾街定價權",
+        "desc": "複利加成上限 +135%、奢華藏品再減 10%、死劫難度 -2。",
+        "effects": {
+          "investRateCap": 1.35,
+          "luxuryDiscount": 0.1,
+          "crisisDiffReduction": 2
+        }
+      },
+      {
+        "level": 90,
+        "name": "全球資本神諭",
+        "desc": "複利加成上限 +155%、每回合基金分紅 +$8,500萬、世俗分 +25%；市場交易免手續費（0%），持倉單回合暴跌時自動對沖補回 50% 虧損。",
+        "effects": {
+          "investRateCap": 1.55,
+          "turnPassiveMoney": 25000000,
+          "worldlyMultBonus": 0.25,
+          "zeroTradeFee": true,
+          "marketCrashShield": 0.5
+        }
+      },
+      {
+        "level": 100,
+        "name": "百年複利宗師",
+        "desc": "複利加成上限 +180%、奢華藏品再減 8%；免擺投資方塊亦享現金每回合 +4% 自動複利滾存（破億後免治理萎縮），開啟 Lv.100 專屬《資本神諭》宗師結局並銘刻前世宗師印記！",
+        "effects": {
+          "investRateCap": 1.8,
+          "luxuryDiscount": 0.08,
+          "autoCashCompoundRate": 0.04,
+          "grandmasterEnding": "ending_gm_invest"
+        }
+      }
+    ],
+    "social": [
+      {
+        "level": 20,
+        "name": "如沐春風氣場",
+        "desc": "所有 NPC 好感提升 +20%，私教與團隊聘僱費用享 92 折。",
+        "effects": {
+          "npcAffectionMultBonus": 0.2,
+          "tradeDiscount": 0.08
+        }
+      },
+      {
+        "level": 40,
+        "name": "跨圈核心人脈",
+        "desc": "解鎖主動技【頂級私人晚宴·貴人號召令】，NPC 借用詞條上限 +1 格、好感再 +25%。",
+        "effects": {
+          "npcAffectionMultBonus": 0.25,
+          "extraBorrowSlots": 1,
+          "unlockActiveSkill": true
+        }
+      },
+      {
+        "level": 60,
+        "name": "口碑談判特權",
+        "desc": "私教與團隊費用再減 12%、每回合顧問轉介分紅 +$350萬、死劫難度 -2。",
+        "effects": {
+          "tradeDiscount": 0.12,
+          "turnPassiveMoney": 1000000,
+          "crisisDiffReduction": 2
+        }
+      },
+      {
+        "level": 75,
+        "name": "名流隱形話事人",
+        "desc": "NPC 借用詞條上限再 +1（最多 4 格）、好感再 +35%、世俗分 +30%。",
+        "effects": {
+          "npcAffectionMultBonus": 0.35,
+          "extraBorrowSlots": 1,
+          "worldlyMultBonus": 0.3
+        }
+      },
+      {
+        "level": 90,
+        "name": "全球斡旋傳奇",
+        "desc": "費用再減 10%、所有死劫難度再 -3、每回合跨圈紅利 +$4,350萬；殿堂名流結識門檻 8 折、世界專案再省 15%。",
+        "effects": {
+          "tradeDiscount": 0.1,
+          "crisisDiffReduction": 3,
+          "turnPassiveMoney": 13500000,
+          "celebrityThresholdDiscount": 0.2,
+          "worldProjectDiscount": 0.15
+        }
+      },
+      {
+        "level": 100,
+        "name": "世紀人脈宗師",
+        "desc": "免擺陪伴方塊每回合全體已識夥伴好感自然 +2（配偶免冷落焦慮）、借用詞條上限再 +1（最多 5 格）、好感 +40%、世俗分 +35%，開啟 Lv.100 專屬《萬人景仰》宗師結局並銘刻前世宗師印記！",
+        "effects": {
+          "npcAffectionMultBonus": 0.4,
+          "worldlyMultBonus": 0.35,
+          "passiveNpcWarmth": 2,
+          "extraBorrowSlots": 1,
+          "grandmasterEnding": "ending_gm_social"
+        }
+      }
+    ],
+    "art": [
+      {
+        "level": 20,
+        "name": "審美情緒療癒",
+        "desc": "每回合心態自然回復 +6，所有活動心態損耗降低 20%。",
+        "effects": {
+          "turnMoodRegen": 6,
+          "moodCostMult": 0.8
+        }
+      },
+      {
+        "level": 40,
+        "name": "藝壇新銳版稅",
+        "desc": "解鎖主動技【傳世傑作·國際拍賣】，每回合版稅 +$65萬、世俗分 +20%。",
+        "effects": {
+          "turnPassiveMoney": 200000,
+          "worldlyMultBonus": 0.2,
+          "unlockActiveSkill": true
+        }
+      },
+      {
+        "level": 60,
+        "name": "典藏美學共鳴",
+        "desc": "所有已購奢華藏品的被動心態與世俗收益 +45%，每回合心態 +6、健康 +4。",
+        "effects": {
+          "luxuryPassiveBonus": 0.45,
+          "turnMoodRegen": 6,
+          "turnHealthRegen": 4
+        }
+      },
+      {
+        "level": 75,
+        "name": "國際夜拍焦點",
+        "desc": "每回合全球版稅 +$1、世俗分再 +35%、NPC 好感提升 +20%。",
+        "effects": {
+          "turnPassiveMoney": 4500000,
+          "worldlyMultBonus": 0.35,
+          "npcAffectionMultBonus": 0.2
+        }
+      },
+      {
+        "level": 90,
+        "name": "當代文化符號",
+        "desc": "每回合版稅與策展授權 +$7,200萬、心態 +10、所有死劫難度 -2。",
+        "effects": {
+          "turnPassiveMoney": 22000000,
+          "turnMoodRegen": 10,
+          "crisisDiffReduction": 2
+        }
+      },
+      {
+        "level": 100,
+        "name": "傳世藝聖宗師",
+        "desc": "世俗分再 +50%、奢華藏品被動再 +55%；權威鑑賞背書令秘境遺物拍賣額外溢價 +35%，開啟 Lv.100 專屬《傳世藝聖》宗師結局並銘刻前世宗師印記！",
+        "effects": {
+          "worldlyMultBonus": 0.5,
+          "luxuryPassiveBonus": 0.55,
+          "relicAuctionBonus": 0.35,
+          "grandmasterEnding": "ending_gm_art"
+        }
+      }
+    ]
+  },
+  "activeSkills": {
+    "study": {
+      "id": "ult_study",
+      "skill": "study",
+      "name": "前沿突破 · 專利發表會",
+      "shortName": "專利發表",
+      "icon": "📚",
+      "unlockLevel": 40,
+      "cooldownTurns": 4,
+      "energyCost": 20,
+      "desc": "閉關發表重磅論文與專利：入帳科研獎金、永久累積「專利數」推高每回合授權費、智力 +2，並獲得 2 回合「降維洞察（事件檢定 +6）」；Lv.90+ 額外補充 1 張先知金箔券！",
+      "tierPayouts": {
+        "t40": {
+          "cash": 3000000,
+          "worldly": 1800,
+          "passivePerStack": 450000
+        },
+        "t60": {
+          "cash": 45000000,
+          "worldly": 7500,
+          "passivePerStack": 2500000
+        },
+        "t90": {
+          "cash": 550000000,
+          "worldly": 26000,
+          "passivePerStack": 18000000
+        }
+      }
+    },
+    "work": {
+      "id": "ult_work",
+      "skill": "work",
+      "name": "跨國併購 · 帝國總動員",
+      "shortName": "帝國併購",
+      "icon": "💼",
+      "unlockLevel": 40,
+      "cooldownTurns": 4,
+      "energyCost": 20,
+      "desc": "坐鎮發起跨國併購與旗艦發表：入帳巨額股權紅利、永久累積「控股版圖」推高每回合股息，並立即清除時間背包內 2 個老化鎖定格；Lv.90+ 更免費清空本回合強制上班與家務！",
+      "tierPayouts": {
+        "t40": {
+          "cash": 8000000,
+          "worldly": 2200,
+          "passivePerStack": 750000
+        },
+        "t60": {
+          "cash": 120000000,
+          "worldly": 9500,
+          "passivePerStack": 5500000
+        },
+        "t90": {
+          "cash": 2500000000,
+          "worldly": 32000,
+          "passivePerStack": 35000000
+        }
+      }
+    },
+    "invest": {
+      "id": "ult_invest",
+      "skill": "invest",
+      "name": "宏觀狙擊 · 周期抄底令",
+      "shortName": "宏觀狙擊",
+      "icon": "📈",
+      "unlockLevel": 40,
+      "cooldownTurns": 4,
+      "energyCost": 15,
+      "desc": "精準捕捉全球資本錯配窗口：安全收割當前資金 +12%～+30% 爆發收益（保底不虧本），並啟動 2 回合「對沖護盾（投資檢定 +5、危機損失減半）」；Lv.90+ 額外帶來巨量世俗聲望！",
+      "tierPayouts": {
+        "t40": {
+          "rate": 0.12,
+          "minCash": 5000000,
+          "capCash": 450000000,
+          "worldly": 2000
+        },
+        "t60": {
+          "rate": 0.2,
+          "minCash": 80000000,
+          "capCash": 4500000000,
+          "worldly": 9000
+        },
+        "t90": {
+          "rate": 0.3,
+          "minCash": 900000000,
+          "capCash": 28000000000,
+          "worldly": 35000
+        }
+      }
+    },
+    "social": {
+      "id": "ult_social",
+      "skill": "social",
+      "name": "頂級私人晚宴 · 貴人號召令",
+      "shortName": "私人晚宴",
+      "icon": "🤝",
+      "unlockLevel": 40,
+      "cooldownTurns": 4,
+      "energyCost": 15,
+      "desc": "主辦跨圈層私人沙龍：全體已結識 NPC 好感度一次集體 +6～+15、依高好感人脈數入帳「商業轉介紅利」，並獲得 2 回合「貴人護航（全事件與死劫難度 -4）」；Lv.90+ 再贈 1 次「貴人擋災（危機自動保命）」！",
+      "tierPayouts": {
+        "t40": {
+          "affectionGain": 6,
+          "cashPerNpc": 1200000,
+          "minCash": 5000000,
+          "worldly": 2200
+        },
+        "t60": {
+          "affectionGain": 10,
+          "cashPerNpc": 18000000,
+          "minCash": 65000000,
+          "worldly": 10000
+        },
+        "t90": {
+          "affectionGain": 15,
+          "cashPerNpc": 140000000,
+          "minCash": 850000000,
+          "worldly": 34000
+        }
+      }
+    },
+    "art": {
+      "id": "ult_art",
+      "skill": "art",
+      "name": "傳世傑作 · 國際拍賣",
+      "shortName": "傳世拍賣",
+      "icon": "🎨",
+      "unlockLevel": 40,
+      "cooldownTurns": 4,
+      "energyCost": 20,
+      "desc": "創作當代代表作並送上全球夜拍：依等級拍出數百萬至數十億天價、心態瞬間回滿、永久累積「館藏代表作數」推高每回合版稅，全體藝術圈 NPC 好感上升；Lv.90+ 再贈 1 次「靈感直覺（下次檢定 +10）」！",
+      "tierPayouts": {
+        "t40": {
+          "cash": 6000000,
+          "worldly": 2400,
+          "passivePerStack": 650000,
+          "artNpcAff": 6
+        },
+        "t60": {
+          "cash": 160000000,
+          "worldly": 11000,
+          "passivePerStack": 6000000,
+          "artNpcAff": 9
+        },
+        "t90": {
+          "cash": 2200000000,
+          "worldly": 38000,
+          "passivePerStack": 38000000,
+          "artNpcAff": 12
+        }
+      }
+    }
+  },
+  "grandmasterEndings": {
+    "study": {
+      "endingId": "ending_gm_study",
+      "skill": "study",
+      "endingTitle": "世紀學神 · 真理之燈",
+      "endingDesc": "你以一整段人生的孤勇與專注，將學習研究推至 100 級宗師極境。你的論文、專利與跨時代理論成為全人類的知識基石，各大殿堂以你的名字命名講座。靈魂深處已永久銘刻「前世宗師印記（學習）」。",
+      "cgFile": "cg_end_scholar_legacy.png"
+    },
+    "work": {
+      "endingId": "ending_gm_work",
+      "skill": "work",
+      "endingTitle": "傳奇商業教父 · 時代舵手",
+      "endingDesc": "你把職場經營與企業治理淬鍊到 100 級宗師之境，一手締造橫跨數十國的實體與科技帝國。數以十萬計的創業者奉你的經營哲學為聖經，你的名字本身就代表著這個時代的秩序。靈魂深處已永久銘刻「前世宗師印記（職場）」。",
+      "cgFile": "cg_end_worldly_emperor.png"
+    },
+    "invest": {
+      "endingId": "ending_gm_invest",
+      "skill": "invest",
+      "endingTitle": "百年複利神諭 · 資本之眼",
+      "endingDesc": "你在投資金融領域踏入 100 級宗師神域，每一次周期轉折都在你的推演之中。你寫下跨越半世紀的複利傳奇，既是華爾街敬畏的神諭，也是重塑全球資本流向的定盤星。靈魂深處已永久銘刻「前世宗師印記（投資）」。",
+      "cgFile": "evt_life_family_office_deal.png"
+    },
+    "social": {
+      "endingId": "ending_gm_social",
+      "skill": "social",
+      "endingTitle": "萬人景仰 · 世紀話事人",
+      "endingDesc": "你將人脈社交與跨界斡旋修煉至 100 級宗師巔峰。從商學政要到民間摯友，無數人因你的一句承諾化干戈為玉帛；你站在人類情感與信任網絡的中央，成就無可取代的傳奇人生。靈魂深處已永久銘刻「前世宗師印記（社交）」。",
+      "cgFile": "cg_end_philanthropist_dawn.png"
+    },
+    "art": {
+      "endingId": "ending_gm_art",
+      "skill": "art",
+      "endingTitle": "傳世藝聖 · 永恆美學殿堂",
+      "endingDesc": "你用一生燃燒靈感，把藝術創作推向 100 級宗師絕巔。你的代表作在世界五大美術館永久典藏，跨越語言與國界撫慰無數靈魂——歲月會老去，而你的名字與美將永遠留存。靈魂深處已永久銘刻「前世宗師印記（藝術）」。",
+      "cgFile": "cg_end_world_artist.png"
+    }
+  }
+}

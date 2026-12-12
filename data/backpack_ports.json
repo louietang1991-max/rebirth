@@ -1,0 +1,933 @@
+{
+  "version": 2,
+  "description": "Batch B：時間背包 7×7=49 格、解法 A 四色可旋轉插頭、休閒約會四邊萬用接口與同行人數先放先得規則表",
+  "gridEvolution": [
+    {
+      "minAge": 0,
+      "maxAge": 11,
+      "cols": 5,
+      "rows": 5,
+      "label": "童年期（5×5 = 25 格）"
+    },
+    {
+      "minAge": 12,
+      "maxAge": 17,
+      "cols": 6,
+      "rows": 6,
+      "label": "少年期（6×6 = 36 格）"
+    },
+    {
+      "minAge": 18,
+      "maxAge": 80,
+      "cols": 7,
+      "rows": 7,
+      "label": "成年期（7×7 = 49 格）"
+    }
+  ],
+  "portTypes": {
+    "art": {
+      "id": "art",
+      "label": "藝術創作",
+      "shortLabel": "藝",
+      "icon": "🟣",
+      "color": "#a855f7",
+      "borderColor": "#581c87",
+      "glow": "rgba(168, 85, 247, 0.85)",
+      "defaultActivitySide": "W",
+      "defaultNpcSide": "E"
+    },
+    "study_work": {
+      "id": "study_work",
+      "label": "學習職場",
+      "shortLabel": "學/工",
+      "icon": "🔵",
+      "color": "#3b82f6",
+      "borderColor": "#1e3a8a",
+      "glow": "rgba(59, 130, 246, 0.85)",
+      "defaultActivitySide": "N",
+      "defaultNpcSide": "S"
+    },
+    "social": {
+      "id": "social",
+      "label": "社交人脈",
+      "shortLabel": "社",
+      "icon": "🟡",
+      "color": "#eab308",
+      "borderColor": "#713f12",
+      "glow": "rgba(234, 179, 8, 0.88)",
+      "defaultActivitySide": "S",
+      "defaultNpcSide": "N"
+    },
+    "invest_home": {
+      "id": "invest_home",
+      "label": "投資家務",
+      "shortLabel": "投/家",
+      "icon": "🟢",
+      "color": "#22c55e",
+      "borderColor": "#14532d",
+      "glow": "rgba(34, 197, 94, 0.85)",
+      "defaultActivitySide": "E",
+      "defaultNpcSide": "W"
+    },
+    "omni": {
+      "id": "omni",
+      "label": "休閒萬用",
+      "shortLabel": "萬用",
+      "icon": "⚪",
+      "color": "#f8fafc",
+      "borderColor": "#94a3b8",
+      "glow": "rgba(255, 250, 220, 0.95)",
+      "defaultActivitySide": "ALL",
+      "defaultNpcSide": "ALL"
+    }
+  },
+  "bonuses": {
+    "activityExpMult": 1.2,
+    "npcAffectionMultSingle": 1.3,
+    "npcAffectionMultMulti": 1.45
+  },
+  "activities": {
+    "mandatory_school_class": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "mandatory_chores": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "mandatory_homework": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "mandatory_work_shift": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "mandatory_health_care": {
+      "ports": {},
+      "maxCompanions": 0
+    },
+    "vanilla_act_self_study": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "act_tutor_math": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "act_tutor_lang": {
+      "ports": {
+        "N": "study_work",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_tutor_elite": {
+      "ports": {
+        "N": "study_work",
+        "W": "art"
+      },
+      "maxCompanions": 2
+    },
+    "act_study_research": {
+      "ports": {
+        "N": "study_work",
+        "E": "invest_home"
+      },
+      "maxCompanions": 2
+    },
+    "act_sport_jog": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_sport_swim": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_sport_basketball": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 3
+    },
+    "act_sport_gym": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_singing": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 2
+    },
+    "act_hobby_class": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 2
+    },
+    "act_art_watercolor": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 1
+    },
+    "act_art_sketch": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 1
+    },
+    "act_art_oil": {
+      "ports": {
+        "W": "art",
+        "N": "study_work"
+      },
+      "maxCompanions": 2
+    },
+    "act_art_exhibition": {
+      "ports": {
+        "W": "art",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_music_piano": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 1
+    },
+    "act_music_violin": {
+      "ports": {
+        "W": "art",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_music_guitar": {
+      "ports": {
+        "W": "art",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "vanilla_act_rest": {
+      "ports": {},
+      "maxCompanions": 0
+    },
+    "act_ent_mobile": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_ent_pc": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_ent_chess": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_ent_boardgame": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 3
+    },
+    "act_ent_escape": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 3
+    },
+    "vanilla_act_cafe": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_soc_call": {
+      "ports": {
+        "S": "social"
+      },
+      "maxCompanions": 1
+    },
+    "act_soc_msg": {
+      "ports": {
+        "S": "social"
+      },
+      "maxCompanions": 1
+    },
+    "act_soc_dinner": {
+      "ports": {
+        "S": "social",
+        "W": "art"
+      },
+      "maxCompanions": 2
+    },
+    "act_soc_movie": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_soc_ktv": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 3
+    },
+    "act_travel_hike": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_travel_camp": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 3
+    },
+    "act_travel_domestic": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_travel_overseas": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    },
+    "act_read_books": {
+      "ports": {
+        "W": "art",
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "act_write_diary": {
+      "ports": {
+        "W": "art"
+      },
+      "maxCompanions": 0
+    },
+    "act_write_indie": {
+      "ports": {
+        "W": "art",
+        "N": "study_work"
+      },
+      "maxCompanions": 2
+    },
+    "act_volunteer": {
+      "ports": {
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "vanilla_act_part_time": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "act_freelance": {
+      "ports": {
+        "N": "study_work"
+      },
+      "maxCompanions": 1
+    },
+    "vanilla_act_invest": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "vanilla_act_business_expand": {
+      "ports": {
+        "N": "study_work",
+        "E": "invest_home"
+      },
+      "maxCompanions": 2
+    },
+    "act_kid_resell": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "act_domain_flip": {
+      "ports": {
+        "N": "study_work",
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "act_quant_script": {
+      "ports": {
+        "N": "study_work",
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "act_early_crypto": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "act_mobile_studio": {
+      "ports": {
+        "N": "study_work",
+        "W": "art"
+      },
+      "maxCompanions": 2
+    },
+    "act_angel_vc": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 2
+    },
+    "act_hedge_fund": {
+      "ports": {
+        "E": "invest_home",
+        "N": "study_work"
+      },
+      "maxCompanions": 2
+    },
+    "act_unicorn_ipo": {
+      "ports": {
+        "E": "invest_home",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_ai_compute_empire": {
+      "ports": {
+        "N": "study_work",
+        "E": "invest_home"
+      },
+      "maxCompanions": 2
+    },
+    "act_sovereign_ma": {
+      "ports": {
+        "E": "invest_home",
+        "S": "social"
+      },
+      "maxCompanions": 3
+    },
+    "act_accompany_parents": {
+      "ports": {
+        "E": "invest_home"
+      },
+      "maxCompanions": 1
+    },
+    "act_family_reunion_trip": {
+      "ports": {
+        "E": "invest_home",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_charity_volunteer": {
+      "ports": {
+        "S": "social"
+      },
+      "maxCompanions": 3
+    },
+    "act_charity_scholarship": {
+      "ports": {
+        "S": "social",
+        "N": "study_work"
+      },
+      "maxCompanions": 2
+    },
+    "act_charity_foundation": {
+      "ports": {
+        "S": "social",
+        "E": "invest_home"
+      },
+      "maxCompanions": 3
+    },
+    "act_pet_care_light": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_pet_care_walk": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_read_poetry": {
+      "ports": {
+        "W": "art",
+        "N": "omni"
+      },
+      "maxCompanions": 1
+    },
+    "act_create_column": {
+      "ports": {
+        "W": "art",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_create_bestseller": {
+      "ports": {
+        "W": "art",
+        "S": "social"
+      },
+      "maxCompanions": 2
+    },
+    "act_travel_camera": {
+      "ports": {
+        "N": "omni",
+        "E": "omni",
+        "S": "omni",
+        "W": "omni"
+      },
+      "maxCompanions": 2
+    }
+  },
+  "npcs": {
+    "golden_npc_vienna": {
+      "ports": {
+        "E": "art",
+        "S": "study_work"
+      }
+    },
+    "golden_npc_j": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "golden_npc_joyce": {
+      "ports": {
+        "N": "social",
+        "E": "art"
+      }
+    },
+    "golden_npc_klay": {
+      "ports": {
+        "N": "social",
+        "W": "invest_home"
+      }
+    },
+    "npc_chloe_trajectories": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "golden_npc_ethan": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "golden_npc_rachel": {
+      "ports": {
+        "S": "study_work",
+        "N": "social"
+      }
+    },
+    "golden_npc_nora": {
+      "ports": {
+        "E": "art",
+        "N": "social"
+      }
+    },
+    "golden_npc_dave": {
+      "ports": {
+        "N": "social",
+        "S": "study_work"
+      }
+    },
+    "npc_chloe_liubai": {
+      "ports": {
+        "S": "study_work",
+        "E": "art"
+      }
+    },
+    "npc_mandy": {
+      "ports": {
+        "E": "art",
+        "S": "study_work"
+      }
+    },
+    "npc_vicky": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "golden_npc_karen": {
+      "ports": {
+        "S": "study_work",
+        "N": "social"
+      }
+    },
+    "golden_npc_terry": {
+      "ports": {
+        "N": "social",
+        "W": "invest_home"
+      }
+    },
+    "orig_tang_zihao": {
+      "ports": {
+        "W": "invest_home"
+      }
+    },
+    "orig_lin_yuchen": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_zhou_bocheng": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_xu_nianqi": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_he_peixuan": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_chen_kexin": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_zhang_shaofeng": {
+      "ports": {
+        "W": "invest_home"
+      }
+    },
+    "orig_ye_jiaying": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_lu_zhiyuan": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_shen_qinglan": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_gao_minghao": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_fang_ruoxi": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_zhong_wenbo": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_liang_yiting": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_han_jinyan": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_wu_shuyu": {
+      "ports": {
+        "W": "invest_home"
+      }
+    },
+    "orig_gu_chengze": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "orig_zhuang_wanqing": {
+      "ports": {
+        "N": "social",
+        "W": "invest_home"
+      }
+    },
+    "orig_zhao_tianyou": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_xu_manling": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_cheng_haoxuan": {
+      "ports": {
+        "W": "invest_home",
+        "S": "study_work"
+      }
+    },
+    "orig_lu_yonglin": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_deng_zixian": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_luo_ziqi": {
+      "ports": {
+        "E": "art",
+        "N": "social"
+      }
+    },
+    "orig_huo_junting": {
+      "ports": {
+        "W": "invest_home",
+        "N": "social"
+      }
+    },
+    "orig_bai_yunshu": {
+      "ports": {
+        "E": "art",
+        "N": "social"
+      }
+    },
+    "orig_song_jiahao": {
+      "ports": {
+        "N": "social",
+        "W": "invest_home"
+      }
+    },
+    "orig_jiang_jingtong": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_wen_zhaoming": {
+      "ports": {
+        "W": "invest_home",
+        "S": "study_work"
+      }
+    },
+    "orig_fu_peishan": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_guan_shugen": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_su_wanyun": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "orig_mo_yanqing": {
+      "ports": {
+        "S": "study_work"
+      }
+    },
+    "orig_ma_meifeng": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_yan_wuyan": {
+      "ports": {
+        "N": "social"
+      }
+    },
+    "orig_qin_lanxin": {
+      "ports": {
+        "E": "art"
+      }
+    },
+    "golden_npc_linche": {
+      "ports": {
+        "S": "study_work",
+        "E": "art"
+      }
+    },
+    "npc_suqing": {
+      "ports": {
+        "S": "study_work",
+        "E": "art"
+      }
+    },
+    "npc_ahao": {
+      "ports": {
+        "N": "social",
+        "W": "invest_home"
+      }
+    },
+    "npc_chen": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "apex_su_yingxue": {
+      "ports": {
+        "E": "art",
+        "N": "social"
+      }
+    },
+    "apex_lin_xingyao": {
+      "ports": {
+        "E": "art",
+        "S": "social"
+      }
+    },
+    "apex_lu_zhenxiao": {
+      "ports": {
+        "S": "study_work",
+        "W": "invest_home"
+      }
+    },
+    "apex_gu_tingchuan": {
+      "ports": {
+        "N": "social",
+        "E": "art"
+      }
+    },
+    "apex_isabella_vale": {
+      "ports": {
+        "E": "art",
+        "W": "invest_home"
+      }
+    },
+    "apex_chen_mohan": {
+      "ports": {
+        "E": "art",
+        "S": "study_work"
+      }
+    },
+    "apex_victoria_roth": {
+      "ports": {
+        "W": "invest_home",
+        "S": "study_work"
+      }
+    },
+    "apex_princess_astrid": {
+      "ports": {
+        "N": "social",
+        "E": "art"
+      }
+    },
+    "apex_pres_alexander": {
+      "ports": {
+        "S": "study_work",
+        "N": "social"
+      }
+    },
+    "apex_elena_von": {
+      "ports": {
+        "S": "study_work",
+        "E": "art"
+      }
+    }
+  }
+}

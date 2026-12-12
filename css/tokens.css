@@ -1,0 +1,61 @@
+/* ==========================================================================
+   tokens.css — 《人生》視覺憲法（Design Tokens）
+   本檔只允許定義 :root 變數，禁止任何選擇器與樣式規則。
+   引入順序：tokens.css → style.css → theme_journal.css
+   任何新樣式必須使用本檔變數，嚴禁寫死色碼、字級、圓角與陰影。
+   ========================================================================== */
+
+:root {
+  /* --- 表層主場：A1 暖羊皮手帳 --- */
+  --bg-canvas: #f2eadc;
+  --bg-surface: #fdf9f1;
+  --bg-surface-muted: #f6efe2;
+  --bg-surface-glass: rgba(253, 249, 241, 0.92);
+  --accent: #b87e28;
+  --accent-strong: #8f5f1a;
+  --accent-soft: #f5e6c8;
+  --ink-primary: #2b2119;
+  --ink-secondary: #6e5d4f;
+  --ink-inverse: #fffdf9;
+  --border-line: #cbbba4;
+  --border-strong: #6d5540;
+  --state-good: #3c7a57;
+  --state-bad: #b4433b;
+  --tone-blue: #4a7ba7;
+
+  /* --- 遮罩 --- */
+  --scrim: rgba(43, 33, 25, 0.58);
+
+  /* --- 時間背包插頭語意色（獨立於 UI 裝飾，只准用於插頭與分類色標） --- */
+  --port-study: #3b6fb6;
+  --port-art: #8b5ea8;
+  --port-social: #c28e2c;
+  --port-invest: #3d825f;
+  --port-omni: #8c8276;
+
+  /* --- 裏層：ARK-OS 觀測者星圖終端 --- */
+  --obs-bg: #111622;
+  --obs-surface: #182032;
+  --obs-border: rgba(212, 175, 106, 0.42);
+  --obs-gold: #d8b26a;
+  --obs-cyan: #7ec4cf;
+  --obs-ink: #ebe6da;
+  --obs-ink-muted: #98a3b8;
+  --obs-scrim: rgba(17, 22, 34, 0.78);
+
+  /* --- 字體與字級憲法（正文只准 18 / 14 / 12） --- */
+  --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", sans-serif;
+  --font-serif: "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-display: 30px;
+  --fs-title: 18px;
+  --fs-body: 14px;
+  --fs-caption: 12px;
+
+  /* --- 圓角與陰影憲法 --- */
+  --radius-md: 8px;
+  --radius-sm: 5px;
+  --shadow-card: 0 4px 16px rgba(43, 33, 25, 0.08);
+  --shadow-subtle: 0 2px 6px rgba(43, 33, 25, 0.06);
+  --shadow-modal: 0 12px 36px rgba(43, 33, 25, 0.22);
+}

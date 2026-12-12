@@ -1,0 +1,748 @@
+[
+  {
+    "id": "trait_fast_learner",
+    "name": "快速學習者",
+    "isStarter": true,
+    "desc": "學習經驗獲得提升。",
+    "effects": {
+      "studyExpMultiplier": 1.2
+    }
+  },
+  {
+    "id": "trait_iron_body",
+    "name": "鋼鐵之軀",
+    "isStarter": true,
+    "desc": "身體更能承受壓力。",
+    "effects": {
+      "maxHealth": 15,
+      "body": 2
+    }
+  },
+  {
+    "id": "trait_lucky_star",
+    "name": "幸運星",
+    "isStarter": true,
+    "desc": "刮刮卡檢定更容易成功。",
+    "effects": {
+      "luck": 3,
+      "scratchcardBonus": 10
+    }
+  },
+  {
+    "id": "trait_oracle_mind",
+    "name": "預言之心",
+    "isStarter": false,
+    "desc": "提前看見部分世界歷史提示。",
+    "unlockCondition": "完成三次歷史事件檢定",
+    "effects": {
+      "oracleHistory": true
+    }
+  },
+  {
+    "id": "trait_workaholic_king",
+    "name": "工作狂王者",
+    "isStarter": false,
+    "desc": "連續工作時收益增加。",
+    "unlockCondition": "職場技能達到 12",
+    "effects": {
+      "workIncomeMultiplier": 1.25
+    }
+  },
+  {
+    "id": "trait_artist_soul",
+    "name": "藝術家靈魂",
+    "isStarter": false,
+    "desc": "藝術與陪伴帶來更多情緒。",
+    "unlockCondition": "藝術技能達到 8",
+    "effects": {
+      "artMoodMultiplier": 1.3
+    }
+  },
+  {
+    "id": "trait_frame_bound",
+    "name": "畫框束縛",
+    "isStarter": false,
+    "desc": "與 Vienna 的故事尚未解開。",
+    "unlockCondition": "Vienna 熟悉度低於 70%",
+    "effects": {
+      "viennaAffectionCap": 70
+    }
+  },
+  {
+    "id": "trait_golden_muse",
+    "name": "黃金繆思",
+    "isStarter": false,
+    "isGoldenReward": true,
+    "desc": "Vienna 的信任化為創作靈感。",
+    "effects": {
+      "art": 5,
+      "worldlyScoreMultiplier": 1.15
+    }
+  },
+  {
+    "id": "trait_blank_observer",
+    "name": "留白觀察者",
+    "isStarter": false,
+    "isGoldenReward": true,
+    "desc": "林澈教會你從空白讀出答案。",
+    "effects": {
+      "intelligence": 4,
+      "randomEventInsight": true
+    }
+  },
+  {
+    "id": "trait_early_bird",
+    "name": "晨型自律者",
+    "isStarter": true,
+    "rarity": "common",
+    "isGoldenReward": false,
+    "icon": "trait_early_bird.png",
+    "desc": "晨光伴讀成習慣，每回合小幅回復精力，讓日常學習進度更穩健。",
+    "effects": {
+      "turnEnergyRegen": 2,
+      "studyExpMultiplier": 1.12
+    }
+  },
+  {
+    "id": "trait_curious_child",
+    "name": "好奇寶寶",
+    "isStarter": true,
+    "rarity": "common",
+    "isGoldenReward": false,
+    "icon": "trait_curious_child.png",
+    "desc": "對世界充滿提問與熱情，從小在課堂與人群中都能更快吸收新知。",
+    "effects": {
+      "studyExpMultiplier": 1.1,
+      "socialExpMultiplier": 1.1
+    }
+  },
+  {
+    "id": "trait_silver_tongue",
+    "name": "巧舌如簧",
+    "isStarter": true,
+    "rarity": "common",
+    "isGoldenReward": false,
+    "icon": "trait_silver_tongue.png",
+    "desc": "出口成章又懂察言觀色，社交成長更快，手氣檢定也常化險為夷。",
+    "effects": {
+      "socialExpMultiplier": 1.12,
+      "scratchcardBonus": 2
+    }
+  },
+  {
+    "id": "trait_penny_pincher",
+    "name": "精打細算",
+    "isStarter": true,
+    "rarity": "common",
+    "isGoldenReward": false,
+    "icon": "trait_penny_pincher.png",
+    "desc": "每一分錢都花在刀口上，工作實得更豐厚，日子再緊也不失好心態。",
+    "effects": {
+      "workIncomeMultiplier": 1.12,
+      "turnMoodRegen": 1
+    }
+  },
+  {
+    "id": "trait_top_scholar",
+    "name": "狀元體質",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_top_scholar.png",
+    "desc": "筆下生花如魚得水，大幅提升學習效率，考場與書海皆游刃有餘。",
+    "unlockCondition": "學習技能達到 12",
+    "autoUnlock": {
+      "minSkill": {
+        "key": "study",
+        "value": 12
+      }
+    },
+    "effects": {
+      "studyExpMultiplier": 1.25,
+      "turnEnergyRegen": 2
+    }
+  },
+  {
+    "id": "trait_polymath",
+    "name": "博學多聞",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_polymath.png",
+    "desc": "融會貫通跨界知識，學習、藝術與投資領悟速度全面同步提升。",
+    "unlockCondition": "智力達到 20",
+    "autoUnlock": {
+      "minAttr": {
+        "key": "intelligence",
+        "value": 20
+      }
+    },
+    "effects": {
+      "studyExpMultiplier": 1.18,
+      "artExpMultiplier": 1.1,
+      "investExpMultiplier": 1.15
+    }
+  },
+  {
+    "id": "trait_night_owl_coder",
+    "name": "深夜極客",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_night_owl_coder.png",
+    "desc": "夜深人靜時靈感爆發，專注打磨專業技術，職涯成長與薪資齊升。",
+    "unlockCondition": "工作技能達到 10",
+    "autoUnlock": {
+      "minSkill": {
+        "key": "work",
+        "value": 10
+      }
+    },
+    "effects": {
+      "workExpMultiplier": 1.22,
+      "workIncomeMultiplier": 1.18
+    }
+  },
+  {
+    "id": "trait_marathon_runner",
+    "name": "馬拉松意志",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_marathon_runner.png",
+    "desc": "千錘百鍊出耐力體魄，提高健康上限並持續回復體力與日常精力。",
+    "unlockCondition": "體格達到 18",
+    "autoUnlock": {
+      "minAttr": {
+        "key": "body",
+        "value": 18
+      }
+    },
+    "effects": {
+      "maxHealth": 20,
+      "turnHealthRegen": 3,
+      "turnEnergyRegen": 2
+    }
+  },
+  {
+    "id": "trait_zen_master",
+    "name": "定海神針",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_zen_master.png",
+    "desc": "任憑風浪起也能穩守本心，持續回復心情與精力，臨場檢定更沉著。",
+    "unlockCondition": "意志達到 20",
+    "autoUnlock": {
+      "minAttr": {
+        "key": "willpower",
+        "value": 20
+      }
+    },
+    "effects": {
+      "turnMoodRegen": 3,
+      "turnEnergyRegen": 2,
+      "scratchcardBonus": 2
+    }
+  },
+  {
+    "id": "trait_stage_charm",
+    "name": "舞台魅力",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_stage_charm.png",
+    "desc": "舉手投足自帶聚光燈，社交與藝術成長倍增，名望聲勢水漲船高。",
+    "unlockCondition": "魅力達到 20",
+    "autoUnlock": {
+      "minAttr": {
+        "key": "charisma",
+        "value": 20
+      }
+    },
+    "effects": {
+      "socialExpMultiplier": 1.2,
+      "artExpMultiplier": 1.12,
+      "worldlyScoreMultiplier": 1.12
+    }
+  },
+  {
+    "id": "trait_born_gambler",
+    "name": "牌桌算牌師",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_born_gambler.png",
+    "desc": "在機率迷霧中精準捕捉勝機，大幅強化刮刮卡檢定並加速投資悟性。",
+    "unlockCondition": "運氣達到 18",
+    "autoUnlock": {
+      "minAttr": {
+        "key": "luck",
+        "value": 18
+      }
+    },
+    "effects": {
+      "scratchcardBonus": 6,
+      "investExpMultiplier": 1.25,
+      "worldlyScoreMultiplier": 1.15
+    }
+  },
+  {
+    "id": "trait_social_butterfly",
+    "name": "萬人迷",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_social_butterfly.png",
+    "desc": "左右逢源如沐春風，大幅加快社交經驗累積，往來之間常保愉悅心情。",
+    "unlockCondition": "社交技能達到 12",
+    "autoUnlock": {
+      "minSkill": {
+        "key": "social",
+        "value": 12
+      }
+    },
+    "effects": {
+      "socialExpMultiplier": 1.25,
+      "turnMoodRegen": 2
+    }
+  },
+  {
+    "id": "trait_art_connoisseur",
+    "name": "美學鑑賞家",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_art_connoisseur.png",
+    "desc": "獨具慧眼能品鑑萬物之美，精進藝術造詣同時滋養心靈並增添格調。",
+    "unlockCondition": "藝術技能達到 14",
+    "autoUnlock": {
+      "minSkill": {
+        "key": "art",
+        "value": 14
+      }
+    },
+    "effects": {
+      "artExpMultiplier": 1.25,
+      "turnMoodRegen": 2,
+      "worldlyScoreMultiplier": 1.12
+    }
+  },
+  {
+    "id": "trait_compound_king",
+    "name": "複利奇才",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_compound_king.png",
+    "desc": "深諳時間與資本的滾雪球法則，投資領悟大幅加速，本業收益亦更穩健。",
+    "unlockCondition": "投資技能達到 10",
+    "autoUnlock": {
+      "minSkill": {
+        "key": "invest",
+        "value": 10
+      }
+    },
+    "effects": {
+      "investExpMultiplier": 1.25,
+      "workIncomeMultiplier": 1.15
+    }
+  },
+  {
+    "id": "trait_angel_investor",
+    "name": "天使投資人",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_angel_investor.png",
+    "desc": "眼光獨到敢押未來風口，投資成長顯著躍升，財富與世俗聲望同步倍增。",
+    "unlockCondition": "累積資產達 $50,000",
+    "autoUnlock": {
+      "minMoney": 50000
+    },
+    "effects": {
+      "investExpMultiplier": 1.32,
+      "workIncomeMultiplier": 1.22,
+      "worldlyScoreMultiplier": 1.18
+    }
+  },
+  {
+    "id": "trait_self_made",
+    "name": "白手興家",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_self_made.png",
+    "desc": "年少無依仍憑雙手闖出江山，工作收入與成長爆發，拚搏精力源源不絕。",
+    "unlockCondition": "累積資產達 $100,000 且不超過 34 歲",
+    "autoUnlock": {
+      "minMoney": 100000,
+      "maxAge": 34
+    },
+    "effects": {
+      "workIncomeMultiplier": 1.35,
+      "workExpMultiplier": 1.25,
+      "turnEnergyRegen": 3
+    }
+  },
+  {
+    "id": "trait_luxury_collector",
+    "name": "私人博物館長",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_luxury_collector.png",
+    "desc": "珍稀藏品映照非凡品味，世俗評價與藝術造詣大漲，賞玩之間心情愉悅。",
+    "unlockCondition": "擁有至少 3 件典藏奢侈品",
+    "autoUnlock": {
+      "minLuxuryCount": 3
+    },
+    "effects": {
+      "worldlyScoreMultiplier": 1.3,
+      "artExpMultiplier": 1.28,
+      "turnMoodRegen": 3
+    }
+  },
+  {
+    "id": "trait_tycoon_aura",
+    "name": "世俗登頂者",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_tycoon_aura.png",
+    "desc": "久居高位自帶不凡氣場，世俗評分、工作回報與社交影響力全面攀升。",
+    "unlockCondition": "世俗評價達到 45,000",
+    "autoUnlock": {
+      "minWorldlyScore": 45000
+    },
+    "effects": {
+      "worldlyScoreMultiplier": 1.35,
+      "workIncomeMultiplier": 1.25,
+      "socialExpMultiplier": 1.2
+    }
+  },
+  {
+    "id": "trait_big_family",
+    "name": "高朋滿座",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_big_family.png",
+    "desc": "五湖四海皆有熟人照應，人脈化為談吐底氣、好心情與事業實質助力。",
+    "unlockCondition": "結識至少 15 位人物",
+    "autoUnlock": {
+      "minNpcMet": 15
+    },
+    "effects": {
+      "socialExpMultiplier": 1.2,
+      "turnMoodRegen": 2,
+      "workIncomeMultiplier": 1.12
+    }
+  },
+  {
+    "id": "trait_warm_companion",
+    "name": "長情陪伴者",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_warm_companion.png",
+    "desc": "歲月長河中有無數溫柔相守，持續撫慰身心疲憊，讓情誼更顯深厚。",
+    "unlockCondition": "擁有至少 12 位親密夥伴",
+    "autoUnlock": {
+      "minCompanions": 12
+    },
+    "effects": {
+      "turnMoodRegen": 3,
+      "turnHealthRegen": 2,
+      "socialExpMultiplier": 1.15
+    }
+  },
+  {
+    "id": "trait_midlife_awakening",
+    "name": "中年覺醒",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_midlife_awakening.png",
+    "desc": "看清半生得失後重燃鬥志，職場與投資成長提速，日常精力更充沛。",
+    "unlockCondition": "年齡達到 35 歲",
+    "autoUnlock": {
+      "minAge": 35
+    },
+    "effects": {
+      "workExpMultiplier": 1.2,
+      "investExpMultiplier": 1.18,
+      "turnEnergyRegen": 2
+    }
+  },
+  {
+    "id": "trait_silver_hair_sage",
+    "name": "銀髮智者",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_silver_hair_sage.png",
+    "desc": "閱盡千帆後返璞歸真，從容洞悉世事變化，心境平和且晚年智慧越發深邃。",
+    "unlockCondition": "年齡達到 60 歲",
+    "autoUnlock": {
+      "minAge": 60
+    },
+    "effects": {
+      "studyExpMultiplier": 1.25,
+      "artExpMultiplier": 1.22,
+      "turnMoodRegen": 4,
+      "scratchcardBonus": 4
+    }
+  },
+  {
+    "id": "trait_longevity_secret",
+    "name": "長壽養生術",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_longevity_secret.png",
+    "desc": "順應節氣吐納調息，大幅拔高健康上限並強效回復體力與日常精力。",
+    "unlockCondition": "年齡達到 65 歲且體格達到 16",
+    "autoUnlock": {
+      "minAge": 65,
+      "minAttr": {
+        "key": "body",
+        "value": 16
+      }
+    },
+    "effects": {
+      "maxHealth": 30,
+      "turnHealthRegen": 5,
+      "turnEnergyRegen": 3
+    }
+  },
+  {
+    "id": "trait_crisis_survivor",
+    "name": "大難不死",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_crisis_survivor.png",
+    "desc": "歷經低谷與風暴仍屹立不倒，體魄與心志更強韌，遇險時總能逢凶化吉。",
+    "unlockCondition": "年齡達到 30 歲且世俗評價達到 8,000",
+    "autoUnlock": {
+      "minAge": 30,
+      "minWorldlyScore": 8000
+    },
+    "effects": {
+      "maxHealth": 22,
+      "turnHealthRegen": 3,
+      "turnMoodRegen": 3,
+      "scratchcardBonus": 5
+    }
+  },
+  {
+    "id": "trait_deja_vu",
+    "name": "二周目覺醒",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_deja_vu.png",
+    "desc": "前世片段在腦海隱隱回響，學業與職場少走彎路，關鍵抉擇更具直覺。",
+    "unlockCondition": "累計遊玩達 2 周目",
+    "autoUnlock": {
+      "minRunCount": 2
+    },
+    "effects": {
+      "studyExpMultiplier": 1.15,
+      "workExpMultiplier": 1.15,
+      "scratchcardBonus": 3
+    }
+  },
+  {
+    "id": "trait_time_traveler",
+    "name": "輪迴旅者",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_time_traveler.png",
+    "desc": "跨越數段人生的記憶沉澱，學業、事業與投資皆駕輕就熟，先機盡在掌握。",
+    "unlockCondition": "累計遊玩達 3 周目",
+    "autoUnlock": {
+      "minRunCount": 3
+    },
+    "effects": {
+      "studyExpMultiplier": 1.22,
+      "workExpMultiplier": 1.22,
+      "investExpMultiplier": 1.22,
+      "scratchcardBonus": 4
+    }
+  },
+  {
+    "id": "trait_fate_defier",
+    "name": "逆天改命",
+    "isStarter": false,
+    "rarity": "golden",
+    "isGoldenReward": true,
+    "icon": "trait_fate_defier.png",
+    "desc": "歷經四世淬鍊掙脫宿命枷鎖，檢定加成登峰造極，精力與心境皆臻化境。",
+    "unlockCondition": "累計遊玩達 4 周目",
+    "autoUnlock": {
+      "minRunCount": 4
+    },
+    "effects": {
+      "scratchcardBonus": 8,
+      "worldlyScoreMultiplier": 1.32,
+      "turnEnergyRegen": 4,
+      "turnMoodRegen": 4
+    }
+  },
+  {
+    "id": "trait_prodigy_reborn",
+    "name": "神童再世",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_prodigy_reborn.png",
+    "desc": "攜帶前世書卷靈光轉世，學習成長驚人躍升，才思敏捷且精力充沛。",
+    "unlockCondition": "累計遊玩達 2 周目且學習技能達到 10",
+    "autoUnlock": {
+      "minRunCount": 2,
+      "minSkill": {
+        "key": "study",
+        "value": 10
+      }
+    },
+    "effects": {
+      "studyExpMultiplier": 1.38,
+      "artExpMultiplier": 1.22,
+      "turnEnergyRegen": 3
+    }
+  },
+  {
+    "id": "trait_true_heart",
+    "name": "赤子真心",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_true_heart.png",
+    "desc": "以無瑕真誠贏得眾人傾心相待，社交飛速成長，溫暖羈絆時刻治癒身心。",
+    "unlockCondition": "擁有至少 20 位親密夥伴",
+    "autoUnlock": {
+      "minCompanions": 20
+    },
+    "effects": {
+      "socialExpMultiplier": 1.32,
+      "turnMoodRegen": 4,
+      "turnHealthRegen": 3,
+      "scratchcardBonus": 3
+    }
+  },
+  {
+    "id": "trait_world_architect",
+    "name": "世界線建築師",
+    "isStarter": false,
+    "rarity": "golden",
+    "isGoldenReward": true,
+    "icon": "trait_world_architect.png",
+    "desc": "以非凡格局重塑時代脈動，世俗評價、事業收入與投資成長全面登頂。",
+    "unlockCondition": "世俗評價達到 150,000",
+    "autoUnlock": {
+      "minWorldlyScore": 150000
+    },
+    "effects": {
+      "worldlyScoreMultiplier": 1.45,
+      "workIncomeMultiplier": 1.38,
+      "investExpMultiplier": 1.35,
+      "workExpMultiplier": 1.3
+    }
+  },
+  {
+    "id": "trait_ark_witness",
+    "name": "方舟見證人",
+    "isStarter": false,
+    "rarity": "golden",
+    "isGoldenReward": true,
+    "icon": "trait_ark_witness.png",
+    "desc": "在輪迴盡頭守望並肩同行的羈絆，身心全面昇華，攜手眾人穿越命運洪流。",
+    "unlockCondition": "累計遊玩達 3 周目且擁有至少 15 位親密夥伴",
+    "autoUnlock": {
+      "minRunCount": 3,
+      "minCompanions": 15
+    },
+    "effects": {
+      "maxHealth": 35,
+      "turnHealthRegen": 6,
+      "turnMoodRegen": 5,
+      "turnEnergyRegen": 4,
+      "socialExpMultiplier": 1.35
+    }
+  },
+  {
+    "id": "trait_pet_whisperer",
+    "name": "毛孩守護者",
+    "isStarter": false,
+    "rarity": "rare",
+    "isGoldenReward": false,
+    "icon": "trait_warm_companion.png",
+    "desc": "深諳毛孩習性，毛孩每回合治癒增益 +20%、飼養開銷 -20%，且每回合額外回心態 +2。",
+    "unlockCondition": "累計領養至少 2 隻毛孩",
+    "autoUnlock": {
+      "minPetsOwned": 2
+    },
+    "effects": {
+      "petBuffMult": 1.2,
+      "petUpkeepDiscount": 0.2,
+      "turnMoodRegen": 2
+    }
+  },
+  {
+    "id": "trait_soulmate_vow",
+    "name": "情深似海",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_true_heart.png",
+    "desc": "以真心經營親密關係，戀人與配偶好感成長 +20%、子女成長 +18%，每回合心態 +2。",
+    "unlockCondition": "步入婚姻或擁有至少 1 位戀人",
+    "autoUnlock": {
+      "requireRomanceOrMarriage": true
+    },
+    "effects": {
+      "romanceAffectionMult": 1.2,
+      "childGrowthBonus": 0.18,
+      "turnMoodRegen": 2
+    }
+  },
+  {
+    "id": "trait_relic_hunter",
+    "name": "秘境考古家",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_crisis_survivor.png",
+    "desc": "熟悉秘境勘察與古董估值，遠征險情風險 -15%、籌備經費 -15%，出土與拍賣收益 +25%。",
+    "unlockCondition": "完成至少 1 次秘境探險遠征",
+    "autoUnlock": {
+      "minExpeditionsCompleted": 1
+    },
+    "effects": {
+      "expeditionRiskReduction": 0.15,
+      "expeditionCostDiscount": 0.15,
+      "expeditionLootMult": 1.25
+    }
+  },
+  {
+    "id": "trait_venture_mogul",
+    "name": "時代資本家",
+    "isStarter": false,
+    "rarity": "epic",
+    "isGoldenReward": false,
+    "icon": "trait_angel_investor.png",
+    "desc": "貫通二級市場與一級創業，交易所手續費 -20%、投資獲利 +12%、公司估值成長 +15%。",
+    "unlockCondition": "創立個人企業或完成至少 2 筆時代市場獲利交易",
+    "autoUnlock": {
+      "requireVentureOrMarketProfit": true
+    },
+    "effects": {
+      "marketFeeDiscount": 0.2,
+      "investReturnBonus": 0.12,
+      "companyGrowthBonus": 0.15
+    }
+  }
+]

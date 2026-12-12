@@ -1,0 +1,533 @@
+{
+  "config": {
+    "accompanyActivityIds": [
+      "act_accompany_parents",
+      "act_family_reunion_trip"
+    ],
+    "revealRequiredTurns": 24,
+    "stage2RequiredTurns": 34,
+    "stage3RequiredTurns": 44,
+    "repairDeadlineAge": 30,
+    "unrepairedDeathAges": {
+      "father": 34,
+      "mother": 37
+    },
+    "reconciledLongevityAges": {
+      "father": 64,
+      "mother": 67
+    },
+    "neglectWarningLimitPrime": 6,
+    "neglectFatalLimitPrime": 12,
+    "neglectWarningLimitLate": 2,
+    "neglectFatalLimitLate": 4,
+    "harmonyBuff": {
+      "id": "buff_family_harmony",
+      "name": "歲月靜好 · 家庭和諧",
+      "shortDesc": "每回合心態 +6、精力 +8、健康 +4；所有能力檢定 +2；過勞透支懲罰減半。",
+      "turnMood": 6,
+      "turnEnergy": 8,
+      "turnHealth": 4,
+      "checkBonus": 2,
+      "overdraftPenaltyScale": 0.5
+    }
+  },
+  "ending": {
+    "endingId": "ending_family_harmony",
+    "endingTitle": "萬家燈火：家庭和諧",
+    "cg": "evt_life_new_home_keys.png",
+    "endingDesc": "三十歲前，你沒有讓忙碌與野心吞噬餐桌上的熱湯，而是把時間背包裡最珍貴的格子留給了父母。你揭開了他們深藏二十年的委屈與苦衷，親手看著那張幾乎拆散這個家的離婚協議書在燈下化作碎紙；往後數十載，無論外界風浪多大，你始終記得常回家陪他們吃飯散步。兩老因這份守候安樂硬朗地陪你走進花甲之年，最後含笑辭世。這一生或許不是最喧囂的傳奇，卻是最溫暖無悔的萬家燈火。"
+  },
+  "events": [
+    {
+      "id": "parents_omen_09",
+      "type": "parents",
+      "phase": "omen",
+      "color": "blue",
+      "triggerAge": 9,
+      "title": "【家庭暗湧】深夜門縫裡的壓低爭吵",
+      "cg": "evt_life_overtime_night.png",
+      "desc": "九歲的雨夜，你半夜起床倒水，看見客廳只亮著一盞昏黃壁燈。父母壓低嗓音的爭執隔著門縫傳過來，母親紅著眼問這日子還要互相折磨多久，父親沉默良久，最後抓起外套重重摔上大門。你抱著溫水杯站在暗處，第一次明白大人世界裡藏著你看不懂的裂痕。",
+      "choices": [
+        {
+          "id": "omen09_hug",
+          "text": "遞紙巾輕聲勸母親別再吵架",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -3,
+            "attributes": {
+              "charisma": 1
+            },
+            "parentsUpdate": {
+              "omenSeen": 1,
+              "harmonyDelta": 4,
+              "accompanyBonus": 1
+            }
+          },
+          "failEffects": {},
+          "successText": "母親慌忙拭乾眼淚把你摟進懷裡，輕拍著你的背說沒事。那一刻你感覺到她的手還在微微發抖，心裡悄悄埋下想保護這個家的念頭。"
+        },
+        {
+          "id": "omen09_hide",
+          "text": "裝作沒聽見躲回被窩摀緊耳朵",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -5,
+            "parentsUpdate": {
+              "omenSeen": 1,
+              "harmonyDelta": -2
+            }
+          },
+          "failEffects": {},
+          "successText": "你鑽回棉被把頭埋進枕頭裡，試著數窗外的雨滴聲。客廳很快沉回死寂，只是那道關門巨響一直在耳邊散不掉。"
+        }
+      ],
+      "description": "九歲的雨夜，你半夜起床倒水，看見客廳只亮著一盞昏黃壁燈。父母壓低嗓音的爭執隔著門縫傳過來，母親紅著眼問這日子還要互相折磨多久，父親沉默良久，最後抓起外套重重摔上大門。你抱著溫水杯站在暗處，第一次明白大人世界裡藏著你看不懂的裂痕。"
+    },
+    {
+      "id": "parents_omen_13",
+      "type": "parents",
+      "phase": "omen",
+      "color": "blue",
+      "triggerAge": 13,
+      "title": "【家庭暗湧】茶几報紙下露出的離婚協議書",
+      "cg": "evt_life_overtime_night.png",
+      "desc": "十三歲放學回家，你在客廳茶几的舊報紙下意外撞見一份對折的白紙，露出的標題赫然印著「離婚協議書」。女方簽名欄已工整簽好母親的名字，男方那一欄卻還空著。電風扇在角落緩慢搖頭，這紙文件像枚沒有聲音的定時炸彈，安靜壓在這個家頭頂。",
+      "choices": [
+        {
+          "id": "omen13_note",
+          "text": "暗記心裡決心多陪雙親查明原委",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -4,
+            "attributes": {
+              "willpower": 1
+            },
+            "parentsUpdate": {
+              "omenSeen": 2,
+              "harmonyDelta": 3,
+              "accompanyBonus": 1
+            }
+          },
+          "failEffects": {},
+          "successText": "你悄悄把報紙恢復原狀，心裡卻徹底醒了——大人的沉默背後一定另有苦衷，往後得多抽時間回家看看他們。"
+        },
+        {
+          "id": "omen13_ignore",
+          "text": "蓋回報紙只專心顧好自己的課業",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -3,
+            "skills": {
+              "study": 1
+            },
+            "parentsUpdate": {
+              "omenSeen": 2,
+              "harmonyDelta": -4
+            }
+          },
+          "failEffects": {},
+          "successText": "你把報紙平平整整蓋回原處，轉身回房攤開習題冊。你告訴自己大人的事交給大人解決，可翻頁的手指卻一直有點發涼。"
+        }
+      ],
+      "description": "十三歲放學回家，你在客廳茶几的舊報紙下意外撞見一份對折的白紙，露出的標題赫然印著「離婚協議書」。女方簽名欄已工整簽好母親的名字，男方那一欄卻還空著。電風扇在角落緩慢搖頭，這紙文件像枚沒有聲音的定時炸彈，安靜壓在這個家頭頂。"
+    },
+    {
+      "id": "parents_omen_16",
+      "type": "parents",
+      "phase": "omen",
+      "color": "blue",
+      "triggerAge": 16,
+      "title": "【家庭暗湧】十六歲生日桌上的禮貌沉默",
+      "cg": "evt_life_confession_sunset.png",
+      "desc": "十六歲生日，爸媽難得坐在同一張餐桌前替你唱完生日歌。可蠟燭一吹熄，兩人連視線都刻意錯開，匆匆收完碗筷便各自回房。陽台飄進一聲低嘆：「再撐幾年吧，等孩子獨立了就把字簽了。」若想挽回這個家，恐怕得在三十歲前把時間背包留給「陪伴父母」。",
+      "choices": [
+        {
+          "id": "omen16_promise",
+          "text": "立誓三十歲前多安排時間陪父母",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -2,
+            "attributes": {
+              "willpower": 1
+            },
+            "parentsUpdate": {
+              "omenSeen": 3,
+              "harmonyDelta": 4,
+              "accompanyBonus": 1
+            }
+          },
+          "failEffects": {},
+          "successText": "望著蛋糕上還沒散盡的一縷白煙，你在心裡悄悄立約：哪怕以後再忙，三十歲前一定要陪他們把這道心結解開。"
+        },
+        {
+          "id": "omen16_drift",
+          "text": "覺得無力成年後早點搬出去過活",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -4,
+            "parentsUpdate": {
+              "omenSeen": 3,
+              "harmonyDelta": -5
+            }
+          },
+          "failEffects": {},
+          "successText": "你關上房門戴起耳機，覺得有些裂痕不是孩子補得上的。或許早點獨立搬出去，對誰來說都是一種解脫。"
+        }
+      ],
+      "description": "十六歲生日，爸媽難得坐在同一張餐桌前替你唱完生日歌。可蠟燭一吹熄，兩人連視線都刻意錯開，匆匆收完碗筷便各自回房。陽台飄進一聲低嘆：「再撐幾年吧，等孩子獨立了就把字簽了。」若想挽回這個家，恐怕得在三十歲前把時間背包留給「陪伴父母」。"
+    },
+    {
+      "id": "parents_repair_1",
+      "type": "parents",
+      "phase": "repair_1",
+      "color": "gold",
+      "minAge": 18,
+      "maxAge": 29.9,
+      "requiredAccompany": 24,
+      "title": "【父母線 · 揭開真相】鐵盒裡的舊欠條與診斷書",
+      "cg": "evt_life_new_home_keys.png",
+      "desc": "長年堅持在時間背包裡回家吃飯、修補老屋，這天幫母親清理儲藏室時，一只生鏽餅乾鐵盒滑落在地——裡面竟藏著你五歲大病時的高額手術欠條、父親當年裁員後暗中去碼頭扛貨的工資單，以及幾張偽造的冷漠簡訊草稿！原來父親怕債務連累母子才裝冷血逼離，母親卻誤以為他早有外心，強忍委屈十餘年。",
+      "choices": [
+        {
+          "id": "rep1_investigate",
+          "text": "收好鐵證分別陪雙親深談套真心",
+          "requireCheck": true,
+          "checkSkill": "social",
+          "checkAttr": "charisma",
+          "difficulty": 11,
+          "successEffects": {
+            "mood": 10,
+            "skills": {
+              "social": 2
+            },
+            "parentsUpdate": {
+              "rootCauseFound": true,
+              "repairStage": 1,
+              "harmonyDelta": 28
+            }
+          },
+          "failEffects": {
+            "mood": 4,
+            "parentsUpdate": {
+              "rootCauseFound": true,
+              "repairStage": 1,
+              "harmonyDelta": 18
+            }
+          },
+          "successText": "你在大排檔陪父親喝下兩杯暖茶、又陪母親沿老街走了三圈，兩頭終於吐出憋了十幾年的苦水。誤會的厚冰第一次鬆動了。",
+          "failText": "兩老都愛面子，話到嘴邊又吞了回去，但他們望著舊欠條紅了眼眶——真相既已挑明，剩下的只是給時間一個台階。"
+        },
+        {
+          "id": "rep1_gentle",
+          "text": "先溫柔抱住母親說清父親未背叛",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 8,
+            "skills": {
+              "social": 1
+            },
+            "parentsUpdate": {
+              "rootCauseFound": true,
+              "repairStage": 1,
+              "harmonyDelta": 22
+            }
+          },
+          "failEffects": {},
+          "successText": "母親看著泛黃的碼頭工資單淚如雨下，壓在胸口十餘年的巨石終於卸下一半。她攥緊你的手，久久說不出話來。"
+        }
+      ],
+      "description": "長年堅持在時間背包裡回家吃飯、修補老屋，這天幫母親清理儲藏室時，一只生鏽餅乾鐵盒滑落在地——裡面竟藏著你五歲大病時的高額手術欠條、父親當年裁員後暗中去碼頭扛貨的工資單，以及幾張偽造的冷漠簡訊草稿！原來父親怕債務連累母子才裝冷血逼離，母親卻誤以為他早有外心，強忍委屈十餘年。"
+    },
+    {
+      "id": "parents_repair_2",
+      "type": "parents",
+      "phase": "repair_2",
+      "color": "gold",
+      "minAge": 19,
+      "maxAge": 29.9,
+      "requiredStage": 1,
+      "requiredAccompany": 34,
+      "title": "【父母線 · 破冰重逢】雨夜老街的紅豆湯攤",
+      "cg": "evt_life_confession_sunset.png",
+      "desc": "查清真相後，你又花了無數週末兩邊傳話陪伴，終於說動父母在微雨傍晚重返當年相識的老街糖水舖。你刻意晚到半小時，提前把醫院舊收據與母親珍藏二十年的青春合照擺在桌上。撐傘走近時，向來倔強的父親正笨拙地替母親抹去眼角淚水——二十年的冰川，終於裂開一道暖縫。",
+      "choices": [
+        {
+          "id": "rep2_bridge",
+          "text": "添上熱紅豆湯代說二十年虧欠話",
+          "requireCheck": true,
+          "checkSkill": "social",
+          "checkAttr": "charisma",
+          "difficulty": 12,
+          "successEffects": {
+            "mood": 14,
+            "health": 4,
+            "skills": {
+              "social": 2
+            },
+            "parentsUpdate": {
+              "repairStage": 2,
+              "harmonyDelta": 32
+            }
+          },
+          "failEffects": {
+            "mood": 6,
+            "parentsUpdate": {
+              "repairStage": 2,
+              "harmonyDelta": 22
+            }
+          },
+          "successText": "熱騰騰的紅豆沙冒著甜香，你替不善言辭的兩人說出那句遲到二十年的對不起與謝謝。母親破涕為笑，父親也紅著眼點頭。",
+          "failText": "氣氛太濃讓你講到一半也哽咽失聲，反倒逗得兩老一起笑出來。冰山已經化開，剩下的話他們自己能慢慢說完。"
+        },
+        {
+          "id": "rep2_quiet",
+          "text": "坐隔壁桌安靜守候把空間留給他們",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 10,
+            "parentsUpdate": {
+              "repairStage": 2,
+              "harmonyDelta": 26
+            }
+          },
+          "failEffects": {},
+          "successText": "雨聲淅瀝打在鐵棚上，你在隔壁桌捧著熱茶遠遠望著他們越靠越近的背影，知道這場遲到二十年的重逢終於圓滿。"
+        }
+      ],
+      "description": "查清真相後，你又花了無數週末兩邊傳話陪伴，終於說動父母在微雨傍晚重返當年相識的老街糖水舖。你刻意晚到半小時，提前把醫院舊收據與母親珍藏二十年的青春合照擺在桌上。撐傘走近時，向來倔強的父親正笨拙地替母親抹去眼角淚水——二十年的冰川，終於裂開一道暖縫。"
+    },
+    {
+      "id": "parents_repair_3",
+      "type": "parents",
+      "phase": "repair_3",
+      "color": "gold",
+      "minAge": 20,
+      "maxAge": 29.9,
+      "requiredStage": 2,
+      "requiredAccompany": 44,
+      "title": "【父母線 · 家庭和諧】飯桌上撕碎的離婚協議書",
+      "cg": "evt_life_wedding_bells.png",
+      "desc": "在你的用心奔走下，老屋久違地飄起紅燒肉與老火湯的香氣。晚飯後母親拿出抽屜裡壓了十幾年的離婚協議書，父親紅著眼接過，兩人相視一笑，當著你的面將它撕得粉碎！父親拍拍你肩說，只要你往後仍常回家吃飯，兩老一定健健康康陪你變老。——【家庭和諧】達成，獲得「歲月靜好」強效增益，記得定期回家陪伴！",
+      "choices": [
+        {
+          "id": "rep3_toast",
+          "text": "舉杯定格全家笑容約定常回家",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 25,
+            "health": 10,
+            "energy": 15,
+            "worldlyScore": 120,
+            "skills": {
+              "social": 3
+            },
+            "parentsUpdate": {
+              "repairStage": 3,
+              "reconciled": true,
+              "harmonySet": 100
+            }
+          },
+          "failEffects": {},
+          "successText": "快門按下，餐桌暖黃燈火照亮三張笑臉。「歲月靜好」從此刻起化作你最堅實的底氣，往後再忙也別忘了這張飯桌。"
+        }
+      ],
+      "description": "在你的用心奔走下，老屋久違地飄起紅燒肉與老火湯的香氣。晚飯後母親拿出抽屜裡壓了十幾年的離婚協議書，父親紅著眼接過，兩人相視一笑，當著你的面將它撕得粉碎！父親拍拍你肩說，只要你往後仍常回家吃飯，兩老一定健健康康陪你變老。——【家庭和諧】達成，獲得「歲月靜好」強效增益，記得定期回家陪伴！"
+    },
+    {
+      "id": "parents_divorce_30",
+      "type": "parents",
+      "phase": "divorce_fail",
+      "color": "red",
+      "triggerAge": 30,
+      "title": "【父母線 · 遺憾分飛】民政局門口的兩個背影",
+      "cg": "evt_life_overtime_night.png",
+      "desc": "你滿三十歲這年，父母終究平靜地去辦妥了離婚手續。因早年少了足夠的陪伴與追問，那道深埋二十年的心結始終無人解開。父親搬去老城獨居、整夜抽菸失眠；母親遠赴異鄉日漸消瘦。看著民政局門口各自遠去的背影，你心頭浮起一陣寒意——有些錯過，往後連財富都買不回。",
+      "choices": [
+        {
+          "id": "div30_accept",
+          "text": "目送各自轉身胸口湧上無力空虛",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -15,
+            "parentsUpdate": {
+              "divorced": true,
+              "harmonySet": 0
+            }
+          },
+          "failEffects": {},
+          "successText": "風捲起台階上的落葉，你站在原地看著兩道背影消失在街角，第一次真切體會到什麼叫樹欲靜而風不止。"
+        }
+      ],
+      "description": "你滿三十歲這年，父母終究平靜地去辦妥了離婚手續。因早年少了足夠的陪伴與追問，那道深埋二十年的心結始終無人解開。父親搬去老城獨居、整夜抽菸失眠；母親遠赴異鄉日漸消瘦。看著民政局門口各自遠去的背影，你心頭浮起一陣寒意——有些錯過，往後連財富都買不回。"
+    },
+    {
+      "id": "parents_unrepaired_dad_death_34",
+      "type": "parents",
+      "phase": "unrepaired_dad_death",
+      "color": "red",
+      "triggerAge": 34,
+      "title": "【無法挽回的驟逝】父親三十四歲寒夜心梗離世",
+      "cg": "evt_life_hospital_vigil.png",
+      "desc": "三十四歲深冬凌晨，急診室來電震碎黑夜。獨居多年的父親因長年鬱結、失眠與高血壓未曾告知任何人，在睡夢中突發大面積心肌梗塞。無論此刻你握有多少財富、請來多頂尖的名醫，趕到病房時心電圖已拉成冰冷直線。整理遺物時，你只在枕下找到一張摩挲到起毛邊的全家舊合照。",
+      "choices": [
+        {
+          "id": "dad34_mourn",
+          "text": "握著父親冰涼的手痛哭無力回天",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -22,
+            "energy": -10,
+            "parentsUpdate": {
+              "fatherAlive": false,
+              "fatherDeathAge": 34
+            }
+          },
+          "failEffects": {},
+          "successText": "病房窗外雪色慘白，你把那張舊合照貼在胸口，才驚覺這輩子還沒好好聽父親講完他年輕時的故事。"
+        }
+      ],
+      "description": "三十四歲深冬凌晨，急診室來電震碎黑夜。獨居多年的父親因長年鬱結、失眠與高血壓未曾告知任何人，在睡夢中突發大面積心肌梗塞。無論此刻你握有多少財富、請來多頂尖的名醫，趕到病房時心電圖已拉成冰冷直線。整理遺物時，你只在枕下找到一張摩挲到起毛邊的全家舊合照。"
+    },
+    {
+      "id": "parents_unrepaired_mom_death_37",
+      "type": "parents",
+      "phase": "unrepaired_mom_death",
+      "color": "red",
+      "triggerAge": 37,
+      "title": "【無法挽回的凋零】母親三十七歲積鬱病逝",
+      "cg": "evt_life_hospital_vigil.png",
+      "desc": "父親走後三年，母親便再沒真正笑過。三十七歲這年，她長年壓抑的舊疾急速惡化，再先進的療養院也留不住她日漸枯竭的求生意志。臨終前她輕撫你的臉說：「媽媽太累了，終於能去問你爸爸當年那句沒說完的話了。」——沒能在三十歲前撫平的傷口，終成今生無解之痛。",
+      "choices": [
+        {
+          "id": "mom37_mourn",
+          "text": "細雨中送別母親立誓來生早陪伴",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -25,
+            "health": -4,
+            "parentsUpdate": {
+              "motherAlive": false,
+              "motherDeathAge": 37
+            }
+          },
+          "failEffects": {},
+          "successText": "墓園細雨沾濕黑傘，你站在雙親合葬碑前久久不願離去，心底刻下一道願望：若還有重來一次的機會，絕不再缺席。"
+        }
+      ],
+      "description": "父親走後三年，母親便再沒真正笑過。三十七歲這年，她長年壓抑的舊疾急速惡化，再先進的療養院也留不住她日漸枯竭的求生意志。臨終前她輕撫你的臉說：「媽媽太累了，終於能去問你爸爸當年那句沒說完的話了。」——沒能在三十歲前撫平的傷口，終成今生無解之痛。"
+    },
+    {
+      "id": "parents_neglect_warning",
+      "type": "parents",
+      "phase": "neglect_warning",
+      "color": "red",
+      "title": "【親情警訊】餐桌上又一次涼掉的四菜一湯",
+      "cg": "evt_life_overtime_night.png",
+      "desc": "你已連續好幾個回合沒在時間背包裡安排「陪伴父母」。深夜撥回去的電話只響一聲就被接起，母親輕聲說桌上留了你愛吃的菜、忙完再回來就好，聽筒背景卻傳來父親壓抑的咳嗽聲。重修舊好後的兩老最怕的，是再度被孩子遺忘在空蕩的老房子裡。",
+      "choices": [
+        {
+          "id": "neg_warn_ack",
+          "text": "心頭一緊下回合務必空出格回家",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -8,
+            "parentsUpdate": {
+              "neglectWarned": true
+            }
+          },
+          "failEffects": {},
+          "successText": "掛掉電話看著窗外萬家燈火，你立刻在日程表最顯眼的位置畫下紅圈——下回合說什麼都要回家陪他們吃頓熱飯。"
+        }
+      ],
+      "description": "你已連續好幾個回合沒在時間背包裡安排「陪伴父母」。深夜撥回去的電話只響一聲就被接起，母親輕聲說桌上留了你愛吃的菜、忙完再回來就好，聽筒背景卻傳來父親壓抑的咳嗽聲。重修舊好後的兩老最怕的，是再度被孩子遺忘在空蕩的老房子裡。"
+    },
+    {
+      "id": "parents_neglect_death",
+      "type": "parents",
+      "phase": "neglect_death",
+      "color": "red",
+      "title": "【空巢遺憾】疏於陪伴：雙親在無盡等待中相繼離世",
+      "cg": "evt_life_hospital_vigil.png",
+      "desc": "你終究還是被外界的忙碌沖散了當年的承諾。連續多年未曾踏進家門，父親在獨自去醫院複診的雨天摔倒引發併發症驟逝，母親也在數月後思念成疾相繼辭世。餐桌日曆仍停在他們畫圈盼你回家的那個週末——「歲月靜好 · 家庭和諧」增益從此永久消散。",
+      "choices": [
+        {
+          "id": "neg_death_mourn",
+          "text": "跪在空飯桌前悔恨萬分（增益失效）",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": -30,
+            "health": -6,
+            "parentsUpdate": {
+              "fatherAlive": false,
+              "motherAlive": false,
+              "diedByNeglect": true
+            }
+          },
+          "failEffects": {},
+          "successText": "老屋裡再也沒有催你添衣吃飯的聲音，餐桌上積了一層薄灰，這場因疏忽釀成的空巢遺憾將伴隨餘生。"
+        }
+      ],
+      "description": "你終究還是被外界的忙碌沖散了當年的承諾。連續多年未曾踏進家門，父親在獨自去醫院複診的雨天摔倒引發併發症驟逝，母親也在數月後思念成疾相繼辭世。餐桌日曆仍停在他們畫圈盼你回家的那個週末——「歲月靜好 · 家庭和諧」增益從此永久消散。"
+    },
+    {
+      "id": "parents_longevity_dad_64",
+      "type": "parents",
+      "phase": "longevity_dad",
+      "color": "gold",
+      "triggerAge": 64,
+      "title": "【白首無悔】六十四歲那年，父親含笑安詳辭世",
+      "cg": "evt_world_longevity_era.png",
+      "desc": "因為當年你親手修補了他們的婚姻，往後三十餘年又始終把時間背包留給家人，父親身心舒展、硬朗地陪你走到了你六十四歲這年，享壽九旬高齡。陽光灑滿窗台的午後，他握著你和母親的手笑說這輩子多賺了三十年好日子，毫無遺憾地安詳合上雙眼。",
+      "choices": [
+        {
+          "id": "lon_dad_64",
+          "text": "含淚微笑送別父親緊握母親雙手",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 6,
+            "worldlyScore": 150,
+            "parentsUpdate": {
+              "fatherAlive": false,
+              "fatherDeathAge": 64,
+              "peacefulDad": true
+            }
+          },
+          "failEffects": {},
+          "successText": "沒有撕心裂肺的悔恨，只有滿滿的感恩與懷念。你扶著母親並肩望向暖陽，慶幸自己當年沒有錯過那張飯桌。"
+        }
+      ],
+      "description": "因為當年你親手修補了他們的婚姻，往後三十餘年又始終把時間背包留給家人，父親身心舒展、硬朗地陪你走到了你六十四歲這年，享壽九旬高齡。陽光灑滿窗台的午後，他握著你和母親的手笑說這輩子多賺了三十年好日子，毫無遺憾地安詳合上雙眼。"
+    },
+    {
+      "id": "parents_longevity_mom_67",
+      "type": "parents",
+      "phase": "longevity_mom",
+      "color": "gold",
+      "triggerAge": 67,
+      "title": "【萬家燈火傳承】六十七歲那年，母親帶著滿室笑聲溫柔告別",
+      "cg": "evt_life_golden_ending_starlight.png",
+      "desc": "三年後，在你六十七歲這年的秋日，母親也在滿屋家人的陪伴下安詳追隨父親而去。臨別前她將三本裝滿數十年聚餐與旅行照片的厚相簿交給你，笑說這輩子最驕傲的，就是有你這個肯花時間陪他們的孩子。——「歲月靜好」化作永恆記憶陪伴到終點，並鎖定《萬家燈火：家庭和諧》結局！",
+      "choices": [
+        {
+          "id": "lon_mom_67",
+          "text": "翻開家族相簿將溫暖珍藏心底",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 15,
+            "health": 6,
+            "worldlyScore": 220,
+            "parentsUpdate": {
+              "motherAlive": false,
+              "motherDeathAge": 67,
+              "peacefulMom": true,
+              "harmonyLegacy": true
+            }
+          },
+          "failEffects": {},
+          "successText": "書頁翻過數十載春秋，每一張笑臉都像一盞不滅的燈。父母的愛已化進你的血脈，溫柔照亮最後一段人生路。"
+        }
+      ],
+      "description": "三年後，在你六十七歲這年的秋日，母親也在滿屋家人的陪伴下安詳追隨父親而去。臨別前她將三本裝滿數十年聚餐與旅行照片的厚相簿交給你，笑說這輩子最驕傲的，就是有你這個肯花時間陪他們的孩子。——「歲月靜好」化作永恆記憶陪伴到終點，並鎖定《萬家燈火：家庭和諧》結局！"
+    }
+  ]
+}

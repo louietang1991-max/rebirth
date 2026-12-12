@@ -1,0 +1,246 @@
+{
+  "config": {
+    "minAge": 18,
+    "maxActivePets": 6,
+    "catCareUnit": 1,
+    "dogCareUnit": 2,
+    "catNeglectFatalTurns": 3,
+    "dogNeglectFatalTurns": 2,
+    "neglectDeathPenalty": {
+      "mood": -18,
+      "energy": -8
+    },
+    "interactBonusPerTurn": {
+      "mood": 1
+    }
+  },
+  "breeds": [
+    {
+      "id": "cat_calico",
+      "species": "cat",
+      "speciesLabel": "貓咪",
+      "name": "招財三花（港短三花貓）",
+      "shortName": "三花貓",
+      "costMoney": 800,
+      "careCost": 1,
+      "lifespanRange": [14, 20],
+      "sprite": "assets/game/pets/pet_cat_calico.png",
+      "walkSpeed": 32,
+      "desc": "巷口領養的機靈港短三花貓，生命力超強又省心，最愛趴在窗台曬太陽招好運。",
+      "buffSummary": "每回合 心態+4、精力+2、運氣+1（陪伴需求：1 點）",
+      "turnBuff": {
+        "mood": 4,
+        "energy": 2,
+        "attributes": { "luck": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 8,
+        "attributes": { "luck": 2, "charisma": 1 }
+      },
+      "defaultNames": ["招財", "花花", "忌廉", "湯圓"],
+      "idleQuotes": ["喵～陽光好暖喔", "盯著窗外的小麻雀…", "甩甩尾巴巡視領地🐾"],
+      "petQuotes": ["呼嚕呼嚕～蹭蹭你的手心❤️", "喵嗚！好像帶來了好運氣✨", "舒服到翻出小肚皮讓你摸！"],
+      "hungryQuotes": ["喵…碗底空了啦…", "委屈地看著空空的貓糧碗😿"]
+    },
+    {
+      "id": "cat_orange",
+      "species": "cat",
+      "speciesLabel": "貓咪",
+      "name": "大橘（橘貓）",
+      "shortName": "橘貓",
+      "costMoney": 1200,
+      "careCost": 1,
+      "lifespanRange": [13, 18],
+      "sprite": "assets/game/pets/pet_cat_orange.png",
+      "walkSpeed": 26,
+      "desc": "十隻橘貓九隻胖，貪吃又黏人的軟萌大橘，陪伴時間少卻能讓整間屋子充滿鬆弛療癒感。",
+      "buffSummary": "每回合 心態+5、精力+2、健康+1（陪伴需求：1 點）",
+      "turnBuff": {
+        "mood": 5,
+        "energy": 2,
+        "health": 1
+      },
+      "naturalPassBonus": {
+        "mood": 10,
+        "attributes": { "willpower": 2, "luck": 1 }
+      },
+      "defaultNames": ["阿橘", "菠蘿油", "肥仔", "奶茶"],
+      "idleQuotes": ["喵…飯點到了嗎？", "圓滾滾地在地毯上伸懶腰～", "鈴鐺叮噹響著慢慢踱步🔔"],
+      "petQuotes": ["呼嚕聲像小馬達一樣震動！❤️", "開心地用頭頂你的下巴～", "喵嗚！摸完可以開罐頭嗎？🐟"],
+      "hungryQuotes": ["大橘餓到肚子咕嚕叫了！", "喵嗚…主人這回合忘了餵我…😿"]
+    },
+    {
+      "id": "cat_bsh",
+      "species": "cat",
+      "speciesLabel": "貓咪",
+      "name": "藍胖（英國短毛貓）",
+      "shortName": "英短藍貓",
+      "costMoney": 6800,
+      "careCost": 1,
+      "lifespanRange": [12, 17],
+      "sprite": "assets/game/pets/pet_cat_bsh.png",
+      "walkSpeed": 24,
+      "desc": "圓臉發腮的英短藍貓，安靜沉穩不吵鬧，最愛窩在書檯旁陪你熬夜讀書與思考策略。",
+      "buffSummary": "每回合 心態+5、智力+1、學習+1（陪伴需求：1 點）",
+      "turnBuff": {
+        "mood": 5,
+        "attributes": { "intelligence": 1 },
+        "skills": { "study": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 8,
+        "attributes": { "intelligence": 2, "willpower": 1 }
+      },
+      "defaultNames": ["藍藍", "伯爵", "麻糬", "灰灰"],
+      "idleQuotes": ["淡定地梳理藍色絨毛…", "優雅地跳上地毯旁觀察你", "安靜陪伴就是最高級的溫柔"],
+      "petQuotes": ["瞇起琥珀色大眼，輕輕呼嚕✨", "溫柔地用軟肉球拍拍你的手背❤️", "「繼續努力，本喵陪著你。」"],
+      "hungryQuotes": ["藍胖盯著你嘆了口氣…", "太久沒鏟屎和陪伴，心情低落😿"]
+    },
+    {
+      "id": "cat_ragdoll",
+      "species": "cat",
+      "speciesLabel": "貓咪",
+      "name": "仙女布偶（布偶貓）",
+      "shortName": "布偶貓",
+      "costMoney": 15000,
+      "careCost": 1,
+      "lifespanRange": [12, 16],
+      "sprite": "assets/game/pets/pet_cat_ragdoll.png",
+      "walkSpeed": 28,
+      "desc": "擁有湛藍星眸與雲朵般蓬鬆長毛的仙女貓，性格像小狗一樣溫順，大幅提升居家美感與好心情。",
+      "buffSummary": "每回合 心態+6、精力+1、魅力+1、藝術+1（陪伴需求：1 點）",
+      "turnBuff": {
+        "mood": 6,
+        "energy": 1,
+        "attributes": { "charisma": 1 },
+        "skills": { "art": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 10,
+        "attributes": { "charisma": 2 },
+        "skills": { "art": 2 }
+      },
+      "defaultNames": ["雪球", "星奈", "雲朵", "露露"],
+      "idleQuotes": ["拖著大羽毛尾巴優雅散步✨", "像一團會走路的棉花糖～", "湛藍大眼專注地望著你💙"],
+      "petQuotes": ["一抱起來就軟綿綿地癱在你懷裡❤️", "喵～梳毛毛最舒服了！", "用蓬鬆尾巴輕掃你的手腕✨"],
+      "hungryQuotes": ["毛毛打結又孤單，喵嗚…", "布偶寶貝在門口等你陪它😿"]
+    },
+    {
+      "id": "dog_shiba",
+      "species": "dog",
+      "speciesLabel": "狗狗",
+      "name": "微笑柴柴（柴犬）",
+      "shortName": "柴犬",
+      "costMoney": 8800,
+      "careCost": 2,
+      "lifespanRange": [12, 16],
+      "sprite": "assets/game/pets/pet_dog_shiba.png",
+      "walkSpeed": 46,
+      "desc": "自帶招牌療癒笑容與捲捲甜甜圈尾巴的柴犬！需要定時遛狗陪伴，但能大幅強化你的體魄、意志與每日活力。",
+      "buffSummary": "每回合 健康+4、心態+7、精力+3、體魄+1、意志+1（陪伴需求：2 點）",
+      "turnBuff": {
+        "health": 4,
+        "mood": 7,
+        "energy": 3,
+        "attributes": { "body": 1, "willpower": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 10,
+        "attributes": { "body": 2, "willpower": 2 }
+      },
+      "defaultNames": ["阿柴", "豆漿", "芝麻", "阿旺"],
+      "idleQuotes": ["汪！今天要去公園跑三圈！", "開心地甩著紅領巾小跑～", "招牌飛機耳＋柴柴微笑🐾"],
+      "petQuotes": ["興奮地原地轉圈圈汪汪叫！❤️", "把軟軟臉頰擠進你掌心搓揉～", "叼來牽繩眼神亮晶晶望著你！"],
+      "hungryQuotes": ["汪嗚…好久沒帶我去散步了…", "柴柴趴在門口嘆氣等你陪它😢"]
+    },
+    {
+      "id": "dog_corgi",
+      "species": "dog",
+      "speciesLabel": "狗狗",
+      "name": "短腿柯基（威爾斯柯基犬）",
+      "shortName": "柯基",
+      "costMoney": 12000,
+      "careCost": 2,
+      "lifespanRange": [11, 15],
+      "sprite": "assets/game/pets/pet_dog_corgi.png",
+      "walkSpeed": 44,
+      "desc": "走起路來吐司屁屁左右搖擺的社交小太陽！帶它出門回頭率 100%，強力加持心態、魅力與社交人脈。",
+      "buffSummary": "每回合 健康+3、心態+8、精力+3、魅力+2、社交+1（陪伴需求：2 點）",
+      "turnBuff": {
+        "health": 3,
+        "mood": 8,
+        "energy": 3,
+        "attributes": { "charisma": 2 },
+        "skills": { "social": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 10,
+        "attributes": { "charisma": 2, "luck": 1 },
+        "skills": { "social": 2 }
+      },
+      "defaultNames": ["吐司", "短腿", "布丁", "冬甩"],
+      "idleQuotes": ["噠噠噠～小短腿飛快巡房！", "扭著毛茸茸吐司屁屁晃過✨", "大耳朵雷達偵測到零食！"],
+      "petQuotes": ["開心到整隻翻滾露出小短腿！❤️", "汪汪！全社區最靚的崽就是我！", "跳起來輕輕舔了舔你的手心～"],
+      "hungryQuotes": ["小短腿無精打采趴在地上…", "汪嗚…主人這回合忘了陪我玩😢"]
+    },
+    {
+      "id": "dog_golden",
+      "species": "dog",
+      "speciesLabel": "狗狗",
+      "name": "暖陽金毛（黃金獵犬）",
+      "shortName": "黃金獵犬",
+      "costMoney": 18000,
+      "careCost": 2,
+      "lifespanRange": [10, 14],
+      "sprite": "assets/game/pets/pet_dog_golden.png",
+      "walkSpeed": 50,
+      "desc": "溫柔忠誠的陽光大暖男！雖然需要花時間帶它奔跑陪伴，但提供全寵物最強的身心守護與健康上限加成。",
+      "buffSummary": "每回合 健康+6、心態+9、精力+4、健康上限+8、魅力+1、社交+2（陪伴需求：2 點）",
+      "turnBuff": {
+        "health": 6,
+        "mood": 9,
+        "energy": 4,
+        "maxHealth": 8,
+        "attributes": { "charisma": 1 },
+        "skills": { "social": 2 }
+      },
+      "naturalPassBonus": {
+        "mood": 12,
+        "attributes": { "willpower": 2, "charisma": 2, "body": 1 }
+      },
+      "defaultNames": ["太陽", "大金", "麥芽", "樂樂"],
+      "idleQuotes": ["搖著金色大尾巴溫暖守候☀️", "汪！不管多累我都在家等你！", "叼著小拖鞋乖乖放在你腳邊🐾"],
+      "petQuotes": ["溫柔地把毛茸茸腦袋靠在你膝蓋上❤️", "幸福地吐出粉紅舌頭大笑！", "整個房間都充滿被愛包圍的感覺☀️"],
+      "hungryQuotes": ["金毛紅著眼眶安靜守在門邊…", "嗚嗚…好需要主人抱抱和散步😢"]
+    },
+    {
+      "id": "dog_border_collie",
+      "species": "dog",
+      "speciesLabel": "狗狗",
+      "name": "學霸邊牧（邊境牧羊犬）",
+      "shortName": "邊境牧羊犬",
+      "costMoney": 22000,
+      "careCost": 2,
+      "lifespanRange": [11, 16],
+      "sprite": "assets/game/pets/pet_dog_border_collie.png",
+      "walkSpeed": 58,
+      "desc": "犬界智商天花板！精力充沛需要大量放電陪伴，但能同步大幅提升你的智力、體魄、精力與職場表現。",
+      "buffSummary": "每回合 健康+5、心態+7、精力+4、智力+2、體魄+1、職場+1（陪伴需求：2 點）",
+      "turnBuff": {
+        "health": 5,
+        "mood": 7,
+        "energy": 4,
+        "attributes": { "intelligence": 2, "body": 1 },
+        "skills": { "work": 1 }
+      },
+      "naturalPassBonus": {
+        "mood": 10,
+        "attributes": { "intelligence": 3, "body": 2 }
+      },
+      "defaultNames": ["牛頓", "賓士", "閃電", "可樂"],
+      "idleQuotes": ["眼神清澈聰明，像在幫你算盤！", "飛快在房間來回衝刺放電⚡", "已經學會自己開抽屜找飛盤了！"],
+      "petQuotes": ["聰明地主動握手＋擊掌！❤️", "汪！主人我們一起攻克下個難題！", "亮晶晶的眼睛滿是崇拜與默契✨"],
+      "hungryQuotes": ["邊牧無聊到快拆沙發了！", "汪嗚…快排時間帶我出去放電😢"]
+    }
+  ]
+}

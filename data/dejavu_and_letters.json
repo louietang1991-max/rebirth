@@ -1,0 +1,1966 @@
+{
+  "version": "1.0",
+  "officeSeats": {
+    "cio": {
+      "id": "cio",
+      "title": "首席合夥投資長（CIO）",
+      "minAge": 40,
+      "minAffection": 65,
+      "desc": "與摯友或伴侶共同掌舵家族資本配置，每回合額外創造複利收益，並大幅降低 45 歲詐騙與商業危機門檻。",
+      "crisisReduction": {
+        "death_family_office_fraud": 4,
+        "death_business": 3
+      },
+      "turnMoneyRate": 0.05,
+      "endingBonus": "雙人資本共生線"
+    },
+    "cho": {
+      "id": "cho",
+      "title": "首席健康與生命長（CHO）",
+      "minAge": 40,
+      "minAffection": 65,
+      "desc": "以科學與溫柔守護彼此餘生，大幅降低 52 歲流行病與 72 歲心血管危機門檻，並可解鎖「共同簽署萬靈藥平權計畫」。",
+      "crisisReduction": {
+        "death_global_pandemic_surge": 4,
+        "death_cardiovascular_emergency": 4,
+        "death_illness": 3
+      },
+      "turnHealthRegen": 6,
+      "endingBonus": "萬靈藥平權雙人線"
+    },
+    "cco": {
+      "id": "cco",
+      "title": "首席文化與世界策略長（CCO）",
+      "minAge": 40,
+      "minAffection": 65,
+      "desc": "攜手守護藝術、和平與跨代記憶，強化 46 歲和平協定與 74 歲記憶庫收益，解鎖隱藏的「黃金雙人結局」加成。",
+      "crisisReduction": {
+        "death_mega_quake_typhoon": 3
+      },
+      "turnWorldlyBonus": 40,
+      "endingBonus": "黃金雙人結局加成"
+    }
+  },
+  "npcs": {
+    "golden_npc_vienna": {
+      "name": "Vienna",
+      "officeRole": "cco",
+      "officeTitle": "藝文基金會共同策展人",
+      "officeDesc": "以畫筆與咖啡香為家族辦公室注入靈魂，推動跨代美學記憶館與黃金雙人結局加成。",
+      "officeBuff": {
+        "worldlyBonus": 55,
+        "historyBonusMult": 1.25,
+        "dualEndingTag": "畫布與咖啡香的黃金雙人結局"
+      },
+      "dejaVu": {
+        "friendLine": "「好奇怪，我們明明剛認識，我卻直覺你喝手沖咖啡不加糖，還差點想把背面磨損的調色盤借你看。」",
+        "loverLine": "「等等……別笑我胡說，你走進來那瞬間我咬了下唇，腦海裡竟然全是糖醋排骨的香氣和小雛菊髮飾。」",
+        "lostLine": "「我看著你的背影，手裡的畫筆突然抖了一下。好像在某個沒畫完的秋天裡，我一直等你回來把顏色補齊。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "Vienna",
+        "message": "【深夜未讀簡訊】我不知為何今晚一直心悸，總覺得你又在空無一人的公司硬撐。立刻關掉電腦喝杯溫水，別讓我再守著一張空椅子等天亮！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在調色盤背面的未寄出遺信",
+        "body": "致我來不及告別的你：{age}歲那場{deathTitle}走得太急，桌上剛手沖好的耶加雪菲還沒涼透，我為你學的新畫法也只起了鉛筆稿。他們勸我把畫布收起來，我卻總覺得只要把小雛菊別在窗邊，下一個清晨你就會笑著推門進來。",
+        "fateCompletionTitle": "畫布補完：重逢於秋日晴空",
+        "fateCompletionText": "當你安然跨過前世殞落的年齡，Vienna 在陽光灑落的畫室裡停下筆，把一枚嶄新的小雛菊髮飾放進你掌心：「原來我一直畫不完的那張天空，等的就是今天。」",
+        "rewardAffection": 20,
+        "memorialTitle": "留香畫室的未竟之約"
+      }
+    },
+    "golden_npc_j": {
+      "name": "J (Jayden)",
+      "officeRole": "cio",
+      "officeTitle": "量化策略與專案合夥投資長",
+      "officeDesc": "以甘特圖般的冷靜紀律控管家族資產風險，大幅削弱金融詐騙與對賭危機的威脅。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "無懼風暴的雙人策略帝國"
+      },
+      "dejaVu": {
+        "friendLine": "「很反常，我習慣把一切都寫進甘特圖，卻覺得你出現在我計畫表之外，本來就是命中註定的變數。」",
+        "loverLine": "「別動，讓我記住你現在站在球場邊的角度——不知道為什麼，我感覺自己已經數過跟你重逢的天數了。」",
+        "lostLine": "「我昨晚又把水龍頭開到最大才冷靜下來。夢裡有個人在我算錯所有風險的那一年離開了，醒來只記得你的聲音。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "J (Jayden)",
+        "message": "【深夜未讀簡訊】別再算什麼專案進度了！我剛算完你的連續工時，再撐下去心臟會直接崩盤。救護聯絡人我已幫你備妥，現在立刻平躺休息，算我求你。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在泛黃球衣底下的未寄出遺信",
+        "body": "給永遠算不準卻最在乎的你：{age}歲的{deathTitle}徹底打亂了我一生的風險模型。我曾以為只要夠冷靜就能守住身邊每個人，直到失去你才明白自己有多懦弱。如果時間能重來，我願刪掉所有甘特圖，只多陪你打一場不計分数的球。",
+        "fateCompletionTitle": "清零的倒數：不再逃避的承諾",
+        "fateCompletionText": "平安越過前世死劫的那晚，J 把折疊多年的舊球衣交到你手裡，眼神裡卸下所有防備：「這一次，我沒再把你算丟了。」",
+        "rewardAffection": 20,
+        "memorialTitle": "甘特圖外的唯一變數"
+      }
+    },
+    "golden_npc_joyce": {
+      "name": "Joyce",
+      "officeRole": "cio",
+      "officeTitle": "全球物業與實業資產投資長",
+      "officeDesc": "憑藉敏銳的物業眼光與獨立決斷力，讓家族不動產與跨國資金鏈固若金湯。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "萬家燈火的並肩築城"
+      },
+      "dejaVu": {
+        "friendLine": "「哈哈，奇怪了，我平常只把這隻奶奶送的貓咪鑰匙圈收好，今天一見你就忍不住想拿給你摸摸看。」",
+        "loverLine": "「我撥了一下耳後頭髮，卻忽然想起一間還沒裝修好的海景小屋——好像我們早就一起挑過窗簾的顏色。」",
+        "lostLine": "「見到你我眼眶怎麼突然發熱？明明我早就習慣一個人扛下所有風浪，卻像剛找回當年走散的靠山。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "Joyce",
+        "message": "【深夜未讀簡訊】別以為偷偷加班我不知道！剛路過你公司樓下見燈還亮著，我已把溫粥放在大廳櫃檯。今晚把權限交給副手，活著才能一起看下一棟樓落成。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在物業藍圖裡的未寄出遺信",
+        "body": "親愛的你：自從你在{age}歲的{deathTitle}中離開後，我把那張畫著兩人書房的平面圖折進了檔案夾最底層。我一個人跑贏過無數次競標，卻唯獨贏不了命運。奶奶的貓咪吊飾我一直掛著，等你哪天再回來跟我搶鑰匙。",
+        "fateCompletionTitle": "藍圖成真：雙人鑰匙的交接",
+        "fateCompletionText": "安然度過前世喪命之年，Joyce 笑著掩嘴，把兩把繫著貓咪吊飾的門鑰匙遞給你：「這次我們不逃了，一起把家住滿餘生。」",
+        "rewardAffection": 20,
+        "memorialTitle": "貓咪吊飾與海景藍圖"
+      }
+    },
+    "golden_npc_klay": {
+      "name": "Klay",
+      "officeRole": "cho",
+      "officeTitle": "暖心生活與身心平衡健康長",
+      "officeDesc": "用街頭義氣與熱騰騰的便當照顧你的身心節奏，讓過勞與晚年心腦危機風險大幅下降。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "煙火人家的不散餐桌"
+      },
+      "dejaVu": {
+        "friendLine": "「喂喂！我們以前是不是在街場組隊贏過？我一看到你就想請你吃糖醋排骨，話說出口連自己都嚇一跳！」",
+        "loverLine": "「平時我都嘴硬不講肉麻話，但剛才你回頭那一下，我心裡竟然冒出個念頭——這輩子不管怎樣，我都會留下來。」",
+        "lostLine": "「兄弟……不，應該說這份熟悉感太重了。手裡這顆舊籃球突然變得很沉，好像我欠了你一頓永遠沒吃成的慶功宴。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "Klay",
+        "message": "【深夜未讀簡訊】喂！半夜兩點你還在拼命是想氣死我啊？我剛做了個超恐怖的夢，夢見你倒在辦公桌前。馬上給我滾去躺平喝水，不然我現在就衝去撞開你們公司大門！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在糖醋排骨便當盒下的未寄出遺信",
+        "body": "喂，你這傢伙怎麼那麼不講義氣，{age}歲一場{deathTitle}說走就走？我從小最怕餐桌上只剩我一個人，好不容易學會對人許下承諾，你卻沒給我機會兌現。這份熱排骨我每天都替你留一格，下輩子記得準時來吃，不准再爽約！",
+        "fateCompletionTitle": "不散的餐桌：遲來的熱飯",
+        "fateCompletionText": "走過前世缺席的那一年，Klay 把剛起鍋的糖醋排骨重重擺上桌，紅著眼眶大笑：「看吧，我說過這輩子換我留下來守著你！」",
+        "rewardAffection": 20,
+        "memorialTitle": "永遠溫熱的排骨便當"
+      }
+    },
+    "npc_chloe_trajectories": {
+      "name": "Chloe（軌跡）",
+      "officeRole": "cio",
+      "officeTitle": "專案風控與稽核投資長",
+      "officeDesc": "以零失誤的財務查核與合約審閱能力，為家族辦公室堵死一切詐騙與資金破口。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "滴水不漏的並肩事業"
+      },
+      "dejaVu": {
+        "friendLine": "「真稀奇，我平常看合約一眼就能挑出毛病，但看著你遞過來的名片，我居然連細則都沒看就想點頭。」",
+        "loverLine": "「我明明是公私分明的人，卻忍不住想順手替你擦額頭的汗——這條純棉白毛巾好像本來就是為你準備的。」",
+        "lostLine": "「翻開這本黑色硬殼文件夾時，我突然胸口一悶。彷彿有一份我們沒簽完的人生長約，就這樣斷在了半路。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "Chloe（軌跡）",
+        "message": "【深夜未讀簡訊】依我查過的過勞專案紀錄，你今晚的風險值已經亮紅燈。我把明天早會全數延期了，現在立刻交接下線並量血壓，這是專案經理的強制命令。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在黑色合約夾裡的未寄出遺信",
+        "body": "給你：向來最講求進度表的我，卻在{age}歲的{deathTitle}面前徹底失去了章法。你的名字還寫在下一季共同旅行的欄位裡，我一直沒捨得劃掉。如果真有下一次重來，我會把「好好照顧你」寫進第一條不可外包的條款。",
+        "fateCompletionTitle": "結案確認：餘生如期交付",
+        "fateCompletionText": "跨過前世遺憾節點後，Chloe 俐落合上合約夾，難得露出柔軟笑意：「這次所有高風險項目都平安結案了，包括我們。」",
+        "rewardAffection": 18,
+        "memorialTitle": "不可外包的人生條款"
+      }
+    },
+    "golden_npc_ethan": {
+      "name": "陳醫生 / Ethan Chan",
+      "officeRole": "cho",
+      "officeTitle": "法醫病理與精準醫療健康長",
+      "officeDesc": "結合頂尖醫學洞察與冷靜判斷，大幅降低流行病與心腦血管死劫門檻，解鎖萬靈藥平權計畫。",
+      "officeBuff": {
+        "healthRegenBonus": 8,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "萬靈藥平權與無憾留白"
+      },
+      "dejaVu": {
+        "friendLine": "「失禮了，我剛才推了一下眼鏡——不知為何，你讓我想起一張總在關鍵時刻救場的黑桃 A。」",
+        "loverLine": "「我的手術刀從來不抖，今天握著這副舊撲克牌卻掉了一張紅心 K。你……是不是在另一個時空贏過我一局橋牌？」",
+        "lostLine": "「我每天替亡者尋找真相，卻在一瞬間覺得自己早已在某張冷冰冰的鑑定單上見過你的名字。太好了，這次你是溫熱的。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "陳醫生 / Ethan Chan",
+        "message": "【深夜未讀簡訊】我剛翻完急性心源性猝死的醫學報告，腦海裡卻一直閃過你的臉。別拿交感神經開玩笑，立刻停止工作、平躺含藥並通知急診，算我以醫生身分命令你。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "封在黑桃 A 卡套中的未寄出遺信",
+        "body": "給總愛打亂我冷靜節奏的你：{age}歲那場{deathTitle}之後，我第一次痛恨自己看慣了生死的雙眼。橋牌桌上的對家空了，連紅心 K 也不知該亮給誰看。如果世界真允許留白被重寫，我只求下一次能早一步握住你冰冷的手。",
+        "fateCompletionTitle": "紅心歸位：活著就是最好的真相",
+        "fateCompletionText": "跨越當年死劫的深夜，Ethan 罕見地穩穩變出那張紅心 K 遞給你，推了推眼鏡笑道：「這次沒有遺憾的留白了。」",
+        "rewardAffection": 20,
+        "memorialTitle": "留白處的紅心 K"
+      }
+    },
+    "golden_npc_rachel": {
+      "name": "黃詠詩 / Rachel Wong",
+      "officeRole": "cio",
+      "officeTitle": "反詐欺調查與安全合夥投資長",
+      "officeDesc": "以重案組督察的敏銳直覺巡查每一筆跨國資金與合約，徹底瓦解 45 歲詐騙圍堵危機。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "無懼背叛的雙人正義防線"
+      },
+      "dejaVu": {
+        "friendLine": "「我的鞋尖不自覺點了兩下地——奇怪，我明明對陌生人很有戒心，卻覺得可以把背後放心交給你。」",
+        "loverLine": "「我列了三點為什麼覺得你眼熟：一、你的步調跟我合拍；二、我剛才看錶時竟想起等你下班的畫面；三……算了，一起吃頓飯吧。」",
+        "lostLine": "「打完一百拳沙包還是胸口發悶。看到你平安站在眼前，我才驚覺自己好像一直在追查一場帶走你的舊案。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "黃詠詩 / Rachel Wong",
+        "message": "【深夜未讀簡訊】第一、立刻把手離開鍵盤；第二、確認胸口有無悶痛並撥打求助；第三、十五分鐘內不回我訊息，我就直接開警車去你辦公室接人！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在皮質證件夾中的未寄出遺信",
+        "body": "給我最信任的搭檔：{age}歲的{deathTitle}是我這輩子唯一破不了的懸案。燒掉過去的背叛時我沒哭，整理你留下的物件時卻在拳館沙包前泣不成聲。如果下輩子還能再遇見，換我提早站出來擋在你身前，一、不許逞強，二、不許先走。",
+        "fateCompletionTitle": "結案報告：這次誰也沒被落下",
+        "fateCompletionText": "跨過前世殞落之年，Rachel 看了看金屬腕錶，筆直向你敬了個半認真半溫柔的禮：「長官報告，所有危險都已排除，餘生請多指教。」",
+        "rewardAffection": 20,
+        "memorialTitle": "三點清單裡的餘生約定"
+      }
+    },
+    "golden_npc_nora": {
+      "name": "Nora",
+      "officeRole": "cco",
+      "officeTitle": "跨代記憶典藏與文化策略長",
+      "officeDesc": "善於守護人心最柔軟的記憶與體面，大幅強化跨代知識記憶庫與黃金雙人結局。",
+      "officeBuff": {
+        "worldlyBonus": 60,
+        "historyBonusMult": 1.25,
+        "dualEndingTag": "星光記憶館的溫柔守望"
+      },
+      "dejaVu": {
+        "friendLine": "「我順手把杯耳轉到了你左手邊……啊，抱歉，我們才剛見面，我怎麼會記得你的習慣呢？」",
+        "loverLine": "「昨晚在硬皮筆記本右上角畫完記號時，我突然想起一個極溫柔的名字。今天抬頭看見你，原來記憶真的會自己找回來。」",
+        "lostLine": "「我總是把『白袋』留給生者珍藏，卻在看見你的那刻紅了眼眶——好像曾有一個白色袋子，重得我怎麼也提不動。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "Nora",
+        "message": "【深夜未讀簡訊】我今晚整理完現場回家，心裡卻莫名不安。拜託你現在就停下手邊工作、喝口溫茶躺下來。我不想替你打包任何『白袋』，我想明天聽你親口說早安。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在深藍筆記本裡的未寄出遺信",
+        "body": "親愛的你：{age}歲那場{deathTitle}之後，我把你的照片和習慣全都放進了最乾淨的白袋，連同每晚筆記本右上角的小星星一起收好。我送走過那麼多人的終章，唯獨你的那一頁怎麼也翻不過去。願下一輪清晨，我再為你把杯耳轉向左手邊。",
+        "fateCompletionTitle": "翻過舊頁：今天是新的日記",
+        "fateCompletionText": "安然度過當年死劫，Nora 在深藍筆記本的新頁畫上一顆閃亮星記，笑著合上筆蓋：「這次沒有白袋了，只有陪你慢慢變老的日子。」",
+        "rewardAffection": 20,
+        "memorialTitle": "左手杯耳與白袋記憶"
+      }
+    },
+    "golden_npc_dave": {
+      "name": "Dave",
+      "officeRole": "cho",
+      "officeTitle": "體能訓練與抗老健康長",
+      "officeDesc": "把拳館的熱血鍛鍊帶進家族辦公室，強化你的心肺體魄並顯著降低高危死劫門檻。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "拳館燈火下的長伴歲月"
+      },
+      "dejaVu": {
+        "friendLine": "「喂！看你站姿我就覺得超眼熟，走啦，晚上要不要先去吃碗牛雜再打兩把《GTA》搶劫？」",
+        "loverLine": "「別看我平常嘴貧，剛才替你綁好這條黑護腕的時候，我居然真的萌生了想幫你扛一輩子行李的衝動。」",
+        "lostLine": "「真邪門，明明是大白天，你走進拳館那瞬間我差點把毛巾掉地上——好像以前我沒能拉住你，這次終於趕上了。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "Dave",
+        "message": "【深夜未讀簡訊】兄弟你別硬撐了！我拳館練心肺的人最清楚，連續熬夜三週心臟隨時罷工。現在立刻關機去醫院報到，我已經騎車在樓下等你了！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "綁在黑色拳擊護腕上的未寄出遺信",
+        "body": "給永遠替我撐腰的你：{age}歲的{deathTitle}發生那天，我一個人坐在拳館地板上把遊戲手掣捏到發白。我以前總逃避長大，直到你不在了，我才逼著自己一夜成熟起來。下輩子別跑那麼快，我練好了體力，換我接住你。",
+        "fateCompletionTitle": "雙人回合：不逃避的肩膀",
+        "fateCompletionText": "平安越過前世陰影，Dave 把運動毛巾豪邁搭上你肩頭，眼神卻無比認真：「這回我已經長大了，以後不管幾歲都一起打下去。」",
+        "rewardAffection": 20,
+        "memorialTitle": "拳館裡不散的雙人局"
+      }
+    },
+    "npc_chloe_liubai": {
+      "name": "阿滿 / Chloe（留白）",
+      "officeRole": "cco",
+      "officeTitle": "奇想敘事與新世代文化策略長",
+      "officeDesc": "帶著跑團偵察檢定般的想像力與勇氣，為跨代文化計畫與世界線解謎帶來驚人靈感。",
+      "officeBuff": {
+        "worldlyBonus": 45,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "大成功骰點下的星海冒險"
+      },
+      "dejaVu": {
+        "friendLine": "「哇！我剛才對你暗中丟了一顆『偵察檢定』——雖然才初見面，我的 SAN 值卻莫名回滿了耶！」",
+        "loverLine": "「別動別動，我包上這枚黃銅星形徽章好像在發光……我們是不是在上一場跑團劇本裡早就組隊通關過？」",
+        "lostLine": "「奇怪，看見你的那一刻我鼻子酸酸的。好像在某條悲傷的時間線裡，我拿著生鏽餅乾鐵盒一直在等一個沒回來的隊友。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "阿滿 / Chloe（留白）",
+        "message": "【深夜未讀簡訊】緊急通知！偵測到你的生命值與 SAN 值同時見底！身為你的專屬守密人，我現在強制宣布本回合進入強制休眠，快去躺平求救，不准大失敗！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "藏在舊餅乾鐵盒裡的未寄出遺信",
+        "body": "給最棒的調查員夥伴：{age}歲那場{deathTitle}根本是系統惡意開了必敗檢定吧？我把黃銅星形徽章擦了一遍又一遍，還是沒辦法把你從結局頁拉回來。如果真的可以重開一團，我一定把幸運值全點滿，換我救你一次。",
+        "fateCompletionTitle": "命運大成功：跨過劇本殺節點",
+        "fateCompletionText": "平安度過前世喪命歲數後，阿滿把黃銅星形徽章別在你領口歡呼：「恭喜突破死劫檢定大成功！接下來的劇本全是好結局啦！」",
+        "rewardAffection": 18,
+        "memorialTitle": "黃銅星徽的滿分檢定"
+      }
+    },
+    "npc_mandy": {
+      "name": "方芷晴 / Mandy",
+      "officeRole": "cio",
+      "officeTitle": "空間資產與五年藍圖投資長",
+      "officeDesc": "以精密 Excel 表格規劃家族現金流與房產配置，穩健放大每回合被動收益並防範詐騙。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 3,
+        "dualEndingTag": "完美落地的五年雙人藍圖"
+      },
+      "dejaVu": {
+        "friendLine": "「不好意思，我打開『五年計劃』表格時，竟然下意識在『共同儲蓄』那一欄空出了你的名字。」",
+        "loverLine": "「你看這本色卡本的暖米色，是不是很適合當我們客廳的牆漆？……咦，我們好像剛認識，我怎麼講得那麼順口？」",
+        "lostLine": "「臨危不亂是我的強項，但剛才握到你手心的溫度時，我突然好想確認你的脈搏是不是真的穩穩跳著。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "方芷晴 / Mandy",
+        "message": "【深夜未讀簡訊】我已經冷靜幫你查好離公司最近的急診路線了。現在請停止一切會議、坐下深呼吸並呼叫支援。五年計劃裡沒有「過勞倒下」這一列，快回家！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在色卡本裡的未寄出遺信",
+        "body": "給總被我的表格逗笑的你：{age}歲那年遇上{deathTitle}，我的五年計劃第一次出現無法修正的空白。房子裝修圖紙都畫好了，色卡卻再也沒人幫我挑。若有下一次人生，我不再只算預算，我要把每天擁抱你的時間都排進第一欄。",
+        "fateCompletionTitle": "藍圖更新：十年、二十年直到白頭",
+        "fateCompletionText": "安然度過前世節點，Mandy 微笑著把平板轉向你，螢幕上是全新的《餘生五十年計劃》：「這次，每一頁都有你簽名。」",
+        "rewardAffection": 18,
+        "memorialTitle": "暖米色客廳的餘生表格"
+      }
+    },
+    "npc_vicky": {
+      "name": "Vicky",
+      "officeRole": "cho",
+      "officeTitle": "體能科學與膳食監控健康長",
+      "officeDesc": "用電子食物磅與高強度體能監控打造鐵人級免疫力，顯著壓低流行病與心血管風險。",
+      "officeBuff": {
+        "healthRegenBonus": 8,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "鐵人伴侶的百歲健康線"
+      },
+      "dejaVu": {
+        "friendLine": "「哈哈，你別躲！我一看到你就有種衝動想檢查你今天有沒有偷喝凍檸茶，少一杯可要罰深蹲三組喔！」",
+        "loverLine": "「這台電子食物磅我平常誰都不給碰，但看到你卻想順手多稱兩百克雞胸肉——奇怪，好像照顧你已經變成肌肉記憶了。」",
+        "lostLine": "「我一個練格鬥的人很少心慌，剛才看見你卻下意識想抓住你手腕，好像怕一鬆手你又會從我眼前倒下去。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "Vicky",
+        "message": "【深夜未讀簡訊】警告！你的心率跟作息早就爆表了！立刻放下手邊那個爛案子、平躺補水並叫救護，明天給我乖乖復健，不然康復後罰你深蹲一百組！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在電子食物磅下的未寄出遺信",
+        "body": "給老愛偷懶不運動的你：{age}歲的{deathTitle}來得太陰險，連我的過肩摔都救不回你。從那天起，每次經過茶餐廳我都會多點一杯少冰凍檸茶放在對面。如果下輩子能重來，我不罵你偷吃宵夜了，只求你健健康康多陪我幾年。",
+        "fateCompletionTitle": "體能滿分：免罰深蹲的慶祝茶",
+        "fateCompletionText": "成功活過當年死劫，Vicky 爽朗地把兩杯凍檸茶推到桌前大笑：「破例放假一天！恭喜你撐過來了，以後換我盯著你活到一百歲！」",
+        "rewardAffection": 18,
+        "memorialTitle": "電子磅與少冰凍檸茶"
+      }
+    },
+    "golden_npc_karen": {
+      "name": "許嘉琳 / Karen",
+      "officeRole": "cco",
+      "officeTitle": "全球媒體公關與真相策略長",
+      "officeDesc": "以頂尖調查記者的洞察與話語權主導輿論，強化和平協定、反詐保護與黃金雙人結局。",
+      "officeBuff": {
+        "worldlyBonus": 55,
+        "historyBonusMult": 1.25,
+        "dualEndingTag": "頭版見證的並肩傳奇"
+      },
+      "dejaVu": {
+        "friendLine": "「等等，別動！你剛才轉頭的瞬間我手指自動按了快門——奇怪，這構圖怎麼像我拿過獎的那張舊頭條？」",
+        "loverLine": "「我平常趕稿連傘都懶得撐，今天看到你站在雨裡卻忍不住想把筆電合起來，先坐下來聽你慢慢說一句話。」",
+        "lostLine": "「低頭看錶確認時間的時候，我心口突然抽痛了一下。好像曾經有一次截稿，我拼命趕去現場卻還是遲了一分鐘。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "許嘉琳 / Karen",
+        "message": "【深夜未讀簡訊】我跑過太多突發線了，熬夜到凌晨兩點胸悶絕不是小事！別等我寫你的新聞，立刻交出工作躺平求救，茶餐廳的熱奶茶我明天請你喝！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在採訪簿末頁的未寄出遺信",
+        "body": "給我唯一寫不完的頭條：{age}歲那場{deathTitle}，讓我第一次在現場關掉了錄音筆。我衝進過無數場暴雨，卻怎麼也追不上命運的截稿時間。相機裡還留著你笑著看鏡頭的底片，如果有下一次重逢，這次我一定早早撐傘等你。",
+        "fateCompletionTitle": "頭版更正：這次我們準時赴約",
+        "fateCompletionText": "跨過前世殞落之年，Karen 掛起單反相機、語速難得放慢：「這篇報導的標題我已經想好了——『與你平安走過風暴的餘生』。」",
+        "rewardAffection": 20,
+        "memorialTitle": "暴雨裡不遲到的快門"
+      }
+    },
+    "golden_npc_terry": {
+      "name": "方卓霖 / Terry",
+      "officeRole": "cio",
+      "officeTitle": "地下風控與危機止損投資長",
+      "officeDesc": "深諳人性暗面與博弈底牌，提前預警並拆解 45 歲連環詐騙與商業暗箭。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "洗盡鉛華的救贖雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「水蓋我順手幫你先擰鬆了。別驚訝，只是看你拿瓶子的樣子，覺得你以前就常打不開這一款。」",
+        "loverLine": "「我口袋裡這只深藍天鵝絨小方盒明明還沒想好要送誰，剛才看見你的眼睛，我卻覺得答案早就寫好了。」",
+        "lostLine": "「獨自翻牌時我從沒輸過，但剛才與你擦肩的瞬間，我竟產生一種罪惡感——好像曾在某輪牌局裡弄丟了最該守護的你。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "方卓霖 / Terry",
+        "message": "【深夜未讀簡訊】我提前幫你測過了，這家公司今晚的壓力指數會要人命。別當替罪羊也別硬撐，立刻撤出工位就醫，有什麼爛攤子我替你兜底。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "藏在天鵝絨對戒盒底的未寄出遺信",
+        "body": "給照亮過我暗夜的你：{age}歲那場{deathTitle}，像極了命運對我過去所有算計的報應，卻偏偏帶走了最無辜的你。我把深藍戒盒留在抽屜最深處，如果上天肯再給我一次洗牌的機會，這一次我絕不走錯半步，只乾乾淨淨地牽起你的手。",
+        "fateCompletionTitle": "重洗的底牌：光明正大的明天",
+        "fateCompletionText": "走過當年死劫的午後，Terry 打開那只深藍天鵝絨小盒，目光清亮坦蕩：「這次所有牌都攤在陽光下了，我沒再讓你受委屈。」",
+        "rewardAffection": 20,
+        "memorialTitle": "陽光下的深藍戒盒"
+      }
+    },
+    "orig_tang_zihao": {
+      "name": "唐子豪",
+      "officeRole": "cho",
+      "officeTitle": "城市防災與地下救援健康長",
+      "officeDesc": "熟悉城市每條管線與逃生暗道，於強震、孤島與突發事故中確保安全撤離。",
+      "officeBuff": {
+        "healthRegenBonus": 6,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "地下全圖的冒險雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「信我啦，呢條路我有抄近道！……咦，我點解覺得自己以前真係帶你鑽過呢條暗巷？」",
+        "loverLine": "「我掰響指節準備出發，回頭看見你笑，差點把紅繩綁著的藍星彈珠王直接塞進你掌心。」",
+        "lostLine": "「奇怪，一看到你我就心急，好像在某次塌方或風暴裡沒能及時找到逃生口把你背出來。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "唐子豪",
+        "message": "【深夜未讀簡訊】信我啦，今晚別再撐了！我查了這棟樓最近的急救捷徑，現在馬上放下電腦往外撤，我就在樓下路口等你！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "塞在彈珠鐵罐裡的未寄出遺信",
+        "body": "喂，老拍檔：{age}歲那場{deathTitle}怎麼連捷徑都繞不開啊？我畫完了整座城市的地底全圖，卻找不到一條能走回你身邊的通道。藍星玻璃彈珠王我一直替你留著，下輩子記得抓緊我袖子，別再一個人走失了。",
+        "fateCompletionTitle": "秘密通道：直達明天的近道",
+        "fateCompletionText": "平安越過前世節點，唐子豪咧嘴大笑，把那顆藍星玻璃彈珠放進你手心：「看吧！這次我真的找到帶你逃出厄運的捷徑啦！」",
+        "rewardAffection": 18,
+        "memorialTitle": "藍星彈珠與地底近道"
+      }
+    },
+    "orig_lin_yuchen": {
+      "name": "林語晨",
+      "officeRole": "cco",
+      "officeTitle": "地方文史與家族口述史策略長",
+      "officeDesc": "用溫潤筆觸替家族與時代留下珍貴紀錄，大幅提升跨代記憶與文化項目回報。",
+      "officeBuff": {
+        "worldlyBonus": 45,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "銀杏書籤夾住的百年史"
+      },
+      "dejaVu": {
+        "friendLine": "「嗯……抱歉，我剛捲起書頁邊角時突然恍神，好像在某本泛黃舊聞裡早就讀過你的名字。」",
+        "loverLine": "「這片夾在借書證套裡的乾銀杏葉，我總覺得應該分你一半——我們以前是不是常在同一張圖書館長桌並肩？」",
+        "lostLine": "「遇見你時我輕輕嗯了一聲，心底卻泛起一陣遺失感，彷彿曾有一個故事寫到最溫柔的章節就突然斷墨了。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "林語晨",
+        "message": "【深夜未讀簡訊】嗯……雖然現在很晚了，但我整理舊報時忽然很擔心你。過勞寫不出好結局，今晚先闔上檔案好好睡一覺，好嗎？",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾著乾枯銀杏葉的未寄出遺信",
+        "body": "致我筆下最捨不得停筆的人：{age}歲的{deathTitle}把我們的章節停在了最冷的夜裡。我為外婆寫下無數不會遺忘的舊事，卻沒能留住你。銀杏書籤還停在你走的那一頁，願下個秋天重逢時，你能親手替我翻開續篇。",
+        "fateCompletionTitle": "續篇開卷：不再遺忘的名字",
+        "fateCompletionText": "走過當年缺席的歲數，林語晨將銀杏葉夾進嶄新精裝書裡遞給你：「這本書的後半部，終於能寫下我們一起變老的模樣了。」",
+        "rewardAffection": 18,
+        "memorialTitle": "銀杏書籤的未完續篇"
+      }
+    },
+    "orig_zhou_bocheng": {
+      "name": "周柏丞",
+      "officeRole": "cio",
+      "officeTitle": "機率演算法與風險模型投資長",
+      "officeDesc": "將解謎思維與機率驗算套用於投資風控，讓資本增長與危機規避精準如鐘錶。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 3,
+        "dualEndingTag": "零失誤機率解的雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「我頂了一下眼鏡——照機率算，我們初次見面的默契度遠超過常態分佈，這不合常理。」",
+        "loverLine": "「剛才吃冰時我在餐巾紙上驗算了一道題，結果不知怎麼算著算著，紙上寫滿的都是你的習慣。」",
+        "lostLine": "「翻開這本貼滿修正帶的錯題本，我突然覺得自己曾經漏算了一個致命變數，代價大到我不敢回想。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "周柏丞",
+        "message": "【深夜未讀簡訊】我用貝氏機率幫你算過了，凌晨兩點繼續超時工作的猝死風險高得離譜！別再硬解無解題，立刻關燈休息並找醫護支援！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "貼滿修正帶的未寄出遺信",
+        "body": "給唯一的無解難題：{age}歲那場{deathTitle}是我這輩子最想用修正帶塗掉的錯誤答案。我設計了那麼多讓大家快樂通關的邏輯謎題，卻沒解出救下你的公式。若時間能重算一次，我會把所有算力都用來守住你的平安。",
+        "fateCompletionTitle": "最優解達成：命運驗算通過",
+        "fateCompletionText": "安然跨過前世死劫，周柏丞推了推滑落的眼鏡，在餐巾紙畫上大大的勾：「這次機率站在我們這邊，證明完畢。」",
+        "rewardAffection": 18,
+        "memorialTitle": "餐巾紙上的最優解"
+      }
+    },
+    "orig_xu_nianqi": {
+      "name": "許念琪",
+      "officeRole": "cco",
+      "officeTitle": "社區美學與公益壁畫策略長",
+      "officeDesc": "把整條老街與家族公益館化作會說故事的色彩牆，點亮跨代文化共鳴與世俗美譽。",
+      "officeBuff": {
+        "worldlyBonus": 45,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "彩色老街的快樂壁畫線"
+      },
+      "dejaVu": {
+        "friendLine": "「加五蚊買快樂啦！咦，我點解一見你就想跳起來同你擊掌，仲覺得你一定鍾意隻小鐵皮青蛙？」",
+        "loverLine": "「我補習袋上嘅徽章叮噹響緊，好似喺提醒我：以前有個傻瓜成日陪我企喺五金行門口調顏料。」",
+        "lostLine": "「望住你我突然笑唔出嚟，好似曾幾何時，我畫完一整幅老街壁畫，卻再等唔到原本講好要一齊剪綵嘅人。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "許念琪",
+        "message": "【深夜未讀簡訊】喂！唔好再為工作透支啦！加五蚊買快樂都買唔返條命，即刻放低滑鼠飲杯暖水抖下，聽日我請你食糖水！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "沾著顏料點的未寄出遺信",
+        "body": "比我最鐘意擊掌嘅你：{age}歲場{deathTitle}令成條老街嘅顏色好似一夜褪晒。我照舊把整面外牆畫滿笑臉同星星，最光亮嗰格永遠留咗你嘅位。如果下世再見，記得早啲同我擊掌，一齊把快樂塗滿一世。",
+        "fateCompletionTitle": "壁畫落款：雙人擊掌的晴天",
+        "fateCompletionText": "越過前世喪命歲數後，許念琪原地跳起與你重重擊掌，笑聲像陽光一樣燦爛：「太好啦！我終於幫壁畫補上最後一個主角！」",
+        "rewardAffection": 18,
+        "memorialTitle": "五金行外的彩色牆"
+      }
+    },
+    "orig_he_peixuan": {
+      "name": "何沛軒",
+      "officeRole": "cco",
+      "officeTitle": "聲景藝術與文化保存策略長",
+      "officeDesc": "以市井交響曲紀錄人類文明的溫度，提升文化軌浪潮收益與黃金雙人結局氛圍。",
+      "officeBuff": {
+        "worldlyBonus": 45,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "城市交響的餘韻雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「抱歉，剛才聽你說話時我手指又不自覺在桌面打拍子——你的語調跟我夢裡那首巴哈賦格完全合拍。」",
+        "loverLine": "「這個松香盒裡藏著一張皺巴巴的童年音樂會門票，我居然有股衝動想問你，當年坐我旁邊的是不是你？」",
+        "lostLine": "「你的腳步聲一響起，我手腕的舊傷就微微發熱。好像在某段失落的錄音帶裡，我反覆聽了無數次你的回音。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "何沛軒",
+        "message": "【深夜未讀簡訊】聽我說，別讓心跳亂了節拍。現在立刻閉上眼、跟著緩慢的四拍呼吸，把電腦關掉呼叫支援，明天讓我放一段海浪聲陪你休息。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "折在松香盒裡的未寄出遺信",
+        "body": "給最懂這座城市聲音的你：{age}歲那場{deathTitle}之後，再熱鬧的街市在我耳裡都少了一條主旋律。我錄下了雨聲、電車鈴聲和深夜茶樓的喧鬧，唯獨錄不到你的笑聲。若下個輪迴重逢，請再讓我為你打一次拍子。",
+        "fateCompletionTitle": "終章和弦：完整的城市交響",
+        "fateCompletionText": "安然跨越前世難關，何沛軒在桌面輕輕敲出一段明亮賦格，微笑望向你：「主旋律回來了，這首曲子終於完整。」",
+        "rewardAffection": 18,
+        "memorialTitle": "松香盒裡的賦格回音"
+      }
+    },
+    "orig_chen_kexin": {
+      "name": "陳可欣（Kiki）",
+      "officeRole": "cco",
+      "officeTitle": "生活風格與社區形象策略長",
+      "officeDesc": "懂得如何讓普通人找回自信與體面，為家族公益與形象事業增添親和號召力。",
+      "officeBuff": {
+        "worldlyBonus": 42,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "閃亮自信的暖心雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「講真㗎，信我呢次！我雖然第一次見你，但望一眼就知咩髮型同顏色最襯你笑起上嚟個樣。」",
+        "loverLine": "「我撩頭髮講秘密嘅習慣好少人發現，點解你一企喺面前，我就想把掀蓋手機入面所有貼紙故事都講晒俾你聽？」",
+        "lostLine": "「咦，我隻貼滿水鑽嘅舊手機突然無端端震咗一下，望住你個刻，心口好似少咗一塊拼圖又突然搵返。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "陳可欣（Kiki）",
+        "message": "【深夜未讀簡訊】講真㗎，信我呢次！黑眼圈深到遮瑕都救唔到之餘，個心都會頂唔順㗎！而家即刻熄機瞓低唞氣，聽日免費幫你做全套放鬆！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在水鑽舊手機下的未寄出遺信",
+        "body": "比最撐我夢想嘅你：{age}歲場{deathTitle}真係太殘忍，我間平價社區造型屋終於開張嗰日，最想請坐第一張鏡前位嘅人竟然唔喺度。我一直幫人變靚重拾自信，卻醫唔好自己嘅掛念。下世再見，講真㗎，一定要坐我面前笑多啲。",
+        "fateCompletionTitle": "鏡前重逢：最耀眼的貴賓席",
+        "fateCompletionText": "跨過前世遺憾之年，Kiki 把頭髮撩到一邊，笑著替你披上理髮圍布：「講真㗎，今次呢個 VIP 座位，我留俾你坐成世！」",
+        "rewardAffection": 18,
+        "memorialTitle": "水鑽手機與第一號鏡位"
+      }
+    },
+    "orig_zhang_shaofeng": {
+      "name": "張少鋒",
+      "officeRole": "cho",
+      "officeTitle": "競技體能與康復健康長",
+      "officeDesc": "以職業代表隊規格打造日常體能底氣，顯著提升健康上限與危急關頭的生還率。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "永不言退的雙打人生線"
+      },
+      "dejaVu": {
+        "friendLine": "「站姿很穩，夠狠，繼續！……等下，我們明明剛認識，我怎麼像已經帶你練過三年步伐？」",
+        "loverLine": "「我每天捏這支纏著白膠帶的斷球拍握把練握力，今天看見你卻只想把你冰涼的手整個包進掌心。」",
+        "lostLine": "「一看到你我前腳掌就不由自主繃緊呈備戰重心，好像曾經有一場最硬的生死局，我差半步沒救到你。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "張少鋒",
+        "message": "【深夜未讀簡訊】過度訓練只會拉斷肌腱，過度熬夜會直接拉斷心臟！懂止損才算夠狠。立刻停止工作躺平保命，明天陪你從零把體能練回來！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "纏在白膠帶拍柄裡的未寄出遺信",
+        "body": "給最懂我執念的你：{age}歲的{deathTitle}讓我嚐到比退出代表隊更痛的挫敗。我親手帶出一批又一批站上決賽場的草根選手，賽後望向觀眾席，卻再也沒看見你點頭致意。若能再打一局，這一次我拼盡全力也不會讓你出局。",
+        "fateCompletionTitle": "賽點逆轉：最狠的生還者",
+        "fateCompletionText": "平安越過當年死劫，張少鋒重重拍了拍你肩膀，眼眶微紅卻笑得痛快：「夠狠，繼續！剩下的賽程我們雙打贏到底！」",
+        "rewardAffection": 18,
+        "memorialTitle": "白膠帶拍柄的雙打賽點"
+      }
+    },
+    "orig_ye_jiaying": {
+      "name": "葉家穎",
+      "officeRole": "cco",
+      "officeTitle": "獨立劇場與人文敘事策略長",
+      "officeDesc": "把小人物最誠實的情感搬上世界舞台，大幅提升藝文與和平浪潮的世界影響力。",
+      "officeBuff": {
+        "worldlyBonus": 48,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "追光燈下的誠實雙人劇"
+      },
+      "dejaVu": {
+        "friendLine": "「對不起，我剛才緊張時小聲背了句台詞，抬頭卻發現你正站在我想像中那束追光燈底下。」",
+        "loverLine": "「我透明筆袋裡的手工摺紙星星每次滿一百顆都捨不得送人，可今天見你，好想整袋都倒進你手裡。」",
+        "lostLine": "「看著你的瞬間，我喉嚨發緊，好像我們曾同台排練過一齣沒有謝幕的戲，而我在空劇場裡等了很久。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "葉家穎",
+        "message": "【深夜未讀簡訊】舞台再亮也要中場休息啊！拜託對自己的身體誠實一次，現在就把劇本和工作放下，躺下來好好呼吸，我還想請你看我下一場首演呢。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "摺進紙星星裡的未寄出遺信",
+        "body": "給台下永遠為我鼓掌的你：{age}歲那場{deathTitle}降下帷幕得太突然，連一句正式謝幕詞都沒來得及說。我在最害怕衝突的年紀因你學會了誠實，從此每場演出我都會替第一排留一個空位。下輩子別提早離場，陪我演完大團圓好嗎？",
+        "fateCompletionTitle": "安可謝幕：第一排永遠為你留座",
+        "fateCompletionText": "跨過前世遺憾之年，葉家穎在溫暖追光燈下含淚微笑，遞給你一顆金色摺紙星：「這一次，沒有人中途退場了。」",
+        "rewardAffection": 18,
+        "memorialTitle": "追光燈下的百顆紙星"
+      }
+    },
+    "orig_lu_zhiyuan": {
+      "name": "陸致遠",
+      "officeRole": "cco",
+      "officeTitle": "紀實影像與時代檔案策略長",
+      "officeDesc": "以底片相機定格世代光影，為跨代記憶庫與文化項目創造極高歷史共鳴。",
+      "officeBuff": {
+        "worldlyBonus": 46,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "銀鹽底片裡的永恆夏天"
+      },
+      "dejaVu": {
+        "friendLine": "「光圈二點八，可惜快門慢了半拍……抱歉，我看你站在斜陽裡，手指不自覺比了取景框，好像早就拍過這畫面。」",
+        "loverLine": "「這台露銅的老底片機平常連朋友都不借，但今天遇見你，我覺得底片裡最後三格一定得留給你的側臉。」",
+        "lostLine": "「透過取景器看見你那一秒，我突然紅了眼——彷彿曾有一個夏天，我還沒來得及沖洗你的底片，你就消失在人海。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "陸致遠",
+        "message": "【深夜未讀簡訊】凌晨兩點的辦公室光線慘白又傷身，根本拍不出好畫面。立刻收工救自己一命，等天亮我帶底片機拍下你神采奕奕的模樣！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在銀鹽底片袋裡的未寄出遺信",
+        "body": "給我鏡頭裡最亮的光：{age}歲那場{deathTitle}快門按得太冷酷，連對焦的機會都沒給我。老區拆遷前我留下了這代人最後的夏天，卻獨獨留不住陪我走過夏天的你。底片我一直存在防潮箱，等重逢那天重新曝光我們的新季節。",
+        "fateCompletionTitle": "顯影完成：沒有錯過的那格底片",
+        "fateCompletionText": "走過前世死劫歲數，陸致遠把一張剛洗好的暖色相片放進你掌心：「光圈二點八，這次快門剛剛好，完美定格了活著的你。」",
+        "rewardAffection": 18,
+        "memorialTitle": "光圈二點八的最後夏天"
+      }
+    },
+    "orig_shen_qinglan": {
+      "name": "沈清嵐",
+      "officeRole": "cco",
+      "officeTitle": "原創動畫與美學策劃策略長",
+      "officeDesc": "將純手繪敘事力導入家族文創版圖，解鎖高倍人文浪潮回報與黃金雙人結局。",
+      "officeBuff": {
+        "worldlyBonus": 48,
+        "historyBonusMult": 1.22,
+        "dualEndingTag": "手繪分鏡裡的永恆映畫"
+      },
+      "dejaVu": {
+        "friendLine": "「等一下，你先別笑——我嘴裡咬著 2B 炭筆剛畫完一個背影，抬頭一看居然跟你一模一樣。」",
+        "loverLine": "「我這本邊角發毛的紅絨速寫本裡，怎麼有一頁構圖好像早就為了留給你挑毛病而畫的？」",
+        "lostLine": "「我看著你的眼神，手裡的軟橡皮突然擦不下去。好像曾有一部手繪短片，因為失去主角而永遠停在第二十四格。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "沈清嵐",
+        "message": "【深夜未讀簡訊】連畫動畫爆肝都知道要睡覺，你這狀態再不躺平就要直接停格了！立刻交出工作去醫院檢查，我的國際影展慶功宴還缺你當貴賓！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在紅絨速寫本裡的未寄出遺信",
+        "body": "給我最毒舌也最溫柔的觀眾：{age}歲那場{deathTitle}把我們的電影剪在了最不該黑屏的地方。短片得獎那晚掌聲很響，我卻只在紅絨速寫本裡一遍遍畫你點評構圖的樣子。若能重繪分鏡，我要把我們的片長畫到白頭。",
+        "fateCompletionTitle": "影展首映：全彩手繪的續集",
+        "fateCompletionText": "安然度過當年節點，沈清嵐眼中發亮，把最新一頁分鏡攤開在你面前：「這次構圖滿分吧？主角還好好站在我身邊。」",
+        "rewardAffection": 18,
+        "memorialTitle": "紅絨速寫本的第二十五格"
+      }
+    },
+    "orig_gao_minghao": {
+      "name": "高銘浩（Leo）",
+      "officeRole": "cco",
+      "officeTitle": "治癒媒體與公益電波策略長",
+      "officeDesc": "用深夜電波撫慰城市無數焦慮靈魂，同時帶來豐厚心態回復與文化影響力。",
+      "officeBuff": {
+        "worldlyBonus": 44,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "深夜頻率永不離線的伴侶"
+      },
+      "dejaVu": {
+        "friendLine": "「現在是晚間十一點半，歡迎回到城市頻率……哎呀，怎麼一見你就想先分你一顆潤喉糖，好像你是我的老聽眾？」",
+        "loverLine": "「這台刮痕累累的卡式錄音機裡，總覺得早就錄過一個溫柔得讓我不再失眠的聲音——聽你開口，原來是你。」",
+        "lostLine": "「奇怪，我對著空氣報時的時候忽然喉頭發哽，好像有一通凌晨兩點的點歌電話，我等了好多年都沒再響起。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "高銘浩（Leo）",
+        "message": "【深夜未讀簡訊】現在是凌晨兩點，城市頻率緊急插播：今晚不准任何人過勞加班！立刻放下螢幕喝口溫水、聯絡身邊人求助，這首歌點給平安的你。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "貼在電台試音帶盒上的未寄出遺信",
+        "body": "致我唯一的深夜頭號聽眾：{age}歲那場{deathTitle}以後，每次凌晨兩點開播我都會留三秒靜默，假裝你還在收音機另一端微笑。我收留了整座城市的失眠靈魂，卻留不住你。如果下個頻率能重新對準，請第一時間打進來報平安。",
+        "fateCompletionTitle": "訊號滿格：永遠在線的清晨",
+        "fateCompletionText": "平安越過前世喪命年齡，Leo 塞給你一顆蜂蜜潤喉糖，笑得溫柔：「播報最新氣象——我們這條頻率，從此晴空萬里。」",
+        "rewardAffection": 18,
+        "memorialTitle": "凌晨兩點的城市頻率"
+      }
+    },
+    "orig_fang_ruoxi": {
+      "name": "方若曦",
+      "officeRole": "cho",
+      "officeTitle": "極境求生與危機應變健康長",
+      "officeDesc": "具備雪山與極地實戰救援素養，於雪嶺失溫、強震孤島與突發病危時力挽狂瀾。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "極光雪峰上的並肩探險"
+      },
+      "dejaVu": {
+        "friendLine": "「進門先確認逃生梯和北方方位……奇怪，這只黃銅指北針一靠近你，我卻覺得不管往哪走都不會迷路。」",
+        "loverLine": "「煩悶時我常跑上頂樓吹風，今天轉頭看見你，突然覺得山峰再冷，有你並肩就一點也不孤單。」",
+        "lostLine": "「盯著指北針的經緯度時，我心口忽然一緊——好像曾在某片大雪紛飛的山脊上，沒來得及抓住你結霜的手套。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "方若曦",
+        "message": "【深夜未讀簡訊】雪山失溫跟辦公室過勞一樣致命！現在立刻啟動撤退程序：停工、保暖、呼叫救援，絕不逞強攻頂。留得青山在，我們還要去看極光！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在登山日記裡的未寄出遺信",
+        "body": "給我最勇敢的繩伴：{age}歲那場{deathTitle}像一場毫無預警的雪崩，把我從來不偏的指北針震得亂轉。我替父親走完了橫斷山脈，卻總在登頂時下意識回頭找你的身影。若下輩子再繫上同一條保護繩，我絕不放開你。",
+        "fateCompletionTitle": "安全下撤：極光下的雙人營地",
+        "fateCompletionText": "安然度過前世死劫後，方若曦把復古黃銅指北針掛上你手腕，笑迎清風：「這回我們安全越過暴風區，前面全是好天氣！」",
+        "rewardAffection": 19,
+        "memorialTitle": "黃銅指北針的極地約定"
+      }
+    },
+    "orig_zhong_wenbo": {
+      "name": "鍾文博",
+      "officeRole": "cco",
+      "officeTitle": "平民文學與公共知識策略長",
+      "officeDesc": "以接地氣的街頭文藝報連結普羅大眾，讓跨代知識共享與文化浪潮綻放草根光輝。",
+      "officeBuff": {
+        "worldlyBonus": 44,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "收據四行詩的煙火浪漫"
+      },
+      "dejaVu": {
+        "friendLine": "「哎呀，掏錢包又掉出乾樹葉和過期車票了——不過看到你，我反手在收據背面寫出的第一句詩竟是『久別重逢』。」",
+        "loverLine": "「我這本寫滿詩句和外賣電話的紅筆記本，竟然有一頁空白一直留著，好像就是在等你幫我寫下題目。」",
+        "lostLine": "「夜市燈火亮起來時看見你，我愣在舊書攤前——彷彿曾在某張泛黃車票的背面，替你寫過一首寄不出去的悼詩。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "鍾文博",
+        "message": "【深夜未讀簡訊】外送員都知道半夜要停單吃碗熱麵，你別再對著冰冷螢幕燃燒生命了！馬上關機休息保命，明天請你讀我新印的免費文藝報頭版！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "寫在收據背面的未寄出遺信",
+        "body": "給最懂我酸詩的知己：{age}歲那場{deathTitle}來得太荒唐，連舊書攤的風鈴都啞了好幾天。我的街頭文藝報終於讓司機和外送員都笑著傳閱，唯獨少了你邊看邊吐槽的聲音。過期車票我還留著，下輩子別再坐錯班次了。",
+        "fateCompletionTitle": "頭版加印：寫給活著的四行詩",
+        "fateCompletionText": "跨過前世殞落之年，鍾文博笑著遞來一張墨香未乾的收據四行詩：「看，這次車票沒過期，我們正好趕上同一班晚風。」",
+        "rewardAffection": 18,
+        "memorialTitle": "舊書攤與過期車票詩"
+      }
+    },
+    "orig_liang_yiting": {
+      "name": "梁苡婷",
+      "officeRole": "cho",
+      "officeTitle": "公益體育館與青春健康長",
+      "officeDesc": "結合運動公益與體能鍛鍊，既守住你的長壽健康，也為無數青少年撐起希望屋簷。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 3,
+        "dualEndingTag": "公益球場的熱血雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「等人時我不自覺做了個三步上籃假動作——咦，你怎麼準確預判了我的起跳方向？我們以前打過球吧？」",
+        "loverLine": "「這支貼螢光橘貼紙的凹痕水壺我從不離身，今天看你跑得滿頭汗，卻順手就擰開遞了過去。」",
+        "lostLine": "「提起這件事我聲音不自覺放低了……看見你安好站在眼前，我才發現自己好像一直在找一個失約的隊友。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "梁苡婷",
+        "message": "【深夜未讀簡訊】再強的主力打滿四節也要叫暫停！聽說你最近熬夜超負荷，現在立刻吹哨喊停、喝水休息叫醫護，球場隨時等你滿血歸隊！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在螢光橘水壺下的未寄出遺信",
+        "body": "給我最默契的後衛：{age}歲的{deathTitle}像一記沒響哨的犯規，直接帶走了我最想分享喜悅的人。免費收容青少年的體育館落成了，孩子們在場上奔跑時，我總會望向門口期待你推門進來。下輩子再組隊，一定要打到終場不留遺憾。",
+        "fateCompletionTitle": "全場歡呼：最暖的絕殺助攻",
+        "fateCompletionText": "平安越過前世節點，梁苡婷把水壺與籃球一併拋進你懷裡，笑容耀眼：「漂亮！這記反敗為勝的防守，我們一起守下來了！」",
+        "rewardAffection": 18,
+        "memorialTitle": "螢光水壺與不熄燈的球場"
+      }
+    },
+    "orig_han_jinyan": {
+      "name": "韓錦言",
+      "officeRole": "cio",
+      "officeTitle": "反壟斷合規與法務投資長",
+      "officeDesc": "以冷峻犀利的調查與反壟斷法眼替家族資本護航，精準識破所有金融詐騙與惡意併購。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "破除權謀的清明雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「指尖輕叩桌面三下……有趣，我對權貴向來冷淡，卻在見到你第一眼就覺得我們站在同一陣線。」",
+        "loverLine": "「這枚磨平一半家族紋章的銀打火機只點香薰用，但今天不知為何，我想點一盞你喜歡的木質調陪你坐到天黑。」",
+        "lostLine": "「我的語速不自覺慢了下來——不是動怒，是突然想起某個沒來得及遞交證據、讓你獨自面對風浪的雨夜。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "韓錦言",
+        "message": "【深夜未讀簡訊】資本最愛壓榨不知停損的聰明人。別成為任何系統的消耗品，立刻中止高壓工作、保重性命，其餘的對手交給我來反制。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在銀打火機旁的未寄出遺信",
+        "body": "給少數讓我願意卸下冷硬鎧甲的你：{age}歲那場{deathTitle}成了我一生最無力的敗訴。我當眾揭穿過無數偽善與違法逼遷，卻無處起訴命運奪走你。香薰燈一直亮著，如果還能重來一次，我想早點告訴你，你比所有勝負都重要。",
+        "fateCompletionTitle": "正義勝訴：熄滅過去的硝煙",
+        "fateCompletionText": "安然度過前世歲數，韓錦言輕叩桌面三下，難得揚起溫柔嘴角：「這一次所有證據與時間都站在我們這裡，沒有人能傷你分毫。」",
+        "rewardAffection": 18,
+        "memorialTitle": "無紋章銀火機的安寧香"
+      }
+    },
+    "orig_wu_shuyu": {
+      "name": "吳舒羽",
+      "officeRole": "cho",
+      "officeTitle": "茶療養生與慢活健康長",
+      "officeDesc": "以百年茶行冷萃與溫茶調理節奏，溫柔回復健康心態並化解過勞與晚年隱疾。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 3,
+        "dualEndingTag": "百年茶香的慢活雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「飲啖茶先啦，急唔嚟嘅。奇怪，我點解自然到直接泡咗你最啱飲嘅烏龍茶溫？」",
+        "loverLine": "「呢個手縫烏龍茶包護身袋仲帶住淡淡茶香，見到你個刻我好似想起，以前每個熬夜嘅晚上我都坐喺你隔離添茶。」",
+        "lostLine": "「茶湯倒滿嗰下我手抖咗一抖——彷彿有一杯溫茶一直放到凍晒，都等唔到本來要飲佢嘅人返嚟。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "吳舒羽",
+        "message": "【深夜未讀簡訊】飲啖茶先啦，急唔嚟嘅！我聞到你又喺度熬夜透支，即刻熄電腦抖順條氣去休息，百年老茶行留咗壺安神熱茶等你聽日過嚟飲。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "縫在茶包護身袋裡的未寄出遺信",
+        "body": "比成日太趕時間嘅你：{age}歲場{deathTitle}令老茶行靜咗好耐。冷萃茶終於救起咗家業，客人絡繹不絕，我卻成日喺打烊後多擺一隻茶杯。如果下世再見，唔好再咁急啦，陪我慢慢飲完每一泡回甘好唔好？",
+        "fateCompletionTitle": "茶湯回甘：不再匆忙的午後",
+        "fateCompletionText": "平安越過前世節點，吳舒羽推過一杯清香回甘的溫烏龍微笑：「飲啖茶先啦，這次我們有一整個人生可以慢慢品。」",
+        "rewardAffection": 18,
+        "memorialTitle": "百年茶行的慢泡回甘"
+      }
+    },
+    "orig_gu_chengze": {
+      "name": "顧承澤",
+      "officeRole": "cio",
+      "officeTitle": "原生科技與創投合夥投資長",
+      "officeDesc": "以前瞻軟體架構眼光押注算力與時代浪潮，放大每回合投資收益並抵禦商業崩盤。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "寫入時代的雙人科技帝國"
+      },
+      "dejaVu": {
+        "friendLine": "「我通常會要提案者給我三個非它不可的理由，但看見你，我旋緊紅漆鋼筆，居然想直接簽一份合夥協議。」",
+        "loverLine": "「這支筆帽帶咬痕的紅漆鋼筆灌滿了深藍黑墨水——奇怪，我總覺得我們早就並肩熬過無數個版本上線夜。」",
+        "lostLine": "「拆開鋼筆又旋緊的時候，我突然一陣心悸，彷彿曾在某個寫入時代的里程碑前夜，永遠失去了唯一懂我的合夥人。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "顧承澤",
+        "message": "【深夜未讀簡訊】給我三個你凌晨兩點還在拼命的理由——算了，一個都不成立！真正寫入時代的人要活著看結果，現在立刻關機就醫，這是我唯一的強制議案。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "以深藍黑墨水寫就的未寄出遺信",
+        "body": "給唯一敢跟我賭上時代的合夥人：{age}歲的{deathTitle}成了我們平台唯一修不好的致命漏洞。後來系統跑得再快、估值再高，會議室對面那張椅子卻永遠空著。若有下一次重啟，我願用全部股權換你平安活過那一年。",
+        "fateCompletionTitle": "版本 2.0：永不宕機的並肩",
+        "fateCompletionText": "跨過前世殞落節點，顧承澤用紅漆鋼筆在嶄新藍圖簽下並排雙名：「這次底層架構零缺陷，未來幾十年都由我們共同發布。」",
+        "rewardAffection": 19,
+        "memorialTitle": "紅漆鋼筆的雙人白皮書"
+      }
+    },
+    "orig_zhuang_wanqing": {
+      "name": "莊婉晴（Stella）",
+      "officeRole": "cco",
+      "officeTitle": "跨國戰略公關與談判策略長",
+      "officeDesc": "以從容優雅的談判氣場化干戈為玉帛，強化和平協定與家族全球聲望加成。",
+      "officeBuff": {
+        "worldlyBonus": 55,
+        "historyBonusMult": 1.22,
+        "dualEndingTag": "商廈頂樓的優雅雙王座"
+      },
+      "dejaVu": {
+        "friendLine": "「先讓我替你倒杯水吧——好奇怪，我只在談判僵局用這招，但面對你，卻是真心想看你放鬆下來。」",
+        "loverLine": "「我這只深綠鱷魚皮名片夾裡藏著十年前便利店打工的薪資單，從沒給人看過，今天卻莫名想跟你分享。」",
+        "lostLine": "「高跟鞋在大理石地踩到一半突然停住。望著你的側臉，我好像想起一個買下整棟頂樓卻無人共賞的黃昏。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "莊婉晴（Stella）",
+        "message": "【深夜未讀簡訊】聰明人從不把身體當籌碼輸在談判桌上。明天的對手我幫你擋下，現在立刻撤離辦公室去檢查休息，頂樓的香檳得留著我們活著一起開。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在舊薪資單旁的未寄出遺信",
+        "body": "給唯一看過我公屋出身卻從不輕視我的人：{age}歲那場{deathTitle}之後，我真的買下了商廈頂樓，所有曾看輕我的人都排隊來求我，唯有落地窗邊少了一個陪我看夜景的你。下輩子重逢，不談輸贏了，先替你倒一杯溫水。",
+        "fateCompletionTitle": "頂樓夜景：只為兩人舉杯",
+        "fateCompletionText": "安然度過當年死劫，Stella 笑著替你斟滿香檳，高跟鞋步調從容而溫暖：「這整片城市燈火，終於等到它真正的主人一起欣賞。」",
+        "rewardAffection": 19,
+        "memorialTitle": "深綠名片夾與頂樓微光"
+      }
+    },
+    "orig_zhao_tianyou": {
+      "name": "趙天佑",
+      "officeRole": "cio",
+      "officeTitle": "開源資安與反監控投資長",
+      "officeDesc": "以開源密碼學與隱私防線封鎖詐騙與系統入侵，同時助你破解 ARK-OS 底層訊號。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "自由開源的雙人星圖"
+      },
+      "dejaVu": {
+        "friendLine": "「呢個既視感根本違反熱力學定律！我們明明剛見面，點解我鍵盤主軸鑰匙圈敲出嘅節奏你完全跟得上？」",
+        "loverLine": "「無糖黑咖啡加薄荷糖，我順手買咗兩份——喂，別笑我，我真係覺得我哋以前一齊通宵寫過開源代碼。」",
+        "lostLine": "「見到你嗰一秒我心跳漏了一拍，好似有個無盡迴圈嘅 bug 終於跳出咗死鎖，把重要嘅人還返俾我。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "趙天佑",
+        "message": "【深夜未讀簡訊】警告！你的身體正在觸發不可逆記憶體溢位，呢個排程根本違反熱力學定律！立刻殺掉進程去休息就醫，我遠端幫你鎖機了！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "藏在開源註解裡的未寄出遺信",
+        "body": "給最支持我對抗演算法收割嘅戰友：{age}歲場{deathTitle}之後，我在每一版開源隱私工具的底層註解裡都留了你的名字。工具永遠免費、幫了無數普通人，卻保護不了你。如果世界線真能 rollback，這一次我一定先寫好守護你的補丁。",
+        "fateCompletionTitle": "補丁生效：跳出命運死鎖",
+        "fateCompletionText": "跨過前世遺憾之年，趙天佑按響手裡的機械軸鑰匙圈大笑：「測試全綠通過！這回命運的演算法收割不了我們啦！」",
+        "rewardAffection": 19,
+        "memorialTitle": "開源註解裡的永恆姓名"
+      }
+    },
+    "orig_xu_manling": {
+      "name": "徐曼鈴",
+      "officeRole": "cio",
+      "officeTitle": "深度財經盡調與防詐投資長",
+      "officeDesc": "用無死角的財經調查揭穿一切資本騙局，讓 45 歲詐騙危機無所遁形。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "穿透迷霧的真相雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「抱歉，我才跟你聊了三分鐘就忍不住進入追問模式——主要是你給我的熟悉感，像極了線人遞來的關鍵線索。」",
+        "loverLine": "「右手在口袋摸到錄音筆開關時我忽然關掉了它。奇怪，面對你，我只想好好當個聽眾，不想當記者。」",
+        "lostLine": "「這個邊角摔裂的採訪證件套突然變得好重，彷彿曾有一篇關於你的深度報導，我永遠不願寫出結局。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "徐曼鈴",
+        "message": "【深夜未讀簡訊】依我追蹤過的企業高管過勞案例，凌晨兩點胸悶是最高級警訊！別讓我把你寫進警示專題，立刻撤離辦公室去急診，明天我來接你！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在摔裂採訪證裡的未寄出遺信",
+        "body": "給始終相信真相價值的你：{age}歲那場{deathTitle}讓我明白，原來比被迫撤稿更無奈的，是再也聽不見你替我校對初稿。我終於寫出了任何公關都壓不下來的調查報導，卻壓不下深夜的思念。若能重來，這一次我絕不錯過與你的每個晴天。",
+        "fateCompletionTitle": "獨家特稿：平安改寫的結局",
+        "fateCompletionText": "安然度過前世喪命歲數，徐曼鈴收起錄音筆，微笑望向你：「這篇關於我們餘生的專題，沒有任何勢力能撤稿。」",
+        "rewardAffection": 18,
+        "memorialTitle": "無懼撤稿的餘生特稿"
+      }
+    },
+    "orig_cheng_haoxuan": {
+      "name": "程浩軒（Marco）",
+      "officeRole": "cio",
+      "officeTitle": "私募併購與高收益投資長",
+      "officeDesc": "在資本浪潮中以笑面虎手腕反殺做空者，創造驚人投資收益並化解資金鏈危機。",
+      "officeBuff": {
+        "moneyRateBonus": 0.07,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "共贏世界賭局的雙人傳奇"
+      },
+      "dejaVu": {
+        "friendLine": "「這枚黏合起來的金漆舊籌碼在我指間轉得飛快——有意思，見到你我就知道，我們命中註定要共赴一場豪賭。」",
+        "loverLine": "「越到生死關頭我笑得越燦爛，但剛才看著你，我卻第一次不想贏過你，只想把全部底注押在你的幸福上。」",
+        "lostLine": "「裂籌碼差點從指縫滑落。我笑著遮掩，心裡卻一震——好像我曾拚命賺回一切，卻再也買不回當年那個你。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "程浩軒（Marco）",
+        "message": "【深夜未讀簡訊】笑話，拿命去換那點加班績效是我見過最蠢的賠率！立刻止損退場去醫院報到，這場局我替你扛住，活著才能跟我一起收割下一波浪潮！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在金漆裂籌碼下的未寄出遺信",
+        "body": "給我唯一勢均力敵的對手兼摯愛：{age}歲的{deathTitle}讓我徹底輸掉了人生最重要的一局。我填補過好友的債務、翻轉過上億併購，卻拿這張冷冰冰的死亡通知無可奈何。籌碼兩半我黏好了，下輩子換我替你擋住所有風險。",
+        "fateCompletionTitle": "滿貫收盤：最值回票價的豪賭",
+        "fateCompletionText": "平安越過前世節點，Marco 指間金漆籌碼優雅定格，笑意真誠：「看來押注你平安活下來，是我這輩子回報率最高的一筆交易。」",
+        "rewardAffection": 19,
+        "memorialTitle": "黏合籌碼的雙人滿貫"
+      }
+    },
+    "orig_lu_yonglin": {
+      "name": "盧泳琳",
+      "officeRole": "cho",
+      "officeTitle": "科學營養與長壽飲食健康長",
+      "officeDesc": "將實驗室級配方與街邊煙火氣結合，每回合大幅回復健康並提升抗病與長壽體質。",
+      "officeBuff": {
+        "healthRegenBonus": 8,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "科學與煙火氣的長壽餐桌"
+      },
+      "dejaVu": {
+        "friendLine": "「我剛把桌上的餐具排成絕對直線，卻忽然猜到你待會要點的菜色與鹹淡比例——這科學嗎？」",
+        "loverLine": "「這台刻著縮寫的黃銅精密電子秤平常只量食材，今天遇見你，我卻想拿它算算我們緣分重了幾克。」",
+        "lostLine": "「聞到熟悉的煲湯香氣時我突然停住，好像曾有一個為你量身調配好的養生食譜，還來不及端上桌。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "盧泳琳",
+        "message": "【深夜未讀簡訊】咖啡因超標、電解質失衡、睡眠嚴重不足——你的各項生理指標全歪掉了！立刻停工就醫補水，明天起我親自盯著你的三餐配方！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在黃銅電子秤下的未寄出遺信",
+        "body": "給最捧場我料理的試吃員：{age}歲那場{deathTitle}打碎了我所有精準計算。我的健康連鎖餐飲開遍街頭，每一碗湯都帶著數據與煙火氣，卻唯獨少了一句你說「今天火候剛好」。下輩子重逢，我一定提早把你養得健健康康。",
+        "fateCompletionTitle": "完美配方：餘生剛好的火候",
+        "fateCompletionText": "安然度過當年死劫，盧泳琳微笑著將一碗熱氣騰騰的養生湯端到你面前：「數據與心意都精準達標，祝我們百歲無憂。」",
+        "rewardAffection": 18,
+        "memorialTitle": "黃銅秤上的百歲湯方"
+      }
+    },
+    "orig_deng_zixian": {
+      "name": "鄧子賢",
+      "officeRole": "cio",
+      "officeTitle": "股權保護與維權法務投資長",
+      "officeDesc": "以無懈可擊的證據鏈守衛家族股權與勞工權益，徹底粉碎 45 歲信託詐騙圍堵。",
+      "officeBuff": {
+        "moneyRateBonus": 0.05,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "鐵證守護的無懼雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「從證據鏈來看……我們明明初次見面，但我口袋裡多備的那支藍色中性筆，直覺就是為了借給你簽字。」",
+        "loverLine": "「翻開貼滿索引標籤的《公司法》手冊，我竟忍不住笑了出來——好像早就有個人總愛在我加班讀法條時遞來熱咖啡。」",
+        "lostLine": "「聽你開口的瞬間我停頓了一下。從證據鏈來看這說不通，可我卻強烈覺得自己曾經發誓要守住你的平安。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "鄧子賢",
+        "message": "【深夜未讀簡訊】從證據鏈來看，你今晚繼續超時加班已構成對生命的重大侵害！立刻存檔下班並就醫，任何違約風險我來替你主張不可抗力！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在《公司法》索引頁的未寄出遺信",
+        "body": "給我唯一不想講法條只想講真心的你：{age}歲那場{deathTitle}沒有任何申訴管道。我替無數小股東與弱勢贏回公道，卻在失去你的那場判決裡無力反駁。兩支藍筆我還隨身帶著，願下個周目換我親手替你簽下平安的契約。",
+        "fateCompletionTitle": "終審勝訴：平安無效撤銷",
+        "fateCompletionText": "跨過前世遺憾節點，鄧子賢抽出那支藍色中性筆遞給你，眼神溫潤而堅定：「證據確鑿，這一次命運判我們白頭偕老。」",
+        "rewardAffection": 18,
+        "memorialTitle": "兩支藍筆的終審契約"
+      }
+    },
+    "orig_luo_ziqi": {
+      "name": "羅紫琪",
+      "officeRole": "cco",
+      "officeTitle": "互動敘事與獨立遊戲策略長",
+      "officeDesc": "拒絕冷冰冰的課金公式，以純手繪互動敘事打造傳世作品與黃金雙人結局。",
+      "officeBuff": {
+        "worldlyBonus": 46,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "零課金真結局的雙人繪卷"
+      },
+      "dejaVu": {
+        "friendLine": "「（盯著你衣褶光影定格三秒）……啊對不起！你身上的逆光跟我熬夜畫了三個月的結局 CG 一模一樣！」",
+        "loverLine": "「我這支貼滿展會貼紙的灰觸控筆好像記得你的輪廓——真奇怪，凌晨四點有靈感時，我第一個想發語音的竟然是你。」",
+        "lostLine": "「看著你的眼睛我突然想哭，好像我做過一款不靠抽卡、卻唯獨沒能幫玩家留住最重要那個角色的獨立遊戲。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "羅紫琪",
+        "message": "【深夜未讀簡訊】凌晨四點發語音給你：別再為冷血項目燃燒生命啦！我逃出大廠就是為了活得像個人，你現在立刻存檔關機去休息，活著才能玩到我的真結局！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "畫在草圖層底部的未寄出遺信",
+        "body": "給啟發我最多光影靈感的你：{age}歲那場{deathTitle}讓我把那款純手繪獨立遊戲改寫了整整七版結局。玩家們都說真結局好催淚，只有我知道那是我留給你的紀念碑。如果人生真的可以讀檔，這一次我絕不讓你停在壞結局。",
+        "fateCompletionTitle": "真結局解鎖：全手繪的明天",
+        "fateCompletionText": "平安度過當年死劫，羅紫琪舉起灰色觸控筆在空氣中比出大框，笑得眼角彎彎：「太好了！這次我們直接進最高甜度的隱藏結局！」",
+        "rewardAffection": 18,
+        "memorialTitle": "凌晨四點的真結局草圖"
+      }
+    },
+    "orig_huo_junting": {
+      "name": "霍峻廷",
+      "officeRole": "cio",
+      "officeTitle": "百億家族信託總掌門投資長",
+      "officeDesc": "以三代家族辦公室底蘊親自護盤，最大化資金複利並徹底粉碎 45 歲詐騙危機。",
+      "officeBuff": {
+        "moneyRateBonus": 0.08,
+        "crisisDiffReduce": 5,
+        "dualEndingTag": "打破枷鎖的百億雙人信託"
+      },
+      "dejaVu": {
+        "friendLine": "「喀——懷錶滴答走了三秒。奇怪，我從不輕易合夥，但看著你，我覺得我們前世就並肩坐過這張長桌。」",
+        "loverLine": "「這只純銀鏤空懷錶裡嵌著一張燒焦一角的舊合照，從無人能靠近三尺，今天卻想讓你聽聽它為你停下的滴答聲。」",
+        "lostLine": "「合上懷錶那刻我指尖發冷。百億資產我守得住，卻好像在某一輪歲月裡，眼睜睜看著你被時間帶走而束手無策。」",
+        "bonusAffection": 16
+      },
+      "overworkRescueSms": {
+        "sender": "霍峻廷",
+        "message": "【深夜未讀簡訊】我聽了三秒懷錶，決定越權干涉你的今晚。金錢永遠買不回透支的心臟，立刻交出權限就醫，所有後續損失記入我霍家帳下。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "鎖在銀懷錶暗格裡的未寄出遺信",
+        "body": "給幫我拆開家族枷鎖的你：{age}歲的{deathTitle}讓我再次體會到財富的無力。我親手解除了束縛三代人的信託條款，終於獲得了自由，卻再也沒有你陪我看一場不看時間的日落。銀懷錶我停在了你離開那刻，等重逢再為你上鏈。",
+        "fateCompletionTitle": "重新走時：自由無縛的餘生",
+        "fateCompletionText": "走過前世死劫之年，「喀」的一聲，霍峻廷彈開銀懷錶露出微笑：「三秒已過，這一次我簽下的是陪你慢慢變老的無期信託。」",
+        "rewardAffection": 20,
+        "memorialTitle": "銀懷錶重啟的三秒滴答"
+      }
+    },
+    "orig_bai_yunshu": {
+      "name": "白韻書（Claire）",
+      "officeRole": "cco",
+      "officeTitle": "全球真跡搶救與拍賣策略長",
+      "officeDesc": "將流散藝術真跡與跨國文化影響力盡收囊中，解鎖極致文化浪潮收益與黃金雙人結局。",
+      "officeBuff": {
+        "worldlyBonus": 58,
+        "historyBonusMult": 1.25,
+        "dualEndingTag": "地下修復室的傳世雙人畫"
+      },
+      "dejaVu": {
+        "friendLine": "「我習慣先看對方的雙手與鞋尖斷人品——而你的氣度，讓我覺得你早已是地下修復室唯一的常客。」",
+        "loverLine": "「我打開深藍天鵝絨長盒取出黃銅放大鏡，忽然笑了一聲：原來世間最不必鑑定的真跡，就站在我眼前。」",
+        "lostLine": "「向來只用優雅敬語送客的我，剛才竟差點失態拉住你的手腕，好像怕一件無價之寶再次從我眼前碎裂。」",
+        "bonusAffection": 16
+      },
+      "overworkRescueSms": {
+        "sender": "白韻書（Claire）",
+        "message": "【深夜未讀簡訊】請容我用最禮貌卻不容拒絕的口吻提醒您：連古畫都需要恆溫休養，何況是您的心臟？今晚立刻離開公司就醫，否則明天我親自去請您退場。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "收在深藍天鵝絨盒裡的未寄出遺信",
+        "body": "致我此生唯一修復不了的缺口：{age}歲那場{deathTitle}帶走了我眼裡最珍貴的真跡。後來我從權貴手中搶救回無數流散名畫，地下修復室燈火通明，卻再無人陪我辨認顏料底層的微光。願下個輪迴重逢，我們完好無缺。",
+        "fateCompletionTitle": "完壁歸趙：無瑕的傳世之作",
+        "fateCompletionText": "安然度過當年死劫，Claire 優雅合上黃銅放大鏡，眼底盡是溫柔：「經最終鑑定，您是我跨越輪迴最珍貴的真跡。」",
+        "rewardAffection": 19,
+        "memorialTitle": "天鵝絨盒裡的無價真跡"
+      }
+    },
+    "orig_song_jiahao": {
+      "name": "宋家豪（Jason）",
+      "officeRole": "cco",
+      "officeTitle": "匿名文化基金與老城保育策略長",
+      "officeDesc": "以豪門資源暗中保育無數老店與創作者，為和平與跨代記憶計畫帶來深厚回報。",
+      "officeBuff": {
+        "worldlyBonus": 52,
+        "historyBonusMult": 1.22,
+        "dualEndingTag": "老巷燈火的匿名雙人守護"
+      },
+      "dejaVu": {
+        "friendLine": "「哈哈，別這麼嚴肅嘛——咦，我指尖轉著這枚純金袖扣，怎麼直覺你連全城老巷哪家雲吞最香都知道？」",
+        "loverLine": "「我平常總裝傻開輕浮玩笑，但剛才對上你的眼神，我突然很想認真告訴你我的匿名基金其實一直在等你入夥。」",
+        "lostLine": "「越沉重我越愛笑，可看到你的瞬間我嘴角卻揚不起來了，彷彿有間我們最愛去的老店，曾經永遠拉下了鐵門。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "宋家豪（Jason）",
+        "message": "【深夜未讀簡訊】喂，別像我老爸董事會那些老頑固一樣拿命換錢啦！現在立刻關電腦去醫院歇著，老巷那間宵夜店我包下來等你病好去吃！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在碼頭純金袖扣下的未寄出遺信",
+        "body": "給看穿我所有偽裝的你：{age}歲那場{deathTitle}讓我連最擅長的輕浮玩笑都說不出口。我背著家族救下了一整條老巷的小店和創作者，老闆們個個笑逐顏開，唯獨少了你坐在塑膠椅上聽我講傻話。下輩子重逢，換我明目張膽地保護你。",
+        "fateCompletionTitle": "鐵門重開：老巷裡的雙人宵夜",
+        "fateCompletionText": "平安越過前世節點，宋家豪收起玩世不恭，將純金袖扣輕輕放上桌面笑道：「這次一盞老燈都沒滅，包括你。」",
+        "rewardAffection": 19,
+        "memorialTitle": "私設碼頭與老巷燈火"
+      }
+    },
+    "orig_jiang_jingtong": {
+      "name": "江靜彤",
+      "officeRole": "cho",
+      "officeTitle": "神經外科權威與公益醫療健康長",
+      "officeDesc": "集頂尖外科醫術與公益慈心於一身，將 52 歲流行病與 72 歲心血管死劫威脅降至最低，開啟萬靈藥平權計畫。",
+      "officeBuff": {
+        "healthRegenBonus": 9,
+        "crisisDiffReduce": 5,
+        "dualEndingTag": "萬靈藥平權的醫者雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「握手時順手探了下你的脈搏……你最近睡眠低於五小時吧？奇怪，我怎麼有種叮囑過你無數次的錯覺？」",
+        "loverLine": "「這條刻著心電圖波長的純鈦聽診器，今天貼近你時，我覺得上面的波紋正巧與我記憶裡最安心的律動重疊。」",
+        "lostLine": "「我見過太多生死，唯獨剛才看到你指甲血色還溫熱的瞬間，手指竟微微發顫——太好了，這一次脈搏還在。」",
+        "bonusAffection": 16
+      },
+      "overworkRescueSms": {
+        "sender": "江靜彤",
+        "message": "【深夜未讀簡訊】別隱瞞了，你這三週的睡眠絕對低於四小時！心源性風險已達臨界，立刻平躺停止一切壓力操作，我已聯絡特約急診室為你開綠色通道。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在純鈦聽診器下的未寄出遺信",
+        "body": "給我唯一沒能從鬼門關搶回的病人：{age}歲那場{deathTitle}徹底動搖了我引以為傲的手術刀。後來只看病情不看身價的公益診所終於開張，救了成千上萬人，可每次夜班我都會想起你安靜的臉。若能重來，我願陪你睡滿每一個安穩的夜。",
+        "fateCompletionTitle": "竇性心律正常：最美的心電圖",
+        "fateCompletionText": "安然度過前世喪命歲數，江靜彤聽完你沉穩的心跳，露出罕見的柔和笑意：「脈搏平穩，血色紅潤——這是我行醫以來最完美的一張報告。」",
+        "rewardAffection": 20,
+        "memorialTitle": "純鈦聽診器的平穩律動"
+      }
+    },
+    "orig_wen_zhaoming": {
+      "name": "溫兆明",
+      "officeRole": "cio",
+      "officeTitle": "傳奇江湖天使合夥投資長",
+      "officeDesc": "五分鐘看穿時代火種的傳奇眼光，助你捕獲最高倍數歷史複利並化險為夷。",
+      "officeBuff": {
+        "moneyRateBonus": 0.07,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "大排檔談定的百年火種"
+      },
+      "dejaVu": {
+        "friendLine": "「簡報不用看了，五分鐘都省了——我拿精鋼雪茄剪開茶餅時就感覺，你正是我等了一輩子要點火的創業者。」",
+        "loverLine": "「穿定製襯衫吃乾炒牛河談上億案子的人見多了，但看你坐到塑膠凳對面那刻，我竟覺得這頓飯已經吃過好幾世。」",
+        "lostLine": "「剪開這封信時我難得失了準頭。江湖走了一輩子，看到你安然無恙走過來，心頭那塊壓了很久的大石終於落地。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "溫兆明",
+        "message": "【深夜未讀簡訊】停！五分鐘都不用講了，我直接叫停你今晚的加班！不是為了當富豪才做事，更不是為了送命才創業。馬上收工去急診，明天大排檔乾炒牛河我請！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在精鋼雪茄剪下的未寄出遺信",
+        "body": "給我最看重的時代火種：{age}歲那場{deathTitle}澆熄了這座城市最亮的一團光。我投過無數獨角獸，卻再沒見過像你一樣眼中燃著慈悲與野心的人。大排檔那張靠巷口的桌子我一直替你留著，下輩子重逢，我們再點一次火。",
+        "fateCompletionTitle": "火種不滅：大排檔的慶功牛河",
+        "fateCompletionText": "跨過前世死劫後，溫兆明用鏡面雪茄剪俐落撬開一塊老普洱大笑：「好小子，撐過這關，整個時代的風口都歸我們了！」",
+        "rewardAffection": 19,
+        "memorialTitle": "大排檔與永不熄滅的火種"
+      }
+    },
+    "orig_fu_peishan": {
+      "name": "傅佩珊（Serena）",
+      "officeRole": "cio",
+      "officeTitle": "跨國遺產與離岸信託投資長",
+      "officeDesc": "精通全球信託法與遺產防火牆，讓家族財富跨世紀傳承並徹底瓦解 45 歲詐騙危機。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 5,
+        "dualEndingTag": "盲文披肩守護的百年信託"
+      },
+      "dejaVu": {
+        "friendLine": "「我指尖輕點膝蓋，算出所有人的底牌，卻唯獨在看見你的那一刻，發現自己的心防先亮了牌。」",
+        "loverLine": "「這條暗紅羊絨披肩內側繡著盲文縮寫，我從不離身，今天卻想在起風時親手替你披上肩膀。」",
+        "lostLine": "「向來保持疏離微笑的我，此刻竟有一瞬失語——好像我曾替全天下保存最關鍵的信託證據，卻唯獨沒留住你。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "傅佩珊（Serena）",
+        "message": "【深夜未讀簡訊】我替太多豪門擬過遺囑，最痛心就是像你這樣在 38 歲透支倒下的精英。今晚立刻終止會議就醫，別讓我用法律文件跟你告別。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "折在暗紅羊絨披肩裡的未寄出遺信",
+        "body": "致我唯獨算不透的溫柔變數：{age}歲那場{deathTitle}讓我第一次在簽署檔案時紅了眼眶。我守住了被抹除者的名字，卻沒能把你留在這條時間線。披肩內側的盲文我常在夜裡輕觸，盼下輪重逢，你能穩穩站在我身側。",
+        "fateCompletionTitle": "信託生效：寫給活著的繼承人",
+        "fateCompletionText": "安然度過當年節點，Serena 收起疏離微笑，眼中綻放真切暖意：「底牌已經揭曉——這一次，我們有足夠的歲月共享餘生。」",
+        "rewardAffection": 19,
+        "memorialTitle": "暗紅披肩的盲文密約"
+      }
+    },
+    "orig_guan_shugen": {
+      "name": "關樹根（根叔）",
+      "officeRole": "cho",
+      "officeTitle": "慢工修心與長壽養護健康長",
+      "officeDesc": "以老碼頭修船匠的沉穩氣度化解焦慮與暴戾，為中晚年帶來極佳健康與心態守護。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 3,
+        "dualEndingTag": "老碼頭木船的靜好餘生"
+      },
+      "dejaVu": {
+        "friendLine": "「啜啖功夫茶先啦。海會記住所有經過佢嘅船，人唔使咁急——我點解覺得呢句話，以前對你講過好多次？」",
+        "loverLine": "「呢把粗麻繩繫蓋嘅紫砂壺泡咗幾十年，見到你走入船廠，我居然唔急住趕工，淨係想留你坐低慢慢傾偈。」",
+        "lostLine": "「手上塊榫卯木頭差啲滑手。你企喺碼頭風口個背影，令我想起一隻出海之後再無返過港嘅好船。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "關樹根（根叔）",
+        "message": "【深夜未讀簡訊】後生仔，海會記住所有經過佢嘅船，但船板裂咗唔修就會沉㗎！今晚即刻放低手上一切去休息，留條命返嚟老碼頭飲我泡嘅滾燙功夫茶。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在紫砂小茶壺下的未寄出遺信",
+        "body": "給肯安靜坐低陪老頭子嘅你：{age}歲場{deathTitle}風浪太急，連我呢雙修咗一世船嘅老手都拉唔住你。傳統木船嘅榫卯我已經畫晒圖傳落去，碼頭日落日日都咁靚，就係少咗個肯聽海聲嘅伴。下輩子慢啲行，返嚟飲茶。",
+        "fateCompletionTitle": "平安回港：木船入海的晴日",
+        "fateCompletionText": "越過前世喪命歲數，根叔為你斟滿滾燙功夫茶，拍拍剛造好的木船舷笑道：「好船經得起大浪，平安回港就最緊要！」",
+        "rewardAffection": 18,
+        "memorialTitle": "老碼頭的紫砂壺與木船"
+      }
+    },
+    "orig_su_wanyun": {
+      "name": "蘇婉筠",
+      "officeRole": "cho",
+      "officeTitle": "深夜心靈庇護與花茶健康長",
+      "officeDesc": "以酒釀丸子與花茶書店安頓焦慮靈魂，大幅提升晚年心態健康並守護生命線。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "深夜花茶書店的守燈伴侶"
+      },
+      "dejaVu": {
+        "friendLine": "「今晚想聽雨聲，還是想講幾句話？……咦，你還沒推門我就已經把酒釀丸子下鍋了，好像知道你今晚一定會來。」",
+        "loverLine": "「這盞刻著小篆的黃銅煤油小夜燈，不知為何一映上你的側臉，整間深夜書店就暖得像我們共同的家。」",
+        "lostLine": "「為你沏花茶時，玻璃罩裡微微起了霧——好像曾在某個下著大雨的夜裡，這盞燈為你亮到天明，卻沒等到推門聲。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "蘇婉筠",
+        "message": "【深夜未讀簡訊】今晚雨聲太急，你別再獨自撐在冷清的辦公室裡了。現在就停下來照顧好自己，我把小夜燈和溫熱的酒釀花茶永遠為你留著。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在黃銅小夜燈下的未寄出遺信",
+        "body": "給深夜裡最溫柔的歸人：{age}歲那場{deathTitle}之後，小書店的風鈴每響一次我都會抬頭張望。我治癒了那麼多疲憊的都市靈魂，卻治不好窗邊那張空座的寂寞。小夜燈我每晚都點著，願下個雨夜，你會笑著走回來喝碗熱花茶。",
+        "fateCompletionTitle": "燈火可親：不再空著的窗邊座",
+        "fateCompletionText": "安然跨過前世節點，蘇婉筠端出熱騰騰的酒釀丸子與花茶，輕聲一笑：「今晚不必只聽雨聲了，我們有一輩子的話可以慢慢講。」",
+        "rewardAffection": 19,
+        "memorialTitle": "小篆夜燈與深夜花茶"
+      }
+    },
+    "orig_mo_yanqing": {
+      "name": "莫彥清",
+      "officeRole": "cco",
+      "officeTitle": "觀星穹頂與時間哲學策略長",
+      "officeDesc": "精通古鐘錶與星辰軌道，與 ARK-OS 時間線隱隱共振，強化跨代記憶庫與真結局氛圍。",
+      "officeBuff": {
+        "worldlyBonus": 52,
+        "historyBonusMult": 1.24,
+        "dualEndingTag": "山腰觀星穹頂的永恆星軌"
+      },
+      "dejaVu": {
+        "friendLine": "「修好一隻停擺的古董錶時我常說『歡迎回來』——但今天看見你，這四個字卻是對著你脫口而出的。」",
+        "loverLine": "「胸前這塊星辰紋老隕石吊墜居然微微發燙。我們是不是曾在哪座山腰的天文穹頂下，一起數過同一片星海？」",
+        "lostLine": "「仰頭數雲層時與你目光交會，我心頭震動——彷彿有一隻最珍貴的懷錶曾在你離開那年停擺，直到此刻才重新走動。」",
+        "bonusAffection": 16
+      },
+      "overworkRescueSms": {
+        "sender": "莫彥清",
+        "message": "【深夜未讀簡訊】再精密的齒輪不給上油停歇也會繃斷！你今晚的星位與心跳都太緊繃了，立刻放下一切休息就醫，山腰的星空永遠等得起你。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在星圖齒輪草稿裡的未寄出遺信",
+        "body": "給我星海裡最亮的座標：{age}歲那場{deathTitle}讓山腰的風冷了一整個世紀。向民眾免費開放的小型天文穹頂落成了，孩子們驚嘆銀河之美時，我只握著老隕石吊墜輕聲嘆息。如果時間齒輪能倒轉，我定在星光下再對你說一次：歡迎回來。",
+        "fateCompletionTitle": "齒輪咬合：歡迎回到星海之下",
+        "fateCompletionText": "跨過前世死劫後，莫彥清打開山腰天文穹頂，漫天銀河傾瀉而下，他溫柔望向你：「古錶重新走動了——歡迎回來。」",
+        "rewardAffection": 20,
+        "memorialTitle": "老隕石與山腰觀星穹頂"
+      }
+    },
+    "orig_ma_meifeng": {
+      "name": "馬美鳳（鳳姨）",
+      "officeRole": "cho",
+      "officeTitle": "社區互助與銀髮關懷健康長",
+      "officeDesc": "用整棟樓的鄰里照應與熱騰騰紅豆沙守護長壽晚年，顯著降低孤島與心血管危機風險。",
+      "officeBuff": {
+        "healthRegenBonus": 7,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "滿樓暖香的鄰里守望"
+      },
+      "dejaVu": {
+        "friendLine": "「飲咗先講，唔好同我客氣！咦，我點解一望你就知你鍾意多陳皮少甜嘅紅豆沙？」",
+        "loverLine": "「我串萬能鑰匙圈叮噹響住，三十戶鄰居我都記得清清楚楚，但你一微笑，我個心就暖到似見到屋企最親嘅人。」",
+        "lostLine": "「盛紅豆沙個湯勺突然停喺半空——奇怪，我總覺得以前好似去敲過一扇門，點敲都再無人應聲。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "馬美鳳（鳳姨）",
+        "message": "【深夜未讀簡訊】傻仔／傻女，三更半夜仲唔瞓係想激死鳳姨咩！身體最緊要，即刻停手去睇醫生休息，我已經煲好陳皮紅豆沙等你平安返嚟飲！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "綁在黃銅鑰匙圈旁的未寄出遺信",
+        "body": "比鳳姨最放心唔低嘅你：{age}歲場{deathTitle}令成棟樓靜晒。我最驚獨居老人同後生租客孤單走咗無人知，點知最後係你先走一步。菜籃車仲裝滿陳皮紅豆沙，下輩子記得早啲返屋企，唔好再令我敲唔開你度門。",
+        "fateCompletionTitle": "滿樓暖意：永遠為你開著的家門",
+        "fateCompletionText": "平安越過前世節點，鳳姨一把塞給你一碗香氣四溢的陳皮紅豆沙，笑得滿臉皺紋像花開：「飲咗先講！平安就好，平安就贏晒！」",
+        "rewardAffection": 18,
+        "memorialTitle": "陳皮紅豆沙與三十把鑰匙"
+      }
+    },
+    "orig_yan_wuyan": {
+      "name": "嚴無言（阿無）",
+      "officeRole": "cho",
+      "officeTitle": "貼身維安與緊急醫療護衛長",
+      "officeDesc": "前跨國保鑣的鐵血守衛，無論是詐騙圍堵、強震孤島或深夜急病都能第一時間化險為夷。",
+      "officeBuff": {
+        "healthRegenBonus": 6,
+        "crisisDiffReduce": 5,
+        "dualEndingTag": "靜默守護的安穩日常"
+      },
+      "dejaVu": {
+        "friendLine": "「（核桃喀噠響了兩聲）十米外聽見你的腳步聲，我就知道不用警戒了——奇怪，我好像早就背熟了你的步頻。」",
+        "loverLine": "「兩顆胡桃木健身球在我掌心停住。我這雙手護過太多政商名流，今天卻只想安安靜靜替你提一輩子菜籃。」",
+        "lostLine": "「值班室燈光一晃，看見你平安走進來，我竟罕見地鬆了口氣，彷彿終於彌補了某次失職一生的遺憾。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "嚴無言（阿無）",
+        "message": "【深夜未讀簡訊】你今晚的呼吸與狀態已觸發最高級戒備。立刻停工平躺，醫療與接應我已就位。這次我守在門外，誰也別想帶走你。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "壓在胡桃木健身球下的未寄出遺信",
+        "body": "致我真正想守護的日常：{age}歲的{deathTitle}是我退役後唯一一次無法原諒的失守。我聽得出十米外誰醉酒晚歸，卻聽不見命運悄悄靠近的腳步。核桃球在值班室響了一夜又一夜，願下輩子再遇見，我寸步不離護你周全。",
+        "fateCompletionTitle": "任務完成：平安無虞的日常",
+        "fateCompletionText": "安然度過當年死劫，阿無手中核桃輕輕一碰，難得勾起嘴角：「警報解除。往後的每個清晨與夜晚，都由我繼續守著。」",
+        "rewardAffection": 19,
+        "memorialTitle": "值班室裡的核桃守夜"
+      }
+    },
+    "orig_qin_lanxin": {
+      "name": "秦嵐心",
+      "officeRole": "cco",
+      "officeTitle": "環球自然美學與遺產採風策略長",
+      "officeDesc": "以植物插畫與生態紀錄為下個世紀留下生命詩篇，賦予跨代記憶庫極致人文光彩。",
+      "officeBuff": {
+        "worldlyBonus": 54,
+        "historyBonusMult": 1.24,
+        "dualEndingTag": "環球花冊的百歲採風線"
+      },
+      "dejaVu": {
+        "friendLine": "「真巧，我昨晚熄燈前剛在厚皮旅行日誌裡畫完一朵高山雪蓮，今早遇見你，覺得那朵花就是為你開的。」",
+        "loverLine": "「這本滿是標本壓花和手繪地圖的冊子，我翻到最後一頁時忽然想問——你願意陪我把下個世紀的春天都畫進去嗎？」",
+        "lostLine": "「鋼筆尖在紙上滴落了一點墨。望著你，我好像想起某座走遍世界卻再也沒人一起聽歌謠的山谷。」",
+        "bonusAffection": 15
+      },
+      "overworkRescueSms": {
+        "sender": "秦嵐心",
+        "message": "【深夜未讀簡訊】再頑強的高山花草入夜都要收攏花瓣休養。立刻離開冰冷的會議室照顧好心臟，等春天來了，我帶你去看最美的一片花海。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾著高山壓花的未寄出遺信",
+        "body": "給我最想一同採風的旅伴：{age}歲那場{deathTitle}讓那年的花季提前謝幕。我把即將消逝的高山花草與歌謠一頁頁畫進冊子留給下個世紀，唯獨在扉頁悄悄寫下了你的名字。若下輩子再遇見，換我們並肩走遍每一座開花的山谷。",
+        "fateCompletionTitle": "扉頁盛開：同看下個世紀的春光",
+        "fateCompletionText": "跨過前世喪命歲數後，秦嵐心將一朵剛壓好的金黃野花夾進日誌贈你：「今晚這朵最美的花，終於能當面畫給你看了。」",
+        "rewardAffection": 19,
+        "memorialTitle": "厚皮日誌裡的高山花信"
+      }
+    },
+    "golden_npc_linche": {
+      "name": "林澈",
+      "officeRole": "cco",
+      "officeTitle": "留白美學與思想檔案策略長",
+      "officeDesc": "以清澈通透的洞察陪你看穿世俗繁華，強化記憶庫與真結局覺醒共鳴。",
+      "officeBuff": {
+        "worldlyBonus": 55,
+        "historyBonusMult": 1.25,
+        "dualEndingTag": "留白星海的靈魂雙人線"
+      },
+      "dejaVu": {
+        "friendLine": "「很安靜的巧合呢——我們才剛說上話，我卻差點順手在活頁本頁角記下你的名字，像我們早已並肩吹過很多場秋風。」",
+        "loverLine": "「你遞過來的檸檬茶還是剛好的溫度，我翻開沒編頁碼的筆記時突然一怔，像在無數場沒下完的雨裡，我一直在等這雙眼睛再次望向我。」",
+        "lostLine": "「望見你的瞬間我停住了腳步。原來世間最深的留白不是空無一物，而是舊天台暴雨散盡後，等一個走散的人重新回到身邊。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "林澈",
+        "message": "【深夜未讀簡訊】別讓效率塞滿日子裡所有的留白。你今晚已經到身體極限了，立刻關燈停手、深呼吸找醫護幫忙——我這次不會躲在天台，我在樓下等你到天亮。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "留在空白信紙折頁裡的未寄出遺信",
+        "body": "給替我填滿留白的你：{age}歲那場{deathTitle}走得太靜，像連雨聲都突然停了。我把沒送出的草稿寫了又刪，最後只折起一張空白信紙夾進活頁本。若時間真是一場循環的潮汐，願下次漲潮時，我們都能毫髮無傷地站在岸上重逢。",
+        "fateCompletionTitle": "留白生光：重逢於潮汐平靜處",
+        "fateCompletionText": "平安越過前世節點，林澈望著你露出清澈笑意：「這次沒有遺憾的空白了，剩下的每一頁都是我們一起寫的。」",
+        "rewardAffection": 20,
+        "memorialTitle": "潮汐岸邊的留白之約"
+      }
+    },
+    "npc_suqing": {
+      "name": "蘇晴",
+      "officeRole": "cho",
+      "officeTitle": "社區護理與全天候健康長",
+      "officeDesc": "細緻溫柔的專業護理照護，每回合穩步回復健康並顯著降低流行病與過勞風險。",
+      "officeBuff": {
+        "healthRegenBonus": 8,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "溫柔守護的醫護長伴線"
+      },
+      "dejaVu": {
+        "friendLine": "「咦，我下意識就想提醒你記得按時吃飯和量血壓——我們明明剛認識，怎麼會像老病友一樣熟悉？」",
+        "loverLine": "「看見你笑起來的樣子，我手裡的護理紀錄本突然變得很輕，好像我們早就約好要彼此照顧到白頭。」",
+        "lostLine": "「握住你溫熱的手時我長長鬆了口氣，像在某段遙遠的夢裡，我曾守在病床邊等了整夜才盼到你醒來。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "蘇晴",
+        "message": "【深夜未讀簡訊】聽護理師一句勸，你現在的心悸與疲勞已經亮紅燈了！立刻停下手邊工作平躺喝溫水，並打急救電話，我立刻趕去照顧你！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在護理值班表裡的未寄出遺信",
+        "body": "給我最牽掛的你：{age}歲那場{deathTitle}發生得太突然，我在診間照顧好了一整條社區的居民，卻唯獨沒趕上守護你。每次夜班泡熱茶時，我都會想起你安穩的笑容。如果還能重來，請讓我早一點陪在你身邊。",
+        "fateCompletionTitle": "康復出院：永遠健康的明天",
+        "fateCompletionText": "走過當年死劫，蘇晴收起體溫計笑得如春風般溫暖：「所有指標都完美過關！以後換你乖乖陪我散步養生吧。」",
+        "rewardAffection": 18,
+        "memorialTitle": "值班燈下的溫柔叮嚀"
+      }
+    },
+    "npc_ahao": {
+      "name": "阿豪",
+      "officeRole": "cco",
+      "officeTitle": "現場音樂與青春文化策略長",
+      "officeDesc": "用熾熱鼓點點燃跨代文化共鳴，每回合帶來高昂心態與藝術浪潮加成。",
+      "officeBuff": {
+        "worldlyBonus": 42,
+        "historyBonusMult": 1.2,
+        "dualEndingTag": "永不停歇的熱血雙人樂章"
+      },
+      "dejaVu": {
+        "friendLine": "「喂！拍檔，我手裡鼓棒差點轉飛——奇怪，一看到你我就覺得我們以前一起在工廈 Band 房炸翻過全場！」",
+        "loverLine": "「剛才試音時我腦袋裡冒出一段超溫柔的鼓點，抬頭一看你正好推門進來，這節奏根本是為你寫的吧？」",
+        "lostLine": "「重重敲下鈸片的時候我突然愣住，好像曾經有場安可曲，台下少了一個說好要陪我聽完的朋友。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "阿豪",
+        "message": "【深夜未讀簡訊】喂！別把心跳當雙踩大鼓在操啊！凌晨兩點再不收工心臟會直接爆音，現在馬上離場休息就醫，下次演出我留最前排給你！",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "刻在斷裂鼓棒旁的未寄出遺信",
+        "body": "給台下最懂我節拍的夥伴：{age}歲那場{deathTitle}讓整支樂團靜音了好一陣子。後來我們真的站上了萬人舞台，每一場開場前我都會往天空舉起鼓棒致意。如果人生能再來一次安可，這回換我們一起唱到白頭！",
+        "fateCompletionTitle": "全場安可：永遠熱血的節拍",
+        "fateCompletionText": "安然度過前世喪命歲數，阿豪帥氣地把一對全新簽名鼓棒遞給你大笑：「節奏穩住了！接下來的每一首，我們一起唱完！」",
+        "rewardAffection": 18,
+        "memorialTitle": "萬人舞台的安可鼓點"
+      }
+    },
+    "npc_chen": {
+      "name": "陳秘書",
+      "officeRole": "cio",
+      "officeTitle": "總裁幕僚與資本調度投資長",
+      "officeDesc": "最懂你的企業幕僚長，與首席投資官產生協同效應，穩健放大投資回報並阻絕詐騙風險。",
+      "officeBuff": {
+        "moneyRateBonus": 0.06,
+        "crisisDiffReduce": 4,
+        "dualEndingTag": "並肩掌舵的無縫默契線"
+      },
+      "dejaVu": {
+        "friendLine": "「行程表我都替您排好了——啊，失禮了，我們才初次見面，我怎麼會連您偏好的會議時間都記得一清二楚？」",
+        "loverLine": "「這杯溫度剛好的黑咖啡我差點直接放到您右手邊。說來奇妙，像陪您走過商場風雨早已是刻進骨子裡的習慣。」",
+        "lostLine": "「整理日程本時我突然胸口一窒，好像曾有一個再也沒有後續行程的年份，讓我守著空辦公室直到天黑。」",
+        "bonusAffection": 14
+      },
+      "overworkRescueSms": {
+        "sender": "陳秘書",
+        "message": "【深夜未讀簡訊】抱歉越權——我已幫您取消明早所有簡報並備妥醫療專車。請立刻停止高強度作業躺下休息，您的健康才是整個集團最不能損失的資產。",
+        "difficultyReduction": 2
+      },
+      "unsentLetter": {
+        "title": "夾在精密行程本裡的未寄出遺信",
+        "body": "給永遠替所有人扛起壓力的您：{age}歲那場{deathTitle}之後，我還是習慣每天準時整理您的日程表，只是再也沒有人笑著批核。若命運肯讓我們重新排程，這一次，我會把「準時下班與陪伴」設為全年最高優先級。",
+        "fateCompletionTitle": "行程更新：此生無憂的並肩",
+        "fateCompletionText": "平安越過前世節點，陳秘書微笑合上日程本，為你遞上溫茶：「報告，所有高風險警報皆已解除，今天起由我們共掌悠閒時光。」",
+        "rewardAffection": 18,
+        "memorialTitle": "日程本裡的最高優先級"
+      }
+    },
+    "apex_su_yingxue": {
+      "name": "蘇映雪",
+      "officeRole": "cco",
+      "officeTitle": "全球藝術基金會名譽主席",
+      "officeDesc": "三金影后坐鎮文化與公關中樞，以極致口碑號召力穩住集團形象，並化解輿論危機。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "銀幕之外的雙星餘生"
+      },
+      "dejaVu": {
+        "friendLine": "「奇怪，你遞熱薑茶過來的角度太熟練了——我們明明剛在後台碰面，我卻差點把這本翻舊的場記劇本直接塞給你。」",
+        "loverLine": "「剛才與你對上視線那秒，我竟然忘了下一句寒暄詞——像在另一條沒喊卡的膠片裡，我們早已並肩走過紅毯盡頭。」",
+        "lostLine": "「胸口這枚紅寶石胸針突然發涼，我總覺得曾在某場深夜片場散戲後，獨自守著一盞冷掉的試映燈等過你。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "蘇映雪",
+        "message": "【深夜未讀簡訊】我剛收完夜戲就聽助理說你還在公司硬撐。別拿命去填報表，立刻關燈去醫院檢查——戲可以改期，你不行。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "夾在舊場記劇本扉頁的未寄出遺信",
+        "body": "給台下唯一懂我停頓的人：{age}歲那場{deathTitle}來得毫無預警，我演過無數次生離死別，真輪到你缺席的那場戲，我卻怎麼也接不下去。那捲原本要一起看的三十五毫米老膠片我一直沒拆封，如果時間肯重拍一次，這回讓我早點拉住你。",
+        "fateCompletionTitle": "殺青之外：燈火未散的重逢",
+        "fateCompletionText": "平安跨過前世節點，蘇映雪卸下紅寶石胸針放進你掌心笑道：「這場戲沒有遺憾的鏡頭了，往後每一幕我都陪你拍完。」",
+        "rewardAffection": 22,
+        "memorialTitle": "私人試映室的紅寶石之約"
+      }
+    },
+    "apex_lin_xingyao": {
+      "name": "林星瑤",
+      "officeRole": "cco",
+      "officeTitle": "世界巡演與文化慈善大使",
+      "officeDesc": "殿堂天后領銜文化慈善與巡演影響力，大幅放大世俗聲望與跨時代文化共鳴。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "十萬人散場後的純鋼琴餘生"
+      },
+      "dejaVu": {
+        "friendLine": "「咦？你剛才隨口哼的那個降半音轉調，我總覺得在某個沒錄進專輯的深夜樓梯間聽過一次。」",
+        "loverLine": "「剛調完音抬頭看見你，我差點直接把這首從不公開的副歌譜遞給你——像你本來就是它唯一的聽眾。」",
+        "lostLine": "「安可燈全亮起來那瞬，我下意識望向第一排中間那個空位，胸口猛地一空，像曾有一場巡演永遠少了你的掌聲。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "林星瑤",
+        "message": "【深夜未讀簡訊】喂，我剛下舞台就在後台心驚肉跳！你現在立刻把電腦關了去躺著看醫生，別逼我直接包機殺去你辦公樓下唱歌吵醒整條街。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "壓在白色直立鋼琴琴蓋下的未寄出遺信",
+        "body": "給一直坐在第一排的你：{age}歲那場{deathTitle}之後，我把那首沒署名的純鋼琴曲收進琴凳最底層，整整兩年沒碰過那幾個和弦。萬人場館的燈再亮，散場後卻再沒人遞來一杯溫水。若有下一輪巡演，請讓我再為你唱一次安可。",
+        "fateCompletionTitle": "安可不停：只為一人的尾奏",
+        "fateCompletionText": "安然越過前世節點，林星瑤關掉舞台追光靠在你肩頭笑道：「這次第一排沒空著，後面幾十年的歌單都歸你點播。」",
+        "rewardAffection": 22,
+        "memorialTitle": "星空音樂廳的不插電之約"
+      }
+    },
+    "apex_lu_zhenxiao": {
+      "name": "陸震霄",
+      "officeRole": "cho",
+      "officeTitle": "全球頂尖運動醫學與體能總監",
+      "officeDesc": "奧運多金傳奇坐鎮全球運動醫學與體能中樞，強化健康續航並顯著壓低身體崩潰風險。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "不計配速的並肩長跑"
+      },
+      "dejaVu": {
+        "friendLine": "「等等，你剛才走路的步頻跟我當年衝線前的節奏一模一樣——我們以前是不是在同一條海濱跑道並肩跑過？」",
+        "loverLine": "「真怪，我才剛認識你，就已經想把那塊破紀錄的紀念號碼布塞給你，像你早陪我熬過最難的那次傷病復健。」",
+        "lostLine": "「剛才聽見發令槍聲我忽然走了神，總覺得曾有一場馬拉松跑到終點，回頭卻再沒看見那個在補給站等我的人。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "陸震霄",
+        "message": "【深夜未讀簡訊】你的心率跟過勞警報全爆紅線了！當運動員最忌帶傷硬撐，現在立刻停工平躺叫救護車，明早我去醫院門口堵你！",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "包在奧運紀念號碼布裡的未寄出遺信",
+        "body": "給唯一跟得上我配速的拍檔：{age}歲那場{deathTitle}比任何一次半月板撕裂都痛。我跑過無數場決賽，卻唯獨沒能替你多搶回一分鐘。那塊號碼布我一直留著，如果人生真能重回起跑線，這回換我全程替你破風。",
+        "fateCompletionTitle": "撞線重逢：沒有終點的長跑",
+        "fateCompletionText": "順利跨過前世節點，陸震霄爽朗一笑，把那枚金牌收進陳列櫃：「最難的坡都爬過去了，剩下的路我們慢慢跑完。」",
+        "rewardAffection": 22,
+        "memorialTitle": "海濱跑道的金色配速"
+      }
+    },
+    "apex_gu_tingchuan": {
+      "name": "顧霆川",
+      "officeRole": "cco",
+      "officeTitle": "跨國輿論公關與影業合夥人",
+      "officeDesc": "國際影帝協同獨立影業與跨國輿論佈局，放大聲望收益並強化重大公關應對力。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "永不殺青的對手戲"
+      },
+      "dejaVu": {
+        "friendLine": "「有意思，你剛才看我時沒有半點看明星的濾鏡，倒像在我們合開的那間試映室裡聊過無數次劇本。」",
+        "loverLine": "「我演了一輩子對手戲，從沒試過剛握手就接不住對方眼神——像我們在另一部沒上映的電影裡早已演完半生。」",
+        "lostLine": "「首映散場那幾秒我忽然胸口發沉，總覺得自己曾對著一把空著的監製椅，把獲獎感言唸了一半就再也說不下去。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "顧霆川",
+        "message": "【深夜未讀簡訊】別再硬演鐵人了，這場戲現在喊卡！立刻合上文件喝口溫水去急診，我已經讓司機把車開到你樓下。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "夾在影展場刊裡的未寄出遺信",
+        "body": "給唯一看懂我半秒停頓的你：{age}歲那場{deathTitle}把整場戲生生剪斷在最好的段落。後來獨立片廠真的拿了歐洲大獎，慶功宴上所有人都在舉杯，我卻只盯著身旁空出來的那張椅子。若命運肯重拍一次，我想早點把鏡頭轉向你。",
+        "fateCompletionTitle": "重開機位：無憾的長鏡頭",
+        "fateCompletionText": "平安走過當年死劫，顧霆川替你拉好衣領笑道：「這場戲沒被命運剪壞，往後每一場對手戲我都奉陪到底。」",
+        "rewardAffection": 22,
+        "memorialTitle": "未曾喊卡的銀幕之約"
+      }
+    },
+    "apex_isabella_vale": {
+      "name": "伊莎貝拉・維爾",
+      "officeRole": "cco",
+      "officeTitle": "高訂奢侈品牌併購與美學長",
+      "officeDesc": "高訂超模與奢華美學操盤手，強化高端資產併購議價力與跨國社交圈層聲望。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "只屬兩人的高訂王座"
+      },
+      "dejaVu": {
+        "friendLine": "「別動——你領結歪掉的角度我怎麼這麼眼熟？像我早就替你在巴黎頭排正中整理過一百次。」",
+        "loverLine": "「全場那麼多鏡頭，我偏偏第一眼就鎖死在你身上，像這只黑絲手套本來就該交到你手裡保管。」",
+        "lostLine": "「大秀謝幕燈亮起時我莫名心慌，總覺得曾在某座落雪的酒莊裡，守著兩杯沒動過的紅酒等了一整個漫長冬天。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "伊莎貝拉・維爾",
+        "message": "【最高優先級來電】我不管你在談幾十億的案子，現在立刻把會議取消去醫院！要是你敢倒在辦公桌前，我直接把整棟大樓買下來拆了！",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "封在黑絲手套盒裡的未寄出遺信",
+        "body": "給唯一配得上頭排正中的你：{age}歲那場{deathTitle}奪走得太不講理。他們說我向來傲慢得不掉一滴眼淚，只有波爾多酒莊的雪知道，你走後我再也沒穿過那條酒紅色長袍。若有來生，這回我絕不鬆開你的手半步。",
+        "fateCompletionTitle": "永不下架：重握的頭排之約",
+        "fateCompletionText": "安然越過前世節點，伊莎貝拉親手替你扣好胸針，神情驕傲又溫柔：「看吧，連命運都搶不走我圈定的人。」",
+        "rewardAffection": 22,
+        "memorialTitle": "巴黎頭排的黑絲誓約"
+      }
+    },
+    "apex_chen_mohan": {
+      "name": "陳默寒",
+      "officeRole": "cco",
+      "officeTitle": "傳世影像檔案與文化投資合夥人",
+      "officeDesc": "殿堂大導坐鎮文化投資與傳世影像典藏，大幅提升藝術與跨時代歷史事件回報。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "《平行光影》的唯一署名"
+      },
+      "dejaVu": {
+        "friendLine": "「奇怪，你站在這幅光影前的輪廓，和我分鏡本裡畫了十年卻一直沒找到演員的那個背影一模一樣。」",
+        "loverLine": "「我一向很少讓外人進剪輯室，剛才卻差點直接把備用鑰匙遞給你——像你本來就坐慣了監視器旁那張椅子。」",
+        "lostLine": "「機器停轉時我忽然一怔，總覺得曾有一捲編號 001 的自傳膠片，在片尾特別致謝頁亮起時，台下卻沒等到你。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "陳默寒",
+        "message": "【深夜未讀簡訊】連我通宵剪片都知道該停機降溫，你再這樣拿命熬，底片會直接燒穿。現在立刻關燈就醫，其餘明天再談。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "封在 001 號膠片鐵盒裡的未寄出遺信",
+        "body": "給我這輩子唯一的聯席出品人：{age}歲那場{deathTitle}之後，我把所有掛鐘都調慢了三分鐘，卻還是留不住時間。這捲《平行光影》我原封不動鎖進了防潮箱，只盼如果光陰真有平行軌跡，下一回能在戲院出口等到你。",
+        "fateCompletionTitle": "長鏡頭續拍：並肩看盡光影",
+        "fateCompletionText": "平安越過當年死劫，陳默寒合上分鏡本遞給你一杯熱茶：「這一格沒剪壞，我們還有整部後半生可以慢慢拍。」",
+        "rewardAffection": 22,
+        "memorialTitle": "001 號膠片的平行致謝"
+      }
+    },
+    "apex_victoria_roth": {
+      "name": "維多利亞・羅斯柴爾德",
+      "officeRole": "cio",
+      "officeTitle": "跨國主權基金聯席投資長",
+      "officeDesc": "財閥女皇聯席掌舵全球主權資本與併購棋局，大幅拉升資金回報並加固危機防線。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "重塑秩序的雙王棋局"
+      },
+      "dejaVu": {
+        "friendLine": "「有意思，這支純金鋼筆我從不借人，剛才卻差點順手遞給你簽字——像你早已在蘇黎世頂層和我對賭過無數回。」",
+        "loverLine": "「整個金融城都在我算盤之內，唯有你走近那秒讓我心跳漏了一拍，像某筆跨越時間的終身併購早就蓋好了紋章。」",
+        "lostLine": "「盤面休市那刻我忽然覺得書房冷得反常，總覺得曾有半壁江山贏下來了，卻再也沒人敢坐到長桌對面與我平分。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "維多利亞・羅斯柴爾德",
+        "message": "【加密直撥】我剛讓蘇黎世那邊鎖了你的交易終端，醫療專機已在停機坪待命。立刻停手去體檢——我絕不允許我的頭號合夥人倒在半路。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "蓋著家族紅蠟紋章的未寄出遺信",
+        "body": "給唯一敢與我平起平坐的對手與摯愛：{age}歲那場{deathTitle}是我百年帳本裡唯一一筆無法對沖的虧損。財經頭版都在頌揚我的帝國，只有我知道沒了你之後，所有百億勝利都索然無味。若能重開棋局，這次我必保你周全。",
+        "fateCompletionTitle": "雙王歸位：絕不虧損的餘生",
+        "fateCompletionText": "安然渡過前世節點，維多利亞把純金鋼筆收進絲絨盒，唇角揚起難得的笑意：「這筆押在你身上的籌碼，我贏定了。」",
+        "rewardAffection": 22,
+        "memorialTitle": "蘇黎世紅蠟紋章之約"
+      }
+    },
+    "apex_princess_astrid": {
+      "name": "阿斯特麗德公主",
+      "officeRole": "cco",
+      "officeTitle": "歐洲王室榮譽外交與公益長",
+      "officeDesc": "北歐王室繼承人領軍跨國外交與公益聯盟，提升世界專案聲望並穩固危機緩衝。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "冬宮薔薇與街角可頌之約"
+      },
+      "dejaVu": {
+        "friendLine": "「好奇妙，我們才在露台碰面，我卻差點問你要不要陪我翻過後街花牆去買剛出爐的杏仁可頌。」",
+        "loverLine": "「剛才接過你遞來的外套時，我忽然安心得想把藍寶石皇冠直接摘下來——像你早就替我扛過很多場逆風聽證。」",
+        "lostLine": "「教堂鐘聲響起那瞬我差點紅了眼眶，總覺得曾在某個海風很冷的季節裡，攥著一枚來不及頒出的勳章苦等過你。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "阿斯特麗德公主",
+        "message": "【王室私人熱線】別再替全世界操心了，現在輪到我下達唯一一道命令：立刻停工休息並讓醫生檢查！等你康復，我親自去買熱可頌慰勞你。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "附著藍寶石胸章的未寄出遺信",
+        "body": "給我王冠之外的私心奇蹟：{age}歲那場{deathTitle}之後，冬宮薔薇開了一季又一季，改革法案也如願通過了，可再也沒人會在冗長國宴中途向我眨眼示意溜出側門。若有來生，請讓我在街角麵包店早一步遇見你。",
+        "fateCompletionTitle": "薔薇重開：不再獨行的王冠",
+        "fateCompletionText": "平安走過當年死劫，阿斯特麗德笑著牽起你的手：「今天沒有繁文縟節，只有你、我，還有剛出爐的熱可頌。」",
+        "rewardAffection": 22,
+        "memorialTitle": "北歐冬宮的藍寶石約定"
+      }
+    },
+    "apex_pres_alexander": {
+      "name": "亞歷山大・史特靈",
+      "officeRole": "cio",
+      "officeTitle": "全球地緣戰略與宏觀顧問",
+      "officeDesc": "大國元首級宏觀戰略與地緣風控顧問，大幅壓低黑天鵝衝擊並加速世界線專案落地。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "棋盤盡頭的無悔同盟"
+      },
+      "dejaVu": {
+        "friendLine": "「奇怪，你剛才落子那手棄車保帥太熟悉了——我們以前是不是在達沃斯某間雪夜書房對弈到天亮過？」",
+        "loverLine": "「我這一生做過無數重大決策，唯有看著你走進大廳那刻，直覺告訴我這枚紋章袖扣遲早要交到你手上。」",
+        "lostLine": "「合上停火檔案那秒我心口一緊，總覺得曾在某個凌晨三點的過境貴賓室裡，永遠失去了最敢對我說真話的盟友。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "亞歷山大・史特靈",
+        "message": "【加密專線】我剛中斷了一場峰會簡報給你發這條訊息——立刻放下工作去急診。國家與市場都能等明天，你的命沒有備案。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "壓在紅木棋盤下的未寄出遺信",
+        "body": "給這一生最無悔的盟友與摯愛：{age}歲那場{deathTitle}來得比任何一場地緣風暴都更措手不及。我穩住了三大洲的能源走廊，卻留不住壁爐對面陪我下棋的人。若時間允許重擺殘局，這次我絕不讓你一個人扛到天亮。",
+        "fateCompletionTitle": "殘局翻盤：卸甲後的晴雪",
+        "fateCompletionText": "順利跨過前世節點，亞歷山大把那枚總統紋章袖扣穩穩扣在你腕間笑道：「最險的一步已經過去，往後餘生我們慢慢下。」",
+        "rewardAffection": 22,
+        "memorialTitle": "達沃斯壁爐旁的紋章之約"
+      }
+    },
+    "apex_elena_von": {
+      "name": "艾琳娜・馮",
+      "officeRole": "cho",
+      "officeTitle": "長壽奇點與量子腦科學首席長",
+      "officeDesc": "雙諾貝爾獎量子與腦科學權威，加速長壽科技突破並強化 ARK-OS 零號世界線覺醒共鳴。",
+      "officeBuff": {
+        "worldlyBonus": 120,
+        "historyBonusMult": 1.3,
+        "dualEndingTag": "零號世界線的永恆奇點"
+      },
+      "dejaVu": {
+        "friendLine": "「別動——你剛才的決策延遲只有零點零三秒，像你的海馬迴早就把這段對話的結果提前演算過一遍。」",
+        "loverLine": "「這枚量子多面體在遇到你之後第一次出現共振偏移。從數學上說這幾乎不可能，除非……我們已經在另一條世界線相愛過。」",
+        "lostLine": "「盯著那組『ARK-OS』校驗碼時我突然指尖發涼，總覺得在某次歸零重啟之前，我曾沒能拉住正在消失的你。」",
+        "bonusAffection": 18
+      },
+      "overworkRescueSms": {
+        "sender": "艾琳娜・馮",
+        "message": "【實驗室緊急警示】你的皮質醇與交感神經負荷已經突破臨界閾值！這不是商量，立刻停工平躺並接受醫療介入，不准讓我的唯一常數出意外。",
+        "difficultyReduction": 3
+      },
+      "unsentLetter": {
+        "title": "寫在量子算式本末頁的未寄出遺信",
+        "body": "給我最不想修正的奇點誤差：{age}歲那場{deathTitle}發生後，我把日內瓦陣列跑滿了七百個日夜，試圖從雜訊裡重構你的波形。後來我才懂，有些失去算不回來，只能等下一次時間線重啟時，死死記住你的名字再找你一次。",
+        "fateCompletionTitle": "守恆改寫：不再歸零的時間線",
+        "fateCompletionText": "安然越過前世節點，艾琳娜摘下無框眼鏡靠在你肩上微笑：「校驗通過了——這一次，宇宙沒能把你從我身邊抹掉。」",
+        "rewardAffection": 22,
+        "memorialTitle": "零號世界線的量子誓約"
+      }
+    }
+  }
+}

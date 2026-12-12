@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "baseCaps": {
+    "health": 100,
+    "energy": 100,
+    "mood": 100
+  },
+  "hardCap": 240,
+  "turnEnergyRestore": {
+    "student": 30,
+    "prime": 22,
+    "elder": 18
+  },
+  "overloadTax": {
+    "minAge": 22,
+    "severeOccupancyThreshold": 0.82,
+    "moderateOccupancyThreshold": 0.65,
+    "minRecoveryCellsForRelief": 4,
+    "severePenalty": {
+      "energy": 10,
+      "mood": 8,
+      "health": 4
+    },
+    "moderatePenalty": {
+      "energy": 6,
+      "mood": 5,
+      "health": 2
+    }
+  },
+  "highStressFriction": {
+    "minAge": 40,
+    "anchorMinAge": 35,
+    "moodPerPair": 4,
+    "healthPerPair": 3,
+    "maxPairsCounted": 6,
+    "breathingMoodBonus": 2,
+    "breathingMoodBonusCap": 6,
+    "anchorMoodBonus": 1,
+    "anchorEnergyBonus": 1,
+    "anchorBonusCap": 3
+  },
+  "moodPacing": {
+    "hedonicHighThreshold": 75,
+    "hedonicHighScale": 0.5,
+    "hedonicPeakThreshold": 90,
+    "hedonicPeakScale": 0.25,
+    "eventMoodGainScale": 0.55,
+    "adultStressMinAge": 22,
+    "adultStressDrainPrime": 3,
+    "adultStressDrainLate": 2
+  },
+  "activityPreferences": {
+    "loveMoodBonus": 2,
+    "loveSkillXpMult": 1.1,
+    "dislikeMoodPenalty": 6,
+    "dislikeMandatoryUnoutsourceableMult": 0.5,
+    "dislikePositiveMoodMult": 0.5
+  },
+  "thresholds": {
+    "energyLow": 25,
+    "moodLow": 25,
+    "healthWarn": 35,
+    "healthHospitalize": 15
+  },
+  "penalties": {
+    "energyLowSkillXpMult": 0.7,
+    "energyLowCheckPenalty": -2,
+    "moodLowAffectionMult": 0.6,
+    "moodLowCashflowMult": 0.75,
+    "healthWarnCrisisDiffDelta": 2,
+    "healthWarnEarlyAgingLocks": 3
+  },
+  "hospitalization": {
+    "minFee": 3000,
+    "maxFee": 500000,
+    "moneyRatio": 0.06,
+    "lockPenalty": 4,
+    "medJetLockPenalty": 2,
+    "stabilizeHealthTo": 38
+  },
+  "ageHealthDecay": [
+    { "minAge": 70, "drain": 6 },
+    { "minAge": 60, "drain": 4 },
+    { "minAge": 45, "drain": 2 }
+  ],
+  "freeRegenCaps": {
+    "energy": 8,
+    "mood": 6,
+    "health": 4
+  },
+  "healthCrisisEventIds": [
+    "death_heart",
+    "death_overwork_collapse",
+    "death_global_pandemic_surge",
+    "death_illness",
+    "death_cardiovascular_emergency"
+  ]
+}

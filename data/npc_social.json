@@ -1,0 +1,1408 @@
+{
+  "cohorts": [
+    {
+      "id": "cohort_elementary",
+      "name": "小學同學與舊巷玩伴",
+      "shortName": "小學同學",
+      "badge": "🏫 小學圈",
+      "color": "#4A90E2",
+      "kind": "stage",
+      "ageRangeText": "6–11 歲",
+      "sceneDesc": "下課後的舊巷弄、社區圖書館與五金行門口，這批童年玩伴陪你度過最單純的啟蒙歲月。",
+      "unlockHint": "年滿 6 歲進入小學生活後分批相遇",
+      "unlockRule": {
+        "type": "age",
+        "minAge": 6
+      },
+      "memberIds": [
+        "orig_tang_zihao",
+        "orig_lin_yuchen",
+        "orig_zhou_bocheng",
+        "orig_xu_nianqi"
+      ]
+    },
+    {
+      "id": "cohort_highschool_trajectories",
+      "name": "中學同窗 · 《軌跡》球場與美術社",
+      "shortName": "中學·球場社",
+      "badge": "🏀 中學·軌跡",
+      "color": "#E67E22",
+      "kind": "stage",
+      "ageRangeText": "12–16 歲",
+      "sceneDesc": "公屋街場的橘紅籃球、美術室外的小雛菊，以及放學天台上的笑聲，這群同窗決定了你青春的溫度。",
+      "unlockHint": "年滿 12 歲升讀中學後分批相遇",
+      "unlockRule": {
+        "type": "age",
+        "minAge": 12
+      },
+      "memberIds": [
+        "golden_npc_vienna",
+        "golden_npc_j",
+        "golden_npc_joyce",
+        "golden_npc_klay",
+        "npc_chloe_trajectories",
+        "orig_chen_kexin",
+        "orig_zhang_shaofeng",
+        "orig_liang_yiting"
+      ]
+    },
+    {
+      "id": "cohort_highschool_liubai",
+      "name": "中學同窗 · 《留白》社團與校報圈",
+      "shortName": "中學·社團圈",
+      "badge": "🎭 中學·留白",
+      "color": "#7C5CFF",
+      "kind": "stage",
+      "ageRangeText": "12–16 歲",
+      "sceneDesc": "橋牌社、校報社、話劇後台、琴房與深夜牛雜攤——個性迥異的社團夥伴交織出青春裡最耐人尋味的羈絆。",
+      "unlockHint": "年滿 12 歲升讀中學加入各社團後分批相遇",
+      "unlockRule": {
+        "type": "age",
+        "minAge": 12
+      },
+      "memberIds": [
+        "golden_npc_ethan",
+        "golden_npc_rachel",
+        "golden_npc_nora",
+        "golden_npc_dave",
+        "npc_chloe_liubai",
+        "npc_mandy",
+        "npc_vicky",
+        "golden_npc_karen",
+        "golden_npc_terry",
+        "golden_npc_linche",
+        "orig_he_peixuan",
+        "orig_ye_jiaying",
+        "npc_ahao"
+      ]
+    },
+    {
+      "id": "cohort_university",
+      "name": "大學同學與獨立創作社",
+      "shortName": "大學同學",
+      "badge": "🎓 大學圈",
+      "color": "#2ECC71",
+      "kind": "stage",
+      "ageRangeText": "17–21 歲",
+      "sceneDesc": "宿舍改裝的深夜電台、登山社地圖、暗房底片與老茶行香氣，大學這批摯友陪你初次推開大人世界的大門。",
+      "unlockHint": "年滿 17 歲步入高中衝刺與大學生活後分批相遇",
+      "unlockRule": {
+        "type": "age",
+        "minAge": 17
+      },
+      "memberIds": [
+        "orig_shen_qinglan",
+        "orig_lu_zhiyuan",
+        "orig_gao_minghao",
+        "orig_wu_shuyu",
+        "orig_fang_ruoxi",
+        "orig_zhong_wenbo"
+      ]
+    },
+    {
+      "id": "cohort_workplace",
+      "name": "職場同事與創業戰友",
+      "shortName": "職場同事",
+      "badge": "💼 職場圈",
+      "color": "#2980B9",
+      "kind": "stage",
+      "ageRangeText": "22–31 歲",
+      "sceneDesc": "從第一份工的會議室到通宵加班的孵化器，這群同事、法務與創業夥伴將與你並肩闖蕩事業浪潮。",
+      "unlockHint": "年滿 22 歲完成擇業（或 23 歲踏入社會）後分批相遇",
+      "unlockRule": {
+        "type": "career_or_age",
+        "minAge": 22,
+        "fallbackAge": 23
+      },
+      "memberIds": [
+        "npc_chen",
+        "orig_zhao_tianyou",
+        "orig_gu_chengze",
+        "orig_zhuang_wanqing",
+        "orig_lu_yonglin",
+        "orig_xu_manling",
+        "orig_deng_zixian",
+        "orig_luo_ziqi"
+      ]
+    },
+    {
+      "id": "cohort_late_mentors",
+      "name": "歲月知己與職人雅集",
+      "shortName": "歲月知己",
+      "badge": "🍵 雅集圈",
+      "color": "#16A085",
+      "kind": "stage",
+      "ageRangeText": "44–58 歲",
+      "sceneDesc": "走過半生繁華後，你在深夜花茶書店、古鐘錶工坊與植物採風路上，遇見懂得慢下來的靈魂知己。",
+      "unlockHint": "年滿 44 歲步入中晚年慢活階段後分批相遇",
+      "unlockRule": {
+        "type": "age",
+        "minAge": 44
+      },
+      "memberIds": [
+        "orig_su_wanyun",
+        "orig_mo_yanqing",
+        "orig_qin_lanxin"
+      ]
+    },
+    {
+      "id": "cohort_family_office",
+      "name": "【特殊】家族辦公室與頂級資本圈",
+      "shortName": "家族辦公室圈",
+      "badge": "🏛️ 資本圈",
+      "color": "#D4AF37",
+      "kind": "special",
+      "ageRangeText": "22 歲+ · 特殊奇遇",
+      "sceneDesc": "私募投行合夥人、遺產信託大律師、頂級藝術拍賣經紀與百億家辦掌門——唯有真正跨進資本門檻才會受邀入席。",
+      "unlockHint": "年滿 22 歲且成立家族辦公室（聘請首位幕僚／總資產達 $1,000 萬／年滿 40 歲）後解鎖！",
+      "unlockRule": {
+        "type": "family_office",
+        "minAge": 22,
+        "minMoney": 10000000,
+        "fallbackAge": 40,
+        "ignoreMemberMeetAge": true
+      },
+      "memberIds": [
+        "orig_cheng_haoxuan",
+        "orig_bai_yunshu",
+        "orig_huo_junting",
+        "orig_fu_peishan",
+        "orig_wen_zhaoming"
+      ]
+    },
+    {
+      "id": "cohort_parents_reconciled",
+      "name": "【特殊】萬家燈火 · 老街親鄰圈",
+      "shortName": "老街親鄰圈",
+      "badge": "🏡 親鄰圈",
+      "color": "#E8590C",
+      "kind": "special",
+      "ageRangeText": "修復父母關係後",
+      "sceneDesc": "修復父母婚姻後，家裡重燃煙火氣。父親當年碼頭患難老哥、熱心社區主委鳳姨與老巷夜間守護者，因常來串門子而成為你的忘年之交。",
+      "unlockHint": "達成父母線【家庭和諧】（30 歲前成功修復父母關係）後自動解鎖相遇！",
+      "unlockRule": {
+        "type": "parents_reconciled",
+        "ignoreMemberMeetAge": true
+      },
+      "memberIds": [
+        "orig_yan_wuyan",
+        "orig_guan_shugen",
+        "orig_ma_meifeng"
+      ]
+    },
+    {
+      "id": "cohort_philanthropy",
+      "name": "【特殊】公益星火與慈善聯盟",
+      "shortName": "公益星火圈",
+      "badge": "🕊️ 慈善圈",
+      "color": "#E84393",
+      "kind": "special",
+      "ageRangeText": "投入慈善後解鎖",
+      "sceneDesc": "在社區義診現場、反壟斷公益調查室與匿名慈善晚宴上，你結識了一群不問回報、默默修補世界裂痕的同行者。",
+      "unlockHint": "在時間背包參與「社區公益志工與捐助」或推動任一「世界線公益專案」後解鎖相遇！",
+      "unlockRule": {
+        "type": "philanthropy",
+        "minAge": 15,
+        "ignoreMemberMeetAge": true
+      },
+      "memberIds": [
+        "npc_suqing",
+        "orig_han_jinyan",
+        "orig_song_jiahao",
+        "orig_jiang_jingtong"
+      ]
+    },
+    {
+      "id": "cohort_apex_celebrities",
+      "name": "【殿堂】頂流名流與權貴圈",
+      "shortName": "殿堂名流圈",
+      "badge": "👑 殿堂圈",
+      "color": "#D4AF37",
+      "kind": "special",
+      "ageRangeText": "20 歲+ · 億萬～千億級門檻",
+      "sceneDesc": "唯有站上億萬財富或殿堂聲望之巔，方能踏入的全球頂級星光與權力核心——從三金影后、殿堂天后、高訂超模到百億財閥女皇、王室公主、大國總統與雙諾貝爾獎最強大腦。",
+      "unlockHint": "需年滿 18 歲且達「總資產 ≥ $1 億」或「世俗分 ≥ 15,000」（裝備波斯萬國黃金權杖可享門檻 -25%）；圈內 10 位傳奇各具專屬個人解鎖門檻！",
+      "unlockRule": {
+        "type": "apex_celebrities",
+        "minAge": 18,
+        "minMoney": 100000000,
+        "minWorldly": 15000,
+        "ignoreMemberMeetAge": false
+      },
+      "memberIds": [
+        "apex_su_yingxue",
+        "apex_lin_xingyao",
+        "apex_lu_zhenxiao",
+        "apex_gu_tingchuan",
+        "apex_isabella_vale",
+        "apex_chen_mohan",
+        "apex_victoria_roth",
+        "apex_princess_astrid",
+        "apex_pres_alexander",
+        "apex_elena_von"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "orig_tang_zihao",
+      "b": "orig_xu_nianqi",
+      "type": "bestie",
+      "labelAtoB": "青梅竹馬探險搭檔",
+      "labelBtoA": "舊巷壁畫守護者",
+      "note": "一個畫巷牆、一個探排水渠，從小學就形影不離。",
+      "ripple": true
+    },
+    {
+      "a": "orig_lin_yuchen",
+      "b": "orig_zhou_bocheng",
+      "type": "bestie",
+      "labelAtoB": "圖書館解謎雙學霸",
+      "labelBtoA": "文史筆記校對摯友",
+      "note": "考場前後桌，常拿零用錢一起買冰驗算題目。",
+      "ripple": true
+    },
+    {
+      "a": "orig_tang_zihao",
+      "b": "orig_zhou_bocheng",
+      "type": "rival",
+      "labelAtoB": "鬼點子王與學霸損友",
+      "labelBtoA": "最愛吐槽的探險隊友",
+      "note": "子豪負責闖禍，柏丞負責算逃跑機率。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_vienna",
+      "b": "golden_npc_j",
+      "type": "crush",
+      "labelAtoB": "球場邊沉默牽掛的人",
+      "labelBtoA": "總悄悄護送回家的女孩",
+      "note": "畫室與街場隔著一條馬路，兩人卻始終保留最溫柔的距離。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_j",
+      "b": "golden_npc_klay",
+      "type": "bestie",
+      "labelAtoB": "公屋街場生死球友",
+      "labelBtoA": "最講義氣的球場大哥",
+      "note": "從中學打到長大的雙人後場搭檔，一傳一投默契滿分。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_joyce",
+      "b": "npc_chloe_trajectories",
+      "type": "bestie",
+      "labelAtoB": "高中球場默契閨蜜",
+      "labelBtoA": "無話不談的策劃拍檔",
+      "note": "一個衝在台前帶氣氛，一個遞上乾淨毛巾控全場。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_vienna",
+      "b": "orig_chen_kexin",
+      "type": "bestie",
+      "labelAtoB": "色彩與造型靈感閨蜜",
+      "labelBtoA": "最懂她審美的小畫家",
+      "note": "午休常在天台交換髮夾配色與速寫本。",
+      "ripple": true
+    },
+    {
+      "a": "orig_zhang_shaofeng",
+      "b": "orig_liang_yiting",
+      "type": "comrade",
+      "labelAtoB": "體育館熱血訓練戰友",
+      "labelBtoA": "羽球與女籃互助搭檔",
+      "note": "同樣熱愛草根運動，後來攜手撐起社區體育館。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_ethan",
+      "b": "golden_npc_rachel",
+      "type": "partner",
+      "labelAtoB": "法醫與重案組宿命搭檔",
+      "labelBtoA": "理性冷靜的破案後盾",
+      "note": "中學橋牌社結下的邏輯默契，一路延續到刑偵現場。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_rachel",
+      "b": "golden_npc_terry",
+      "type": "rival",
+      "labelAtoB": "警界同期與難測勁敵",
+      "labelBtoA": "最令他在意的正義對手",
+      "note": "同屆警校菁英，卻走在截然不同的灰白邊界。",
+      "ripple": false
+    },
+    {
+      "a": "golden_npc_karen",
+      "b": "golden_npc_rachel",
+      "type": "comrade",
+      "labelAtoB": "突發線報與重案互信線人",
+      "labelBtoA": "跑得比警車快的校報主編",
+      "note": "兩人嘴上互懟，關鍵時刻永遠把背後交給對方。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_dave",
+      "b": "npc_chloe_liubai",
+      "type": "bestie",
+      "labelAtoB": "牛雜攤與跑團死黨",
+      "labelBtoA": "最罩她的熱血大哥",
+      "note": "阿滿開團跑克蘇魯時，Dave 永遠是第一個帶宵夜來的人。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_nora",
+      "b": "golden_npc_linche",
+      "type": "bestie",
+      "labelAtoB": "留白筆記本的無聲知己",
+      "labelBtoA": "懂得傾聽記憶的同行者",
+      "note": "兩人都習慣安靜記錄世界，不必多言便懂彼此。",
+      "ripple": true
+    },
+    {
+      "a": "npc_mandy",
+      "b": "orig_ye_jiaying",
+      "type": "bestie",
+      "labelAtoB": "校慶佈置與舞台美術閨蜜",
+      "labelBtoA": "溫柔可靠的色卡設計師",
+      "note": "話劇社每次公演的佈景都出自兩人徹夜合作。",
+      "ripple": true
+    },
+    {
+      "a": "orig_he_peixuan",
+      "b": "npc_ahao",
+      "type": "comrade",
+      "labelAtoB": "琴房與熱音社音樂靈魂",
+      "labelBtoA": "最懂節奏的編曲搭檔",
+      "note": "古典鋼琴遇上搖滾鼓點，在放學後的琴房擦出火花。",
+      "ripple": true
+    },
+    {
+      "a": "npc_vicky",
+      "b": "orig_liang_yiting",
+      "type": "rival",
+      "labelAtoB": "田徑與女籃體能勁敵",
+      "labelBtoA": "魔鬼深蹲督導學姊",
+      "note": "兩人一見面就比折返跑秒數，卻在彼此低潮時最先伸手。",
+      "ripple": true
+    },
+    {
+      "a": "orig_lu_zhiyuan",
+      "b": "orig_shen_qinglan",
+      "type": "partner",
+      "labelAtoB": "底片與手繪動畫創作伴侶",
+      "labelBtoA": "總拍下她側臉的攝影師",
+      "note": "一個留住即將消失的舊街，一個把它畫成會動的電影。",
+      "ripple": true
+    },
+    {
+      "a": "orig_gao_minghao",
+      "b": "orig_zhong_wenbo",
+      "type": "bestie",
+      "labelAtoB": "凌晨兩點播客與書攤室友",
+      "labelBtoA": "最會接梗的深夜聽眾",
+      "note": "大學宿舍同一盞檯燈下，一個錄音、一個寫詩賣舊書。",
+      "ripple": true
+    },
+    {
+      "a": "orig_wu_shuyu",
+      "b": "orig_fang_ruoxi",
+      "type": "bestie",
+      "labelAtoB": "茶行與極地嚮導跨系閨蜜",
+      "labelBtoA": "出發前必喝她一壺烏龍的好友",
+      "note": "方若曦每次下山，總會把高山泉水背回吳舒羽的老茶行。",
+      "ripple": true
+    },
+    {
+      "a": "orig_gu_chengze",
+      "b": "orig_zhao_tianyou",
+      "type": "partner",
+      "labelAtoB": "技術創業黃金拍檔",
+      "labelBtoA": "刀子嘴卻護短的創辦人",
+      "note": "在會議室吵最兇，但產品被攻擊時兩人一定同時站出來。",
+      "ripple": true
+    },
+    {
+      "a": "npc_chen",
+      "b": "orig_zhuang_wanqing",
+      "type": "comrade",
+      "labelAtoB": "總裁辦與公關部鐵三角",
+      "labelBtoA": "滴水不漏的行程管家",
+      "note": "重大危機公關時，兩人的行事曆精準到以分鐘計。",
+      "ripple": true
+    },
+    {
+      "a": "orig_xu_manling",
+      "b": "orig_deng_zixian",
+      "type": "comrade",
+      "labelAtoB": "揭弊記者與維權律師戰友",
+      "labelBtoA": "最敢寫真相的線報夥伴",
+      "note": "一篇調查報導配上一紙起訴書，讓無數資本惡霸頭痛不已。",
+      "ripple": true
+    },
+    {
+      "a": "orig_lu_yonglin",
+      "b": "orig_luo_ziqi",
+      "type": "bestie",
+      "labelAtoB": "獨立創業者宵夜互助友",
+      "labelBtoA": "凌晨三點送健康餐的天使",
+      "note": "在創業孵化器隔壁工位認識，常互相試吃與試玩 Demo。",
+      "ripple": true
+    },
+    {
+      "a": "orig_huo_junting",
+      "b": "orig_fu_peishan",
+      "type": "partner",
+      "labelAtoB": "百億信託與家辦黃金拍檔",
+      "labelBtoA": "最講規則的掌門盟友",
+      "note": "一個掌資本配置，一個守家族憲章，聯手穩住無數豪門傳承。",
+      "ripple": true
+    },
+    {
+      "a": "orig_wen_zhaoming",
+      "b": "orig_cheng_haoxuan",
+      "type": "mentor",
+      "labelAtoB": "大排檔帶出來的投行愛徒",
+      "labelBtoA": "五分鐘看穿局勢的江湖恩師",
+      "note": "溫兆明常笑程浩軒太愛賭籌碼，卻每次都在後面替他托底。",
+      "ripple": true
+    },
+    {
+      "a": "orig_bai_yunshu",
+      "b": "orig_huo_junting",
+      "type": "partner",
+      "labelAtoB": "私人藝術館首席鑑定顧問",
+      "labelBtoA": "真正懂畫的頂級藏家",
+      "note": "拍賣會舉牌暗號只有兩人讀得懂。",
+      "ripple": true
+    },
+    {
+      "a": "orig_guan_shugen",
+      "b": "orig_yan_wuyan",
+      "type": "bestie",
+      "labelAtoB": "老碼頭與老巷硬漢茶友",
+      "labelBtoA": "紫砂壺功夫茶忘年兄長",
+      "note": "兩人都是寡言的實幹派，常在社區樹下邊喝茶邊替你父母留意門戶。",
+      "ripple": true
+    },
+    {
+      "a": "orig_ma_meifeng",
+      "b": "orig_guan_shugen",
+      "type": "family_friend",
+      "labelAtoB": "老街熱心鄰里世交",
+      "labelBtoA": "總塞紅豆沙來的熱血主委",
+      "note": "你父母和好後，兩位老街坊成了飯桌上的固定常客。",
+      "ripple": true
+    },
+    {
+      "a": "orig_ma_meifeng",
+      "b": "orig_yan_wuyan",
+      "type": "neighbor",
+      "labelAtoB": "社區巡夜最佳搭檔",
+      "labelBtoA": "什麼大事都逃不過她的主委",
+      "note": "鳳姨管白天、阿無守夜晚，整個老社區比豪宅還安心。",
+      "ripple": true
+    },
+    {
+      "a": "npc_suqing",
+      "b": "orig_jiang_jingtong",
+      "type": "mentor",
+      "labelAtoB": "社區義診啟蒙名醫導師",
+      "labelBtoA": "最溫柔細心的護理助手",
+      "note": "江靜彤脫下名流白袍下社區義診時，蘇晴永遠站在第一線配合。",
+      "ripple": true
+    },
+    {
+      "a": "orig_han_jinyan",
+      "b": "orig_song_jiahao",
+      "type": "partner",
+      "labelAtoB": "匿名公益金主與調查拍檔",
+      "labelBtoA": "敢挑戰財團的理想主義盟友",
+      "note": "宋家豪暗中注資，韓錦言在明處推進反壟斷與公益法案。",
+      "ripple": true
+    },
+    {
+      "a": "orig_jiang_jingtong",
+      "b": "orig_song_jiahao",
+      "type": "comrade",
+      "labelAtoB": "偏鄉醫療基金聯合發起人",
+      "labelBtoA": "難得不沽名釣譽的豪門清流",
+      "note": "兩人共同成立免費神經外科救助金，已挽救數百家庭。",
+      "ripple": true
+    },
+    {
+      "a": "orig_su_wanyun",
+      "b": "orig_mo_yanqing",
+      "type": "bestie",
+      "labelAtoB": "深夜花茶與古鐘錶知音",
+      "labelBtoA": "留一盞煤油燈等他收工的店主",
+      "note": "莫彥清每次修完停擺機芯，都會走到蘇婉筠書店喝一碗熱酒釀。",
+      "ripple": true
+    },
+    {
+      "a": "orig_mo_yanqing",
+      "b": "orig_qin_lanxin",
+      "type": "bestie",
+      "labelAtoB": "觀星匠與植物插畫旅伴",
+      "labelBtoA": "替她校準羅盤的星空職人",
+      "note": "一個看天上星辰，一個畫山間草木，交換著最浪漫的晚年書信。",
+      "ripple": true
+    },
+    {
+      "a": "orig_lin_yuchen",
+      "b": "orig_zhong_wenbo",
+      "type": "comrade",
+      "labelAtoB": "跨屆文史與舊書攤筆友",
+      "labelBtoA": "把舊街口述史寫活的作家",
+      "note": "小學寫下的牛皮紙筆記，多年後登上了鍾文博創辦的文藝報。",
+      "ripple": true
+    },
+    {
+      "a": "golden_npc_karen",
+      "b": "orig_xu_manling",
+      "type": "comrade",
+      "labelAtoB": "新聞界惺惺相惜的調查同行",
+      "labelBtoA": "中學就嶄露鋒芒的突發快手",
+      "note": "兩人曾在同一場重大新聞夜並肩搶下獨家頭條。",
+      "ripple": true
+    },
+    {
+      "a": "orig_gu_chengze",
+      "b": "orig_wen_zhaoming",
+      "type": "mentor",
+      "labelAtoB": "看中他野心的傳奇天使投資人",
+      "labelBtoA": "肯賭身家拚未來的後輩創辦人",
+      "note": "大排檔一盤乾炒牛河，敲定了顧承澤創業史最關鍵的一筆注資。",
+      "ripple": true
+    },
+    {
+      "a": "apex_su_yingxue",
+      "b": "apex_chen_mohan",
+      "type": "mentor",
+      "labelAtoB": "御用繆斯與伯樂",
+      "labelBtoA": "靈魂女主角",
+      "note": "三度聯手橫掃坎城與奧斯卡的影壇神話搭檔。",
+      "ripple": true
+    },
+    {
+      "a": "apex_su_yingxue",
+      "b": "apex_gu_tingchuan",
+      "type": "bestie",
+      "labelAtoB": "銀幕黃金搭檔",
+      "labelBtoA": "默契摯友",
+      "note": "合演多部影史經典的雙影帝后組合，戲外常互相解圍。",
+      "ripple": true
+    },
+    {
+      "a": "apex_lin_xingyao",
+      "b": "apex_isabella_vale",
+      "type": "bestie",
+      "labelAtoB": "巴黎秀場閨蜜",
+      "labelBtoA": "舞台造型靈感",
+      "note": "天后巡演壓軸高訂戰袍總邀伊莎貝拉親自把關。",
+      "ripple": true
+    },
+    {
+      "a": "apex_lu_zhenxiao",
+      "b": "apex_gu_tingchuan",
+      "type": "bestie",
+      "labelAtoB": "慈善賽場球友",
+      "labelBtoA": "體能私教好友",
+      "note": "影帝為拍動作史詩片特邀奧運多金傳奇閉關特訓三個月。",
+      "ripple": true
+    },
+    {
+      "a": "apex_isabella_vale",
+      "b": "apex_princess_astrid",
+      "type": "bestie",
+      "labelAtoB": "王室高訂摯友",
+      "labelBtoA": "慈善晚宴常客",
+      "note": "兩人常在摩納哥與巴黎慈善晚宴並肩成為全場焦點。",
+      "ripple": true
+    },
+    {
+      "a": "apex_victoria_roth",
+      "b": "apex_pres_alexander",
+      "type": "rival",
+      "labelAtoB": "資本與權力博弈",
+      "labelBtoA": "達沃斯棋逢對手",
+      "note": "跨國資本女皇與大國元首既互相掣肘又在危機時刻聯手穩盤。",
+      "ripple": true
+    },
+    {
+      "a": "apex_victoria_roth",
+      "b": "apex_elena_von",
+      "type": "partner",
+      "labelAtoB": "百年科研頭號金主",
+      "labelBtoA": "量子長壽首席顧問",
+      "note": "羅斯柴爾德家族長期贊助艾琳娜的量子與長壽奇點研究。",
+      "ripple": true
+    },
+    {
+      "a": "apex_princess_astrid",
+      "b": "apex_pres_alexander",
+      "type": "partner",
+      "labelAtoB": "跨國外交世交",
+      "labelBtoA": "峰會禮賓盟友",
+      "note": "歐洲王室與大國元首於多場國際和平峰會並肩斡旋。",
+      "ripple": true
+    },
+    {
+      "a": "apex_elena_von",
+      "b": "apex_chen_mohan",
+      "type": "bestie",
+      "labelAtoB": "科幻電影科學顧問",
+      "labelBtoA": "思想交鋒忘年交",
+      "note": "大導演籌拍時間維度科幻史詩時，特邀雙諾獎科學家親自校對公式。",
+      "ripple": true
+    },
+    {
+      "a": "apex_su_yingxue",
+      "b": "orig_bai_yunshu",
+      "type": "bestie",
+      "labelAtoB": "藝術拍場藏友",
+      "labelBtoA": "私人美術館常客",
+      "note": "影后私下收藏古畫，常請白韻書協助鑑定與修復。",
+      "ripple": true
+    }
+  ],
+  "groupEvents": [
+    {
+      "id": "grp_elementary_secret_base",
+      "type": "group",
+      "cohortId": "cohort_elementary",
+      "color": "blue",
+      "minAge": 10,
+      "minMetMembers": 2,
+      "title": "【群體劇情 · 小學圈】舊排水渠的彈珠時空膠囊",
+      "cg": "evt_life_first_day_school.png",
+      "desc": "暑假最後一個午後，蟬聲吵得巷口發燙。唐子豪晃著叮噹響的彈珠鐵罐在排水渠邊領路，許念琪拎著油漆刷在磚牆角畫上記號，林語晨和周柏丞則把每人寫給二十年後的字條疊成紙船。四個人蹲在老榕樹洞前，打算埋下一只小學秘密基地時空膠囊。",
+      "choices": [
+        {
+          "id": "grp_elem_pact",
+          "text": "放進最珍愛的玻璃彈珠，約好長大再探險",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 12,
+            "skills": {
+              "social": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_elementary",
+              "delta": 10
+            }
+          },
+          "failEffects": {},
+          "successText": "鐵盒蓋子「咔噠」合緊，你們把泥土拍實、在樹皮上刻下暗號。回程路上每人嘴角都沾著橘子汽水甜味，誰也沒料到這個約定會跟著走幾十年。"
+        },
+        {
+          "id": "grp_elem_map",
+          "text": "和周柏丞畫藏寶座標圖，每人分收一角",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 8,
+            "attributes": {
+              "intelligence": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_elementary",
+              "delta": 8
+            }
+          },
+          "failEffects": {},
+          "successText": "周柏丞拿直尺量了三次距離，把紙撕成四份。你們鄭重收進書包暗袋，像四名剛結盟的小小探險家。"
+        }
+      ],
+      "description": "暑假最後一個午後，蟬聲吵得巷口發燙。唐子豪晃著叮噹響的彈珠鐵罐在排水渠邊領路，許念琪拎著油漆刷在磚牆角畫上記號，林語晨和周柏丞則把每人寫給二十年後的字條疊成紙船。四個人蹲在老榕樹洞前，打算埋下一只小學秘密基地時空膠囊。"
+    },
+    {
+      "id": "grp_trajectories_court_sunset",
+      "type": "group",
+      "cohortId": "cohort_highschool_trajectories",
+      "color": "gold",
+      "minAge": 15,
+      "minMetMembers": 3,
+      "title": "【群體劇情 · 中學《軌跡》】夕陽下的公屋街場三對三",
+      "cg": "evt_life_sports_victory.png",
+      "desc": "段考剛結束的橘紅黃昏，公屋街場的鐵網被夕陽烤得微熱。J 和 Klay 拍著磨舊的橡膠籃球約了場三對三，梁苡婷與張少鋒摩拳擦掌應戰；場邊 Joyce 邊翻記分牌邊起鬨，Chloe 靜靜遞過疊好的冰毛巾，Vienna 坐在石階上用速寫本定格大家揮汗奔跑的背影。",
+      "choices": [
+        {
+          "id": "grp_traj_play",
+          "text": "脫校服上場拚到天黑，賽後請喝凍檸茶",
+          "requireCheck": true,
+          "checkSkill": "social",
+          "checkAttr": "body",
+          "difficulty": 11,
+          "successEffects": {
+            "mood": 15,
+            "attributes": {
+              "body": 2,
+              "charisma": 1
+            },
+            "groupAffection": {
+              "cohortId": "cohort_highschool_trajectories",
+              "delta": 10
+            }
+          },
+          "failEffects": {
+            "mood": 8,
+            "groupAffection": {
+              "cohortId": "cohort_highschool_trajectories",
+              "delta": 6
+            }
+          },
+          "successText": "最後一球壓哨空心入網，全場歡呼聲驚起一群歸鳥。一行人浩浩蕩蕩殺進冰室，滿桌凍檸茶與西多士成了青春裡最響亮的記憶。",
+          "failText": "下半場體力見底被梁苡婷抄截反超，可大家還是笑成一團。賽後去冰室一人一杯凍檸茶，輸球照樣痛快。"
+        },
+        {
+          "id": "grp_traj_sketch",
+          "text": "陪場邊兩人加油，拍下眾人奔跑的合照",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 12,
+            "skills": {
+              "art": 2,
+              "social": 1
+            },
+            "groupAffection": {
+              "cohortId": "cohort_highschool_trajectories",
+              "delta": 8
+            }
+          },
+          "failEffects": {},
+          "successText": "快門按下時 J 正好把球拋向半空，Klay 咧嘴比了個大拇指。這張略微過曝的黃昏合照，多年後依然夾在每個人的書頁裡。"
+        }
+      ],
+      "description": "段考剛結束的橘紅黃昏，公屋街場的鐵網被夕陽烤得微熱。J 和 Klay 拍著磨舊的橡膠籃球約了場三對三，梁苡婷與張少鋒摩拳擦掌應戰；場邊 Joyce 邊翻記分牌邊起鬨，Chloe 靜靜遞過疊好的冰毛巾，Vienna 坐在石階上用速寫本定格大家揮汗奔跑的背影。"
+    },
+    {
+      "id": "grp_liubai_school_fest",
+      "type": "group",
+      "cohortId": "cohort_highschool_liubai",
+      "color": "gold",
+      "minAge": 15,
+      "minMetMembers": 3,
+      "title": "【群體劇情 · 中學《留白》】校慶後台失蹤劇本大搜查",
+      "cg": "evt_life_exam_cramming.png",
+      "desc": "校慶公演前夜，禮堂後台突然亂成一團——葉家穎與方芷晴熬夜改好的話劇總譜竟然不翼而飛！黃詠詩立刻拉起封鎖線逐人排查，陳醫生蹲在舞台邊檢視紙屑，許嘉琳舉機連拍取證，Dave 與阿滿打著手電筒翻遍幕布角落，最後在琴房逮到正叼著劇本聽何沛軒與阿豪排練的校貓。",
+      "choices": [
+        {
+          "id": "grp_liu_solve",
+          "text": "配合陳醫生與黃詠詩推理出貓咪路線",
+          "requireCheck": true,
+          "checkSkill": "study",
+          "checkAttr": "intelligence",
+          "difficulty": 11,
+          "successEffects": {
+            "mood": 14,
+            "attributes": {
+              "intelligence": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_highschool_liubai",
+              "delta": 10
+            }
+          },
+          "failEffects": {
+            "mood": 7,
+            "groupAffection": {
+              "cohortId": "cohort_highschool_liubai",
+              "delta": 6
+            }
+          },
+          "successText": "順著沾著松香粉的梅花腳印一路摸到琴房，劇本完好無損地壓在校貓肚皮下。陳醫生推了推眼鏡，黃詠詩罕見笑到直不起腰。",
+          "failText": "雖然一開始把嫌疑錯推給了偷吃宵夜的 Dave，但大家湊在一塊鬧騰的模樣，反而沖散了公演前一夜的緊繃。"
+        },
+        {
+          "id": "grp_liu_party",
+          "text": "發起禮堂牛雜宵夜，聽阿豪沛軒伴奏",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 13,
+            "skills": {
+              "social": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_highschool_liubai",
+              "delta": 8
+            }
+          },
+          "failEffects": {},
+          "successText": "劇本找回後誰也捨不得散場。加辣牛雜的香氣混著琴房傳出的即興鼓點與鋼琴聲，讓這場校慶前夜比正式演出更難忘。"
+        }
+      ],
+      "description": "校慶公演前夜，禮堂後台突然亂成一團——葉家穎與方芷晴熬夜改好的話劇總譜竟然不翼而飛！黃詠詩立刻拉起封鎖線逐人排查，陳醫生蹲在舞台邊檢視紙屑，許嘉琳舉機連拍取證，Dave 與阿滿打著手電筒翻遍幕布角落，最後在琴房逮到正叼著劇本聽何沛軒與阿豪排練的校貓。"
+    },
+    {
+      "id": "grp_university_midnight_radio",
+      "type": "group",
+      "cohortId": "cohort_university",
+      "color": "gold",
+      "minAge": 20,
+      "minMetMembers": 3,
+      "title": "【群體劇情 · 大學圈】凌晨兩點的宿舍畢業廣播夜",
+      "cg": "evt_life_graduation_toss.png",
+      "desc": "畢業前最後一場梅雨夜，高銘浩把簡陋麥克風搬上宿舍頂樓天台。吳舒羽提來百年茶行的冷萃烏龍，方若曦講起雪山營地的銀河，陸致遠與沈清嵐拿白床單當幕布投影四年來的底片與分鏡，鍾文博靠著水塔唸完寫給每個人的長詩。這晚沒有履歷與排名，只有屋簷滴答的雨聲。",
+      "choices": [
+        {
+          "id": "grp_uni_mic",
+          "text": "接過麥克風向整棟宿舍錄下青春宣言",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 16,
+            "attributes": {
+              "charisma": 2,
+              "willpower": 1
+            },
+            "groupAffection": {
+              "cohortId": "cohort_university",
+              "delta": 10
+            }
+          },
+          "failEffects": {},
+          "successText": "你的聲音穿過廉價動圈麥傳遍整棟宿舍樓，幾扇亮燈的窗戶跟著吹起口哨。高銘浩笑著按下保存鍵，把這捲卡帶放進鐵盒封存。"
+        },
+        {
+          "id": "grp_uni_album",
+          "text": "幫陸致遠和沈清嵐整理印出紀念專刊",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 12,
+            "skills": {
+              "art": 3
+            },
+            "worldlyScore": 45,
+            "groupAffection": {
+              "cohortId": "cohort_university",
+              "delta": 9
+            }
+          },
+          "failEffects": {},
+          "successText": "通宵排版加影印店趕工，清晨六點一百本還帶著油墨香的紀念冊新鮮出爐，每一頁都留著你們二十歲出頭最清澈的模樣。"
+        }
+      ],
+      "description": "畢業前最後一場梅雨夜，高銘浩把簡陋麥克風搬上宿舍頂樓天台。吳舒羽提來百年茶行的冷萃烏龍，方若曦講起雪山營地的銀河，陸致遠與沈清嵐拿白床單當幕布投影四年來的底片與分鏡，鍾文博靠著水塔唸完寫給每個人的長詩。這晚沒有履歷與排名，只有屋簷滴答的雨聲。"
+    },
+    {
+      "id": "grp_workplace_launch_night",
+      "type": "group",
+      "cohortId": "cohort_workplace",
+      "color": "gold",
+      "minAge": 25,
+      "minMetMembers": 3,
+      "title": "【群體劇情 · 職場同事圈】凌晨四點的上線慶功與突發危機",
+      "cg": "evt_life_startup_garage.png",
+      "desc": "旗艦專案凌晨上線前兩小時，對手突然砸錢發動全網抹黑通稿，機房流量同時遭遇惡意攻擊。趙天佑猛灌黑咖啡死守防火牆，顧承澤在白板前穩住排程，莊婉晴與陳秘書火速擬出律師函與回應稿，徐曼鈴和鄧子賢連夜揪出造假證據，盧泳琳則拎著熱宵夜衝進辦公室給全組續命。",
+      "choices": [
+        {
+          "id": "grp_work_lead",
+          "text": "統籌技術、公關與法務三線反擊破局",
+          "requireCheck": true,
+          "checkSkill": "work",
+          "checkAttr": "willpower",
+          "difficulty": 13,
+          "successEffects": {
+            "money": 180000,
+            "mood": 14,
+            "skills": {
+              "work": 3,
+              "social": 2
+            },
+            "worldlyScore": 120,
+            "groupAffection": {
+              "cohortId": "cohort_workplace",
+              "delta": 11
+            }
+          },
+          "failEffects": {
+            "money": 40000,
+            "mood": 6,
+            "groupAffection": {
+              "cohortId": "cohort_workplace",
+              "delta": 7
+            }
+          },
+          "successText": "天亮前反擊聲明與鐵證同步發出，伺服器扛住十倍湧入流量，產品口碑一夕翻盤爆紅。辦公室裡沒人歡呼跳起來，只彼此碰了碰手裡冷掉的咖啡杯。",
+          "failText": "雖然輿論平息慢了半拍、首日轉化略受影響，但這場硬仗把整支團隊擰成一股繩，往後誰也沒再輕易退縮。"
+        },
+        {
+          "id": "grp_work_support",
+          "text": "逐一安撫團隊分擔壓力，守住沒人累垮",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 12,
+            "health": 4,
+            "skills": {
+              "social": 3
+            },
+            "groupAffection": {
+              "cohortId": "cohort_workplace",
+              "delta": 9
+            }
+          },
+          "failEffects": {},
+          "successText": "你幫趙天佑接手了一輪監控、替莊婉晴泡了熱茶，把最緊繃的兩個小時拆解成能喘氣的節奏。天亮收工時，每個人都知道這間公司值得拚。"
+        }
+      ],
+      "description": "旗艦專案凌晨上線前兩小時，對手突然砸錢發動全網抹黑通稿，機房流量同時遭遇惡意攻擊。趙天佑猛灌黑咖啡死守防火牆，顧承澤在白板前穩住排程，莊婉晴與陳秘書火速擬出律師函與回應稿，徐曼鈴和鄧子賢連夜揪出造假證據，盧泳琳則拎著熱宵夜衝進辦公室給全組續命。"
+    },
+    {
+      "id": "grp_family_office_gala",
+      "type": "group",
+      "cohortId": "cohort_family_office",
+      "color": "gold",
+      "minAge": 24,
+      "minMetMembers": 2,
+      "title": "【群體劇情 · 家族辦公室圈】維港頂層私募閉門晚宴",
+      "cg": "evt_life_family_office_deal.png",
+      "desc": "成立家族辦公室後，你首度受邀踏入僅設十席的維港頂層閉門晚宴。霍峻廷彈開銀懷錶定下規矩，傅佩珊在長桌另端冷靜拆解跨境信託條款，白韻書舉杯點評牆上宋畫真跡；穿高訂襯衫的溫兆明偏偏叫主廚端上熱騰騰的大排檔乾炒牛河，程浩軒立刻笑著掏出籌碼起鬨對賭下一輪併購。",
+      "choices": [
+        {
+          "id": "grp_fo_alliance",
+          "text": "提議成立聯合投資池，站穩頂級資本圈",
+          "requireCheck": true,
+          "checkSkill": "invest",
+          "checkAttr": "charisma",
+          "difficulty": 14,
+          "successEffects": {
+            "money": 12000000,
+            "moneyMult": 1.08,
+            "skills": {
+              "invest": 4,
+              "social": 3
+            },
+            "worldlyScore": 320,
+            "groupAffection": {
+              "cohortId": "cohort_family_office",
+              "delta": 12
+            }
+          },
+          "failEffects": {
+            "money": 2000000,
+            "skills": {
+              "invest": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_family_office",
+              "delta": 7
+            }
+          },
+          "successText": "溫兆明夾起一筷子牛河點頭叫好，霍峻廷當場合上懷錶拍板跟投。這一晚簽下的聯合投資備忘錄，成了你日後撬動百億版圖的起點。",
+          "failText": "幾位老狐狸對條款仍有保留，沒當場敲定聯合池，但你沉穩的拆局功力已讓這張長桌記住了你的名字。"
+        },
+        {
+          "id": "grp_fo_toast",
+          "text": "敬溫兆明的牛河哲學，先交心不急談價",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 14,
+            "skills": {
+              "social": 3,
+              "invest": 2
+            },
+            "worldlyScore": 150,
+            "groupAffection": {
+              "cohortId": "cohort_family_office",
+              "delta": 10
+            }
+          },
+          "failEffects": {},
+          "successText": "放下生硬的估值簡報後，長桌氣氛瞬間鬆弛下來。白韻書多聊了兩句拍場暗湧，傅佩珊也私下留了直撥號碼給你。"
+        }
+      ],
+      "description": "成立家族辦公室後，你首度受邀踏入僅設十席的維港頂層閉門晚宴。霍峻廷彈開銀懷錶定下規矩，傅佩珊在長桌另端冷靜拆解跨境信託條款，白韻書舉杯點評牆上宋畫真跡；穿高訂襯衫的溫兆明偏偏叫主廚端上熱騰騰的大排檔乾炒牛河，程浩軒立刻笑著掏出籌碼起鬨對賭下一輪併購。"
+    },
+    {
+      "id": "grp_parents_reconciled_feast",
+      "type": "group",
+      "cohortId": "cohort_parents_reconciled",
+      "color": "gold",
+      "minAge": 18,
+      "minMetMembers": 2,
+      "title": "【群體劇情 · 老街親鄰圈】紅燒肉與陳皮紅豆沙：兩代人的團圓家宴",
+      "cg": "evt_life_new_home_keys.png",
+      "desc": "父母撕碎離婚協議書後，老房子飯廳第一次支起大圓桌。父親當年碼頭扛貨的過命老哥關樹根拎著紫砂壺與老普洱上門，馬美鳳鳳姨端來兩大鍋慢熬了四小時的陳皮紅豆沙，平日寡言的嚴無言也罕見換上乾淨襯衫替長輩斟酒。滿屋子紅燒肉香和笑聲，把冷清多年的舊家烘得暖呼呼的。",
+      "choices": [
+        {
+          "id": "grp_par_toast",
+          "text": "敬根叔、鳳姨與阿無，約定每年辦團圓宴",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 20,
+            "health": 8,
+            "energy": 10,
+            "skills": {
+              "social": 3
+            },
+            "parentsUpdate": {
+              "harmonyDelta": 10,
+              "accompanyBonus": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_parents_reconciled",
+              "delta": 14
+            }
+          },
+          "failEffects": {},
+          "successText": "父母相視一笑，根叔一口喝盡杯中老酒，鳳姨忙著往每人碗裡多舀一勺紅豆沙。從這晚起，這張圓桌成了每年中秋雷打不動的約定。"
+        },
+        {
+          "id": "grp_par_fund",
+          "text": "出資修繕老社區茶亭與夜燈，護父母散步",
+          "requireCheck": false,
+          "successEffects": {
+            "money": -20000,
+            "mood": 18,
+            "health": 6,
+            "worldlyScore": 120,
+            "parentsUpdate": {
+              "harmonyDelta": 10,
+              "accompanyBonus": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_parents_reconciled",
+              "delta": 16
+            }
+          },
+          "failEffects": {},
+          "successText": "隔月老巷口亮起整排暖黃路燈，茶亭木椅也換了新漆。鳳姨見人就誇你孝順細心，父親嘴上說亂花錢，晚飯後卻天天拉著母親出門散步。"
+        }
+      ],
+      "description": "父母撕碎離婚協議書後，老房子飯廳第一次支起大圓桌。父親當年碼頭扛貨的過命老哥關樹根拎著紫砂壺與老普洱上門，馬美鳳鳳姨端來兩大鍋慢熬了四小時的陳皮紅豆沙，平日寡言的嚴無言也罕見換上乾淨襯衫替長輩斟酒。滿屋子紅燒肉香和笑聲，把冷清多年的舊家烘得暖呼呼的。"
+    },
+    {
+      "id": "grp_philanthropy_clinic_day",
+      "type": "group",
+      "cohortId": "cohort_philanthropy",
+      "color": "gold",
+      "minAge": 16,
+      "minMetMembers": 2,
+      "title": "【群體劇情 · 公益星火圈】舊區大型義診與公益星火基金啟動日",
+      "cg": "evt_life_private_clinic.png",
+      "desc": "週末清晨的舊區禮堂排起長龍，電風扇在頭頂慢慢轉動。江靜彤脫下名流診所白袍，與蘇晴並肩替街坊長輩免費做神經與心血管篩檢；韓錦言在側廳搭起勞權與防詐諮詢台，一向低調的宋家豪則匿名包辦全場儀器與藥品費，只在門口幫忙派水。沒有媒體鏡頭，卻每個人眼裡都有光。",
+      "choices": [
+        {
+          "id": "grp_phil_lead",
+          "text": "號召建立常態化「社區醫療與法援網」",
+          "requireCheck": true,
+          "checkSkill": "social",
+          "checkAttr": "charisma",
+          "difficulty": 12,
+          "successEffects": {
+            "mood": 18,
+            "health": 5,
+            "skills": {
+              "social": 4
+            },
+            "worldlyScore": 180,
+            "charityCount": 1,
+            "groupAffection": {
+              "cohortId": "cohort_philanthropy",
+              "delta": 14
+            }
+          },
+          "failEffects": {
+            "mood": 12,
+            "groupAffection": {
+              "cohortId": "cohort_philanthropy",
+              "delta": 9
+            }
+          },
+          "successText": "四人當場在摺疊桌上敲定每月巡迴排期，宋家豪默默又加碼了一倍藥品預算。這張從舊區禮堂起步的互助網，往後撐住了無數普通家庭。",
+          "failText": "場地審批比預期繁瑣，常態化掛牌暫緩了半季，但街坊口耳相傳的口碑已讓越來越多志工主動敲門加入。"
+        },
+        {
+          "id": "grp_phil_hands",
+          "text": "挽袖當一天志工，陪蘇晴安頓最後長輩",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 16,
+            "health": 4,
+            "attributes": {
+              "willpower": 2
+            },
+            "charityCount": 1,
+            "groupAffection": {
+              "cohortId": "cohort_philanthropy",
+              "delta": 12
+            }
+          },
+          "failEffects": {},
+          "successText": "忙到傍晚腰痠背痛，但把最後一位獨居婆婆平安送回家門口、收下她硬塞的兩顆柑橘時，你覺得比談成億萬合約還踏實。"
+        }
+      ],
+      "description": "週末清晨的舊區禮堂排起長龍，電風扇在頭頂慢慢轉動。江靜彤脫下名流診所白袍，與蘇晴並肩替街坊長輩免費做神經與心血管篩檢；韓錦言在側廳搭起勞權與防詐諮詢台，一向低調的宋家豪則匿名包辦全場儀器與藥品費，只在門口幫忙派水。沒有媒體鏡頭，卻每個人眼裡都有光。"
+    },
+    {
+      "id": "grp_late_mentors_stargaze",
+      "type": "group",
+      "cohortId": "cohort_late_mentors",
+      "color": "gold",
+      "minAge": 48,
+      "minMetMembers": 2,
+      "title": "【群體劇情 · 歲月知己圈】煤油燈、古鐘錶與秋夜觀星茶會",
+      "cg": "evt_world_longevity_era.png",
+      "desc": "秋分深夜，微風帶著桂花與木香。蘇婉筠在書店露台端出溫熱酒釀花茶，莫彥清俯身替古董黃銅望遠鏡校準木星軌道，剛從川西高原歸來的秦嵐心攤開夾滿壓花的厚皮旅行畫冊。走過半生大風大浪，三位職人知己陪你坐在煤油燈下，慢慢聊起如何把有限光陰過得從容。",
+      "choices": [
+        {
+          "id": "grp_late_tea",
+          "text": "把半生領悟寫進秦嵐心畫冊，約定秋分聚",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 22,
+            "health": 10,
+            "energy": 12,
+            "skills": {
+              "art": 3
+            },
+            "groupAffection": {
+              "cohortId": "cohort_late_mentors",
+              "delta": 14
+            }
+          },
+          "failEffects": {},
+          "successText": "你在壓花旁寫下短短兩行字，蘇婉筠笑著添茶，秦嵐心把畫冊合緊收進布袋。往後每個秋分夜，露台那盞煤油燈總會準時為你們亮起。"
+        },
+        {
+          "id": "grp_late_clock",
+          "text": "向莫彥清請教古錶機芯，修習歲月定力",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 18,
+            "attributes": {
+              "willpower": 3,
+              "intelligence": 2
+            },
+            "groupAffection": {
+              "cohortId": "cohort_late_mentors",
+              "delta": 12
+            }
+          },
+          "failEffects": {},
+          "successText": "聽著微弱而規律的擺輪滴答聲，莫彥清笑道「齒輪不急，時間才走得準」。那一夜之後，你看待得失的心境徹底寬闊下來。"
+        }
+      ],
+      "description": "秋分深夜，微風帶著桂花與木香。蘇婉筠在書店露台端出溫熱酒釀花茶，莫彥清俯身替古董黃銅望遠鏡校準木星軌道，剛從川西高原歸來的秦嵐心攤開夾滿壓花的厚皮旅行畫冊。走過半生大風大浪，三位職人知己陪你坐在煤油燈下，慢慢聊起如何把有限光陰過得從容。"
+    },
+    {
+      "id": "grp_reunion_ten_years",
+      "type": "group",
+      "cohortId": "cohort_highschool_trajectories",
+      "color": "gold",
+      "minAge": 28,
+      "minMetMembers": 4,
+      "title": "【跨圈層群體劇情】十年青春同窗重逢夜",
+      "cg": "evt_life_celebrity_gala.png",
+      "desc": "中學畢業轉眼滿十年，你在老城懷舊餐館訂下三張大圓桌，把小學巷口玩伴、公屋街場球友與校報話劇社同窗難得聚齊一堂。有人成了重案督察與法醫，有人守著老茶行與畫室，也有人滿身風霜剛從低谷爬起。凍檸茶換成威士忌與老酒，喧鬧笑罵之間，大家才發覺當年微小的牽掛早已織成彼此的後盾。",
+      "choices": [
+        {
+          "id": "grp_reun_host",
+          "text": "豪氣買單致詞敬青春，重溫當年舊夢想",
+          "requireCheck": false,
+          "successEffects": {
+            "money": -15000,
+            "mood": 20,
+            "skills": {
+              "social": 4
+            },
+            "worldlyScore": 150,
+            "groupAffection": {
+              "cohortId": "cohort_elementary",
+              "delta": 8
+            },
+            "extraGroupAffection": [
+              {
+                "cohortId": "cohort_highschool_trajectories",
+                "delta": 10
+              },
+              {
+                "cohortId": "cohort_highschool_liubai",
+                "delta": 10
+              }
+            ]
+          },
+          "failEffects": {},
+          "successText": "全場舉杯起鬨，Klay 與 Dave 搶著翻出中學糗事，Vienna 在餐巾紙上又畫了一幅速寫。那晚誰都沒提前離席，一直聊到街燈熄滅。"
+        },
+        {
+          "id": "grp_reun_quiet",
+          "text": "逐桌敬酒聽十年甘苦，記下誰需要援手",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 16,
+            "attributes": {
+              "charisma": 3
+            },
+            "groupAffection": {
+              "cohortId": "cohort_highschool_trajectories",
+              "delta": 9
+            },
+            "extraGroupAffection": [
+              {
+                "cohortId": "cohort_highschool_liubai",
+                "delta": 9
+              }
+            ]
+          },
+          "failEffects": {},
+          "successText": "你沒搶著站到主位，而是記下了誰家裡缺醫療門路、誰的小店差一筆周轉。散場後幾通低調的電話，悄悄拉住了好幾位老同學的人生。"
+        }
+      ],
+      "description": "中學畢業轉眼滿十年，你在老城懷舊餐館訂下三張大圓桌，把小學巷口玩伴、公屋街場球友與校報話劇社同窗難得聚齊一堂。有人成了重案督察與法醫，有人守著老茶行與畫室，也有人滿身風霜剛從低谷爬起。凍檸茶換成威士忌與老酒，喧鬧笑罵之間，大家才發覺當年微小的牽掛早已織成彼此的後盾。"
+    },
+    {
+      "id": "grp_apex_monaco_yacht_gala",
+      "type": "group",
+      "cohortId": "cohort_apex_celebrities",
+      "color": "gold",
+      "minAge": 24,
+      "minMetMembers": 2,
+      "title": "【殿堂群體劇情】摩納哥超級遊艇慈善之夜",
+      "cg": "evt_life_celebrity_gala.png",
+      "desc": "地中海夜風微鹹，一百四十公尺超級遊艇停泊在摩納哥灣外，甲板香檳塔映著岸上萬家燈火。蘇映雪剛替慈善拍賣唸完開場，林星瑤在露天鋼琴旁試音，顧霆川與伊莎貝拉舉杯迎上來打趣。拍賣槌即將落向今夜壓軸孤品，全球媒體與名流的目光正同時聚焦在你身上。",
+      "choices": [
+        {
+          "id": "grp_monaco_bid",
+          "text": "豪擲標下壓軸孤品，捐作青年藝術基金",
+          "requireCheck": false,
+          "successEffects": {
+            "money": -5000000,
+            "mood": 15,
+            "worldlyScore": 1500,
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 12
+            }
+          },
+          "failEffects": {},
+          "successText": "你從容舉牌定音，隨即宣布把孤品全數捐出成立青年藝術獎學金。蘇映雪與顧霆川率先起立鼓掌，隔天歐洲各大頭版全留給了這個名字。"
+        },
+        {
+          "id": "grp_monaco_duet",
+          "text": "聯手林星瑤、蘇映雪即興演出點燃全場",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 18,
+            "skills": {
+              "art": 3,
+              "social": 3
+            },
+            "worldlyScore": 900,
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 10
+            }
+          },
+          "failEffects": {},
+          "successText": "沒有預先彩排，鋼琴、歌聲與即興朗誦在海風裡意外契合。伊莎貝拉笑著帶頭捐出當季高訂拍賣，這場海面夜宴成了名流圈津津樂道的傳奇。"
+        }
+      ],
+      "description": "地中海夜風微鹹，一百四十公尺超級遊艇停泊在摩納哥灣外，甲板香檳塔映著岸上萬家燈火。蘇映雪剛替慈善拍賣唸完開場，林星瑤在露天鋼琴旁試音，顧霆川與伊莎貝拉舉杯迎上來打趣。拍賣槌即將落向今夜壓軸孤品，全球媒體與名流的目光正同時聚焦在你身上。"
+    },
+    {
+      "id": "grp_apex_cannes_premiere",
+      "type": "group",
+      "cohortId": "cohort_apex_celebrities",
+      "color": "purple",
+      "minAge": 26,
+      "minMetMembers": 3,
+      "title": "【殿堂群體劇情】坎城星光首映私宴",
+      "cg": "evt_world_art_renaissance.png",
+      "desc": "坎城盧米埃爾廳燈光亮起，陳默寒執導、蘇映雪與顧霆川聯袂主演的史詩長片收穫整整十五分鐘起立鼓掌。散場後的海濱別墅私宴褪去紅毯喧囂，阿斯特麗德公主與伊莎貝拉赤腳倚在石欄旁碰杯，陳默寒難得卸下冷峻神色，把那捲編號 001 的試映拷貝推到你眼前。",
+      "choices": [
+        {
+          "id": "grp_cannes_fund",
+          "text": "出資成立「世紀光影基金」護獨立電影",
+          "requireCheck": false,
+          "successEffects": {
+            "money": -10000000,
+            "worldlyScore": 2200,
+            "skills": {
+              "art": 4
+            },
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 12
+            }
+          },
+          "failEffects": {},
+          "successText": "你與陳默寒現場簽下創始備忘錄，為全球獨立製片開闢不看流量的專屬院線。蘇映雪笑稱，這回真把好電影留給了下個世紀。"
+        },
+        {
+          "id": "grp_cannes_toast",
+          "text": "與眾影壇傳奇圍坐深談，把這夜留作私藏",
+          "requireCheck": false,
+          "successEffects": {
+            "mood": 16,
+            "attributes": {
+              "charisma": 3
+            },
+            "worldlyScore": 1100,
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 10
+            }
+          },
+          "failEffects": {},
+          "successText": "關掉閃光燈後，幾位站上世界之巔的創作者聊起各自最窘迫的入行往事。海風吹散酒氣，這份不對外公開的情誼比獎盃更長久。"
+        }
+      ],
+      "description": "坎城盧米埃爾廳燈光亮起，陳默寒執導、蘇映雪與顧霆川聯袂主演的史詩長片收穫整整十五分鐘起立鼓掌。散場後的海濱別墅私宴褪去紅毯喧囂，阿斯特麗德公主與伊莎貝拉赤腳倚在石欄旁碰杯，陳默寒難得卸下冷峻神色，把那捲編號 001 的試映拷貝推到你眼前。"
+    },
+    {
+      "id": "grp_apex_davos_summit",
+      "type": "group",
+      "cohortId": "cohort_apex_celebrities",
+      "color": "blue",
+      "minAge": 30,
+      "minMetMembers": 2,
+      "title": "【殿堂群體劇情】達沃斯百億閉門峰會",
+      "cg": "evt_world_peace_treaty.png",
+      "desc": "阿爾卑斯雪峰籠罩在夜霧裡，最高規格的閉門圓桌廳內外佈滿維安，長桌上只擺著礦泉水與加密檔案。維多利亞・羅斯柴爾德指尖輕叩歐債圖表，亞歷山大總統凝視能源航道地圖，阿斯特麗德公主負責折衝歐洲議會，艾琳娜・馮則攤開一份足以改寫人類壽命的量子生命科學簡報。未來十年的世界規則，就在今夜落筆。",
+      "choices": [
+        {
+          "id": "grp_davos_alliance",
+          "text": "主導簽署清潔能源與長壽平權跨國公約",
+          "requireCheck": false,
+          "successEffects": {
+            "worldlyScore": 3500,
+            "skills": {
+              "invest": 4,
+              "work": 4
+            },
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 14
+            }
+          },
+          "failEffects": {},
+          "successText": "歷經四小時針鋒相對的博弈，四方終於在你擬出的平衡條款上落筆簽字。天亮時雪峰放晴，一場原本可能席捲全球的能源震盪被悄然化解。"
+        },
+        {
+          "id": "grp_davos_science",
+          "text": "聯手維多利亞重倉領投艾琳娜奇點計畫",
+          "requireCheck": false,
+          "successEffects": {
+            "attributes": {
+              "intelligence": 5
+            },
+            "skills": {
+              "study": 4,
+              "invest": 3
+            },
+            "worldlyScore": 2400,
+            "groupAffection": {
+              "cohortId": "cohort_apex_celebrities",
+              "delta": 12
+            }
+          },
+          "failEffects": {},
+          "successText": "維多利亞收起純金鋼筆爽快跟投，艾琳娜眼底難得亮起近乎孩童的興奮光芒。日內瓦量子陣列自此全面解封，替你點亮了窺見世界線真相的火炬。"
+        }
+      ],
+      "description": "阿爾卑斯雪峰籠罩在夜霧裡，最高規格的閉門圓桌廳內外佈滿維安，長桌上只擺著礦泉水與加密檔案。維多利亞・羅斯柴爾德指尖輕叩歐債圖表，亞歷山大總統凝視能源航道地圖，阿斯特麗德公主負責折衝歐洲議會，艾琳娜・馮則攤開一份足以改寫人類壽命的量子生命科學簡報。未來十年的世界規則，就在今夜落筆。"
+    }
+  ]
+}
