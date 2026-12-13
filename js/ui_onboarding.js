@@ -29,24 +29,44 @@ const TURN1_TUTORIAL_STEPS = [
   {
     id: 'open_desk',
     target: '[data-object="desk"]',
+    targets: ['[data-object="desk"]'],
+    requireAction: 'open_backpack',
+    gateHint: '👆 請點擊框內的「書檯」打開時間背包',
     title: '第 1 步：時間有限，人生就是取捨',
     text: '你的人生被濃縮成一張張時間畫布——每一格都是這半年的真實光陰，填滿就不能再塞；成長、休息與陪伴永遠需要取捨。先點「書檯」打開時間背包吧！',
     ctaLabel: '👉 立即打開書檯',
     ctaAction: 'open_backpack',
   },
   {
+    id: 'move_mandatory',
+    target: '#backpack-grid',
+    targets: ['#backpack-grid', '#bp-float-bar'],
+    requireAction: 'move_mandatory',
+    gateHint: '🔄 請拖移或點選強制方塊並轉一轉（按 R／旋轉鈕）',
+    title: '第 2 步：人生逃避不了的「強制方塊」',
+    text: '在每一個時段，都會有一些責任是不能逃避的——6 歲時，你一定要上課，也一定要跟家庭互動（家務與通勤），逃避不了。試著拖移或點選棋盤裡的強制方塊並轉一轉，把插頭轉向好接通的方向！',
+    ctaLabel: null,
+    ctaAction: null,
+  },
+  {
     id: 'place_block',
     target: '#block-palette',
-    title: '第 2 步：大塊高回報，點 ↻ 旋轉再拖入',
-    text: '灰框「強制方塊」是人生必盡責任（如上學）；越大的方塊回報越高也越佔空間。從左側拖 1 個活動方塊進空格，點卡片右上角「↻」（或按 R）可先旋轉再拖出！',
+    targets: ['#block-palette', '#backpack-grid'],
+    requireAction: 'place_block',
+    gateHint: '🧩 請從左側拖 1 個活動方塊放進中間棋盤空格',
+    title: '第 3 步：大塊高回報，點 ↻ 旋轉再拖入',
+    text: '越大的活動方塊回報越高也越佔空間。從左側拖 1 個活動方塊進中間空格，點卡片右上角「↻」（或按 R）可先旋轉方向再拖出！',
     ctaLabel: null,
     ctaAction: null,
   },
   {
     id: 'finish_turn',
-    target: '#backpack-summary',
-    title: '第 3 步：讀懂右欄 4 數值，記得留空位休息',
-    text: '看右邊「即時結算」：精力不夠會過勞鎖格、心態影響成長效率、健康歸零會病變、金錢支撐花費。建議再拖 1 個「🌿 休養」方塊回血防過勞，最後按右下角確認排程！',
+    target: '#backpack-vitals-bar',
+    targets: ['#backpack-vitals-bar', '#backpack-summary'],
+    requireAction: null,
+    gateHint: null,
+    title: '第 4 步：讀懂上下即時結算，記得留空位休息',
+    text: '看棋盤上方 4 維狀態（精力不夠會過勞鎖格、心態影響效率、健康是壽命底線、金錢支撐花費）與下方預期收穫；點「✓ 我懂了」即可自由補 1 個休養方塊並確認排程！',
     ctaLabel: null,
     ctaAction: null,
   },
@@ -55,17 +75,24 @@ const TURN1_TUTORIAL_STEPS = [
 const TURN2_COMPANION_STEPS = [
   {
     id: 'open_npc_tab',
-    target: '[data-bp-cat="npc"]',
+    target: '#backpack-npc-panel',
+    targets: ['[data-object="desk"]'],
+    bpTargets: ['#backpack-npc-panel'],
+    requireAction: 'open_backpack',
+    gateHint: '👥 請點擊「書檯」打開時間背包查看右側親友',
     title: '親友教學 1/2：獨行快，同行遠',
-    text: '你在小學結識了同班同學！以後可隨時在「電話簿」聯絡他們。現在打開時間背包，切到左側「👥 親友」分頁看看他們的陪伴方塊。',
-    ctaLabel: '👥 打開書檯並切到「親友」分頁',
+    text: '你在小學結識了同班同學！打開時間背包，看右側「👥 親友方塊」專區——那裡直接列出每位夥伴的關係、好感與可借詞條。',
+    ctaLabel: '👥 打開書檯看右側親友方塊',
     ctaAction: 'open_backpack_npc',
   },
   {
     id: 'link_ports',
     target: '#backpack-grid',
+    targets: ['#backpack-grid', '#backpack-npc-panel'],
+    requireAction: 'place_npc',
+    gateHint: '🤝 請從右側拖 1 位親友方塊進棋盤，貼齊同色插頭',
     title: '親友教學 2/2：對齊同色插頭，接通連攜光橋！',
-    text: '把同班同學方塊拖到活動方塊旁邊，讓邊緣的「同色插頭」（或休養塊的白色萬用插頭）相鄰緊貼；點卡片「↻」或按 R 可旋轉方向。亮起光橋即可雙倍成長並培養情誼！',
+    text: '從右側把同班同學方塊拖到活動（含強制方塊）旁邊，讓邊緣的「同色插頭」或白色萬用插頭相鄰緊貼；點卡片「↻」或按 R 可旋轉方向。亮起光橋即可雙倍成長並培養情誼！',
     ctaLabel: null,
     ctaAction: null,
   },
@@ -100,14 +127,95 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
   let draftDislike = null;
   let newGameMode = false;
   let prefTouched = false;
+  let prologueStep = 0; // 0..4 五幕重生開場劇情
+  let prologueSkipped = false;
   let tutorialPhase = 'turn1'; // 'turn1' | 'turn2_companion'
   let tutorialStepIdx = 0;
   let tutorialActive = false;
 
+  let spotlightSelectors = null;
+  let spotlightResizeBound = false;
+
+  function ensureSpotlightLayer() {
+    let layer = document.getElementById('tutorial-spotlight-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'tutorial-spotlight-layer';
+      layer.className = 'tut-spotlight-layer';
+      layer.hidden = true;
+      layer.innerHTML = `
+        <div class="tut-spotlight-scrim" data-scrim="top"></div>
+        <div class="tut-spotlight-scrim" data-scrim="bottom"></div>
+        <div class="tut-spotlight-scrim" data-scrim="left"></div>
+        <div class="tut-spotlight-scrim" data-scrim="right"></div>
+        <div class="tut-spotlight-frame" aria-hidden="true"></div>
+      `;
+      layer.addEventListener('click', (e) => {
+        if (e.target && e.target.classList && e.target.classList.contains('tut-spotlight-scrim')) {
+          const frame = layer.querySelector('.tut-spotlight-frame');
+          if (frame) {
+            frame.classList.remove('is-nudge');
+            void frame.offsetWidth;
+            frame.classList.add('is-nudge');
+          }
+        }
+      });
+      document.body.appendChild(layer);
+    }
+    if (!spotlightResizeBound) {
+      spotlightResizeBound = true;
+      window.addEventListener('resize', () => {
+        if (spotlightSelectors) positionSpotlightMask(spotlightSelectors);
+      });
+    }
+    return layer;
+  }
+
+  function positionSpotlightMask(selectors) {
+    const layer = ensureSpotlightLayer();
+    const list = Array.isArray(selectors) ? selectors : selectors ? [selectors] : [];
+    const rects = [];
+    for (const sel of list) {
+      const el = document.querySelector(sel);
+      if (!el || el.hidden) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) rects.push(r);
+    }
+    if (rects.length === 0) {
+      layer.hidden = true;
+      return;
+    }
+    const pad = 8;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const left = Math.max(0, Math.floor(Math.min(...rects.map((r) => r.left)) - pad));
+    const top = Math.max(0, Math.floor(Math.min(...rects.map((r) => r.top)) - pad));
+    const right = Math.min(vw, Math.ceil(Math.max(...rects.map((r) => r.right)) + pad));
+    const bottom = Math.min(vh, Math.ceil(Math.max(...rects.map((r) => r.bottom)) + pad));
+    const width = Math.max(0, right - left);
+    const height = Math.max(0, bottom - top);
+
+    const sTop = layer.querySelector('[data-scrim="top"]');
+    const sBot = layer.querySelector('[data-scrim="bottom"]');
+    const sLeft = layer.querySelector('[data-scrim="left"]');
+    const sRight = layer.querySelector('[data-scrim="right"]');
+    const frame = layer.querySelector('.tut-spotlight-frame');
+
+    sTop.style.cssText = `top:0;left:0;width:100vw;height:${top}px;`;
+    sBot.style.cssText = `top:${bottom}px;left:0;width:100vw;height:${Math.max(0, vh - bottom)}px;`;
+    sLeft.style.cssText = `top:${top}px;left:0;width:${left}px;height:${height}px;`;
+    sRight.style.cssText = `top:${top}px;left:${right}px;width:${Math.max(0, vw - right)}px;height:${height}px;`;
+    frame.style.cssText = `top:${top}px;left:${left}px;width:${width}px;height:${height}px;`;
+    layer.hidden = false;
+  }
+
   function clearSpotlight() {
+    spotlightSelectors = null;
     document.querySelectorAll('.tutorial-spotlight-ring').forEach((el) => {
       el.classList.remove('tutorial-spotlight-ring');
     });
+    const layer = document.getElementById('tutorial-spotlight-layer');
+    if (layer) layer.hidden = true;
   }
 
   /** U5：按需一次性語境小貼士（全周目每種只彈一次、不鎖操作、點「我知道了」即收起） */
@@ -160,24 +268,377 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     return `./assets/game/player_portraits/player_${gender}_${stageKey}_${mood}.png`;
   }
 
+  function resolveChildRoomPreview() {
+    return './assets/game/cg/events/evt_life_rebirth_memory_room.png';
+  }
+
   function openOnboardingModal(opts = {}) {
     const { run } = getState();
     newGameMode = Boolean(opts && opts.isNewGame);
     prefTouched = false;
+    prologueStep = 0;
+    prologueSkipped = false;
     draftGender = newGameMode ? 'neutral' : (run?.playerGender || 'neutral');
     draftName = newGameMode ? '林晨' : (run?.playerName || '林晨');
     draftNarrativeMode = newGameMode ? false : Boolean(run?.narrativeMode || run?.originConfig?.narrativeMode);
     draftLove = newGameMode ? '' : (run?.preferences?.love || '');
     draftDislike = newGameMode ? '' : (run?.preferences?.dislike || '');
-    /* 開場簡介與主角設定合併在同一頁：標題隨情境切換，讓玩家知道自己正處於「一頁完成開局」 */
     const titleEl = document.getElementById('onboarding-title');
     if (titleEl) {
       titleEl.textContent = newGameMode
-        ? '✨ 開始新人生 · 開場簡介與主角設定（一頁完成）'
+        ? '🌙 重生序章 · 回到 6 歲那年'
         : '✨ 主角設定 · 五階段立繪與啟程導覽';
     }
     renderOnboardingModal();
     openModal('onboarding');
+  }
+
+  function commitNewOrUpdatedIdentity({ curGender, curName, curNarrative, curLove, curDislike, hasBothPrefs, requireBothNow }) {
+    if (requireBothNow && !hasBothPrefs) {
+      showToast('請同時選擇 1 項「最熱愛」與 1 項「最排斥」領域！', 'error');
+      return;
+    }
+    if (newGameMode && typeof actions.startFreshGameWithIdentity === 'function') {
+      const res = actions.startFreshGameWithIdentity({
+        name: curName || '林晨',
+        gender: curGender,
+        narrativeMode: curNarrative,
+        preferences: { love: curLove, dislike: curDislike },
+      });
+      if (!res?.ok) {
+        showToast(res?.reason || '無法建立新人生，請檢查設定。', 'error');
+        return;
+      }
+      newGameMode = false;
+      prologueStep = 0;
+      prologueSkipped = false;
+      if (typeof closeTitleScreen === 'function') closeTitleScreen();
+      closeModal('onboarding');
+      actions.markTutorialDone(false);
+      tutorialPhase = 'turn1';
+      tutorialStepIdx = 0;
+      tutorialActive = true;
+      renderAll();
+      renderTutorialFloat();
+      showToast(`歡迎回到 6 歲，${res.playerName}！先跟著右下角導引打開書檯吧。`, 'gold');
+      if (typeof onNewGameStarted === 'function') onNewGameStarted(res);
+      return;
+    }
+    const payload = {
+      name: curName || '林晨',
+      gender: curGender,
+      narrativeMode: curNarrative,
+    };
+    if (hasBothPrefs) {
+      payload.preferences = { love: curLove, dislike: curDislike };
+    }
+    const res = actions.setPlayerIdentity(payload);
+    if (!res?.ok) {
+      showToast(res?.reason || '儲存失敗', 'error');
+      return;
+    }
+    showToast(
+      res.narrativeMode
+        ? `已更新主角設定：${res.playerName}（漫遊敘事模式已開啟）`
+        : `已更新主角設定：${res.playerName}`,
+      'gold'
+    );
+    closeModal('onboarding');
+    renderAll();
+  }
+
+  function renderRebirthPrologue(body, ctx) {
+    const { curGender, curName, curNarrative, curLove, curDislike, hasBothPrefs } = ctx;
+    const stepLabels = ['病床彌留', '鏡中醒來', '重返童年', '今生誓願', '前世殘影'];
+    const dotsHtml = stepLabels
+      .map(
+        (lbl, idx) => `
+          <span class="prologue-dot${idx === prologueStep ? ' is-current' : idx < prologueStep ? ' is-done' : ''}">
+            <i class="prologue-dot__num">${idx + 1}</i>
+            <span class="prologue-dot__lbl">${lbl}</span>
+          </span>
+        `
+      )
+      .join('');
+
+    let sceneHtml = '';
+    if (prologueStep === 0) {
+      sceneHtml = `
+        <div class="prologue-scene prologue-scene--bed" data-prologue-step="0">
+          <div class="prologue-scene__eyebrow">序章 1/5 · 病床上的最後一頁</div>
+          <h3 class="prologue-scene__title">「……如果，能重來一次就好了……」</h3>
+          <div class="prologue-room-grid">
+            <div class="prologue-room-preview">
+              <img src="./assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png" alt="病床彌留" class="prologue-room-img" />
+              <div class="prologue-calendar-tag">🏥 庸碌一生的盡頭</div>
+            </div>
+            <div class="prologue-story">
+              <p>消毒水的氣味在鼻尖漸漸淡去，床畔監護儀的滴答聲越來越遠。</p>
+              <p>你閉上眼，回想起這庸碌的一生——為了應付眼前的瑣事日復一日，錯過了真正想鑽研的本事、沒能抓住幾次改寫命運的時代浪潮，連身邊最在乎的人，都來不及好好陪伴。</p>
+              <p>太多想做的事還沒有動手，太多遺憾卡在胸口。意識沉入黑暗前的最後一念，只剩下微弱的不甘：</p>
+              <blockquote class="prologue-quote">「要是能回到最初……我絕不會再這樣渾渾噩噩過完這輩子。」</blockquote>
+            </div>
+          </div>
+          <div class="prologue-actions">
+            <button class="px-btn px-btn--gold" type="button" id="btn-prologue-next">閉上雙眼，沉入黑暗 →</button>
+          </div>
+        </div>
+      `;
+    } else if (prologueStep === 1) {
+      const childPortrait = resolvePortraitPath(curGender, 'child', 'normal');
+      sceneHtml = `
+        <div class="prologue-scene prologue-scene--mirror" data-prologue-step="1">
+          <div class="prologue-scene__eyebrow">序章 2/5 · 睜開眼，鏡子裡的孩子</div>
+          <h3 class="prologue-scene__title">這雙手……怎麼變這麼小？</h3>
+          <div class="prologue-mirror-grid">
+            <div class="prologue-mirror-frame">
+              <img src="${esc(childPortrait)}" alt="6 歲鏡中模樣" class="prologue-mirror-img" />
+              <span class="prologue-mirror-caption">鏡中的自己（6 歲）</span>
+            </div>
+            <div class="prologue-mirror-side">
+              <div class="prologue-story">
+                <p>晨光刺進眼皮，你猛然睜開雙眼。原本佈滿皺紋與針孔的雙手，此刻竟成了一雙小小的孩童手掌。</p>
+                <p>你跌跌撞撞爬下床，走到老立鏡前，看著鏡子裡稚氣未脫的臉龐——</p>
+              </div>
+              <div class="onboard-gender-group">
+                <span class="onboard-gender-lbl">鏡子裡的你，是哪一種模樣？</span>
+                <div class="onboard-gender-btns">
+                  ${[
+                    ['male', '👦 小男孩'],
+                    ['female', '👧 小女孩'],
+                    ['neutral', '✨ 中性'],
+                  ]
+                    .map(
+                      ([g, lbl]) => `
+                    <button class="px-btn px-btn--small ${curGender === g ? 'px-btn--primary' : ''}" type="button" data-onboard-gender="${g}">
+                      ${lbl}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+              <label class="venture-field prologue-name-field">
+                <span>這一世的名字</span>
+                <input id="input-player-name" type="text" maxlength="16" value="${esc(curName)}" placeholder="請輸入姓名（預設：林晨）" />
+              </label>
+            </div>
+          </div>
+          <div class="prologue-actions">
+            <button class="px-btn px-btn--small" type="button" id="btn-prologue-prev">← 上一幕</button>
+            <button class="px-btn px-btn--gold" type="button" id="btn-prologue-next">轉頭看看這間房間 →</button>
+          </div>
+        </div>
+      `;
+    } else if (prologueStep === 2) {
+      const roomImg = resolveChildRoomPreview();
+      sceneHtml = `
+        <div class="prologue-scene prologue-scene--room" data-prologue-step="2">
+          <div class="prologue-scene__eyebrow">序章 3/5 · 泛黃日曆與童年房間</div>
+          <h3 class="prologue-scene__title">這不是夢——我真的重生回到 6 歲了！</h3>
+          <div class="prologue-room-grid">
+            <div class="prologue-room-preview">
+              <img src="${esc(roomImg)}" alt="童年房間" class="prologue-room-img" />
+              <div class="prologue-calendar-tag">📅 6 歲 · 春季 · 第 1 回合</div>
+            </div>
+            <div class="prologue-story">
+              <p>你轉身望向書檯上的撕頁日曆、斑駁的木頭書架，還有窗外那片記憶裡早已拆遷的老社區天空。</p>
+              <p>牆上的掛曆清清楚楚印著你 <strong>6 歲那年的春天</strong>。熟悉的地板紋路、陽光灑在床單上的溫度，全都真實得讓人發抖。</p>
+              <blockquote class="prologue-quote">「老天真的給了我第二次機會……這間房間、這條人生路，我全都回來了！」</blockquote>
+            </div>
+          </div>
+          <div class="prologue-actions">
+            <button class="px-btn px-btn--small" type="button" id="btn-prologue-prev">← 上一幕</button>
+            <button class="px-btn px-btn--gold" type="button" id="btn-prologue-next">深吸一口氣，下定決心 →</button>
+          </div>
+        </div>
+      `;
+    } else if (prologueStep === 3) {
+      const prefHintHtml = !hasBothPrefs
+        ? `<div class="onboard-pref-warn">⚠️ 請同時選擇 <strong>1 項今生最熱愛</strong> 與 <strong>1 項最抗拒</strong>（不可重複）。</div>`
+        : `<div class="onboard-pref-ok">✓ 誓願已定：今生全心投入熱愛，也記住自己最排斥的事。</div>`;
+      sceneHtml = `
+        <div class="prologue-scene prologue-scene--vow" data-prologue-step="3">
+          <div class="prologue-scene__eyebrow">序章 4/5 · 痛定思痛，許下今生誓願</div>
+          <h3 class="prologue-scene__title">這一輩子，我一定要彌補所有遺憾！</h3>
+          <div class="prologue-story">
+            <p>你坐在床沿胡思亂想了好一會兒，心跳才漸漸平復。上輩子什麼都想兼顧、最後什麼都沒做成；這一次，你握緊拳頭在心底立下最清晰的誓言——</p>
+          </div>
+          <div class="onboard-pref-box">
+            <div class="onboard-pref-box__head">
+              <strong>⚖️ 今生誓願（必選：1 項最熱愛 ＋ 1 項最抗拒）</strong>
+              <button class="px-btn px-btn--tiny" type="button" id="btn-onboard-rand-pref">🎲 交給直覺</button>
+            </div>
+            <div class="onboard-gender-group">
+              <span class="onboard-gender-lbl">💛「這一輩子，我下定決心要全力投入……」<small>（放該領域方塊：心態 +2、技能成長 +10%）</small></span>
+              <div class="onboard-gender-btns">
+                ${PREF_OPTIONS.map(
+                  ([k, lbl]) => `
+                  <button class="px-btn px-btn--small ${curLove === k ? 'px-btn--gold' : ''}" type="button" data-onboard-love="${k}">
+                    ${lbl}
+                  </button>`
+                ).join('')}
+              </div>
+            </div>
+            <div class="onboard-gender-group">
+              <span class="onboard-gender-lbl">🌧️「這一輩子，我不再沉迷、最抗拒……」<small>（放該領域方塊：心態 -6、正心態回復減半；家人與休養豁免）</small></span>
+              <div class="onboard-gender-btns">
+                ${PREF_OPTIONS.map(
+                  ([k, lbl]) => `
+                  <button class="px-btn px-btn--small ${curDislike === k ? 'px-btn--primary' : ''}" type="button" data-onboard-dislike="${k}" ${k === curLove ? 'disabled' : ''}>
+                    ${lbl}
+                  </button>`
+                ).join('')}
+              </div>
+            </div>
+            ${prefHintHtml}
+          </div>
+          <div class="prologue-actions">
+            <button class="px-btn px-btn--small" type="button" id="btn-prologue-prev">← 上一幕</button>
+            <button class="px-btn px-btn--gold" type="button" id="btn-prologue-next" ${hasBothPrefs ? '' : 'disabled'}>回想前世殘存的記憶 →</button>
+          </div>
+        </div>
+      `;
+    } else {
+      sceneHtml = `
+        <div class="prologue-scene prologue-scene--memory" data-prologue-step="4">
+          <div class="prologue-scene__eyebrow">序章 5/5 · 正在褪色的前世記憶</div>
+          <h3 class="prologue-scene__title">父母離婚的那一年……還有能賺大錢的模糊記憶</h3>
+          <div class="prologue-story">
+            <p>你努力想把上輩子所有大事背下來，記憶卻像潮水般飛快褪色，只剩兩段最深的殘影——</p>
+            <p>其一，是<strong>上一輩子父母離婚的那個陰雨天</strong>。你隱約記得那個年紀家裡爆發了無法挽回的裂痕……這一世，你想用哪種步調面對命運？</p>
+          </div>
+
+          <div class="prologue-mode-grid">
+            <button class="prologue-mode-card${!curNarrative ? ' is-selected' : ''}" type="button" data-prologue-mode="standard">
+              <div class="prologue-mode-card__head">
+                <strong>⚔️ 標準人生模式</strong>
+                <span class="px-tag">輪迴點 ×1.0</span>
+              </div>
+              <p>直面原本的過勞壓力、時代死劫與父母婚姻危機，親手在有限時間裡逆轉命運。</p>
+            </button>
+            <button class="prologue-mode-card${curNarrative ? ' is-selected' : ''}" type="button" data-prologue-mode="narrative">
+              <div class="prologue-mode-card__head">
+                <strong>🌿 漫遊敘事模式</strong>
+                <span class="px-tag">關閉過勞稅 · 死劫 -3 · 父母修復延至 40 歲</span>
+              </div>
+              <p>輕鬆體驗劇情、親友羈絆與全部 18 種結局（輪迴記憶點結算為 ×0.5）。</p>
+            </button>
+          </div>
+
+          <label class="prologue-hidden-chk" aria-hidden="true">
+            <input type="checkbox" id="chk-onboard-narrative-mode" ${curNarrative ? 'checked' : ''}>
+          </label>
+
+          <div class="prologue-fragments" aria-label="前世致富記憶碎片">
+            <div class="prologue-fragments__head">✦ 腦海一閃而過的模糊財富記憶（字句正在消散……）</div>
+            <div class="prologue-fragments__chips">
+              <span class="prologue-frag-chip">「……好像要買……網█股……？」</span>
+              <span class="prologue-frag-chip">「……那串叫比█的……會暴漲……？」</span>
+              <span class="prologue-frag-chip">「……2008 大家都拋售時……買進……？」</span>
+              <span class="prologue-frag-chip">「……市中心那棟……老地皮……？」</span>
+            </div>
+            <p class="prologue-fragments__note">細節已經模糊得抓不住了……等時代浪潮真正捲起那天，再靠今生的眼界與直覺去把握吧！</p>
+          </div>
+
+          <div class="prologue-actions">
+            <button class="px-btn px-btn--small" type="button" id="btn-prologue-prev">← 上一幕</button>
+            <button class="px-btn px-btn--gold" type="button" id="btn-onboard-save" ${hasBothPrefs ? '' : 'disabled'}>
+              ✨ 睜開雙眼，正式展開 6 歲人生
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    body.innerHTML = `
+      <div class="prologue-shell">
+        <div class="prologue-topbar">
+          <div class="prologue-dots">${dotsHtml}</div>
+          <button class="px-btn px-btn--tiny" type="button" id="btn-prologue-skip">⚡ 跳過劇情直接設定</button>
+        </div>
+        ${sceneHtml}
+      </div>
+    `;
+
+    body.querySelector('#btn-prologue-skip')?.addEventListener('click', () => {
+      prologueSkipped = true;
+      const titleEl = document.getElementById('onboarding-title');
+      if (titleEl) titleEl.textContent = '✨ 開始新人生 · 開場簡介與主角設定（一頁完成）';
+      renderOnboardingModal();
+    });
+    body.querySelector('#btn-prologue-prev')?.addEventListener('click', () => {
+      prologueStep = Math.max(0, prologueStep - 1);
+      renderOnboardingModal();
+    });
+    body.querySelector('#btn-prologue-next')?.addEventListener('click', () => {
+      if (prologueStep === 3 && !hasBothPrefs) {
+        showToast('請先選擇 1 項最熱愛與 1 項最抗拒！', 'error');
+        return;
+      }
+      prologueStep = Math.min(4, prologueStep + 1);
+      renderOnboardingModal();
+    });
+    const nameInp = body.querySelector('#input-player-name');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        draftName = nameInp.value;
+      });
+    }
+    body.querySelectorAll('[data-onboard-gender]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftGender = btn.dataset.onboardGender;
+        renderOnboardingModal();
+      });
+    });
+    body.querySelectorAll('[data-onboard-love]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        prefTouched = true;
+        draftLove = btn.dataset.onboardLove || '';
+        if (draftLove && draftLove === draftDislike) draftDislike = '';
+        renderOnboardingModal();
+      });
+    });
+    body.querySelectorAll('[data-onboard-dislike]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.onboardDislike || '';
+        if (val && val === curLove) return;
+        prefTouched = true;
+        draftDislike = val;
+        renderOnboardingModal();
+      });
+    });
+    body.querySelector('#btn-onboard-rand-pref')?.addEventListener('click', () => {
+      const keys = PREF_OPTIONS.map((p) => p[0]);
+      const a = keys[Math.floor(Math.random() * keys.length)];
+      const rest = keys.filter((k) => k !== a);
+      const b = rest[Math.floor(Math.random() * rest.length)];
+      prefTouched = true;
+      draftLove = a;
+      draftDislike = b;
+      renderOnboardingModal();
+    });
+    body.querySelectorAll('[data-prologue-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftNarrativeMode = btn.dataset.prologueMode === 'narrative';
+        renderOnboardingModal();
+      });
+    });
+    body.querySelector('#chk-onboard-narrative-mode')?.addEventListener('change', (e) => {
+      draftNarrativeMode = Boolean(e.target.checked);
+      renderOnboardingModal();
+    });
+    body.querySelector('#btn-onboard-save')?.addEventListener('click', () => {
+      commitNewOrUpdatedIdentity({
+        curGender,
+        curName: draftName !== null ? draftName : curName,
+        curNarrative,
+        curLove,
+        curDislike,
+        hasBothPrefs,
+        requireBothNow: true,
+      });
+    });
   }
 
   function renderOnboardingModal() {
@@ -194,6 +655,18 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     const hasPartialPref = Boolean((curLove && !curDislike) || (!curLove && curDislike));
     const requireBothNow = newGameMode || prefTouched || hasPartialPref;
     const canSubmit = requireBothNow ? hasBothPrefs : true;
+
+    if (newGameMode && !prologueSkipped) {
+      renderRebirthPrologue(body, {
+        curGender,
+        curName,
+        curNarrative,
+        curLove,
+        curDislike,
+        hasBothPrefs,
+      });
+      return;
+    }
 
     const prefHintHtml = !canSubmit
       ? `<div class="onboard-pref-warn">⚠️ 請同時選擇 <strong>1 項最熱愛</strong> 與 <strong>1 項最排斥</strong>（不可重複、不可只選其一）。</div>`
@@ -299,7 +772,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         ${prefHintHtml}
       </div>
 
-      <label class="challenge-card narrative-mode-card ${curNarrative ? 'is-selected' : ''}" style="margin-top:10px;">
+      <label class="challenge-card narrative-mode-card ${curNarrative ? 'is-selected' : ''}">
         <input type="checkbox" id="chk-onboard-narrative-mode" ${curNarrative ? 'checked' : ''}>
         <div class="challenge-card__body">
           <div class="challenge-card__head">
@@ -371,55 +844,15 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       renderOnboardingModal();
     });
     body.querySelector('#btn-onboard-save')?.addEventListener('click', () => {
-      if (requireBothNow && !hasBothPrefs) {
-        showToast('請同時選擇 1 項「最熱愛」與 1 項「最排斥」領域！', 'error');
-        return;
-      }
-      if (newGameMode && typeof actions.startFreshGameWithIdentity === 'function') {
-        const res = actions.startFreshGameWithIdentity({
-          name: draftName || '林晨',
-          gender: curGender,
-          narrativeMode: curNarrative,
-          preferences: { love: curLove, dislike: curDislike },
-        });
-        if (!res?.ok) {
-          showToast(res?.reason || '無法建立新人生，請檢查設定。', 'error');
-          return;
-        }
-        newGameMode = false;
-        if (typeof closeTitleScreen === 'function') closeTitleScreen();
-        closeModal('onboarding');
-        actions.markTutorialDone(false);
-        tutorialPhase = 'turn1';
-        tutorialStepIdx = 0;
-        tutorialActive = true;
-        renderAll();
-        renderTutorialFloat();
-        showToast(`歡迎回到 6 歲，${res.playerName}！先跟著右下角導引打開書檯吧。`, 'gold');
-        if (typeof onNewGameStarted === 'function') onNewGameStarted(res);
-        return;
-      }
-      const payload = {
-        name: draftName || '林晨',
-        gender: curGender,
-        narrativeMode: curNarrative,
-      };
-      if (hasBothPrefs) {
-        payload.preferences = { love: curLove, dislike: curDislike };
-      }
-      const res = actions.setPlayerIdentity(payload);
-      if (!res?.ok) {
-        showToast(res?.reason || '儲存失敗', 'error');
-        return;
-      }
-      showToast(
-        res.narrativeMode
-          ? `已更新主角設定：${res.playerName}（漫遊敘事模式已開啟）`
-          : `已更新主角設定：${res.playerName}`,
-        'gold'
-      );
-      closeModal('onboarding');
-      renderAll();
+      commitNewOrUpdatedIdentity({
+        curGender,
+        curName: draftName !== null ? draftName : curName,
+        curNarrative,
+        curLove,
+        curDislike,
+        hasBothPrefs,
+        requireBothNow,
+      });
     });
     body.querySelector('#btn-onboard-replay-tut')?.addEventListener('click', () => {
       actions.markTutorialDone(false);
@@ -488,12 +921,28 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     const targetEl = step.target ? document.querySelector(step.target) : null;
     if (targetEl) targetEl.classList.add('tutorial-spotlight-ring');
 
+    const activeTargets = bpOpen && Array.isArray(step.bpTargets)
+      ? step.bpTargets
+      : Array.isArray(step.targets)
+        ? step.targets
+        : step.target
+          ? [step.target]
+          : [];
+    spotlightSelectors = activeTargets;
+    positionSpotlightMask(activeTargets);
+    window.requestAnimationFrame(() => {
+      if (spotlightSelectors === activeTargets) positionSpotlightMask(activeTargets);
+    });
+
+    const isGated = Boolean(step.requireAction);
     const navBtnsHtml = `
       ${idx > 0 ? '<button class="px-btn px-btn--tiny" type="button" id="btn-tut-prev">上一步</button>' : ''}
       ${
-        idx < steps.length - 1
-          ? '<button class="px-btn px-btn--tiny px-btn--gold" type="button" id="btn-tut-next">下一步 →</button>'
-          : '<button class="px-btn px-btn--tiny px-btn--primary" type="button" id="btn-tut-finish">✓ 我懂了</button>'
+        isGated
+          ? `<span class="tut-card__gate-hint">${esc(step.gateHint || '請完成框內操作繼續')}</span>`
+          : idx < steps.length - 1
+            ? '<button class="px-btn px-btn--tiny px-btn--gold" type="button" id="btn-tut-next">下一步 →</button>'
+            : '<button class="px-btn px-btn--tiny px-btn--primary" type="button" id="btn-tut-finish">✓ 我懂了</button>'
       }
     `;
 
@@ -584,6 +1033,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
 
     if (tutorialPhase === 'turn1') {
       if (actionName === 'open_backpack' && curId === 'open_desk') {
+        tutorialStepIdx = idxOf('move_mandatory');
+        renderTutorialFloat();
+      } else if (actionName === 'move_mandatory' && curId === 'move_mandatory') {
         tutorialStepIdx = idxOf('place_block');
         renderTutorialFloat();
       } else if (actionName === 'place_block' || actionName === 'place_npc') {

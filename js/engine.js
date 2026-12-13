@@ -539,13 +539,19 @@ export function getApexEffectiveWealth(run, gameData = null) {
 }
 
 export function isNpcIndividuallyUnlocked(npc, run, gameData = null) {
-  if (!isObj(npc) || !isObj(npc.unlockConditions)) {
-    return { unlocked: true, discountPct: 0, hint: '' };
+  const meetEntry = isObj(gameData?.npcMeetings) && npc?.id ? gameData.npcMeetings[npc.id] : null;
+  const cond = isObj(npc?.unlockConditions)
+    ? npc.unlockConditions
+    : isObj(meetEntry?.unlockConditions)
+      ? meetEntry.unlockConditions
+      : null;
+  const hint = npc?.unlockHint || meetEntry?.unlockHint || '';
+  if (!isObj(npc) || !isObj(cond)) {
+    return { unlocked: true, discountPct: 0, hint };
   }
   if (!isObj(run)) {
-    return { unlocked: false, discountPct: 0, hint: npc.unlockHint || '' };
+    return { unlocked: false, discountPct: 0, hint };
   }
-  const cond = npc.unlockConditions;
   const mult = getCelebrityThresholdMult(run, gameData);
   const discountPct = Math.round((1 - mult) * 100);
   const wealth = getApexEffectiveWealth(run, gameData);
@@ -579,6 +585,36 @@ export function isNpcIndividuallyUnlocked(npc, run, gameData = null) {
     hasPrimary = true;
     if (!cond.requireAnyLuxuryIds.some((id) => luxIds.includes(id))) primaryOk = false;
   }
+  if (isObj(cond.minSkills)) {
+    hasPrimary = true;
+    for (const [sk, reqVal] of Object.entries(cond.minSkills)) {
+      if (toNum(run.skills?.[sk]) < toNum(reqVal)) {
+        primaryOk = false;
+        break;
+      }
+    }
+  }
+  if (isObj(cond.minAttrs)) {
+    hasPrimary = true;
+    for (const [ak, reqVal] of Object.entries(cond.minAttrs)) {
+      if (toNum(run.attributes?.[ak]) < toNum(reqVal)) {
+        primaryOk = false;
+        break;
+      }
+    }
+  }
+  if (cond.requirePet) {
+    hasPrimary = true;
+    if (asArray(run.pets?.owned).length < 1) primaryOk = false;
+  }
+  if (cond.requireCompany) {
+    hasPrimary = true;
+    if (!run.company || !run.company.founded) primaryOk = false;
+  }
+  if (cond.requireExpedition) {
+    hasPrimary = true;
+    if (toNum(run.expedition?.completedCount) < 1 && !run.expedition?.active) primaryOk = false;
+  }
   if (!hasPrimary) primaryOk = false;
 
   // 替代路徑條件（滿足任一即可解鎖）
@@ -587,6 +623,14 @@ export function isNpcIndividuallyUnlocked(npc, run, gameData = null) {
     for (const [sk, reqVal] of Object.entries(cond.orMinSkills)) {
       const reqLv = Math.max(1, Math.ceil(toNum(reqVal) * mult));
       if (toNum(run.skills?.[sk]) >= reqLv) {
+        orOk = true;
+        break;
+      }
+    }
+  }
+  if (!orOk && isObj(cond.orMinAttrs)) {
+    for (const [ak, reqVal] of Object.entries(cond.orMinAttrs)) {
+      if (toNum(run.attributes?.[ak]) >= toNum(reqVal)) {
         orOk = true;
         break;
       }
@@ -608,7 +652,7 @@ export function isNpcIndividuallyUnlocked(npc, run, gameData = null) {
   return {
     unlocked: primaryOk || orOk,
     discountPct,
-    hint: npc.unlockHint || '',
+    hint,
   };
 }
 
@@ -2457,15 +2501,256 @@ export function unlockActivity(run, meta, activity, gameData) {
 /* NPC 相遇（含 #04 既視感暗號觸發） / 神諭提示                          */
 /* ------------------------------------------------------------------ */
 
-export function updateNpcMeetings(run, gameData, meta = null) {
+const STARTER_CLASSMATE_IDS = new Set(['orig_tang_zihao', 'orig_lin_yuchen']);
+
+export function collectNpcDeadlineWarnings(run, gameData) {
+  if (!isObj(run)) return [];
+  const age = toNum(run.age, 6);
+  const out = [];
+  for (const npc of asArray(gameData && gameData.npcs)) {
+    if (!npc || !npc.id || npc.deadlineAge === undefined || npc.deadlineAge === null) continue;
+    if (isNpcDeceased(run, npc.id)) continue;
+    const st = run.npcState?.[npc.id];
+    if (!st || !st.met) continue;
+    if (st.relationship === 'lover' || st.relationship === 'spouse') continue;
+    const remain = toNum(npc.deadlineAge) - age;
+    if (remain > 0 && remain <= 1.5) {
+      out.push({
+        npcId: npc.id,
+        name: npc.name,
+        deadlineAge: toNum(npc.deadlineAge),
+        remainYears: Math.max(0.5, Math.round(remain * 2) / 2),
+      });
+    }
+  }
+  return out;
+}
+
+export function getNpcInviteBlockDefs(run, gameData) {
+  if (!isObj(run)) return [];
+  const activeList = asArray(run.activeNpcInvites);
+  if (activeList.length === 0) return [];
+  const catalog = asArray(gameData?.npcInvites);
+  const placed = asArray(run.backpack?.placedBlocks);
+  const curTurn = Math.max(1, toNum(run.turn, 1));
+  const out = [];
+
+  for (const item of activeList) {
+    if (!item || !item.id) continue;
+    const def = catalog.find((x) => x && x.id === item.id);
+    if (!def) continue;
+    if (isNpcDeceased(run, def.npcId)) continue;
+    const npc = findById(gameData?.npcs, def.npcId);
+    const companionPlaced = placed.some((b) => b && b.isNpcBlock && !b.isChildBlock && b.npcId === def.npcId);
+    const invitePlaced = placed.some((b) => b && b.isNpcInviteBlock && b.inviteId === def.id);
+    const remainingTurns = Math.max(1, toNum(item.expiresAtTurn, curTurn) - curTurn + 1);
+    out.push({
+      id: `npc_inv_${def.id}`,
+      inviteId: def.id,
+      npcId: def.npcId,
+      npcName: npc ? npc.name : def.npcId,
+      kind: def.kind === 'low_point' ? 'low_point' : 'invite',
+      title: def.title || def.blockName || '限時邀約',
+      name: def.blockName || def.title || '限時邀約',
+      teaser: def.teaser || '',
+      shape: Array.isArray(def.shape) ? def.shape : [[1, 1]],
+      rotatable: true,
+      color: '#b87e28',
+      cost: isObj(def.cost) ? def.cost : { energy: 6 },
+      remainingTurns,
+      expiresAtTurn: toNum(item.expiresAtTurn, curTurn),
+      companionPlaced,
+      invitePlaced,
+    });
+  }
+  return out;
+}
+
+export function refreshNpcInvites(run, gameData) {
+  if (!isObj(run)) return { activated: [], expired: [] };
+  prepareRun(run);
+  if (!Array.isArray(run.activeNpcInvites)) run.activeNpcInvites = [];
+  if (!Array.isArray(run.completedNpcInviteIds)) run.completedNpcInviteIds = [];
+  if (!Array.isArray(run.expiredNpcInviteIds)) run.expiredNpcInviteIds = [];
+
+  const catalog = asArray(gameData?.npcInvites);
+  const curTurn = Math.max(1, toNum(run.turn, 1));
+  const curAge = toNum(run.age, 6);
+  const expired = [];
+  const stillActive = [];
+
+  for (const item of run.activeNpcInvites) {
+    if (!item || !item.id) continue;
+    const def = catalog.find((x) => x && x.id === item.id);
+    if (!def || isNpcDeceased(run, def.npcId) || curTurn > toNum(item.expiresAtTurn, curTurn)) {
+      if (!run.expiredNpcInviteIds.includes(item.id)) run.expiredNpcInviteIds.push(item.id);
+      if (def) {
+        const npc = findById(gameData?.npcs, def.npcId);
+        const npcName = npc ? npc.name : def.npcId;
+        pushLog(run, `【⏳ 錯過限時邀約 · ${npcName}】「${def.title}」的時機已過，錯過了這次共同經歷……`, 'warn');
+        expired.push({ id: def.id, npcId: def.npcId, title: def.title });
+      }
+    } else {
+      stillActive.push(item);
+    }
+  }
+  run.activeNpcInvites = stillActive;
+
+  const activated = [];
+  const MAX_ACTIVE_INVITES = 3;
+  if (run.activeNpcInvites.length < MAX_ACTIVE_INVITES && catalog.length > 0) {
+    const activeIds = new Set(run.activeNpcInvites.map((x) => x.id));
+    const activeNpcIds = new Set(run.activeNpcInvites.map((x) => x.npcId));
+    const candidates = [];
+
+    for (const def of catalog) {
+      if (!def || !def.id || !def.npcId) continue;
+      if (activeIds.has(def.id) || activeNpcIds.has(def.npcId)) continue;
+      if (run.completedNpcInviteIds.includes(def.id) || run.expiredNpcInviteIds.includes(def.id)) continue;
+      if (def.requiresInviteId && !run.completedNpcInviteIds.includes(def.requiresInviteId)) continue;
+      if (isNpcDeceased(run, def.npcId)) continue;
+      const st = run.npcState?.[def.npcId];
+      if (!st || !st.met) continue;
+      const isLoverOrSpouse =
+        st.relationship === 'lover' ||
+        st.relationship === 'spouse' ||
+        run.marriage?.spouseId === def.npcId;
+      if (def.relationship === 'lover' && !isLoverOrSpouse) continue;
+      if (def.relationship === 'friend' && isLoverOrSpouse) continue;
+      if (def.requiresCrisisSurvived) {
+        const CRISIS_AGES = { golden_npc_linche: 26, golden_npc_rachel: 32, apex_su_yingxue: 38, golden_npc_ethan: 47 };
+        const cAge = CRISIS_AGES[def.npcId] || 0;
+        const rescued =
+          run.npcCrisesResolved?.[def.npcId] === 'rescued' ||
+          asArray(run.rescuedNpcCrisisIds).includes(def.npcId) ||
+          (cAge > 0 && curAge > cAge);
+        if (!rescued) continue;
+      }
+      if (def.minAge !== undefined && curAge < toNum(def.minAge)) continue;
+      if (def.maxAge !== undefined && curAge > toNum(def.maxAge)) continue;
+      if (def.minAffection !== undefined && toNum(st.affection) < toNum(def.minAffection)) continue;
+      const npc = findById(gameData?.npcs, def.npcId);
+      const priority = (npc?.is_golden ? 50 : 10) + toNum(st.affection) + (def.requiresInviteId ? 15 : 0);
+      candidates.push({ def, npc, priority });
+    }
+
+    candidates.sort((a, b) => b.priority - a.priority);
+    for (const { def, npc } of candidates) {
+      if (run.activeNpcInvites.length >= MAX_ACTIVE_INVITES) break;
+      if (activeNpcIds.has(def.npcId)) continue;
+      const dur = Math.max(1, toNum(def.durationTurns, 3));
+      const entry = {
+        id: def.id,
+        npcId: def.npcId,
+        createdTurn: curTurn,
+        expiresAtTurn: curTurn + dur - 1,
+      };
+      run.activeNpcInvites.push(entry);
+      activeNpcIds.add(def.npcId);
+      const npcName = npc ? npc.name : def.npcId;
+      pushLog(
+        run,
+        `【💌 限時邀約 · ${npcName}】${def.teaser || def.title}（限 ${dur} 回合內：先將 ${npcName} 放進時間背包，即可解鎖「${def.blockName || def.title}」方塊！）`,
+        'gold'
+      );
+      activated.push({ id: def.id, npcId: def.npcId, title: def.title });
+    }
+  }
+
+  return { activated, expired };
+}
+
+function consumePlacedNpcInviteBlocks(run, gameData) {
+  if (!isObj(run)) return [];
+  const placed = asArray(run.backpack?.placedBlocks);
+  const catalog = asArray(gameData?.npcInvites);
+  if (!Array.isArray(run.activeNpcInvites)) run.activeNpcInvites = [];
+  if (!Array.isArray(run.completedNpcInviteIds)) run.completedNpcInviteIds = [];
+  const triggeredEvents = [];
+
+  for (const blk of placed) {
+    if (!blk || !blk.isNpcInviteBlock) continue;
+    const invId = blk.inviteId || String(blk.activityId || '').replace(/^npc_inv_/, '');
+    const def = catalog.find((x) => x && x.id === invId);
+    if (!def) continue;
+    const hasCompanion = placed.some((b) => b && b.isNpcBlock && !b.isChildBlock && b.npcId === def.npcId);
+    if (!hasCompanion) continue;
+
+    run.activeNpcInvites = run.activeNpcInvites.filter((x) => x && x.id !== def.id);
+    if (!run.completedNpcInviteIds.includes(def.id)) run.completedNpcInviteIds.push(def.id);
+
+    const st = prepareNpcSt(run, def.npcId);
+    if (!Array.isArray(st.sharedMemories)) st.sharedMemories = [];
+    if (def.memoryTag && !st.sharedMemories.some((m) => m && m.tag === def.memoryTag)) {
+      st.sharedMemories.push({
+        age: Math.floor(toNum(run.age, 6)),
+        tag: def.memoryTag,
+        title: def.title || def.blockName || '',
+      });
+    }
+
+    const npc = findById(gameData?.npcs, def.npcId);
+    const npcName = npc ? npc.name : def.npcId;
+    triggeredEvents.push({
+      id: `evt_npc_inv_${def.id}`,
+      type: 'npc_invite',
+      npcId: def.npcId,
+      title: `${def.kind === 'low_point' ? '🌧️ ' : '💌 '}${def.title}（${npcName}）`,
+      desc: def.story || def.teaser || '',
+      cg: def.sceneBg || 'assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png',
+      choices: asArray(def.choices).map((ch, idx) => ({
+        id: ch.id || `opt_${idx}`,
+        text: ch.text || `回應 ${idx + 1}`,
+        requireCheck: false,
+        successText: ch.outcome || '',
+        successEffects: isObj(ch.effects) ? ch.effects : { affection: 8, mood: 5 },
+        failEffects: {},
+      })),
+    });
+  }
+
+  return triggeredEvents;
+}
+
+export function resolveNpcMeetChoice(run, gameData, npcId, choiceIdx = 0) {
+  if (!isObj(run) || !npcId) return { ok: false, reason: '無效的角色初遇選項' };
+  prepareRun(run);
+  const st = prepareNpcSt(run, npcId);
+  const npc = asArray(gameData?.npcs).find((n) => n && n.id === npcId);
+  const meetEntry = isObj(gameData?.npcMeetings) ? gameData.npcMeetings[npcId] : null;
+  const choices = Array.isArray(meetEntry?.choices) ? meetEntry.choices : [];
+  const picked = choices[Number(choiceIdx)] || choices[0] || null;
+  if (!picked) return { ok: true, reply: '', affectionDelta: 0 };
+  const delta = toNum(picked.affectionDelta, 0);
+  if (delta !== 0) {
+    st.affection = clamp(toNum(st.affection) + delta, 0, 100);
+  }
+  if (isObj(picked.attrBonus)) {
+    for (const [k, v] of Object.entries(picked.attrBonus)) {
+      if (run.attributes && run.attributes[k] !== undefined) {
+        run.attributes[k] = Math.max(0, toNum(run.attributes[k]) + toNum(v));
+      }
+    }
+  }
+  st.meetChoiceDone = true;
+  if (npc) {
+    pushLog(run, `【初遇回應 · ${npc.name}】${picked.reply || picked.label}${delta > 0 ? `（好感 +${delta}）` : ''}`, 'npc');
+  }
+  return { ok: true, reply: picked.reply || '', affectionDelta: delta, affection: st.affection };
+}
+
+export function updateNpcMeetings(run, gameData, meta = null, opts = {}) {
   if (!isObj(run)) return [];
   prepareRun(run);
   if (isObj(meta)) prepareMeta(meta);
+  if (!Array.isArray(run.deadlineWarnedNpcIds)) run.deadlineWarnedNpcIds = [];
   const dejavuMap = gameData?.dejavuAndLetters?.npcs || {};
+  const meetingsMap = isObj(gameData?.npcMeetings) ? gameData.npcMeetings : {};
   const met = [];
   const metDetails = [];
   const newDejaVus = [];
   const announcedNow = new Set();
+  const candidates = [];
 
   for (const npc of asArray(gameData && gameData.npcs)) {
     if (!npc || !npc.id) continue;
@@ -2488,44 +2773,81 @@ export function updateNpcMeetings(run, gameData, meta = null) {
     } else {
       canMeet = toNum(run.age) >= toNum(npc.meetAge) || npc.meetAge === undefined || npc.meetAge === null;
     }
-    if (canMeet && isObj(npc.unlockConditions)) {
+    if (canMeet && npc.deadlineAge !== undefined && npc.deadlineAge !== null && toNum(run.age) > toNum(npc.deadlineAge)) {
+      canMeet = false;
+    }
+    if (canMeet) {
       canMeet = isNpcIndividuallyUnlocked(npc, run, gameData).unlocked;
     }
     if (canMeet) {
-      st.met = true;
-      const cohortTag = cohort ? `${cohort.shortName} · ` : '';
-      pushLog(run, `認識了新人物：${npc.name}（${cohortTag}${npc.work || ''}）`, 'npc');
-      met.push(npc.id);
-      metDetails.push({
-        id: npc.id,
-        name: npc.name,
-        work: npc.work || '',
-        cohortName: cohort ? (cohort.shortName || cohort.name || '') : '',
-        portrait: npc.portrait || '',
-        isGolden: Boolean(npc.is_golden),
-      });
+      const priority = STARTER_CLASSMATE_IDS.has(npc.id) ? 100 : npc.is_golden ? 60 : 20;
+      candidates.push({ npc, st, cohort, priority });
+    }
+  }
 
-      if (isObj(meta)) {
-        if (!meta.metNpcsEver.includes(npc.id)) meta.metNpcsEver.push(npc.id);
-        const fam = toNum(meta.npcFamiliarity?.[npc.id]);
-        const entry = dejavuMap[npc.id];
-        if ((toNum(meta.runCount) >= 2 && fam >= 15) && entry && entry.dejaVu) {
-          if (!run.dejaVuShownThisRun.includes(npc.id)) {
-            run.dejaVuShownThisRun.push(npc.id);
-            st.affection = Math.min(100, st.affection + 5);
-            if (!meta.dejaVuTriggeredNpcs.includes(npc.id)) meta.dejaVuTriggeredNpcs.push(npc.id);
-            pushLog(run, `【✦ 既視感暗號 · ${npc.name}】「${entry.dejaVu}」（初始好感 +5）`, 'golden');
-            unlockAchievement(run, meta, gameData, 'ach_dejavu_soulmate');
-            awardArkLog(run, meta, gameData, 'ark_log_03');
-            newDejaVus.push({ npcId: npc.id, npcName: npc.name, line: entry.dejaVu });
-          }
+  candidates.sort((a, b) => b.priority - a.priority || toNum(a.npc.meetAge) - toNum(b.npc.meetAge));
+  const maxPerTurn = opts && opts.throttle ? Math.max(1, toNum(opts.maxPerTurn, 2)) : Infinity;
+  const selected = candidates.slice(0, maxPerTurn);
+  const runCount = isObj(meta) ? Math.max(1, toNum(meta.runCount, 1)) : 1;
+
+  for (const { npc, st, cohort } of selected) {
+    st.met = true;
+    const cohortTag = cohort ? `${cohort.shortName} · ` : '';
+    const mEntry = isObj(meetingsMap[npc.id]) ? meetingsMap[npc.id] : {};
+    pushLog(run, `認識了新人物：${npc.name}（${cohortTag}${npc.work || ''}）`, 'npc');
+    met.push(npc.id);
+    metDetails.push({
+      id: npc.id,
+      name: npc.name,
+      work: npc.work || '',
+      cohortName: cohort ? (cohort.shortName || cohort.name || '') : '',
+      portrait: npc.portrait || '',
+      isGolden: Boolean(npc.is_golden),
+      routeTag: mEntry.routeTag || npc.routeTag || '',
+      meetSceneBg: mEntry.meetSceneBg || npc.meetSceneBg || 'assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png',
+      meetTitle: mEntry.meetTitle || npc.meetTitle || `初遇 · ${npc.name}`,
+      meetIntro: mEntry.meetIntro || npc.meetIntro || '',
+      pastLifeImpression:
+        runCount === 1 && npc.is_golden
+          ? (mEntry.pastLifeImpression || npc.pastLifeImpression || '')
+          : '',
+      choices: Array.isArray(mEntry.choices) ? mEntry.choices : (Array.isArray(npc.meetChoices) ? npc.meetChoices : []),
+    });
+
+    if (isObj(meta)) {
+      if (!meta.metNpcsEver.includes(npc.id)) meta.metNpcsEver.push(npc.id);
+      const fam = toNum(meta.npcFamiliarity?.[npc.id]);
+      const entry = dejavuMap[npc.id];
+      if ((toNum(meta.runCount) >= 2 && fam >= 15) && entry && entry.dejaVu) {
+        if (!run.dejaVuShownThisRun.includes(npc.id)) {
+          run.dejaVuShownThisRun.push(npc.id);
+          st.affection = Math.min(100, st.affection + 5);
+          if (!meta.dejaVuTriggeredNpcs.includes(npc.id)) meta.dejaVuTriggeredNpcs.push(npc.id);
+          pushLog(run, `【✦ 既視感暗號 · ${npc.name}】「${entry.dejaVu}」（初始好感 +5）`, 'golden');
+          unlockAchievement(run, meta, gameData, 'ach_dejavu_soulmate');
+          awardArkLog(run, meta, gameData, 'ark_log_03');
+          newDejaVus.push({ npcId: npc.id, npcName: npc.name, line: entry.dejaVu });
         }
       }
     }
   }
+
+  // 離別倒數預警（距 deadlineAge 剩 1.5 年以內提醒一次）
+  for (const w of collectNpcDeadlineWarnings(run, gameData)) {
+    if (!run.deadlineWarnedNpcIds.includes(w.npcId)) {
+      run.deadlineWarnedNpcIds.push(w.npcId);
+      pushLog(
+        run,
+        `【⏳ 離別倒數 · ${w.name}】再過約 ${w.remainYears} 年（${w.deadlineAge} 歲），${w.name}可能就會離開你的生活圈了——趁這段時間多排進時間背包陪伴或把握心意吧！`,
+        'gold'
+      );
+    }
+  }
+
   if (met.length > 0) run.npcMetTotal = toNum(run.npcMetTotal) + met.length;
   run._latestDejaVus = newDejaVus;
   run._latestMetNpcs = metDetails;
+  run._queuedMeetCount = Math.max(0, candidates.length - selected.length);
   return met;
 }
 
@@ -3076,6 +3398,13 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
   if (famTurnRes && famTurnRes.shurabaEvent) {
     if (!Array.isArray(run._pendingFamilyEvents)) run._pendingFamilyEvents = [];
     run._pendingFamilyEvents.push(famTurnRes.shurabaEvent);
+  }
+
+  // Phase 2：限時即時 NPC 邀約／低潮事件方塊結算（必須與該 NPC 陪伴塊同時放入才觸發專屬劇情）
+  const inviteEvents = consumePlacedNpcInviteBlocks(run, gameData);
+  if (inviteEvents.length > 0) {
+    if (!Array.isArray(run._pendingFamilyEvents)) run._pendingFamilyEvents = [];
+    run._pendingFamilyEvents.push(...inviteEvents);
   }
 
   const prevChaBorrow = toNum(run._borrowCharismaDelta);
@@ -4187,7 +4516,7 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
       if (isObj(meta)) meta.parentsReconciledEver = true;
       const hb = getParentsConfig(gameData).harmonyBuff;
       pushLog(run, `【獲得強力 Buff · ${hb.name}】${hb.shortDesc}`, 'gold');
-      updateNpcMeetings(run, gameData, meta);
+      updateNpcMeetings(run, gameData, meta, { throttle: true, maxPerTurn: 2 });
     }
     if (u.divorced === true) p.divorced = true;
     if (u.fatherAlive === false) {
@@ -4370,6 +4699,10 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
       ? { ...rawEffects, money: Math.round(toNum(rawEffects.money) * 0.5) }
       : rawEffects;
   applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier);
+  if (eventObj.npcId && toNum(effects.affection) !== 0) {
+    const stInv = prepareNpcSt(run, eventObj.npcId);
+    stInv.affection = clamp(toNum(stInv.affection) + toNum(effects.affection), 0, 100);
+  }
 
   // #02 超時代遺物干預 & 悖論警告
   let paradoxWarning = null;
@@ -4625,6 +4958,9 @@ export function advanceToNextTurn(run, meta, gameData) {
 
   // 毛孩隨年齡自然成長並檢查 RNG 壽終正寢（無 debuff 且永久贈與相關屬性）
   advancePetsLifespan(run, data);
+
+  // Phase 2：刷新限時 NPC 主動邀約／低潮事件方塊（到期自動失效、符合條件自動派發）
+  refreshNpcInvites(run, data);
 
   // Batch C：結婚週年與子女年齡成長／5 大里程碑推進
   const famAdv = advanceFamilyTurn(run, meta, data, ageStepNow);

@@ -274,7 +274,7 @@ export function buildNpcCrisisEvent(def, run, meta, gameData) {
       {
         id: 'linche_medical_support',
         text: hasCareFunds
-          ? '🏥 動用 $50 萬緊急聯繫私人心理與急救團隊同步馳援（免檢定 100% 救回）'
+          ? '🏥 動用 $50 萬緊急聯絡私人心理與急救團隊同步馳援（免檢定 100% 救回）'
           : '🔒 緊急私人心理與醫療團隊馳援（需 $50 萬，資金不足）',
         disabled: !hasCareFunds,
         requireCheck: false,

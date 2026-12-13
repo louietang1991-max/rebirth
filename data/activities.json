@@ -23,7 +23,7 @@
     ],
     "isMandatory": true,
     "canOutsource": false,
-    "rotatable": false,
+    "rotatable": true,
     "color": "#5C7AEA",
     "cost": {
       "energy": 14,
@@ -70,7 +70,7 @@
     "isMandatory": true,
     "canOutsource": true,
     "outsourceCost": 300,
-    "rotatable": false,
+    "rotatable": true,
     "color": "#8D8D96",
     "cost": {
       "energy": 8,
@@ -102,7 +102,7 @@
     ],
     "isMandatory": true,
     "canOutsource": false,
-    "rotatable": false,
+    "rotatable": true,
     "color": "#6E85B7",
     "cost": {
       "energy": 6,
@@ -148,7 +148,7 @@
     "isMandatory": true,
     "canOutsource": true,
     "outsourceCost": 8000,
-    "rotatable": false,
+    "rotatable": true,
     "color": "#7A6F9B",
     "cost": {
       "energy": 18,
@@ -189,7 +189,7 @@
     "isMandatory": true,
     "canOutsource": true,
     "outsourceCost": 2000,
-    "rotatable": false,
+    "rotatable": true,
     "color": "#9E7B7B",
     "cost": {
       "energy": 10,
@@ -1537,7 +1537,7 @@
   },
   {
     "id": "act_soc_msg",
-    "name": "傳訊息聯繫",
+    "name": "傳訊息聯絡",
     "treeGroup": "social",
     "tier": 1,
     "parentId": null,

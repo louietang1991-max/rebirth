@@ -51,12 +51,17 @@ import {
   prepareLesionTreatment,
   resolveLesionTreatment,
   setLesionCoexist,
+  getEffectiveMandatoryDef,
 } from './backpack.js';
 import {
   getBackpackDimsForAge,
   getActivityUnlockStatus,
   unlockActivity as engineUnlockActivity,
   updateNpcMeetings,
+  resolveNpcMeetChoice as engineResolveNpcMeetChoice,
+  collectNpcDeadlineWarnings,
+  getNpcInviteBlockDefs,
+  refreshNpcInvites,
   prepareTurnResolution,
   applyTurnPerformanceRoll,
   checkDeathCrisisAutoSurvival,
@@ -216,6 +221,8 @@ const DATA_FILES = {
   livingRoomAndPerks: './data/living_room_and_perks.json',
   vitalsBalance: './data/vitals_balance.json',
   expeditions: './data/expeditions.json',
+  npcMeetings: './data/npc_meetings.json',
+  npcInvites: './data/npc_invites.json',
 };
 const OVERRIDE_FILE = './mods/override.json';
 const UI_ROOM_FILE = './ui_room.js';
@@ -343,6 +350,8 @@ export async function loadGameData() {
     livingRoomAndPerks,
     vitalsBalance,
     expeditions,
+    npcMeetings,
+    npcInvites,
   ] = await Promise.all([
     loadOne('activities'),
     loadOne('npcs'),
@@ -364,6 +373,8 @@ export async function loadGameData() {
     loadObj('livingRoomAndPerks', { awakenedTraits: [], seasons: [], roomDecorCatalog: [], tutorialSteps: [], geopoliticalCrisis: null }),
     loadObj('vitalsBalance', {}),
     loadObj('expeditions', { config: {}, teamTiers: [], routes: [], relics: [], antiques: [], perils: [] }),
+    loadObj('npcMeetings', {}),
+    loadOne('npcInvites'),
   ]);
 
   const gameData = {
@@ -391,6 +402,8 @@ export async function loadGameData() {
     expeditions: isObj(expeditions)
       ? expeditions
       : { config: {}, teamTiers: [], routes: [], relics: [], antiques: [], perils: [] },
+    npcMeetings: isObj(npcMeetings) ? npcMeetings : {},
+    npcInvites: validateList('npcInvites', npcInvites),
   };
 
   try {
@@ -525,6 +538,7 @@ function buildActions(ctx) {
       const companyMode = activityId === 'company_block_hq';
       const wealthGovMode = activityId === 'wealth_gov_block';
       const legacyBpMode = typeof activityId === 'string' && activityId.startsWith('legacy_bp_');
+      const inviteMode = typeof activityId === 'string' && activityId.startsWith('npc_inv_');
       let def = null;
       if (childMode) {
         const childDefs = getChildCompanionBlockDefs(run, gameData);
@@ -532,6 +546,16 @@ function buildActions(ctx) {
         if (!def) return { ok: false, reason: '此子女目前不在 0–12 歲親子陪伴期，無法放入背包。', overdraftCells: [] };
         if (bp.placedBlocks.some((b) => b && (b.childId === def.childId || b.npcId === def.id))) {
           return { ok: false, reason: '此子女本回合已安排於時間背包中。', overdraftCells: [] };
+        }
+      } else if (inviteMode) {
+        const invDefs = getNpcInviteBlockDefs(run, gameData);
+        def = invDefs.find((d) => d.id === activityId) || null;
+        if (!def) return { ok: false, reason: '此限時邀約已過期或已完成。', overdraftCells: [] };
+        if (!def.companionPlaced) {
+          return { ok: false, reason: `請先將「${def.npcName}」的陪伴方塊放入時間背包，才會解鎖此限時事件方塊！`, overdraftCells: [] };
+        }
+        if (bp.placedBlocks.some((b) => b && b.isNpcInviteBlock && b.inviteId === def.inviteId)) {
+          return { ok: false, reason: '本回合已排入此限時事件方塊，結算時將自動觸發專屬劇情。', overdraftCells: [] };
         }
       } else if (companyMode) {
         def = getCompanyBackpackBlockDef(run, gameData);
@@ -603,6 +627,9 @@ function buildActions(ctx) {
         isCompanyBlock: companyMode,
         isWealthGovBlock: wealthGovMode,
         isLegacyBlueprintBlock: legacyBpMode,
+        isNpcInviteBlock: inviteMode,
+        inviteId: inviteMode ? def.inviteId : undefined,
+        inviteNpcId: inviteMode ? def.npcId : undefined,
         placedOrder: nextOrder,
       };
       bp.placedBlocks.push(block);
@@ -619,9 +646,19 @@ function buildActions(ctx) {
       if (block.isMandatory) {
         return { ok: false, reason: '強制方塊無法移除，請改用「外判」。' };
       }
-      bp.placedBlocks = bp.placedBlocks.filter((b) => b && b.instanceId !== instanceId);
+      const removedNpcId = block.isNpcBlock && !block.isChildBlock ? block.npcId : null;
+      let removedInvites = 0;
+      bp.placedBlocks = bp.placedBlocks.filter((b) => {
+        if (!b) return false;
+        if (b.instanceId === instanceId) return false;
+        if (removedNpcId && b.isNpcInviteBlock && b.inviteNpcId === removedNpcId) {
+          removedInvites += 1;
+          return false;
+        }
+        return true;
+      });
       persist();
-      return { ok: true };
+      return { ok: true, removedInvites };
     },
 
     moveBlock(instanceId, { r, c, rotation } = {}) {
@@ -630,10 +667,8 @@ function buildActions(ctx) {
       const bp = run.backpack;
       const block = bp.placedBlocks.find((b) => b && b.instanceId === instanceId);
       if (!block) return { ok: false, reason: '找不到該方塊。' };
-      // 強制方塊可自由搬移位置，但不可旋轉；移除仍需走「外判」
-      const isMandatoryLocked = Boolean(block.isMandatory);
-
-      const def = block.isNpcBlock
+      // 強制方塊可自由搬移與旋轉以對齊插頭；移除仍需走「外判」
+      const rawDef = block.isNpcBlock
         ? (block.isChildBlock
           ? getChildCompanionBlockDefs(run, gameData).find((d) => d.childId === block.childId || d.id === block.npcId) || null
           : (() => {
@@ -644,13 +679,18 @@ function buildActions(ctx) {
           ? getCompanyBackpackBlockDef(run, gameData)
           : ((block.isWealthGovBlock || block.activityId === 'wealth_gov_block')
             ? getWealthGovernanceBlockDef(run, gameData)
-            : ((block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_'))
-              ? (getLegacyBlueprintBlockDefs(run).find((d) => d.id === block.activityId) || null)
-              : findActivity(gameData, block.activityId))));
+            : ((block.isNpcInviteBlock || String(block.activityId || '').startsWith('npc_inv_'))
+              ? (getNpcInviteBlockDefs(run, gameData).find((d) => d.id === block.activityId) || null)
+              : ((block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_'))
+                ? (getLegacyBlueprintBlockDefs(run).find((d) => d.id === block.activityId) || null)
+                : findActivity(gameData, block.activityId)))));
+      const def = rawDef && block.isMandatory && !block.isNpcBlock
+        ? getEffectiveMandatoryDef(rawDef, run, gameData)
+        : rawDef;
       if (!def) return { ok: false, reason: '找不到方塊資料。' };
 
       const requested = rotation === undefined || rotation === null ? toNum(block.rotation) : toNum(rotation);
-      const rot = def.rotatable === false || isMandatoryLocked ? (toNum(block.rotation) || 0) : clamp(Math.trunc(requested), 0, 3);
+      const rot = def.rotatable === false ? (toNum(block.rotation) || 0) : ((Math.trunc(requested) % 4) + 4) % 4;
       const shape = resolveShape(def, rot);
       const row = r === undefined || r === null ? block.r : Math.trunc(toNum(r));
       const col = c === undefined || c === null ? block.c : Math.trunc(toNum(c));
@@ -1026,6 +1066,26 @@ function buildActions(ctx) {
 
     getNpcSocialSummary() {
       return getNpcSocialSummary(ctx.run, gameData);
+    },
+
+    resolveNpcMeetChoice(npcId, choiceIdx = 0) {
+      const res = engineResolveNpcMeetChoice(ctx.run, gameData, npcId, choiceIdx);
+      if (res && res.ok) persist();
+      return res;
+    },
+
+    getNpcDeadlineWarnings() {
+      return collectNpcDeadlineWarnings(ctx.run, gameData);
+    },
+
+    getNpcInviteBlockDefs() {
+      return getNpcInviteBlockDefs(ctx.run, gameData);
+    },
+
+    refreshNpcInvites() {
+      const res = refreshNpcInvites(ctx.run, gameData);
+      persist();
+      return res;
     },
 
     getPetSummary() {

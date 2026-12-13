@@ -2228,5 +2228,1040 @@ body {
   color: var(--ink-primary);
 }
 
+/* ==========================================================================
+   U7：五幕重生開場互動序章（#modal-onboarding）
+   ========================================================================== */
+#modal-onboarding .prologue-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#modal-onboarding .prologue-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-line);
+}
+
+#modal-onboarding .prologue-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#modal-onboarding .prologue-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+}
+
+#modal-onboarding .prologue-dot.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+#modal-onboarding .prologue-dot.is-done {
+  border-color: var(--state-good);
+  color: var(--state-good);
+}
+
+#modal-onboarding .prologue-dot__num {
+  font-style: normal;
+  font-weight: 700;
+}
+
+#modal-onboarding .prologue-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+#modal-onboarding .prologue-scene--bed {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-strong);
+}
+
+#modal-onboarding .prologue-scene__eyebrow {
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#modal-onboarding .prologue-scene__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .prologue-story {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .prologue-story p {
+  margin: 0;
+}
+
+#modal-onboarding .prologue-quote {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+#modal-onboarding .prologue-mirror-grid,
+#modal-onboarding .prologue-room-grid {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+#modal-onboarding .prologue-mirror-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-surface-muted);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-onboarding .prologue-mirror-img {
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+}
+
+#modal-onboarding .prologue-mirror-caption {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-onboarding .prologue-mirror-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#modal-onboarding .prologue-name-field {
+  max-width: 260px;
+}
+
+#modal-onboarding .prologue-room-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#modal-onboarding .prologue-room-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-onboarding .prologue-calendar-tag {
+  text-align: center;
+  padding: 4px 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent-strong);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+#modal-onboarding .prologue-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#modal-onboarding .prologue-mode-card {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#modal-onboarding .prologue-mode-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-onboarding .prologue-mode-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: var(--fs-body);
+}
+
+#modal-onboarding .prologue-mode-card p {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+#modal-onboarding .prologue-hidden-chk {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#modal-onboarding .prologue-fragments {
+  padding: 10px 12px;
+  background: var(--bg-surface-muted);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#modal-onboarding .prologue-fragments__head {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+#modal-onboarding .prologue-fragments__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#modal-onboarding .prologue-frag-chip {
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-line);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+#modal-onboarding .prologue-fragments__note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-onboarding .prologue-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   U8：時間背包三欄重構（左極致緊湊活動 / 中上方狀態＋棋盤＋下方技能 / 右親友與詞條）
+   ========================================================================== */
+#modal-backpack .modal__panel--wide {
+  width: min(1440px, 97vw);
+  max-width: 97vw;
+}
+
+#modal-backpack .backpack-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 360px) minmax(420px, 1fr) minmax(290px, 330px);
+  gap: 12px;
+  align-items: start;
+}
+
+/* 左欄：活動方塊極致緊湊化，盡量免捲動一眼看到最多活動 */
+#modal-backpack .backpack-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 76vh;
+}
+
+#modal-backpack .palette-cat-panel {
+  margin-bottom: 5px;
+  padding: 4px 5px 5px;
+}
+
+#modal-backpack .palette-cat-panel__head {
+  padding: 3px 6px;
+  gap: 5px;
+}
+
+#modal-backpack .palette-cat-panel__short {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+
+#modal-backpack .palette-grid-2col {
+  gap: 4px;
+}
+
+#modal-backpack .backpack-palette .palette-item {
+  padding: 4px 5px;
+  gap: 3px;
+}
+
+#modal-backpack .backpack-palette .palette-item__top {
+  min-height: 28px;
+}
+
+#modal-backpack .backpack-palette .palette-item__name {
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+}
+
+#modal-backpack .backpack-palette .palette-item__effect {
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+}
+
+/* 中欄上方：極簡 4 欄單行即時狀態橫條，讓棋盤緊貼左右兩欄方塊 */
+#modal-backpack .backpack-board {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+#modal-backpack .backpack-toolbar {
+  padding: 0 2px;
+  margin: 0;
+  min-height: 18px;
+}
+
+#modal-backpack .grid-wrap {
+  margin: 0 auto;
+}
+
+#modal-backpack .bp-vitals-top {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 8px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+}
+
+#modal-backpack .bp-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+#modal-backpack .bp-vitals-grid .resource-row {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 6px;
+}
+
+#modal-backpack .bp-vitals-grid .resource-row__label {
+  font-size: var(--fs-caption);
+  line-height: 1.1;
+}
+
+#modal-backpack .bp-vitals-grid .resource-bar {
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+}
+
+#modal-backpack .bp-vitals-grid .resource-row__hint {
+  grid-column: 1 / -1;
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#modal-backpack .bp-vitals-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#modal-backpack .bp-vitals-warnings .warn-box {
+  flex: 1 1 200px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: var(--fs-caption);
+}
+
+/* 中欄下方：本回預期收穫（技能／屬性／熱愛排斥）與折疊詳情 */
+#modal-backpack .bp-summary-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  max-height: none;
+  overflow: visible;
+}
+
+#modal-backpack .bp-summary-bottom__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#modal-backpack .bp-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#modal-backpack .bp-bottom-folds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* 右欄：親友方塊專區（含關係狀態、好感進度條、詞條與一鍵借用） */
+#modal-backpack .backpack-npc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  max-height: 76vh;
+  min-width: 0;
+}
+
+#modal-backpack .bp-npc-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#modal-backpack .bp-npc-panel__count {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+#modal-backpack .bp-npc-filter-bar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+#modal-backpack .bp-npc-filter-btn {
+  flex: 1 1 auto;
+  padding: 3px 6px;
+  font-size: var(--fs-caption);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+#modal-backpack .bp-npc-filter-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+#modal-backpack .backpack-npc-list {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  padding-right: 2px;
+}
+
+#modal-backpack .bp-npc-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#modal-backpack .bp-npc-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 7px;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+#modal-backpack .bp-npc-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+#modal-backpack .bp-npc-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#modal-backpack .bp-npc-card__left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+#modal-backpack .bp-npc-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+  flex-shrink: 0;
+}
+
+#modal-backpack .bp-npc-card__avatar--child,
+#modal-backpack .bp-npc-card__avatar--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-title);
+}
+
+#modal-backpack .bp-npc-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+#modal-backpack .bp-npc-card__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#modal-backpack .bp-npc-rel-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+}
+
+#modal-backpack .bp-npc-card__aff {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#modal-backpack .bp-npc-card__aff-bar {
+  display: inline-block;
+  flex: 1;
+  height: 6px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+#modal-backpack .bp-npc-card__aff-bar > span {
+  display: block;
+  height: 100%;
+}
+
+#modal-backpack .bp-npc-card__aff-num {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+#modal-backpack .bp-npc-trait {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+#modal-backpack .bp-npc-trait.is-ready {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+#modal-backpack .bp-npc-trait.is-borrowed {
+  border-color: var(--state-good);
+  background: var(--accent-soft);
+  color: var(--state-good);
+  font-weight: 700;
+}
+
+#modal-backpack .bp-npc-trait__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+#modal-backpack .bp-npc-trait__btn {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--bg-surface);
+  color: var(--accent-strong);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#modal-backpack .bp-npc-trait.is-borrowed .bp-npc-trait__btn {
+  border-color: var(--state-good);
+  color: var(--state-good);
+}
+
+/* ==========================================================================
+   U9：互動教學聚焦灰幕遮罩（四向灰幕阻擋非焦點區域點擊＋金框聚焦）
+   ========================================================================== */
+.tut-spotlight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2350;
+  pointer-events: none;
+}
+
+.tut-spotlight-layer[hidden] {
+  display: none;
+}
+
+.tut-spotlight-scrim {
+  position: fixed;
+  background: var(--scrim);
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+.tut-spotlight-frame {
+  position: fixed;
+  border: 2.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  pointer-events: none;
+  transition: top 0.16s ease, left 0.16s ease, width 0.16s ease, height 0.16s ease;
+}
+
+.tut-spotlight-frame.is-nudge {
+  border-color: var(--accent-strong);
+  transform: scale(1.015);
+}
+
+.tut-card__gate-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   U10：NPC 初遇演出彈窗（#modal-npc-meet）與聯絡簿未結識剪影線索
+   ========================================================================== */
+#modal-npc-meet .npc-meet-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  min-height: 210px;
+  margin-bottom: 12px;
+}
+
+#modal-npc-meet .npc-meet-stage__bg {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.78;
+}
+
+#modal-npc-meet .npc-meet-stage__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 12px 16px;
+  background: linear-gradient(to top, var(--scrim), transparent);
+}
+
+#modal-npc-meet .npc-meet-stage__portrait {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#modal-npc-meet .npc-meet-stage__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 6px;
+  color: var(--ink-inverse);
+}
+
+#modal-npc-meet .npc-meet-stage__name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+
+#modal-npc-meet .npc-meet-stage__work {
+  font-size: var(--fs-caption);
+  color: var(--ink-inverse);
+  opacity: 0.92;
+}
+
+#modal-npc-meet .npc-meet-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#modal-npc-meet .npc-meet-dialogue__intro {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+#modal-npc-meet .npc-meet-pastlife {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#modal-npc-meet .npc-meet-pastlife__label {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+#modal-npc-meet .npc-meet-pastlife__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+#modal-npc-meet .npc-meet-choices,
+#modal-npc-meet .npc-meet-next-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+#modal-npc-meet .npc-meet-reply {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--state-good);
+  background: var(--bg-surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#modal-npc-meet .npc-meet-reply p {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+.phone-deadline-strip {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-silhouette-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface-muted);
+}
+
+.phone-silhouette-box__head {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+.phone-silhouette-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.phone-silhouette-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-line);
+  background: var(--bg-surface);
+}
+
+.phone-silhouette-card__img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0.16) contrast(1.2);
+  opacity: 0.82;
+}
+
+.phone-silhouette-card__img--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  filter: none;
+}
+
+.phone-silhouette-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.phone-silhouette-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+}
+
+.phone-silhouette-card__hint {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   U11：限時即時 NPC 主動邀約／低潮事件方塊（#backpack-npc-panel）與共同回憶
+   ========================================================================== */
+#modal-backpack .bp-invite-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+#modal-backpack .bp-invite-section__head {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+#modal-backpack .bp-invite-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 7px;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+#modal-backpack .bp-invite-card.is-locked {
+  border-style: dashed;
+  border-color: var(--border-line);
+  background: var(--bg-surface-muted);
+  opacity: 0.9;
+}
+
+#modal-backpack .bp-invite-card.is-unlocked {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-subtle);
+  cursor: grab;
+}
+
+#modal-backpack .bp-invite-card.is-placed {
+  border-color: var(--state-good);
+  background: var(--bg-surface);
+}
+
+#modal-backpack .bp-invite-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: var(--fs-caption);
+}
+
+#modal-backpack .bp-invite-card__teaser,
+#modal-backpack .bp-invite-card__meta {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+#modal-backpack .bp-invite-card__gate {
+  font-size: var(--fs-caption);
+  color: var(--state-bad);
+  font-weight: 700;
+}
+
+#modal-backpack .bp-invite-card__ready {
+  font-size: var(--fs-caption);
+  color: var(--state-good);
+  font-weight: 700;
+}
+
+#modal-backpack .bp-npc-memory {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  border-left: 2px solid var(--accent);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  #modal-backpack .backpack-layout {
+    grid-template-columns: 1fr;
+  }
+  #modal-backpack .bp-vitals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #modal-backpack .backpack-palette,
+  #modal-backpack .backpack-npc-panel {
+    max-height: 44vh;
+  }
+  #modal-onboarding .prologue-mirror-grid,
+  #modal-onboarding .prologue-room-grid,
+  #modal-onboarding .prologue-mode-grid,
+  #modal-backpack .bp-bottom-folds {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 

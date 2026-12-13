@@ -196,7 +196,7 @@
       </header>
 
       <div class="backpack-layout">
-        <!-- 左：調色盤 -->
+        <!-- 左：活動方塊區（極致緊湊 2 欄，盡量免捲動一眼全覽） -->
         <aside class="backpack-palette">
           <div class="palette-tabs" role="tablist">
             <button class="px-btn px-btn--tiny tab-btn is-active" type="button" role="tab" data-bp-tab="available">可用方塊</button>
@@ -208,7 +208,6 @@
             <button class="palette-cat-btn" type="button" data-bp-cat="recommended">⭐ 推薦</button>
             <button class="palette-cat-btn" type="button" data-bp-cat="growth">📘 成長</button>
             <button class="palette-cat-btn" type="button" data-bp-cat="rest">🌿 休養</button>
-            <button class="palette-cat-btn" type="button" data-bp-cat="npc">👥 親友</button>
             <button class="palette-cat-btn" type="button" data-bp-cat="special">🏛️ 專項</button>
           </div>
           <button id="btn-open-full-tree" class="px-btn px-btn--tiny" type="button">🌳 查看完整技能樹圖鑑</button>
@@ -223,32 +222,45 @@
           </div>
         </aside>
 
-        <!-- 中：網格 -->
+        <!-- 中：上方極簡 4 維狀態條 + 中央時間背包棋盤 + 下方陣型／預期技能收穫與結算 -->
         <section class="backpack-board">
+          <div id="backpack-vitals-bar" class="bp-vitals-top" aria-label="本回預計精力、金錢、健康與心態"></div>
           <div class="backpack-toolbar">
             <span id="backpack-brush-hint" class="backpack-brush-hint">尚未選擇方塊</span>
             <span id="backpack-status" class="backpack-status"></span>
           </div>
-          <div id="backpack-preset-bar" class="bp-preset-bar" aria-label="時間背包 3 組自訂陣型記憶槽"></div>
           <div class="grid-wrap">
             <div id="backpack-grid" class="backpack-grid" role="grid" aria-label="時間背包網格"></div>
             <div id="block-layer" class="block-layer" aria-hidden="true"></div>
             <div id="link-layer" class="link-layer" aria-hidden="true"></div>
           </div>
+          <div id="bp-float-bar" class="bp-float-bar" hidden></div>
           <div id="port-legend-bar" class="port-legend-bar" aria-label="插頭配對圖例">
             <span class="port-legend-item"><i class="port-dot port-dot--art"></i>藝術(活動左↔人右)</span>
             <span class="port-legend-item"><i class="port-dot port-dot--study_work"></i>學工(活動上↔人下)</span>
             <span class="port-legend-item"><i class="port-dot port-dot--social"></i>社交(活動下↔人上)</span>
             <span class="port-legend-item"><i class="port-dot port-dot--invest_home"></i>投家(活動右↔人左)</span>
             <span class="port-legend-item"><i class="port-dot port-dot--omni"></i>休閒萬用(四邊)</span>
-            <span class="port-legend-tip">按 R 或右鍵旋轉方塊（插頭同步轉動）· 先放先得</span>
+            <span class="port-legend-tip">按 R 或右鍵旋轉方塊（含強制方塊）· 先放先得</span>
           </div>
-          <div id="bp-float-bar" class="bp-float-bar" hidden></div>
+          <div id="backpack-preset-bar" class="bp-preset-bar" aria-label="時間背包 3 組自訂陣型記憶槽"></div>
+          <aside id="backpack-summary" class="backpack-summary bp-summary-bottom" aria-label="本回預期收穫與即時結算">
+            <div class="panel-subtitle">本回預期收穫</div>
+          </aside>
         </section>
 
-        <!-- 右：結算 -->
-        <aside id="backpack-summary" class="backpack-summary">
-          <div class="panel-subtitle">即時結算</div>
+        <!-- 右：親友方塊專區（含關係狀態、好感度、可借詞條與直接拖曳） -->
+        <aside id="backpack-npc-panel" class="backpack-npc-panel" aria-label="親友方塊與詞條">
+          <div class="bp-npc-panel__head">
+            <span class="panel-subtitle">👥 親友方塊 · 關係與詞條</span>
+            <span id="bp-npc-count" class="bp-npc-panel__count"></span>
+          </div>
+          <div id="bp-npc-filter-bar" class="bp-npc-filter-bar" role="tablist" aria-label="親友篩選">
+            <button class="bp-npc-filter-btn is-active" type="button" data-bp-npc-filter="all">全部</button>
+            <button class="bp-npc-filter-btn" type="button" data-bp-npc-filter="lover">💕 情侶</button>
+            <button class="bp-npc-filter-btn" type="button" data-bp-npc-filter="trait">✨ 有詞條</button>
+          </div>
+          <div id="backpack-npc-list" class="backpack-npc-list"></div>
         </aside>
       </div>
 
@@ -409,6 +421,19 @@
       <footer class="modal__foot modal__foot--end">
         <button id="btn-classmate-intro-ok" class="px-btn px-btn--gold" type="button">✨ 記進電話簿，開始學習親友方塊與插頭 →</button>
       </footer>
+    </div>
+  </div>
+
+  <!-- ============================= NPC 初遇演出彈窗（場景圖＋立繪＋自介＋金色前世印象＋2選1） ============================= -->
+  <div id="modal-npc-meet" class="modal" role="dialog" aria-modal="true" aria-labelledby="npc-meet-title" hidden>
+    <div class="modal__backdrop" data-close="npc-meet"></div>
+    <div class="modal__panel modal__panel--wide pixel-frame npc-meet-modal-panel">
+      <header class="modal__head">
+        <h2 id="npc-meet-title" class="modal__title">✨ 新的邂逅</h2>
+        <span id="npc-meet-route-badge" class="px-tag px-tag--gold"></span>
+        <button class="px-btn px-btn--icon" type="button" data-close="npc-meet" aria-label="關閉初遇視窗">×</button>
+      </header>
+      <div id="npc-meet-body" class="modal__body"></div>
     </div>
   </div>
 

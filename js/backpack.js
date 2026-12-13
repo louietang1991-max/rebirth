@@ -1198,6 +1198,50 @@ export function getEffectiveMandatoryDef(act, run, gameData = null) {
 }
 
 /**
+ * Find an initial placement + rotation for a mandatory block so its ports face
+ * usable interior cells (not pressed against the outer wall of the backpack).
+ */
+function findMandatoryPlacement(bp, effDef, gameData = null) {
+  const basePorts = getBasePorts(effDef, gameData, false);
+  const portDirs = Object.keys(basePorts);
+  const rows = Number(bp && bp.rows) || 5;
+  const cols = Number(bp && bp.cols) || 5;
+  const rotOrder = portDirs.length > 0 ? [2, 1, 3, 0] : [0];
+  let best = null;
+
+  for (const rot of rotOrder) {
+    const shape = rotateShape(effDef.shape, rot);
+    const placement = findPlacement(bp, shape);
+    if (!placement) continue;
+
+    let openPortCount = 0;
+    const rotPorts = getRotatedPorts(basePorts, rot);
+    const h = shape.length;
+    const w = (shape[0] && shape[0].length) || 0;
+    for (const dir of Object.keys(rotPorts)) {
+      let hasOpenEdge = false;
+      for (let rr = 0; rr < h; rr += 1) {
+        for (let cc = 0; cc < w; cc += 1) {
+          if (!shape[rr] || !shape[rr][cc]) continue;
+          const gr = placement.r + rr;
+          const gc = placement.c + cc;
+          if (dir === 'N' && gr > 0 && !(rr > 0 && shape[rr - 1][cc])) hasOpenEdge = true;
+          if (dir === 'S' && gr < rows - 1 && !(rr < h - 1 && shape[rr + 1][cc])) hasOpenEdge = true;
+          if (dir === 'W' && gc > 0 && !(cc > 0 && shape[rr][cc - 1])) hasOpenEdge = true;
+          if (dir === 'E' && gc < cols - 1 && !(cc < w - 1 && shape[rr][cc + 1])) hasOpenEdge = true;
+        }
+      }
+      if (hasOpenEdge) openPortCount += 1;
+    }
+
+    const cand = { r: placement.r, c: placement.c, rotation: rot, shape, score: openPortCount };
+    if (!best || cand.score > best.score) best = cand;
+    if (portDirs.length === 0 || openPortCount >= portDirs.length) return cand;
+  }
+  return best;
+}
+
+/**
  * Place every mandatory activity for the current age/stage that was not outsourced.
  * Returns the mandatory blocks currently in the backpack.
  */
@@ -1224,25 +1268,27 @@ export function populateMandatoryBlocks(run, activities, gameData = null) {
 
   for (const act of required) {
     const effDef = getEffectiveMandatoryDef(act, run, gameData);
-    const targetShape = rotateShape(effDef.shape, 0);
     const existing = bp.placedBlocks.find(
       (block) => block && block.isMandatory && block.activityId === act.id && blockCellKeys(block).length > 0
     );
     if (existing) {
+      const keepRot = Number.isFinite(Number(existing.rotation)) ? ((Math.trunc(Number(existing.rotation)) % 4) + 4) % 4 : 0;
+      const targetShape = rotateShape(effDef.shape, keepRot);
       if (JSON.stringify(existing.shape) !== JSON.stringify(targetShape)) {
         if (canPlaceBlock(bp, targetShape, existing.r, existing.c, existing.instanceId).valid) {
           existing.shape = targetShape;
+          existing.rotation = keepRot;
         } else {
           bp.placedBlocks = bp.placedBlocks.filter((b) => b !== existing);
-          const repl = findPlacement(bp, targetShape);
+          const repl = findMandatoryPlacement(bp, effDef, gameData);
           if (repl) {
             bp.placedBlocks.push({
               instanceId: `mand_${act.id}_${run.turn}`,
               activityId: act.id,
               r: repl.r,
               c: repl.c,
-              rotation: 0,
-              shape: targetShape,
+              rotation: repl.rotation,
+              shape: repl.shape,
               isMandatory: true,
               isNpcBlock: false,
               placedOrder: 0,
@@ -1253,7 +1299,7 @@ export function populateMandatoryBlocks(run, activities, gameData = null) {
       continue;
     }
 
-    const placement = findPlacement(bp, targetShape);
+    const placement = findMandatoryPlacement(bp, effDef, gameData);
     if (!placement) continue;
 
     bp.placedBlocks.push({
@@ -1261,8 +1307,8 @@ export function populateMandatoryBlocks(run, activities, gameData = null) {
       activityId: act.id,
       r: placement.r,
       c: placement.c,
-      rotation: 0,
-      shape: targetShape,
+      rotation: placement.rotation,
+      shape: placement.shape,
       isMandatory: true,
       isNpcBlock: false,
       placedOrder: 0,
@@ -1526,6 +1572,26 @@ function resolveBlockDef(block, gameData, run = null) {
   if (block && (block.isWealthGovBlock || block.activityId === 'wealth_gov_block')) {
     const govDef = getWealthGovernanceBlockDef(run, data);
     return { def: govDef, kind: govDef ? 'activity' : null };
+  }
+  if (block && (block.isNpcInviteBlock || String(block.activityId || '').startsWith('npc_inv_'))) {
+    const invId = block.inviteId || String(block.activityId || '').replace(/^npc_inv_/, '');
+    const inv = Array.isArray(gameData?.npcInvites) ? gameData.npcInvites.find((x) => x && x.id === invId) : null;
+    if (inv) {
+      return {
+        def: {
+          id: `npc_inv_${inv.id}`,
+          name: inv.blockName || inv.title || '限時邀約',
+          shape: Array.isArray(inv.shape) ? inv.shape : [[1, 1]],
+          rotatable: true,
+          color: '#b87e28',
+          cost: inv.cost || { energy: 6 },
+          effects: {},
+          ports: {},
+        },
+        kind: 'activity',
+      };
+    }
+    return { def: null, kind: null };
   }
   if (block && (block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_'))) {
     const bpDefs = getLegacyBlueprintBlockDefs(run);

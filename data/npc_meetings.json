@@ -1,0 +1,1753 @@
+{
+  "golden_npc_vienna": {
+    "routeTag": "藝術創作線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 4
+      },
+      "orMinAttrs": {
+        "charisma": 16
+      }
+    },
+    "unlockHint": "12 歲起若熱衷藝術創作（藝術 Lv.4 或魅力 16），常會在美術室與畫廊外的午後遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "meetTitle": "美術室外的木調色盤",
+    "meetIntro": "中學美術室外的走廊安靜極了，別著小雛菊髮飾的女孩正緊張地摳著欄杆油漆。她懷裡那塊背面名字已經磨損的木製調色盤突然滑落在地，你順手替她拾起時，她微紅著臉小聲道謝：「謝謝你……我叫 Vienna，剛轉進美術社，正猶豫要不要推門進去。」",
+    "pastLifeImpression": "等一下……這個人我有印象。上一世中學後就斷了聯絡，多年後好像聽朋友提起，她走出一段壓抑的婚姻，開了一間飄著手沖咖啡香的小畫廊……？",
+    "choices": [
+      {
+        "label": "稱讚調色盤上的色彩層次很溫柔（好感 +6）",
+        "reply": "她微微一愣，隨即露出淺淺的笑意：「真的嗎？其實我一直擔心自己調的顏色太淡了……謝謝你。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "陪她一起推開美術室的門（好感 +4）",
+        "reply": "她輕輕點頭，握緊手裡的木調色盤：「有你在旁邊，好像沒那麼緊張了。以後請多指教。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_j": {
+    "routeTag": "街場與規劃線",
+    "unlockConditions": {
+      "minAttrs": {
+        "willpower": 15
+      },
+      "orMinSkills": {
+        "study": 5
+      }
+    },
+    "unlockHint": "12 歲起若意志堅定或勤於課業（意志 15 或學習 Lv.5），傍晚在街頭球場常能遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "精算弧度的街場少年",
+    "meetIntro": "黃昏的社區街場只剩最後一盞燈亮著，一名背著舊書包的少年正反覆練習同一個角度的跳投。橙色皮質籃球滾到你腳邊，他俐落接回球後禮貌地笑笑：「抱歉，剛才出手力道偏了兩分。我叫 Jayden，平常大家叫我 J，要不要一起練幾球？」",
+    "pastLifeImpression": "奇怪，這個側臉好熟悉……上一世他好像一路靠精準規劃爬上了策劃主管的位置，卻在婚後把自己逼得喘不過氣，總是把訊息打了又刪……？",
+    "choices": [
+      {
+        "label": "稱讚他的出手節奏像算過一樣穩（好感 +6）",
+        "reply": "他眼底閃過一絲驚訝，很快又恢復克制的微笑：「被你看穿了，我習慣把能掌握的變數都先算清楚。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "接過籃球陪他打一場半場（好感 +4）",
+        "reply": "他輕拍兩下球，眼神專注起來：「好，那我可不會放水。傳球給你時記得跑空位。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_joyce": {
+    "routeTag": "校園社交線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 4
+      },
+      "orMinAttrs": {
+        "charisma": 15
+      }
+    },
+    "unlockHint": "12 歲起若活躍於校園人際（社交 Lv.4 或魅力 15），會在課後天台與活動籌備中遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "meetTitle": "天台微風與貓咪吊飾",
+    "meetIntro": "午休的教學樓天台風很大，一名女生正麻利地整理著班級活動清單，書包上那隻奶奶風格的貓咪背影吊飾隨風輕晃。見你盯著表格發愁，她輕輕掩嘴一笑：「分工順序倒過來排就順多了。我是隔壁班的 Joyce，需要我幫你重劃一次流程嗎？」",
+    "pastLifeImpression": "等等……Joyce？上一世她好像在十五歲突然被叫回老家，十八歲那年又身無分文地逃回這座城市，後來憑著一股倔強成了厲害的物業顧問……？",
+    "choices": [
+      {
+        "label": "請教她安排活動流程的訣竅（好感 +6）",
+        "reply": "她爽快地抽出紅筆在紙上畫出重點：「其實很簡單，先把最難搞的人安排妥當，剩下的事就會自己順下去。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "誇獎她書包上的貓咪吊飾很可愛（好感 +4）",
+        "reply": "她下意識摸了摸那隻貓咪鑰匙圈，眼角柔和下來：「這是陪了我很久的護身符，眼光不錯喔。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_klay": {
+    "routeTag": "球場義氣線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 15
+      },
+      "orMinSkills": {
+        "social": 4
+      }
+    },
+    "unlockHint": "12 歲起若體能充沛或善於交際（體質 15 或社交 Lv.4），在球場邊很容易被他拉去聊天。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "連珠炮笑話與舊籃球",
+    "meetIntro": "還沒走到球場中央，就聽見一陣像機關槍似的打趣聲，抱著磨得發亮舊籃球的少年三兩句就把圍觀同學逗得前仰後合。見你走近，他立刻順手擦乾淨長椅邊角，笑嘻嘻地招手：「新面孔啊！我叫 Klay，快坐快坐，剛剛好缺一個眼神犀利的觀眾！」",
+    "pastLifeImpression": "這個愛耍寶的聲音……上一世他總用笑話把心事藏起來，只有在飯堂端上糖醋排骨時會忽然安靜下來。後來聽說他終於學著留下，成了很溫柔的丈夫……？",
+    "choices": [
+      {
+        "label": "笑著吐槽他的笑話鋪陳太浮誇（好感 +6）",
+        "reply": "他誇張地捂住胸口大笑：「哎呀，難得遇到接得住梗的高手！下次下課一定要來找我打球！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "謝謝他細心幫忙擦乾淨長椅（好感 +5）",
+        "reply": "他臉上閃過一絲不自在，隨即哈哈打起圓場：「舉手之勞嘛，免得你校服沾灰回家挨罵。」",
+        "affectionDelta": 5
+      }
+    ]
+  },
+  "npc_chloe_trajectories": {
+    "routeTag": "理性專案線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 7
+      },
+      "orMinAttrs": {
+        "willpower": 19
+      }
+    },
+    "unlockHint": "16 歲起若學業紮實或意志沉穩（學習 Lv.7 或意志 19），會在高中球場邊遇見冷靜觀賽的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "球場邊的純棉毛巾",
+    "meetIntro": "高中聯賽中場休息時，場邊一名長髮女生正把疊得整整齊齊的白色純棉毛巾分遞給隊員，眼神平靜地掃過記分板。見你氣喘吁吁，她遞來一瓶常溫水：「下半場右側防守漏人太嚴重，換防時慢了半拍。我叫 Chloe，只是順便幫忙記數據的。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "認真請她再分析一下防守站位（好感 +6）",
+        "reply": "她翻開手中的筆記本，語速平穩清晰：「其實只要中鋒提早半步補位就能解圍，你願意聽進去就已經贏一半了。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "道謝並接過毛巾與開水（好感 +3）",
+        "reply": "她微微頷首：「別客氣，先調整呼吸吧，場上最忌諱自己先亂了陣腳。」",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "golden_npc_ethan": {
+    "routeTag": "推理與橋牌線",
+    "unlockConditions": {
+      "minAttrs": {
+        "intelligence": 16
+      },
+      "orMinSkills": {
+        "study": 5
+      }
+    },
+    "unlockHint": "12 歲起若頭腦敏銳或勤於鑽研（智力 16 或學習 Lv.5），會在圖書館與橋牌社遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "meetTitle": "掉了一地的黑桃與紅心",
+    "meetIntro": "圖書館角落的閱覽桌前，戴眼鏡的少年正專注摩挲著一副磨邊的舊撲克牌。見你好奇張望，他推了推眼鏡想順手露一手單手切牌，結果黑桃 A 與紅心 K 卻雙雙滑落桌面。他面不改色地把牌撿起：「……失誤率比預期高。我叫 Ethan，陳醫生這綽號是社團裡亂叫的，你會打橋牌嗎？」",
+    "pastLifeImpression": "陳醫生……Ethan Chan？上一世他後來成了手穩如鐵的法醫，卻總在吃飯和變魔術時掉東掉西；印象中他還被捲進一場十四年前舊火災的陰影裡……？",
+    "choices": [
+      {
+        "label": "笑著替他撿起那張黑桃 A（好感 +6）",
+        "reply": "他輕咳一聲接過撲克牌，耳根微微發熱：「謝謝。邏輯推演我還算拿手，但手指靈活度顯然還需要多練。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "表示自己對橋牌和推理很感興趣（好感 +5）",
+        "reply": "他鏡片後的眼神亮了幾分：「正好社團缺個冷靜的搭檔，有空可以來聽我拆解防家記牌法。」",
+        "affectionDelta": 5
+      }
+    ]
+  },
+  "golden_npc_rachel": {
+    "routeTag": "正義紀律線",
+    "unlockConditions": {
+      "minAttrs": {
+        "willpower": 16
+      },
+      "orMinAttrs": {
+        "body": 15
+      }
+    },
+    "unlockHint": "12 歲起若意志堅定或注重鍛鍊（意志 16 或體質 15），會在圖書館與校園自習區遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "meetTitle": "列點分明的借閱清單",
+    "meetIntro": "自習區書架旁，紮著俐落馬尾的女生正用食指輕敲桌面，鞋尖有節奏地點著地面，手裡的筆記本列滿了一二三點複習進度。見你正找同一本參考書，她乾脆地把書推到中間：「第一，這本書只剩最後一本；第二，我們可以合看；第三，我叫黃詠詩，英文名 Rachel，你呢？」",
+    "pastLifeImpression": "黃詠詩……Rachel？上一世她真的考進警隊當了重案組督察，行事向來雷厲風行，卻好像在最信任的人身上吃過極痛的背叛……？",
+    "choices": [
+      {
+        "label": "照著她的節奏也列三點自我介紹（好感 +6）",
+        "reply": "她先是一怔，隨即爽朗地笑出聲：「不錯嘛，做事有條理的人最合我胃口！以後自習算你一份。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "佩服她的效率並和她合看參考書（好感 +4）",
+        "reply": "她點點頭，俐落地翻開目錄：「時間寶貴，我們先解決第三章的重點題吧。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_nora": {
+    "routeTag": "靜謐觀察線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 3
+      },
+      "orMinAttrs": {
+        "intelligence": 15
+      }
+    },
+    "unlockHint": "12 歲起若心思細膩（藝術 Lv.3 或智力 15），常會在安靜的街角咖啡館窗邊遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "meetTitle": "朝左擺放的溫熱茶杯",
+    "meetIntro": "午後的街角小店裡，背著米白厚帆布袋的少女正低頭在深藍色硬皮筆記本右上角工整地寫下頁碼。當店員送錯溫水時，她輕聲替你把杯子推過來，還順手把杯耳轉到了你慣用的左側：「剛才見你用左手拿筆，這樣比較順手。我叫 Nora，也在這附近讀中學。」",
+    "pastLifeImpression": "那本深藍色的硬皮筆記本……我有印象。上一世她畢業後做了冷門的遺物整理師，守著無數人最後的體面，後來好像差點捲入一場極危險的案子……？",
+    "choices": [
+      {
+        "label": "驚訝她連自己習慣用左手都注意到了（好感 +6）",
+        "reply": "她輕輕合上深藍筆記本，語聲溫柔篤定：「習慣多留意細節而已，這些小小的習慣，往往最能代表一個人。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "謝謝她的體貼並聊起那本筆記本（好感 +4）",
+        "reply": "她指尖輕撫封皮，露出恬靜的微笑：「裡面記的都是每天遇見的小事，編好頁碼，就不怕以後會遺忘。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_dave": {
+    "routeTag": "熱血死黨線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 14
+      },
+      "orMinSkills": {
+        "social": 3
+      }
+    },
+    "unlockHint": "12 歲起若充滿活力或愛逛老街（體質 14 或社交 Lv.3），放學後在街口小吃攤常能遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "雨巷口的熱騰騰牛雜",
+    "meetIntro": "放學後下起毛毛細雨，肩上搭著運動毛巾的少年正躲在小吃攤騎樓下大啖牛雜。見你沒帶傘縮在屋簷邊，他二話不說把手裡的半碗牛雜往前一遞，嘴上還貧個不停：「發什麼呆啊，淋雨會變矮的！我叫 Dave，這家蘿蔔燉得超入味，先吃兩口暖暖胃，等雨停再一起去打電動！」",
+    "pastLifeImpression": "Dave……這股愛拉人吃牛雜的熱血勁兒我記起來了。上一世他年輕時怕極了長大與承諾，直到經歷波折才咬牙撐起一家小拳館，成了大家最靠譜的後盾……？",
+    "choices": [
+      {
+        "label": "毫不客氣地接過竹籤並約好去打遊戲（好感 +6）",
+        "reply": "他眼睛一亮，用力拍了拍你的肩膀：「這才夠爽快！待會我們去開一局合作模式，看我怎麼帶你通關！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著道謝並幫他分攤小吃錢（好感 +4）",
+        "reply": "他大手一揮把零錢推回你手裡：「跟兄弟算什麼帳，下次輪到你請我喝汽水就行了！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "npc_chloe_liubai": {
+    "routeTag": "桌遊跑團線",
+    "unlockConditions": {
+      "minAttrs": {
+        "luck": 14
+      },
+      "orMinSkills": {
+        "art": 4
+      }
+    },
+    "unlockHint": "12 歲起若運氣不錯或富有想像力（幸運 14 或藝術 Lv.4），會在街角小店的桌遊角落遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "meetTitle": "黃銅星徽與偵察檢定",
+    "meetIntro": "咖啡館靠牆的卡座上攤滿了多面骰與手繪地圖，書包別著黃銅星形徽章的少女突然一本正經地推了推鼻樑上並不存在的眼鏡：「偵察檢定成功！你剛才盯著我的角色卡看了三秒，代表你很有潛力！我叫阿滿，也可以叫我 Chloe，要不要加入我們下一場克蘇魯跑團？我表哥 Ethan 也在喔！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "配合她舉手喊一聲「我也來擲個靈感檢定」（好感 +6）",
+        "reply": "她開心極了，立刻把一顆二十面骰塞進你掌心：「太棒了！總算遇到懂行的隊友，這團絕對不會全滅！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇詢問她書包上的黃銅星形徽章（好感 +4）",
+        "reply": "她下意識輕觸徽章，隨即揚起燦爛的笑容：「這可是我的幸運物，戴著它每次擲骰都不容易大失敗喔！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "npc_mandy": {
+    "routeTag": "空間美學線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 5
+      },
+      "orMinSkills": {
+        "study": 4
+      }
+    },
+    "unlockHint": "12 歲起若兼顧美感與學業（藝術 Lv.5 或學習 Lv.4），會在校慶佈置與展覽空間遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "meetTitle": "色卡本與隱藏的遊戲高手",
+    "meetIntro": "展板前，溫文清秀的女生正拿著色卡本仔細比對校慶海報的底色，連膠帶邊緣都貼得一絲不苟。見你幫忙扶穩畫架，她柔聲道謝：「謝謝你，剛才差點就貼歪了。我叫方芷晴，英文名 Mandy。對了，這週末如果你有空……要不要一起聯機打幾局射擊遊戲放鬆一下？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "驚訝優等生竟然也愛打聯機遊戲，欣然赴約（好感 +6）",
+        "reply": "她微微一笑，眼底藏著一絲狡黠：「把每天的進度都規劃好，週末就能心安理得拿手把衝排位了，到時候我帶你贏。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "稱讚她的配色眼光與佈置條理（好感 +4）",
+        "reply": "她輕輕翻開色卡本：「空間和色彩會影響人的心情，我以後很想成為室內設計師呢。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "npc_vicky": {
+    "routeTag": "自律體能線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 20
+      },
+      "orMinAttrs": {
+        "willpower": 18
+      }
+    },
+    "unlockHint": "16 歲起若體能出眾或高度自律（體質 20 或意志 18），會在高中運動場邊遇見熱愛訓練的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "凍檸茶與三組深蹲",
+    "meetIntro": "田徑場邊，剛跑完折返跑的高挑女生笑得爽朗耀眼，眼神卻像雷達一樣精準鎖定你手裡那杯剛買的凍檸茶。她從運動袋掏出銀黑電子食物磅晃了晃：「抓到了！剛運動完就喝全糖飲料可不行，罰做三組深蹲！我叫 Vicky，田徑隊的，要不要一起來練核心？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "乖乖放下飲料照做三組深蹲（好感 +6）",
+        "reply": "她滿意地拍手叫好：「姿勢很標準嘛！以後跟著我練，保證你體能進步神速，餐飲營養我也順便幫你算！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著討價還價說已經點了少甜（好感 +4）",
+        "reply": "她雙手叉腰大笑：「少甜也逃不過我的法眼！看在你這麼誠實的份上，減成兩組深蹲好了！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_karen": {
+    "routeTag": "校園記者線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 5
+      },
+      "orMinSkills": {
+        "study": 5
+      }
+    },
+    "unlockHint": "12 歲起若善於溝通或勤於寫作（社交 Lv.5 或學習 Lv.5），會在雨天街頭與校報採訪途中遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "雨中的二手相機與採訪簿",
+    "meetIntro": "細雨剛落，肩掛二手相機的女生正快步穿過校門外的騎樓，手指緊搭著小採訪簿邊緣，還頻頻低頭看錶。她攔住剛路過的你，語速清脆得像打字機：「同學借過兩分鐘！我是校報社的許嘉琳，大家叫我 Karen，剛才街口老店搬遷的事你有看到嗎？可以簡短受訪幾句嗎？」",
+    "pastLifeImpression": "許嘉琳……Karen！上一世她長大後成了拼命的突發新聞副主管，常背著沉重單反衝進暴雨搶頭條，再躲進茶餐廳狂敲鍵盤趕截稿……？",
+    "choices": [
+      {
+        "label": "把傘傾向她並仔細分享剛才看到的細節（好感 +6）",
+        "reply": "她飛快在簿子上寫下重點，抬頭露出爽朗笑容：「太棒了，這段現場描述超有畫面感！改天請你去茶餐廳喝熱奶茶！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "提醒她先避雨免得相機進水（好感 +4）",
+        "reply": "她這才連忙把相機護進外套裡，看錶笑說：「差點忘了這台老夥計怕水，謝謝提醒，新聞不等人嘛！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "golden_npc_terry": {
+    "routeTag": "優等交際線",
+    "unlockConditions": {
+      "minAttrs": {
+        "charisma": 16
+      },
+      "orMinAttrs": {
+        "luck": 15
+      }
+    },
+    "unlockHint": "12 歲起若氣質出眾或機緣巧合（魅力 16 或幸運 15），會在課後天台與校園活動中遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "meetTitle": "提前擰鬆的礦泉水蓋",
+    "meetIntro": "剛結束體育課，手腕戴著簡約腕錶的少年從自動販賣機買來兩瓶冰水，在遞給你之前，他極自然地提前替你擰鬆了瓶蓋。他微笑的弧度無可挑剔：「剛才見你跑完八百公尺臉色有點白，先補點水吧。我叫方卓霖，英文名 Terry，以後有什麼需要幫忙的儘管找我。」",
+    "pastLifeImpression": "方卓霖……Terry？上一世他也是這般體貼周到，可多年後卻突然傳出他當了警官卻私下捲入黑幕的消息……為什麼這麼溫和的人會走到那一步？",
+    "choices": [
+      {
+        "label": "接過冰水並感嘆他連瓶蓋都幫忙擰鬆真細心（好感 +6）",
+        "reply": "他輕輕撫平校服袖口，笑意溫潤：「只是習慣照顧身邊的人罷了，能幫上忙就好。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "道謝並約好下次運動完換自己請客（好感 +4）",
+        "reply": "他點頭應下，眼神清亮而禮貌：「好啊，那我就先記著這份人情了。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_tang_zihao": {
+    "routeTag": "童年起點必遇",
+    "unlockConditions": null,
+    "unlockHint": "6.5 歲入讀小學時必然遇見的同班活寶，總愛拉你一起探索老街巷弄。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "meetTitle": "生鏽鐵罐裡的玻璃彈珠",
+    "meetIntro": "小學開學第一週的午休，坐你隔壁的男生神秘兮兮地從抽屜掏出一個綁著紅繩的生鏽鐵罐，搖得裡頭的玻璃彈珠叮噹作響。他湊過來小聲炫耀：「噓，別給老師看見！我叫唐子豪，放學後我帶你走一條我發現的秘密近道，保證比大馬路快一半！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "眼睛發亮地答應放學一起去探險（好感 +6）",
+        "reply": "他得意地掰著指節笑喊：「信我，這條路我抄過好幾次近道！以後我們就是探險搭檔了！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇挑了一顆藍色星星彈珠仔細看（好感 +4）",
+        "reply": "他大方地把那顆彈珠往你手裡一推：「這顆最亮，先借你玩一天，放學記得跟緊我喔！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_lin_yuchen": {
+    "routeTag": "童年起點必遇",
+    "unlockConditions": null,
+    "unlockHint": "6.5 歲入讀小學時必然遇見的安靜同桌，總帶著夾有銀杏葉的借書證。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "meetTitle": "夾著銀杏葉的借書證",
+    "meetIntro": "課間鐘聲響起，靠窗的小女孩正安靜地把圖畫書捲起的書角一點點撫平，課本旁放著一張夾有乾枯銀杏葉的透明借書證套。察覺你在看那片葉子，她先「嗯……」了一秒，才輕聲開口：「這是外婆帶我去舊公園撿的。我叫林語晨，你也喜歡看故事書嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "稱讚銀杏葉很漂亮，約好下課一起去圖書角（好感 +6）",
+        "reply": "她露出靦腆的微笑，點了點頭：「嗯……好呀，我知道哪幾本故事書畫得最好看，可以借你。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "輕聲介紹自己的名字並分享橡皮擦（好感 +4）",
+        "reply": "她雙手接過橡皮擦，小聲道謝：「謝謝你，以後當同桌請多關照。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_zhou_bocheng": {
+    "routeTag": "數理邏輯線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 3
+      },
+      "orMinAttrs": {
+        "intelligence": 14
+      }
+    },
+    "unlockHint": "10 歲起若熱愛思考或學習紮實（學習 Lv.3 或智力 14），會在小學圖書館遇見愛畫機關圖的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "meetTitle": "錯題本夾層裡的機關圖",
+    "meetIntro": "圖書館閱覽桌邊，十歲的小男生用中指頂回滑落的眼鏡，正低頭在貼滿修正帶的數理本上飛快演算，夾層裡卻悄悄露出一張手繪迷宮機關圖。被你瞥見後，他嘴硬地把本子往內一收：「看什麼看，這不是亂畫，是機率與路徑謎題。我叫周柏丞，你看得懂這道邏輯題嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "指著迷宮出口提出另一種解法（好感 +6）",
+        "reply": "他頓了一秒，再次頂回眼鏡小聲嘀咕：「……竟然真被你看出這條捷徑了。算你不算太笨，下次再考你一題更難的。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "虛心請教他怎麼把數學變成解謎遊戲（好感 +4）",
+        "reply": "他輕哼一聲，卻還是把草稿紙推過來一點：「坐好，我只講一遍，聽不懂我可不管。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_xu_nianqi": {
+    "routeTag": "老街彩繪線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 3
+      },
+      "orMinAttrs": {
+        "charisma": 13
+      }
+    },
+    "unlockHint": "11 歲起若喜歡畫畫或性格開朗（藝術 Lv.3 或魅力 13），會在老街巷口遇見塗鴉彩繪的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "老巷斑駁牆上的飛天貓",
+    "meetIntro": "放學經過五金行旁的窄巷，一名背著掛滿鐵皮青蛙補習袋的女孩正踮著腳，拿粉筆和水彩在灰撲撲的矮牆上畫一隻長翅膀的小貓。見你駐足，她轉身朝你亮出沾滿顏料的掌心：「我叫許念琪！這條老街太灰暗了，要不要一起幫飛天貓添上彩虹？畫完我請你吃冰棒！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "接過畫筆幫小貓畫上閃亮星星（好感 +6）",
+        "reply": "她開心到原地跳起來找你擊掌：「太好看了！你簡直是我的彩繪神隊友，以後我們把整條老街都刷亮吧！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "誇她書包上的鐵皮青蛙很有趣（好感 +4）",
+        "reply": "她嘻嘻笑著晃了晃書包：「那當然，這可是我家五金行抽屜裡翻出來的寶貝，能帶來好靈感喔！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_he_peixuan": {
+    "routeTag": "聲景採集線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 5
+      },
+      "orMinAttrs": {
+        "willpower": 15
+      }
+    },
+    "unlockHint": "13 歲起若對藝術有感知或心境沉靜（藝術 Lv.5 或意志 15），會在海濱長廊遇見靜聽城市聲響的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "meetTitle": "海風裡的無聲節拍",
+    "meetIntro": "傍晚的海濱長廊欄杆旁，一名清瘦的中學少年正摩挲著一只斑駁的木頭松香盒，左手無意識地護著舊傷未癒的手腕，右手食指在木欄上輕點著巴哈賦格的拍子。察覺你停下腳步，他輕聲開口：「聽到了嗎？渡輪汽笛和海浪拍岸，剛好湊成一個降 E 大調。我叫何沛軒。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "閉上眼陪他一起傾聽海風與街市遠聲（好感 +6）",
+        "reply": "他眼裡浮起溫和的光亮：「很少有人願意為了這些不起眼的聲音停下腳步……改天我放我自己錄的城市聲景給你聽。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇問起他手裡那只木頭松香盒（好感 +4）",
+        "reply": "他輕輕收好木盒，神情平靜：「裡面留著以前音樂會的舊票根。雖然現在不常上台了，但聲音其實無處不在。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_chen_kexin": {
+    "routeTag": "街坊人情線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 4
+      },
+      "orMinAttrs": {
+        "luck": 14
+      }
+    },
+    "unlockHint": "12 歲起若常與街坊同學打成一片（社交 Lv.4 或幸運 14），會在校園天台遇見熱心幫人剪瀏海的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "meetTitle": "水鑽手機與天台理髮師",
+    "meetIntro": "午休天台的陰涼處，一名把長髮瀟灑撩到單側肩膀的女生正拿著小剪刀替同學修剪瀏海，校服口袋露出一支貼滿水鑽的掀蓋舊手機。她朝路過的你爽朗一笑：「嘿，你的劉海有點遮眼睛囉！我叫陳可欣，大家都叫我 Kiki。說真的，信我這一次，三分鐘就能幫你換個清爽造型！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "笑著坐上石階讓她幫忙修剪幾根碎髮（好感 +6）",
+        "reply": "她俐落地剪完後舉起小鏡子照給你瞧：「看吧，是不是整個人都有精神多了？以後剪頭髮找我，算你友情免費價！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "稱讚她的手藝以後一定能開間人氣造型屋（好感 +5）",
+        "reply": "她眼睛一亮，緊了緊手裡的水鑽手機：「你說到我心坎裡去了！等我存夠錢，一定要開間讓街坊都能抬頭挺胸的平價造型屋！」",
+        "affectionDelta": 5
+      }
+    ]
+  },
+  "orig_zhang_shaofeng": {
+    "routeTag": "羽球鍛鍊線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 16
+      },
+      "orMinAttrs": {
+        "willpower": 16
+      }
+    },
+    "unlockHint": "14 歲起若勤於體能訓練（體質 16 或意志 16），清晨在社區球場總能遇見揮汗折返跑的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "纏滿白膠帶的舊拍握把",
+    "meetIntro": "清晨六點的社區球場還帶著露氣，一名身材精實的少年已滿頭大汗地完成十趟折返跑，手裡緊握著一截纏滿白色防滑膠帶的斷裂羽球拍握把。見你也在場邊熱身，他前腳掌微墊，語氣簡短卻帶著認可：「這麼早來練的人不多。我叫張少鋒，要不要跟我一起跑最後五組衝刺？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "咬牙陪他跑完五組高強度衝刺（好感 +6）",
+        "reply": "他重重拍了拍你的肩膀，嘴角難得揚起一絲弧度：「夠狠，繼續。以後清晨這場地，算你一個位置。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "遞給他一條毛巾並請教步伐發力技巧（好感 +4）",
+        "reply": "他接過毛巾抹了把汗，乾脆地示範起跨步動作：「重心壓低、腳尖先落地，多練一百次身體自然會記住。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_ye_jiaying": {
+    "routeTag": "話劇舞台線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 6
+      },
+      "orMinAttrs": {
+        "charisma": 17
+      }
+    },
+    "unlockHint": "15 歲起若具藝術氣質或表達力強（藝術 Lv.6 或魅力 17），會在展廳與話劇排練角落遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "meetTitle": "聚光燈下的摺紙星星",
+    "meetIntro": "排練結束後的空曠場館裡，少女攥著裝滿五彩摺紙星星的透明筆袋，仰頭望著天花板未關的追光燈，正小聲背誦一段悲傷獨白。察覺台下有人，她像受驚的小鹿般一頓，隨即有些不好意思地笑起來：「抱歉，被你看見出糗了……我叫葉家穎，是話劇社的。剛才那段台詞，聽起來像真的嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "誠懇告訴她剛才那段獨白很有感染力（好感 +6）",
+        "reply": "她眼眶微微發亮，從筆袋取出一顆摺紙星星遞給你：「謝謝你……只有站在光底下演戲時，才覺得不必假裝沒事。下次排練能請你當我的觀眾嗎？」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "自告奮勇幫她拿劇本一起對詞（好感 +5）",
+        "reply": "她輕舒一口氣，露出淺淺的笑容：「太好了，一個人對著空氣唸詞總是特別緊張，那我們從第三頁開始吧。」",
+        "affectionDelta": 5
+      }
+    ]
+  },
+  "orig_lu_zhiyuan": {
+    "routeTag": "底片紀實線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 8
+      },
+      "orMinAttrs": {
+        "luck": 19
+      }
+    },
+    "unlockHint": "18 歲起若熱愛攝影美學或漫遊老區（藝術 Lv.8 或幸運 19），會在海濱與舊街遇見背著底片機的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "meetTitle": "露銅機械單眼的半拍快門",
+    "meetIntro": "黃昏的海風拂過長廊，剛辦完休學手續的年輕人背著一台機身磨損露銅的機械底片單眼，正對著夕陽下的老渡輪比出取景手勢。他按下快門後輕聲喃喃：「光圈二點八，可惜快門慢了半拍。」轉頭見你站在一旁，他灑脫一笑：「陸致遠，想在老區消失前拍完這卷底片，要一起走一段嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "讚嘆老底片的顆粒感，陪他沿海岸取景（好感 +6）",
+        "reply": "他笑著舉起相機朝你虛框了一下：「這時代大家都急著按連拍，難得遇見願意慢慢等顯影的人。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "詢問他為何決定休學拍老街紀實（好感 +4）",
+        "reply": "他望著遠處起重機的剪影，語氣平靜卻堅定：「課本隨時能讀，但這些老房子和街坊的夏天，推土機一來就再也沒有了。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_shen_qinglan": {
+    "routeTag": "手繪動畫線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 7
+      },
+      "orMinAttrs": {
+        "intelligence": 19
+      }
+    },
+    "unlockHint": "17 歲起若繪畫功力或審美敏銳（藝術 Lv.7 或智力 19），會在高中天台遇見專注畫分鏡的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "meetTitle": "紅絨速寫本與炭筆微光",
+    "meetIntro": "放學後的天台階梯上，神情清冷的少女橫咬著一支 2B 炭筆，雙手飛快翻動那本邊角磨出毛邊的紅絨速寫本，紙頁間躍動著手繪動畫的人物動態。察覺你停在身旁觀看，她取下炭筆淡淡瞥來一眼：「我叫沈清嵐。站在這裡看這麼久，你覺得這組鏡頭的轉場哪裡不對？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "指出人物轉身那格的動態張力可以再拉大（好感 +6）",
+        "reply": "她原本清冷的眼眸驟然一亮，立刻低頭添了兩筆：「……一針見血。難得有人能看懂動態節奏，你叫什麼名字？」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "佩服她堅持一張張純手繪原畫的執著（好感 +4）",
+        "reply": "她合上紅絨速寫本，嘴角微不可察地放鬆了些：「只有紙和炭筆留得住呼吸感，家裡再反對我也要畫下去。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_gao_minghao": {
+    "routeTag": "深夜電波線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 8
+      },
+      "orMinAttrs": {
+        "charisma": 20
+      }
+    },
+    "unlockHint": "19 歲起若善於傾聽與交流（社交 Lv.8 或魅力 20），會在大學校園夜晚遇見做地下廣播的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "meetTitle": "凌晨兩點的城市頻率",
+    "meetIntro": "夜晚的大學校園廣場微風涼爽，一名背著舊耳機的男生正對著一台刮痕累累的卡式錄音機試音，見你獨自坐在長椅發呆，他立刻遞來一顆薄荷潤喉糖笑道：「同學，熬夜失眠嗎？我叫高銘浩，朋友都叫我 Leo。我凌晨兩點在宿舍衣櫃錄地下廣播，要不要貢獻一個深夜小故事？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "接過潤喉糖，笑著和他聊起最近的心事（好感 +6）",
+        "reply": "他眉飛色舞地按下錄音鍵又趕緊按停：「放心，不經你同意絕不播出去！我就喜歡跟真誠的夜貓子聊天，歡迎回到城市頻率！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇打聽他用衣櫃改裝錄音間的趣事（好感 +4）",
+        "reply": "他哈哈大笑：「塞滿厚外套隔音效果超棒，就是夏天像在蒸桑拿！改天帶你來參觀我的秘密電台。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_fang_ruoxi": {
+    "routeTag": "山岳遠征線",
+    "unlockConditions": {
+      "requireExpedition": true,
+      "orMinAttrs": {
+        "body": 22
+      }
+    },
+    "unlockHint": "20 歲起若曾踏上遠行探險或體能過人（完成遠征或體質 22），會在山屋營地遇見握著黃銅指北針的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "meetTitle": "黃銅指北針與群山之風",
+    "meetIntro": "木屋山莊的陽台外雲海翻湧，剛背著登山包進門的年輕女孩第一件事便是確認逃生通道與北方方位，掌心緊握著一枚磨得溫潤的復古黃銅指北針。她轉身朝你爽朗招手：「這坡的風向快變了，待會雲霧散開能看到主峰。我叫方若曦，你也喜歡往高處走嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "和她並肩遠眺群山，聊起遠行的意義（好感 +6）",
+        "reply": "她眼底燃起明亮的野火，將指北針輕敲欄杆：「山永遠不會騙人，下次組隊翻越嶺線，算你一個！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "留意到她進門先看逃生梯的謹慎習慣（好感 +4）",
+        "reply": "她微微笑道：「野外待久了養成的本能，敬畏風險才能平安走更遠的路。你的觀察力也很敏銳嘛。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_zhong_wenbo": {
+    "routeTag": "夜市文學線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 9
+      },
+      "orMinSkills": {
+        "study": 9
+      }
+    },
+    "unlockHint": "21 歲起若兼具文藝素養或博覽群書（藝術 Lv.9 或學習 Lv.9），會在校園與舊書攤遇見狂狷寫詩的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "meetTitle": "收據背面的夜市詩行",
+    "meetIntro": "校園通往夜市的林蔭道旁，一名頭髮微亂的大學生正從掉出枯葉與過期車票的舊錢包裡抽出一張便利店收據，伏在書箱上用紅線圈本墊著即興寫詩。見你翻看攤上的絕版散文集，他眼睛一亮：「識貨！我叫鍾文博，中文系怪人一個，正籌辦一份給計程車司機和外送員免費讀的街頭文藝報，有興趣投稿嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "欣賞他的理想，買下一本舊書當創刊基金（好感 +6）",
+        "reply": "他仰天大笑，順手把收據背面的即興詩簽名塞進書頁裡：「好一個知音！這期創刊號的頭版鳴謝非你莫屬！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "和他聊起書攤裡那本絕版散文集（好感 +4）",
+        "reply": "他立刻滔滔不絕地講起作者生平：「我就知道這本能等到懂它的人，今晚這攤算沒白擺！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_liang_yiting": {
+    "routeTag": "熱血街球線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 18
+      },
+      "orMinSkills": {
+        "social": 6
+      }
+    },
+    "unlockHint": "16 歲起若熱愛運動或重情重義（體質 18 或社交 Lv.6），會在社區籃球場遇見活力滿滿的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "螢光橘水壺與三步上籃",
+    "meetIntro": "烈日下的露天球場，紮著高馬尾的女生正抓著一個貼有螢光橘貼紙、邊角磕出凹痕的運動水壺，連等隊友時腳下都在反覆比劃三步上籃假動作。見你走進球場，她豪爽地把球胸前平傳過來：「正好三對三缺一人！我叫梁苡婷，快脫外套上來流場汗，打完我請大家喝冰水！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "穩穩接球立刻加入比賽並打出漂亮配合（好感 +6）",
+        "reply": "她興奮地和你用力擊掌，笑聲震天：「傳球視野超讚！等我以後蓋了免費社區體育館，一定要留塊主場給你！」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇問她水壺上的凹痕是怎麼磕出來的（好感 +4）",
+        "reply": "她爽朗大笑：「練舞跟打球太拚撞的啦！勳章一樣，越舊越好用！」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_han_jinyan": {
+    "routeTag": "商法暗湧線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 10
+      },
+      "orMinAttrs": {
+        "intelligence": 23
+      }
+    },
+    "unlockHint": "22 歲起若熟稔世故或思維縝密（社交 Lv.10 或智力 23），會在高樓酒廊與商界場合遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "meetTitle": "銀打火機與桌面三叩",
+    "meetIntro": "夜景酒廊的落地窗邊，穿著剪裁考究西裝的年輕男子正將一枚磨平一半紋章的銀打火機轉在指間，表面溫文儒雅，眼底卻透著洞悉局勢的鋒利。見你不動聲色避開了方才場內的商業陷阱，他冰涼的指尖輕叩桌面三下：「好眼力。韓錦言，看來我們對今晚這場戲的看法很一致。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "壓低聲音點破這場交易背後的真正底牌（好感 +6）",
+        "reply": "他唇角勾起一抹難得真誠的弧度，點燃桌邊的木質香薰：「有趣，這座城市裝糊塗的人太多，能一起推演棋局的人卻太少。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "禮貌舉杯致意，與他交換聯絡方式（好感 +4）",
+        "reply": "他收起銀打火機優雅回敬：「保持聯絡，風雨來之前，多一個清醒的盟友總沒壞處。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_wu_shuyu": {
+    "routeTag": "茶行商管線",
+    "unlockConditions": {
+      "minSkills": {
+        "invest": 7
+      },
+      "orMinAttrs": {
+        "charisma": 19
+      }
+    },
+    "unlockHint": "19 歲起若關注商業理財或氣質溫潤（投資 Lv.7 或魅力 19），會在老城茶館與咖啡空間遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "meetTitle": "烏龍茶香與冷萃新韻",
+    "meetIntro": "深夜仍亮著暖燈的小店角落，身上飄著淡淡烏龍茶香的女生一邊對著筆電趕商管報告，一邊在桌旁排開五支貼滿比例標籤的冷萃茶玻璃瓶。見你熬夜疲憊地走進來，她溫柔地推來一杯溫熱高山茶：「先喝口茶吧，急不來的。我叫吳舒羽，剛好需要一位誠實的試喝官，能幫我評評這批冷萃烏龍的回甘嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "細細品嚐並給出清爽度與香氣的具體建議（好感 +6）",
+        "reply": "她驚喜地在筆記本記下比例，從包裡取出個小巧的烏龍茶香護身袋送你：「這點建議太實用啦，謝謝你幫百年老茶行邁出新一步。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "誇獎她的冷萃茶既解乏又保留了老茶韻（好感 +4）",
+        "reply": "她笑眼彎彎，神情溫婉：「能讓你卸下一身焦躁，這壺茶就算沖對了。以後累了隨時來找我喝茶。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_gu_chengze": {
+    "routeTag": "硬核創業線",
+    "unlockConditions": {
+      "requireCompany": true,
+      "orMinSkills": {
+        "work": 12
+      }
+    },
+    "unlockHint": "24 歲起若已踏上創業之路或職場功力深厚（創立公司或工作 Lv.12），會在科技園區會議室遇見他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "meetTitle": "紅漆鋼筆與三個理由",
+    "meetIntro": "科技園區的玻璃會議室裡氣氛緊繃，面容冷峻的創辦人正反覆拆開又旋緊一支筆帽帶咬痕的紅漆鋼筆，剛毫不留情地否決了三份平庸企劃。輪到你時，他抬眼直視過來：「我叫顧承澤，時間有限，別講空洞口號——給我三個非它不可的理由。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "直指產業痛點，俐落給出三個無法反駁的破局論點（好感 +6）",
+        "reply": "他旋緊鋼筆的手頓住，眼底驟然燃起熾熱鋒芒：「有膽識，也有底氣。會議結束後留一下，我們聊聊怎麼把這件事真正做成。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "不卑不亢承認方案尚有風險，但已備妥備案（好感 +4）",
+        "reply": "他輕哼一聲，神色稍緩：「至少沒在我面前粉飾太平。把數據模型補齊，下週一再來找我。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_zhuang_wanqing": {
+    "routeTag": "跨國公關線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 13
+      },
+      "minMoney": 50000,
+      "orMinAttrs": {
+        "charisma": 25
+      }
+    },
+    "unlockHint": "25 歲起若人脈廣闊且具一定身家，或魅力出眾（社交 Lv.13 且存款 5 萬，或魅力 25），會在商廈高層遇見她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_boardroom_skyline.png",
+    "meetTitle": "精準節拍與深綠名片夾",
+    "meetIntro": "大理石長廊傳來精準而從容的高跟鞋節拍，剛用三言兩語替客戶化解公關僵局的女子微笑著走近，從深綠色鱷魚皮名片夾抽出一張燙金名片。她替你倒了半杯溫水，語氣優雅卻帶著洞悉世事的俐落：「莊婉晴，業界習慣叫我 Stella。剛才談判桌上你沉得住氣，這在我們這行可比學歷值錢多了。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "讚嘆她替對手倒水便反客為主的高明手腕（好感 +6）",
+        "reply": "她笑意更深，眼角藏著一絲欣賞：「看來你看得懂門道。以後在商場遇上難解的僵局，隨時打這支私人號碼找我。」",
+        "affectionDelta": 6
+      },
+      {
+        "label": "雙手接過名片，謙遜請教危機應對之道（好感 +4）",
+        "reply": "她輕輕合上名片夾，從容點頭：「記住一件事，越是混亂的場合，越要穩住自己的節拍。」",
+        "affectionDelta": 4
+      }
+    ]
+  },
+  "orig_zhao_tianyou": {
+    "routeTag": "科技與開源線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 12
+      },
+      "orMinSkills": {
+        "work": 12
+      }
+    },
+    "unlockHint": "23 歲起於學業或職場累積一定基礎（學習 Lv.12 或工作 Lv.12），便會在深夜科技共享空間與他結識。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "meetTitle": "凌晨兩點的飛線鍵盤",
+    "meetIntro": "「等等，別碰那條電源線！我這套開源編譯跑了六小時，就差最後三個模組了！」穿著褪色連帽衫的二十三歲青年猛灌一口黑咖啡，嘴裡還嚼著薄荷糖，抬眼見你竟看得懂螢幕上的底層報錯，立刻把焊滿飛線的鍵盤往旁一推，「我是趙天佑——你也是受夠大廠演算法收割用戶的人？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "指出他記憶體釋放的盲點，順手遞上一瓶無糖黑咖啡",
+        "reply": "趙天佑眼睛一亮，拍案大叫這簡直符合熱力學美學，當場把開源專案的協作權限分享給你，說好久沒遇見這麼對頻的戰友。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著聽他吐槽大廠生態，順口問起他正在做的隱私工具",
+        "reply": "他立刻打開話匣子，從資料加密講到免費辦公套件的構想，語速快得像在跑指令碼，臨走前還硬塞了兩顆薄荷糖給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_xu_manling": {
+    "routeTag": "財經與新聞線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 14,
+        "social": 10
+      },
+      "orMinAttrs": {
+        "intelligence": 28
+      }
+    },
+    "unlockHint": "27 歲起具備研究與社交敏銳度（學習 Lv.14 且社交 Lv.10，或智力 ≥ 28），會在街頭咖啡館遇見正在追查線索的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "meetTitle": "摔裂證件套後的追問",
+    "meetIntro": "「不好意思，借過一下——你剛才翻的那份年報附註，是不是也覺得離岸子公司的現金流對不上？」她把邊角摔裂的採訪證往桌上一放，指尖已經按亮錄音筆，眼神銳利得像在審視一份偽造帳目。「我叫徐曼鈴，財經調查記者。三分鐘前我還在煩惱沒人肯說真話，看來今天運氣不錯。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "條理分明地指出財報裡隱藏的關聯交易疑點",
+        "reply": "徐曼鈴立刻在筆記本上飛快抄寫，抬頭露出棋逢敵手的笑意，說這篇任何公關都壓不住的深度報導，絕對需要你當顧問。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "提醒她先喝口熱美式喘口氣，別把剛見面的人當成受訪者審訊",
+        "reply": "她愣了半秒才失笑收起錄音筆，自嘲職業病又犯了，但眼裡的欣賞卻一點沒減，主動與你交換了私下聯絡方式。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_cheng_haoxuan": {
+    "routeTag": "私募與資本線",
+    "unlockConditions": {
+      "minMoney": 300000,
+      "orMinSkills": {
+        "invest": 14
+      }
+    },
+    "unlockHint": "28 歲起累積一定資本或投資歷練（總資產達 $30 萬，或投資 Lv.14），將在金融圈天台酒廊與他交鋒。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "meetTitle": "指間翻轉的金漆籌碼",
+    "meetIntro": "「這場併購案全場都在押多頭，只有你站在落地窗邊算違約機率，很有意思。」程浩軒笑意盈盈地晃著威士忌杯，左手卻熟練地把一枚裂開又以金漆黏合的籌碼在指縫間翻轉，「叫我 Marco 就好。資本市場從來只看膽色和底牌——今晚要不要陪我賭一把大的？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "平靜指出他槓桿結構的暗傷，並補上一句「贏得久比贏得狠更難」",
+        "reply": "他指間的籌碼驟然一頓，笑面虎般的神情短暫收斂，隨即低笑舉杯，說全場只有你看穿了金漆底下那道裂痕。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "端起酒杯從容應戰，請教他私募併購的估值心法",
+        "reply": "Marco 眉峰微挑，順勢替你拆解了兩樁經典交易的門道，舉手投足依然遊刃有餘，卻明顯把你列入了值得深交的名單。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_lu_yonglin": {
+    "routeTag": "健康與餐飲線",
+    "unlockConditions": {
+      "minSkills": {
+        "work": 12
+      },
+      "orMinAttrs": {
+        "body": 24
+      }
+    },
+    "unlockHint": "26 歲起在職場奔忙或重視體魄管理（工作 Lv.12 或體魄 ≥ 24），會在雨夜巷口小館與她相遇。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "meetTitle": "黃銅電子秤與少油湯麵",
+    "meetIntro": "「這碗湯頭的鈉含量至少超標四成，油脂乳化度也不夠穩定……」她邊聞著麵香邊拿出刻有名字的黃銅電子秤，隨手把桌上的筷筒與醋瓶排成一條筆直的線。察覺你的目光，她略顯不好意思地收起秤，「抱歉，剛從食品實驗室辭職，毛病還沒改掉。我叫盧泳琳，正在研發既健康又保留鍋氣的試作料理，你加班完要試試嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "認真品嚐她的試作料理，並從口感與飽足感給出具體回饋",
+        "reply": "盧泳琳聽完雙眼發亮，立刻記下你的每一條意見，還多裝了一小盒溫熱的低油配菜塞給你，叮嚀你加班別老吃外食。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "稱讚她把科學精神帶進日常三餐的執著，約定改天再去捧場",
+        "reply": "她耳根微微泛紅，嘴上說還得再調三次配方才算合格，卻已悄悄記住了你的忌口與偏愛的鹹度。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_deng_zixian": {
+    "routeTag": "法務與創業線",
+    "unlockConditions": {
+      "requireCompany": true,
+      "orMinSkills": {
+        "work": 16
+      }
+    },
+    "unlockHint": "30 歲起創立事業或在職場獨當一面（已創立企業，或工作 Lv.16），將在商務樓層遇見這位冷面律師。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_boardroom_skyline.png",
+    "meetTitle": "口袋裡的兩支藍筆",
+    "meetIntro": "「別急著簽字，第三頁附錄的對賭條款和競業限制，足以讓小股東血本無歸。」西裝一絲不苟的男子從西裝口袋抽出兩支同款藍筆，遞給你一支，自己用另一支俐落地在合約空白處畫線。「鄧子賢，剛離開紅圈大所自立門戶。從證據鏈來看，你今天省下的不只是一筆違約金。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "逐條核對他的批註，並請教如何替團隊守住股權底線",
+        "reply": "鄧子賢難得露出讚許神色，合上磨得發亮的硬皮《公司法》，說難得遇到願意先看條款再談夢想的務實派，以後有合約問題隨時找他。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "鄭重向他道謝，笑說他連提醒人都像在法庭上陳詞",
+        "reply": "他推了推眼鏡，一本正經地回答「精準能減少九成糾紛」，卻在臨別前多留了一張寫有私人號碼的名片。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_luo_ziqi": {
+    "routeTag": "獨立遊戲與美術線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 16
+      },
+      "orMinSkills": {
+        "work": 16
+      }
+    },
+    "unlockHint": "31 歲起在藝術創作或專案實務上有所積累（藝術 Lv.16 或工作 Lv.16），會在雨夜咖啡廳遇見抱著畫板的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "貼滿展證的觸控筆",
+    "meetIntro": "「唉，大廠只懂往美術裡塞抽卡彈窗，連角色眼裡的光都要算轉換率，不逃還等著過勞嗎？」她叼著吸管，手裡轉著一支貼滿獨立遊戲展證貼紙的觸控筆，神情既佛系又帶著點毒舌。「羅紫琪，剛自立工作室的失業主美。你剛才盯著我螢幕上的水彩分鏡看了三分鐘——怎麼，你也信純靠手繪敘事能打動人？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "細細點出她構圖裡光影轉場的情緒張力，支持她堅持無課金路線",
+        "reply": "羅紫琪嘴上嫌棄你說話太文藝，眼眶卻悄悄發亮，當場加了你好友並預告以後凌晨四點可能會發靈感語音轟炸你。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "遞上一杯熱可可，笑問她的新遊戲打算什麼時候放出試玩版",
+        "reply": "她接過熱可可哼了一聲，說只要程式不跑路、腱鞘炎不發作，第一個就把試玩連結丟給你驗收。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_huo_junting": {
+    "routeTag": "家族信託與資本線",
+    "unlockConditions": {
+      "minMoney": 2000000,
+      "orMinSkills": {
+        "invest": 22
+      }
+    },
+    "unlockHint": "36 歲起擁有厚實資本或資深投資視野（總資產達 $200 萬，或投資 Lv.22），將在家族辦公室書房受邀會面。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_family_office_warroom.png",
+    "meetTitle": "銀懷錶的三秒靜默",
+    "meetIntro": "談判桌對面的男子並未急著翻開文件，而是彈開一枚銀懷錶，靜靜聽完三秒清晰的滴答聲才抬眸看你。「霍峻廷。外頭的人都羨慕百億信託的安穩，卻沒人想過那也是一道鎖住三代人命運的枷鎖。」他神色冷峻，語氣卻透出一絲少見的疲憊與試探，「你的眼光不帶宗親圈的算計，願不願意聽我講個不算體面的問題？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "以局外人的冷靜與誠實，為他分析財富傳承與世代自由的平衡",
+        "reply": "霍峻廷闔上銀懷錶，眼底冰霜消融了幾分，罕見地親手替你斟上一盞陳年普洱，說高處難得遇見敢講真話的知交。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "保持禮貌距離，專注就信託架構的合規與風險提出專業建議",
+        "reply": "他微微頷首表示受教，稱讚你進退有度，並吩咐助理將你列為往後私人書房茶敘的常客。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_bai_yunshu": {
+    "routeTag": "藝術修復與鑑賞線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 16
+      },
+      "orMinAttrs": {
+        "charisma": 28
+      }
+    },
+    "unlockHint": "29 歲起具備藝術品味或出眾氣度（藝術 Lv.16 或魅力 ≥ 28），將在畫廊預展與她擦肩而過。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "meetTitle": "地下修復室的微光",
+    "meetIntro": "她沒有先看你的名片，而是不動聲色地掃過你的手與鞋尖，這才露出優雅而克制的微笑。「白韻書，朋友都叫我 Claire。樓上拍賣廳裡全是拿名畫避稅的客人，真正懂得停下來看墨色暈染的，今晚只有你一個。」她輕輕拉開展廳側門，「樓下有一幅待修復的流散古卷，有興趣戴上白手套看看嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "戴上白手套凝神細看古卷紋理，讚嘆真正的美不該被鎖進金庫",
+        "reply": "白韻書清冷的眼波頓時柔和起來，像江南微雨拂過紙面，笑說自己鑑定過無數真偽，你這份眼光無須檢驗。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "虛心向她請教古畫修復的工序與拍賣行的鑑真門道",
+        "reply": "她從容地拿出黃銅放大鏡替你解說紙纖維的年代差異，臨別前親自送你至畫廊門口，邀你下回再訪地下修復室。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_song_jiahao": {
+    "routeTag": "文化保育與人脈線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 12
+      },
+      "orMinSkills": {
+        "art": 12
+      }
+    },
+    "unlockHint": "25 歲起活躍於人脈或藝文圈（社交 Lv.12 或藝術 Lv.12），會在舊街老書店外撞見正在低調奔走的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "meetTitle": "碼頭編號金袖扣",
+    "meetIntro": "「噓，別叫我宋家二少，這條街的街坊只認我是來蹭冷氣的阿豪。」他指尖漫不經心地轉著一枚刻有舊碼頭編號的金袖扣，臉上掛著媒體最常拍到的玩世不恭笑容，手裡卻拎著剛替老書店繳清的租金收據。「宋家豪，叫 Jason 也行。剛才看你也替老闆擋了地產經紀，怎麼樣，收工後去大排檔吃碗魚蛋粉？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "看穿他匿名守護老店的溫柔，笑著應約去巷口大排檔敘舊",
+        "reply": "宋家豪嘴角上揚，眼底閃過一絲卸下偽裝後的輕鬆，拍拍你的肩說難得有人沒被八卦雜誌的標籤騙倒。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "好奇打聽他袖扣上的舊碼頭編號，順道聊聊老街保育的點子",
+        "reply": "他輕輕摩挲袖扣笑了笑，雖然用玩笑話帶過了家裡的壓力，但聊起老店活化的點子卻比誰都認真。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_jiang_jingtong": {
+    "routeTag": "醫療與公益線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 18
+      },
+      "orMinAttrs": {
+        "body": 30
+      }
+    },
+    "unlockHint": "34 歲起重視專業學養或身心健康（學習 Lv.18 或體魄 ≥ 30），會在醫院長廊與剛下手術台的她相識。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "meetTitle": "純鈦聽診器的微涼",
+    "meetIntro": "她伸手與你短暫相握，眉心便微不可察地蹙了一下。「脈象虛浮、眼底發青，最近連續熬夜超過十天了吧？」江靜彤將刻著心電圖波紋的純鈦聽診器搭回頸間，語氣冷靜得像在宣讀病歷，「我雖掛名神經外科權威，但比起貴賓病房的權錢交易，我更在意籌備中的公益診所。既然碰上了，先去把作息調回來再談合作。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "坦白承認最近疏於休息，並主動提出想了解她公益診所的運作需求",
+        "reply": "江靜彤眼神柔和了一瞬，雖仍毒舌叮嚀你別拿命換業績，卻破例把公益診所的籌備藍圖攤開給你看。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "敬佩她仁心仁術，乖乖收下她開的作息建議清單",
+        "reply": "她淡淡點頭，說肯聽醫囑的成年人已經不多見了，轉身進值班室前還順手留了兩包養生茶包給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_wen_zhaoming": {
+    "routeTag": "創業與天使投資線",
+    "unlockConditions": {
+      "requireCompany": true,
+      "orMinSkills": {
+        "invest": 24
+      }
+    },
+    "unlockHint": "42 歲起擁有創業經歷或深厚投資眼力（已創立企業，或投資 Lv.24），會在大排檔煙火氣中遇見這位傳奇投資人。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "meetTitle": "乾炒牛河與五分鐘簡報",
+    "meetIntro": "穿著高訂襯衫的中年男子熟門熟路地夾起一筷乾炒牛河，隨手用精鋼雪茄剪撬開一角老茶餅，笑聲爽朗。「我叫溫兆明，聽簡報從不超過五分鐘。坐吧，別拿那些塞滿術語的投影片糊弄我——說說看，你這雙眼裡除了發財，還想替這個時代點把什麼火？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "放下投影片，用三分鐘直指產業痛點與想留給社會的長期價值",
+        "reply": "溫兆明拍案大笑，替你斟滿滾燙濃茶，說自己投了半輩子人，最認的就是這種既算得清帳又守得住初心的火種。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "以茶代酒敬他一杯，請教他在資本寒冬裡辨識創辦人的心法",
+        "reply": "他哈哈一笑，邊吃牛河邊講了兩段早年翻盤的江湖往事，臨走前爽快留下茶座邀約，說往後隨時歡迎你來討教。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_fu_peishan": {
+    "routeTag": "遺產信託與律政線",
+    "unlockConditions": {
+      "minMoney": 1500000,
+      "orMinSkills": {
+        "work": 22
+      }
+    },
+    "unlockHint": "38 歲起累積穩固身家或高階職場聲望（總資產達 $150 萬，或工作 Lv.22），將在頂樓商務會館與她交手。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_boardroom_skyline.png",
+    "meetTitle": "暗紅披肩的盲文秘密",
+    "meetIntro": "她始終保持著無懈可擊的疏離微笑，唯有右手食指偶爾輕點膝蓋，像在無聲丈量整間會議室的底牌。「傅佩珊，你可以叫我 Serena。豪門爭產我見得太多，眼淚往往最廉價，白紙黑字的信託公證才是護身符。」她整理暗紅羊絨披肩時，內側一排細密盲文縮寫一閃而過，她抬眼直視你，「你好像沒被我的氣場嚇退？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "不動聲色替她保密披肩內側的細節，只談法律該如何守護無聲的弱者",
+        "reply": "傅佩珊輕點膝蓋的手指停了半拍，冷靜眼底掠過一絲意外的暖意，輕聲說你是少數看懂她冷酷外殼底下原則的人。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "稱讚她滴水不漏的邏輯與專業度，禮貌交換名片約定日後合作",
+        "reply": "她唇角勾起禮節性卻真誠的弧度，表示欣賞做事俐落的合作夥伴，並將私人助理的專線寫在名片背面遞給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_guan_shugen": {
+    "routeTag": "匠藝與海港慢活線",
+    "unlockConditions": {
+      "minAttrs": {
+        "willpower": 32
+      },
+      "orMinSkills": {
+        "work": 20
+      }
+    },
+    "unlockHint": "52 歲起歷經歲月磨礪（意志 ≥ 32 或工作 Lv.20），會在舊碼頭的木屑清香裡遇見這位老木匠。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "meetTitle": "紫砂壺與慢刨的船骨",
+    "meetIntro": "退隱舊碼頭的老木匠先不緊不慢地啜了一口紫砂壺裡的功夫茶，才抬頭笑看氣喘吁吁路過的你。「街坊都叫我根叔，修了一輩子木船。看你眉頭鎖得像趕潮水的商船——來，拿這把刨刀試推一寸木料吧。大海會記住每一艘經過它的船，人不必總是這麼急。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "接過刨刀靜下心學推木花，陪根叔在海風裡喝完這壺功夫茶",
+        "reply": "根叔笑得眼角滿是皺紋，誇你手穩心也靜得下來，順手把一塊打磨好的樟木小船胚送給你當見面禮。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "向他請教傳統榫卯修船的技藝，感嘆老手藝值得被記錄下來",
+        "reply": "他輕輕撫過厚厚茶垢的紫砂小壺，欣慰地說現在還肯聽老木匠講古的年輕一輩不多了，要你有空常來船棚坐坐。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_su_wanyun": {
+    "routeTag": "深夜閱讀與療癒線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 18
+      },
+      "orMinAttrs": {
+        "willpower": 30
+      }
+    },
+    "unlockHint": "44 歲起沉澱出藝文品味或內在定力（藝術 Lv.18 或意志 ≥ 30），會在細雨深夜推開這間亮著小燈的書店。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "meetTitle": "夜燈下的酒釀與花茶",
+    "meetIntro": "木門風鈴輕響，桌上那盞刻著小篆的煤油燈搖曳出暖黃光暈。中年溫婉的店主端來一碗剛起鍋的桂花酒釀丸子，聲音柔和得像雨落屋簷。「我是蘇婉筠，過了半生才決定開這間只賣花茶與舊書的深夜小店。今晚推門進來，你是想安靜聽一會兒雨聲，還是想找個人說幾句話？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "坐進角落長桌喝完熱酒釀，輕聲與她分享一路走來的心境轉折",
+        "reply": "蘇婉筠靜靜聆聽不插話，只適時為你添上溫熱花茶，笑道好故事總在不疾不徐間沉澱，以後這盞夜燈永遠替你留著。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "選一本舊散文集安靜翻閱，感謝她替這座焦慮的城市留了一處避風港",
+        "reply": "她溫柔頷首，輕手輕腳退回櫃檯後繼續包書皮，臨別時還夾了一張手寫桂花書籤送你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_mo_yanqing": {
+    "routeTag": "天文與精密工藝線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 20
+      },
+      "orMinAttrs": {
+        "intelligence": 35
+      }
+    },
+    "unlockHint": "46 歲起保持求知欲與思辨深度（學習 Lv.20 或智力 ≥ 35），會在山腰鐘錶工坊遇見仰望夜空的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "meetTitle": "重啟的齒輪與隕石墜",
+    "meetIntro": "「歡迎回來。」戴著放大目鏡的匠人對著剛恢復滴答聲的古董機芯輕聲呢喃，這才摘下鏡片轉身看你，胸前一枚溫潤的老隕石吊墜在燈下泛著微光。「莫彥清，從前在天文台工作，如今專修停擺的古鐘錶。若有機會，我很想在這座山腰蓋一座免費對外開放的公眾天文穹頂——你有多久沒抬頭看過星空了？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "被他的浪漫心願打動，細問天文穹頂的選址與光學望遠鏡構想",
+        "reply": "莫彥清眼中綻出孩童般的星光，立刻展開手繪星圖與你暢談宇宙尺度，說在漫長光陰裡能遇見同頻之人實屬難得。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "欣賞他對古機械錶的敬意，請他講解機芯齒輪背後的時間哲學",
+        "reply": "他微笑著把校準好的懷錶放到你掌心感受震動，邀請你下回流星雨夜再上山一同觀星。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_ma_meifeng": {
+    "routeTag": "社區互助與街坊線",
+    "unlockConditions": {
+      "minSkills": {
+        "social": 18
+      },
+      "orMinAttrs": {
+        "charisma": 30
+      }
+    },
+    "unlockHint": "55 歲起熱心與人結緣（社交 Lv.18 或魅力 ≥ 30），將在舊區街頭遇見腰間叮噹作響的鳳姨。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "三十把鑰匙與陳皮紅豆沙",
+    "meetIntro": "「哎呀，怎麼又提著便利店便當回來？吃這麼清淡怎麼扛得住工作！」腰間掛著三十戶鄰居備用鑰匙的退休老師笑著數落，順手就從菜籃車裡掏出一碗還冒著熱氣的陳皮紅豆沙塞進你手裡。「叫我鳳姨就行，這棟樓的社區主委。別嫌我嘮叨，街坊鄰居互相照應，這條街才不會冷清下去！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "雙手接過熱紅豆沙，主動幫她推菜籃車一起探訪樓裡的獨居長者",
+        "reply": "鳳姨笑得合不攏嘴，一路誇你有教養又熱心，逢人便介紹你是這棟樓最靠譜的新朋友。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著向鳳姨道謝，保證這週末一定去社區共餐桌幫忙打下手",
+        "reply": "她爽朗地拍拍你的手臂，叮嚀你週六早點來，還說要多留一碗加滿蓮子的招牌糖水給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_yan_wuyan": {
+    "routeTag": "體魄與夜間守護線",
+    "unlockConditions": {
+      "minAttrs": {
+        "body": 30
+      },
+      "orMinAttrs": {
+        "willpower": 30
+      }
+    },
+    "unlockHint": "39 歲起擁有紮實體魄或堅定意志（體魄 ≥ 30 或意志 ≥ 30），會在深夜歸途遇見靜守值班室的他。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "meetTitle": "胡桃木球與深夜熱粥",
+    "meetIntro": "夜深人靜的社區大堂裡，身穿管理員制服的漢子正不疾不徐地轉著兩顆磨得油亮的胡桃木球。你還沒走近，他便準確報出走廊燈泡閃爍的樓層。「嚴無言，叫我阿無就行。以前當過跨國保鑣，習慣聽腳步聲辨人。」他目光沉靜如山，接過你順路帶來的熱粥時微微一怔，「謝了……能安穩守著普通人的日常，比什麼任務都踏實。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "陪他在值班室聊起防身與安全細節，誠懇感謝他每晚守護整棟樓",
+        "reply": "寡言的阿無神色微緩，掌心胡桃木球清脆一碰，說以後你若晚歸隨時喊他一聲，他送你到梯口。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "不打擾他執勤，輕聲道別並約定清晨公園打太極時再切磋",
+        "reply": "他重重點了點頭，目送你走進電梯後才端起熱粥，眼裡浮現久違的人間暖意。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "orig_qin_lanxin": {
+    "routeTag": "環球採風與自然藝術線",
+    "unlockConditions": {
+      "requireExpedition": true,
+      "orMinSkills": {
+        "art": 22
+      }
+    },
+    "unlockHint": "58 歲起熱愛探索世界或深耕藝術（完成過遠征探索，或藝術 Lv.22），將在山間旅舍遇見背著畫囊的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "meetTitle": "厚皮日誌裡的高山野花",
+    "meetIntro": "「別總嘆氣說年紀大了，你看這株在碎石縫裡開得正盛的高山百合，可從沒算過自己幾歲！」背著帆布畫囊的銀髮女士爽朗大笑，翻開夾滿壓花與手繪地圖的厚皮旅行日誌。「秦嵐心，退休後才正式出道當環球植物插畫家。我每晚都要畫完當天最美的一朵花才熄燈——要不要借我點靈感，一起聊聊你看過的風景？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "與她分享旅途中遇見的奇花異草，並主動提出想幫她的手繪稿建檔",
+        "reply": "秦嵐心驚喜地合掌大笑，當場用鋼筆在便箋上替你速寫一株迎風野百合，說心裡住著春天的人走哪兒都是知音。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "靜靜欣賞她細膩的植物插畫，由衷敬佩她不受年齡拘束的灑脫",
+        "reply": "她笑著把一枚高山乾燥花書籤夾進你手裡，邀你下回一起去植物園寫生喝下午茶。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "golden_npc_linche": {
+    "routeTag": "學業與文藝線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 5
+      },
+      "orMinSkills": {
+        "art": 5
+      }
+    },
+    "unlockHint": "14 歲起若在學業或藝術上有所累積（學習 Lv.5 或藝術 Lv.5），會在深秋校園走廊或天台與他偶遇。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "meetTitle": "沒編頁碼的活頁本",
+    "meetIntro": "深秋午休的天台微風裡飄著淡淡粉筆灰味，十四歲的少年靠著矮牆，在沒編頁碼的活頁本上寫下日期與剛飛過屋簷的麻雀數目。聽見腳步聲，他合上筆蓋微微抬眼，語氣安靜而帶著一點少年人的防備：「……林澈。這裡平時沒什麼人上來，你也是想躲開教室裡的吵鬧嗎？」",
+    "pastLifeImpression": "不知為何，看著他靠在護欄邊微微低頭的側影，你心口忽然掠過一陣毫無來由的窒息——彷彿曾在某場滂沱暴雨的深秋夜裡，你晚了一步，沒能抓住這雙濕透的手。",
+    "choices": [
+      {
+        "label": "遞去半包蘇打餅，安靜坐到他身旁一起數天台掠過的麻雀",
+        "reply": "林澈愣了一下，接過蘇打餅低聲道謝。過了好一會兒，他重新打開活頁本，在空白頁角寫下一句小小的「有人坐下來了」。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著問他活頁本裡都在記些什麼，說自己以後午休也常會上來",
+        "reply": "他輕輕說只是記些不會寄出去的瑣碎觀察，雖然話不多，卻點頭答應明天午休可以留一個靠牆的位置給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "npc_suqing": {
+    "routeTag": "社區志工與照護線",
+    "unlockConditions": {
+      "minSkills": {
+        "study": 4
+      },
+      "orMinAttrs": {
+        "body": 14
+      }
+    },
+    "unlockHint": "15 歲起具備課業基礎或熱心體能（學習 Lv.4 或體魄 ≥ 14），會在週末社區義診攤位與她並肩幫忙。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "meetTitle": "涼掉的溫水與血壓計",
+    "meetIntro": "「阿婆，今天風大，量完血壓要記得把外套扣起來喔！」十五歲的少女紮著整齊馬尾，正手腳麻利地幫街坊整理藥單，額角沁著薄汗，手邊那杯自己的溫水早就涼透了。她轉身看見來幫忙的你，露出明亮又溫柔的笑容：「我叫蘇晴，正在跟著江醫生當義診小志工！你也是來幫忙分擔排隊人潮的嗎？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "先幫她把涼水換成溫熱開水，再接手協助登記阿公阿婆的資料",
+        "reply": "蘇晴意外地眨了眨眼，臉頰微紅地說很少有人會注意到她沒喝水，兩人配合得默契十足，一路忙到夕陽西下。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "稱讚她細心又記得每位街坊的習慣，問她以後是不是想當護理師",
+        "reply": "她用力點頭，眼裡閃著認真的光，笑說想守護整條舊區的長輩，還約定下週末義診再一起組隊。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "npc_ahao": {
+    "routeTag": "音樂與社團線",
+    "unlockConditions": {
+      "minSkills": {
+        "art": 4
+      },
+      "orMinSkills": {
+        "social": 6
+      }
+    },
+    "unlockHint": "13 歲起對音樂有興趣或活躍於校園人際（藝術 Lv.4 或社交 Lv.6），將在放學後的琴房與他不打不相識。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "meetTitle": "纏著黑膠布的楓木鼓棒",
+    "meetIntro": "「噠、噠、轟——對！就是這個節奏感！」十三歲的少年拿著一對纏滿黑膠布的楓木鼓棒，正興致勃勃地敲著長椅打拍子，見你駐足打量，立刻豪爽地把其中一支鼓棒遞過來：「我叫阿豪，未來的搖滾鼓手！我們正缺人一起湊第一首原創歌，直接衝學校禮堂壓軸演出，敢不敢加入？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "接過鼓棒跟著他的節拍敲出副歌，爽快答應一起衝禮堂舞台",
+        "reply": "阿豪大笑著狠狠拍了你一下肩膀，說你的節奏感比琴房節拍器還穩，當場把你封為樂團首席戰友。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著提醒他先別把長椅敲裂，好奇問起他的原創歌寫到哪一段了",
+        "reply": "他不好意思地抓抓頭髮，卻立刻哼起剛想好的旋律，興沖沖拉你放學後去琴房聽他現場試打一段。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "npc_chen": {
+    "routeTag": "職場與行政管理線",
+    "unlockConditions": {
+      "minSkills": {
+        "work": 12
+      },
+      "orMinAttrs": {
+        "intelligence": 22
+      }
+    },
+    "unlockHint": "24 歲起在職場展現實力或思維敏捷（工作 Lv.12 或智力 ≥ 22），會在繁忙的辦公樓層遇見行事滴水不漏的她。",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "meetTitle": "右手三吋處的黑咖啡",
+    "meetIntro": "「早安。您這週原本重疊的三場會議，我已經用三色標籤重新切分完畢，附帶每份簡報的重點摘要。」二十四歲的年輕秘書將一杯七十度不加糖的黑咖啡，精準無誤地擺在你右手三吋處，神情冷靜俐落。「姓陳，今天起協助您的行政與行程統籌。若沒有其他問題，五分鐘後我們先核對上午的提案順序。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "稱讚她條理清晰得令人安心，同時提醒她行程表裡也要替自己留出午休空檔",
+        "reply": "陳秘書翻頁的手指微不可察地停頓半秒，眼底閃過一絲意外的柔和，輕聲道謝並記下了你的細心。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "立刻進入工作節奏，與她高效對齊上午所有提案的優先順序",
+        "reply": "她唇角揚起極淡卻滿意的弧度，合上日程夾說與思路清晰的夥伴共事最省時間，今後請多指教。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_su_yingxue": {
+    "routeTag": "頂流影壇線",
+    "unlockConditions": {
+      "minMoney": 100000000,
+      "orMinSkills": {
+        "art": 55
+      }
+    },
+    "unlockHint": "總資產達 $1 億，或藝術技能 ≥ 55",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "meetTitle": "紅毯後台的溫茶",
+    "meetIntro": "慈善紅毯的閃光燈被厚重幕布隔絕在外，三金影后蘇映雪獨自坐在後台長椅上，悄悄褪下高跟鞋輕揉紅腫的腳踝。聽見門響，她下意識端回完美微笑，卻在看清你遞來的溫熱花茶時微微一怔：「……十幾年了，在後台見到我的人總忙著遞劇本或合影，你是第一個先問我冷不冷的人。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "把披肩遞給她，笑說在這裡不用演給鏡頭看，只管當個累了的普通人",
+        "reply": "蘇映雪眼波流轉，輕輕接過披肩笑了起來，說今晚後台最珍貴的獎項，大概就是遇見了一個肯把她當普通人照顧的人。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "讚賞她在最新代表作裡的克制演技，邀請她散場後小坐聊聊劇本",
+        "reply": "她溫柔頷首，稱讚你一眼看進了角色最深的留白處，主動將私人聯絡方式留在了茶杯墊背面。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_lin_xingyao": {
+    "routeTag": "殿堂樂壇線",
+    "unlockConditions": {
+      "minMoney": 150000000,
+      "orAnyLuxuryIds": [
+        "lux_villa",
+        "lux_sky_penthouse",
+        "lux_superyacht",
+        "lux_private_concert_palace"
+      ]
+    },
+    "unlockHint": "總資產達 $1.5 億，或持有豪宅／遊艇／歌劇院",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "meetTitle": "安可後的副歌變奏",
+    "meetIntro": "萬人場館的歡呼聲剛散去，全球巡演天后林星瑤仍獨自坐在後台鋼琴前反覆調音，肩頭披著件寬大外套。當她聽見你隨口哼出的那句副歌降調變奏時，指尖在琴鍵上驟然一停，轉頭望向你的眼裡亮起星光：「剛才那個轉音……你是怎麼聽出我原曲裡留的暗門的？別急著走，當我下一張專輯的專屬製作顧問吧！」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "坐到鋼琴旁替她彈出那段和弦過渡，同時遞上一杯護嗓溫蜂蜜水",
+        "reply": "林星瑤聽得眼睛發亮，接過蜂蜜水笑道唱遍五大洲，總算遇到一個懂她音樂也懂她疲憊的聽眾。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑著盛讚她今晚的現場爆發力，爽快應下音樂顧問的邀約",
+        "reply": "她開心地敲響一記清亮高音，立刻讓團隊把下一站巡演的貴賓席與後台通行證留給你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_lu_zhenxiao": {
+    "routeTag": "奧運體壇線",
+    "unlockConditions": {
+      "minMoney": 100000000,
+      "minHealth": 85,
+      "orAnyLuxuryIds": [
+        "lux_f1_team_car",
+        "lux_superyacht"
+      ]
+    },
+    "unlockHint": "總資產達 $1 億且健康 ≥ 85（或持有 F1 車隊／超級遊艇）",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "meetTitle": "並肩衝線的紀念號碼布",
+    "meetIntro": "慈善海濱長跑剛過終點線，奧運多金傳奇陸震霄摘下汗濕的護腕，望著竟能一路咬住他配速的你爽朗大笑。「好傢伙！這幾年陪跑的貴賓不是半途喊停就是只顧著自拍，你這體能和韌性是真的硬底子！」他隨手簽下名字，把一枚奪冠時的紀念號碼布拍進你胸口，「陸震霄，交個朋友——下次要不要跟我進專業訓練場跑一場？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "爽快接下挑戰，並關心他高強度賽事後的舊傷與復健節奏",
+        "reply": "陸震霄神色一暖，大笑著拍拍你的肩，說外頭只看金牌閃不閃，難得有人一眼注意到運動員背後的傷痕，你這朋友他交定了。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "笑稱今天只是勉強跟上他的熱身配速，約定改天正式切磋",
+        "reply": "他朗聲大笑，說我就喜歡有勝負欲又謙虛的對手，轉身立刻把自己的私人健身會所權限開給了你。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_gu_tingchuan": {
+    "routeTag": "國際影帝線",
+    "unlockConditions": {
+      "minMoney": 200000000,
+      "orMinSkills": {
+        "social": 55
+      }
+    },
+    "unlockHint": "總資產達 $2 億，或社交技能 ≥ 55",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "meetTitle": "露台上的微表情解讀",
+    "meetIntro": "首映酒會的衣香鬢影裡，無數賓客排著隊想與國際影帝顧霆川寒暄合影。他卻在聽見你輕聲點出電影結尾那半秒欲言又止的微表情設計時，嘴角浮起一抹真正愉悅的笑意。「那場戲連剪輯師都差點切掉，沒想到被你一眼看穿。」他紳士地朝露天陽台做了個請的手勢，「這裡太吵，移步露台喝一杯如何？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "與他在夜風中暢談角色留白與獨立製片的可能，支持他拍真正想拍的戲",
+        "reply": "顧霆川舉杯與你輕碰，眸光深邃柔和，說在演藝圈逢場作戲久了，今晚是頭一回覺得完全不需要「喊卡」。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "從容接過香檳，稱讚他總能在商業與藝術之間守住演員的格調",
+        "reply": "他低笑致謝，說難得遇到談吐不卑不亢的知音，並邀請你出席他下一部文藝片的私密試映會。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_isabella_vale": {
+    "routeTag": "頂級時尚線",
+    "unlockConditions": {
+      "minMoney": 500000000,
+      "minLuxuryCount": 3
+    },
+    "unlockHint": "總資產達 $5 億且持有 ≥ 3 件奢華藏品",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "meetTitle": "頭排的絲絨手套",
+    "meetIntro": "巴黎高訂大秀壓軸謝幕的掌聲猶在迴盪，全球首席超模伊莎貝拉・維爾卻無視滿場王公貴族，踩著耀眼燈光徑直走向頭排的你。她慢條斯理地摘下長絲絨手套，指尖輕輕勾正你的領結，紅唇微揚，語氣帶著不容拒絕的傲氣：「全場都在看我，唯獨你看懂了這件高訂背後的剪裁靈魂。今晚的派對，你是我的專屬舞伴。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "從容握住她的指尖致意，笑說榮幸之至，但今晚的焦點永遠是她自己",
+        "reply": "伊莎貝拉眸中閃過熾熱的興致，輕笑說自己向來只收藏世上最稀有的珍品，而你顯然已經列入她的必得名單。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "讚嘆她壓場的氣度與品牌美學，優雅應邀共赴賽納河畔晚宴",
+        "reply": "她滿意地挽起你的手臂，傲然笑稱今晚所有鏡頭都只能當你們的背景板。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_chen_mohan": {
+    "routeTag": "殿堂導演線",
+    "unlockConditions": {
+      "minMoney": 800000000,
+      "orCompanyIpo": true,
+      "orMinSkills": {
+        "art": 70
+      }
+    },
+    "unlockHint": "總資產達 $8 億，或企業完成 IPO／藝術技能 ≥ 70",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_vip_airport_lounge.png",
+    "meetTitle": "平行光影的聯席邀約",
+    "meetIntro": "候機貴賓室裡，向來以孤傲聞名、絕不讓資本染指分毫創作權的殿堂級大導演陳默寒，正神情冷淡地翻著劇本分鏡。直到你平靜說出對他新片開放式結局的獨到解讀，他才緩緩摘下墨鏡，目光灼灼地打量你：「這段隱喻我藏了三年，投資方沒一個看懂。我叫陳默寒——有沒有興趣破例當一回我的聯席出品人？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "承諾只給資源與視野、絕不干預他半格鏡頭，願陪他拍出留名影史的作品",
+        "reply": "陳默寒罕見地露出暢快笑意，把親筆簽註的劇本推到你面前，說這世上不缺金主，缺的是能同看一片光影的伯樂。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "向他請教長鏡頭調度的美學理念，表達對新片企劃的誠摯興趣",
+        "reply": "他微微頷首，難得耐心替你拆解了兩場關鍵夜戲的構圖邏輯，並約定落地後在工作室詳談合作。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_victoria_roth": {
+    "routeTag": "跨國財閥線",
+    "unlockConditions": {
+      "minMoney": 10000000000,
+      "requireFamilyOffice": true
+    },
+    "unlockHint": "總資產達 $100 億且已啟用家族辦公室",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_family_office_warroom.png",
+    "meetTitle": "金筆壓下的百億企劃",
+    "meetIntro": "倫敦金融城閉門晚宴上，全球女首富維多利亞・羅斯柴爾德剛冷笑著否決了三位百億巨頭的併購提案，全場鴉雀無聲。唯獨輪到你的文件時，她修長指尖執起純金鋼筆輕輕壓在封面上，抬眸直視你的眼神既銳利又帶著掌控者的興味：「夠狠、夠準，也沒拿冠冕堂皇的話術敷衍我。你的野心，很合我的胃口。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "不卑不亢迎視她的目光，提出雙贏的跨洲流動性聯手佈局",
+        "reply": "維多利亞唇角勾起危險而迷人的笑意，揮手屏退左右，低聲說既然敢坐上她的牌桌，往後就別想輕易抽身。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "優雅舉杯致敬她重塑資本秩序的手腕，期待下一次莊園深談",
+        "reply": "她輕碰你的酒杯，稱讚你的膽識配得上這張邀請函，吩咐管家替你備好下週莊園夜宴的專屬座席。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_princess_astrid": {
+    "routeTag": "歐洲王室線",
+    "unlockConditions": {
+      "minMoney": 20000000000,
+      "requireAnyLuxuryIds": [
+        "lux_royal_castle",
+        "lux_chateau",
+        "lux_private_island",
+        "lux_archipelago_kingdom"
+      ]
+    },
+    "unlockHint": "總資產達 $200 億且持有歐洲皇室古堡或私人島嶼",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "meetTitle": "星空露台上的逃亡邀約",
+    "meetIntro": "王室慈善古堡晚宴的古典樂正演奏到高潮，第一順位繼承人阿斯特麗德公主卻悄然避開冗長外交寒暄，獨自站在星空露台輕輕摘下藍寶石皇冠。見你走近，她回眸綻開俏皮而真摯的笑靨：「整晚都是滴水不漏的禮節，我都快忘了呼吸的感覺。如果我說想溜出古堡去街角買一份熱可頌，你敢不敢當我的共犯？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "替她披上外衣笑著伸出手，說今晚的街角可頌與星光由你負責護航",
+        "reply": "阿斯特麗德公主眼裡盛滿星輝，開心地牽住你的手躍下台階，輕聲說這是她成年以來最自由的一夜。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "微笑向她行禮，陪她在露台吹風聊聊她心底對王室公益改革的願景",
+        "reply": "她溫柔地靠著石欄與你暢談理想，感嘆你既懂王冠的重量，也懂她藏在禮儀背後的真心。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_pres_alexander": {
+    "routeTag": "世界秩序線",
+    "unlockConditions": {
+      "minMoney": 50000000000,
+      "orWorldProjectAndWorldly": 60000
+    },
+    "unlockHint": "總資產達 $500 億，或已完成 1 項世界線專案且世俗分 ≥ 60,000",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_boardroom_skyline.png",
+    "meetTitle": "達沃斯散場後的威士忌",
+    "meetIntro": "達沃斯閉門峰會散場後，亞歷山大・史特靈揮手支開所有特勤與幕僚，親自替你倒了一杯單一麥芽威士忌，氣場沉穩如山岳。「整個會場的領袖與財閥都在迎合我，唯獨你方才當眾指出了那份能源法案的致命漏洞。」他將酒杯推至你面前，眼神銳利而坦蕩，「坐吧，我想聽聽沒有外交辭令的真心話。」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "直陳地緣供應鏈與民生底線的真實風險，提出可落地的跨國緩衝方案",
+        "reply": "亞歷山大沉思片刻後朗聲一笑，與你重重碰杯，說這世上能與執棋者對坐弈局的盟友寥寥無幾，你算是最關鍵的一位。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "感謝他的開明胸襟，以全球長期主義的視角補充修正建議",
+        "reply": "他鄭重頷首，親自記下你的觀點，並吩咐首席幕僚建立與你直通的加密聯絡管道。",
+        "affectionDelta": 3
+      }
+    ]
+  },
+  "apex_elena_von": {
+    "routeTag": "量子與奇點科研線",
+    "unlockConditions": {
+      "minMoney": 10000000000,
+      "orMinSkills": {
+        "study": 80
+      },
+      "orAnyLuxuryIds": [
+        "lux_wellness_gene_lab",
+        "lux_wellness_longevity_inst"
+      ]
+    },
+    "unlockHint": "總資產達 $100 億，或學習技能 ≥ 80（含贊助私人基因／長壽科研）",
+    "meetSceneBg": "assets/game/backgrounds/scenes/bg_scene_biotech_lab.png",
+    "meetTitle": "先驗記憶的量子殘響",
+    "meetIntro": "諾貝爾獎晚宴散場的長廊上，雙料諾獎得主艾琳娜・馮突然攔住你的去路，指尖輕轉一枚折射幽藍微光的量子多面體。她隔著無框眼鏡凝視你的瞳孔，語氣既冷靜又帶著狂熱科學家的直覺：「我掃描過數萬名頂尖決策者的思維模型，唯獨你的海馬迴決策波形……帶著跨越數十年的先驗記憶殘響。告訴我，你究竟來自哪一條時間線？」",
+    "pastLifeImpression": null,
+    "choices": [
+      {
+        "label": "不否認也不閃躲，笑著提議聯手資助她的腦科學與長壽奇點實驗室一起驗證",
+        "reply": "艾琳娜眼底驟然亮起近似發現新宇宙的光芒，收起量子多面體伸出手，說你將是她此生最迷人、也最不想修正的變數。",
+        "affectionDelta": 6
+      },
+      {
+        "label": "反問她是否也觀測到世界底層的不自然校驗碼，約定深夜實驗室深談",
+        "reply": "她微挑眉梢，低聲說看來我們掌握的拼圖剛好互補，立刻將實驗室最高權限門禁卡交到了你手裡。",
+        "affectionDelta": 3
+      }
+    ]
+  }
+}

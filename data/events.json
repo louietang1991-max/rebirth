@@ -4073,7 +4073,7 @@
       },
       {
         "id": "uninstall_app_hold",
-        "text": "暫刪看盤軟件專注本業等回暖",
+        "text": "暫刪看盤軟體專注本業等回暖",
         "requireCheck": false,
         "successEffects": {
           "money": 15000,

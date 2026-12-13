@@ -1834,10 +1834,10 @@ export function initRoomUI({ getState, gameData, actions }) {
     ui.paletteRotations.set(`${kind}:${id}`, ((num(rot, 0) % 4) + 4) % 4);
   }
 
-  /** U4：原地更新左欄指定方塊卡片的形狀縮圖、插頭標籤與 hover 屬性（不重繪整欄、不跳動捲軸） */
+  /** U4：原地更新左／右欄指定方塊卡片的形狀縮圖、插頭標籤與 hover 屬性（不重繪整欄、不跳動捲軸） */
   function syncPaletteCardVisual(kind, id) {
-    const palette = document.getElementById('block-palette');
-    if (!palette) return;
+    const modal = document.getElementById('modal-backpack');
+    if (!modal) return;
     const rot = getPaletteRotation(kind, id);
     const pInfo = typeof actions.getBlockPortInfo === 'function'
       ? actions.getBlockPortInfo(kind, id, rot)
@@ -1846,7 +1846,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     const pTags = formatPortTagsHtml(pInfo.rotatedPorts, isNpcLike ? null : pInfo.maxCompanions, isNpcLike);
     const plainPorts = String(pTags || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-    for (const btn of palette.querySelectorAll('.palette-item')) {
+    for (const btn of modal.querySelectorAll('.palette-item')) {
       if (btn.dataset.kind !== kind || btn.dataset.id !== id) continue;
       const brush = buildBrushFromPaletteBtn(btn);
       if (!brush) continue;
@@ -1895,7 +1895,7 @@ export function initRoomUI({ getState, gameData, actions }) {
   }
 
   function renderPaletteSelection() {
-    for (const btn of document.querySelectorAll('#block-palette .palette-item')) {
+    for (const btn of document.querySelectorAll('#modal-backpack .palette-item')) {
       const match = ui.brush && btn.dataset.kind === ui.brush.kind && btn.dataset.id === ui.brush.id;
       btn.classList.toggle('is-selected', Boolean(match));
     }
@@ -1956,6 +1956,30 @@ export function initRoomUI({ getState, gameData, actions }) {
     const parentUnlocked = !parentAct || actions.getActivityUnlockStatus(parentAct.id).unlocked;
     if (parentUnlocked || st.discoveredInPastRun) return { mode: 'visible', st };
     return { mode: 'fog', st, parentName: parentAct ? parentAct.name : '' };
+  }
+
+  /** 去掉插頭標籤的 HTML 外殼，只留純文字供 hover 屬性卡顯示 */
+  function stripTags(s) {
+    return String(s ?? '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /** 供 hover 屬性卡使用的資料屬性（左／右欄方塊共用） */
+  function hoverAttrStr(o) {
+    return [
+      `data-hover-name="${esc(o.name)}"`,
+      `data-hover-cat="${esc(o.catLabel)}"`,
+      `data-hover-color="${esc(o.color)}"`,
+      `data-hover-cells="${num(o.cells)}"`,
+      `data-hover-cost="${esc(o.cost)}"`,
+      `data-hover-effect="${esc(o.effect)}"`,
+      o.ports ? `data-hover-ports="${esc(stripTags(o.ports))}"` : '',
+      o.extra ? `data-hover-extra="${esc(o.extra)}"` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   function renderBackpackPalette() {
@@ -2125,28 +2149,6 @@ export function initRoomUI({ getState, gameData, actions }) {
         : '<span class="palette-item__rot" role="button" tabindex="0" data-rot-btn="1" title="點此旋轉 90°（再直接拖出）">↻</span>';
 
     const cellCountOf = (shape) => (shape || [[1]]).flat().filter((v) => v === 1).length;
-
-    /** 去掉插頭標籤的 HTML 外殼，只留純文字供 hover 屬性卡顯示 */
-    const stripTags = (s) =>
-      String(s ?? '')
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    /** 供 hover 屬性卡使用的資料屬性（玩家把滑鼠移到方塊上即顯示方塊屬性） */
-    const hoverAttrStr = (o) =>
-      [
-        `data-hover-name="${esc(o.name)}"`,
-        `data-hover-cat="${esc(o.catLabel)}"`,
-        `data-hover-color="${esc(o.color)}"`,
-        `data-hover-cells="${num(o.cells)}"`,
-        `data-hover-cost="${esc(o.cost)}"`,
-        `data-hover-effect="${esc(o.effect)}"`,
-        o.ports ? `data-hover-ports="${esc(stripTags(o.ports))}"` : '',
-        o.extra ? `data-hover-extra="${esc(o.extra)}"` : '',
-      ]
-        .filter(Boolean)
-        .join(' ');
 
     /* 活動方塊：底色一律用「該分類的插頭色」，做到同分類＝同顏色；卡片內建 ↻ 原地旋轉 */
     const activityItemHtml = (act, isRec) => {
@@ -2421,7 +2423,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     };
 
     if (cat === 'all') {
-      /* 左側一層層分類：每個分類一個面板（分類＝插頭色，同分類方塊同色），內部改緊湊 2 欄格一眼全覽 */
+      /* 左欄專注活動與專項方塊（親友移至右欄專區）；單行極簡分類標頭＋緊湊 2 欄格，盡量免捲動一眼全覽 */
       const buckets = new Map();
       const pushTo = (key, html) => {
         if (!html) return;
@@ -2432,10 +2434,10 @@ export function initRoomUI({ getState, gameData, actions }) {
         const pInfo = portInfoOf('activity', act.id, 0);
         pushTo(resolveActivityPortCategory(act, pInfo), activityItemHtml(act, recommendedIds.has(act.id)));
       }
-      for (const html of buildNpcSectionHtml(false)) pushTo('npc', html);
       for (const html of buildSpecialSectionHtml()) pushTo('special', html);
 
       for (const key of PALETTE_CATEGORY_ORDER) {
+        if (key === 'npc') continue;
         const list = buckets.get(key);
         if (!list || list.length === 0) continue;
         const meta = PORT_CATEGORY_META[key];
@@ -2446,9 +2448,9 @@ export function initRoomUI({ getState, gameData, actions }) {
               <span class="palette-cat-panel__chip" style="background:${meta.color}"></span>
               <span class="palette-cat-panel__icon">${meta.icon}</span>
               <span class="palette-cat-panel__name">${esc(meta.label)}</span>
-              <span class="palette-cat-panel__count">${blockCount} 塊</span>
+              <span class="palette-cat-panel__short">${esc(meta.shortDesc || '')}</span>
+              <span class="palette-cat-panel__count">${blockCount}</span>
             </button>
-            <p class="palette-cat-panel__desc" title="${esc(meta.desc)}">${esc(meta.shortDesc || meta.desc)}</p>
             <div class="palette-cat-panel__items palette-grid-2col">${list.join('')}</div>
           </section>
         `);
@@ -2461,7 +2463,7 @@ export function initRoomUI({ getState, gameData, actions }) {
           items.push(activityItemHtml(act, true));
         }
       } else {
-        /* U4：切換單一分類時直接攤平 2 欄顯示全部方塊，不再被多層技能樹小標題切碎，免捲動一眼全覽 */
+        /* U4：切換單一分類時直接攤平 2 欄顯示全部方塊，免捲動一眼全覽 */
         const flatActs = activities
           .filter((a) => {
             const g = classifyActivityPaletteGroup(a);
@@ -2476,11 +2478,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       }
     }
 
-    if (showNpcs) {
-      for (const html of buildNpcSectionHtml(cat === 'recommended')) items.push(html);
-    }
-
-    if (showSpecial) {
+    if (showSpecial && cat !== 'all') {
       for (const html of buildSpecialSectionHtml()) items.push(html);
     }
 
@@ -2568,6 +2566,339 @@ export function initRoomUI({ getState, gameData, actions }) {
     /* Mouse over 方塊即顯示該方塊屬性卡（讀 data-hover-* 組卡） */
     bindPaletteHoverCards(palette);
 
+    renderPaletteSelection();
+  }
+
+  /** 右欄親友方塊專區：顯示已結識親友／親子方塊、關係狀態、好感進度與可借詞條（直接可拖入與 ↻ 旋轉） */
+  function renderBackpackNpcPanel() {
+    const listEl = document.getElementById('backpack-npc-list');
+    const countEl = document.getElementById('bp-npc-count');
+    const filterBar = document.getElementById('bp-npc-filter-bar');
+    if (!listEl) return;
+    const { run } = state();
+    const filter = ui.bpNpcFilter || 'all';
+
+    if (filterBar) {
+      for (const fBtn of filterBar.querySelectorAll('[data-bp-npc-filter]')) {
+        fBtn.classList.toggle('is-active', fBtn.dataset.bpNpcFilter === filter);
+      }
+    }
+
+    const portInfoOf = (kind, id, rot = 0) =>
+      typeof actions.getBlockPortInfo === 'function'
+        ? actions.getBlockPortInfo(kind, id, rot)
+        : { rotatedPorts: {}, maxCompanions: 0 };
+    const cellCountOf = (shape) => (Array.isArray(shape) ? shape.flat().filter((v) => v === 1).length : 1);
+    const rotBtnHtml = (canRot) =>
+      canRot
+        ? '<span class="palette-item__rot" role="button" tabindex="0" data-rot-btn="1" title="旋轉 90°（或按 R 鍵）" aria-label="旋轉方塊 90 度">↻</span>'
+        : '';
+
+    const borrowedSet = new Set(Array.isArray(run.borrowedNpcIds) ? run.borrowedNpcIds : []);
+    const metNpcs = (gameData.npcs || [])
+      .filter((n) => {
+        const st = run.npcState?.[n.id];
+        return st && st.met && !st.deceased;
+      })
+      .sort((a, b) => num(run.npcState?.[b.id]?.affection) - num(run.npcState?.[a.id]?.affection));
+
+    const childBlocks = typeof actions.getChildCompanionBlockDefs === 'function'
+      ? actions.getChildCompanionBlockDefs()
+      : [];
+
+    const resolveNpcTraitView = (npc, aff) => {
+      const tiers = Array.isArray(npc.borrowTraits) && npc.borrowTraits.length > 0
+        ? npc.borrowTraits
+        : npc.borrowTrait
+          ? [npc.borrowTrait]
+          : [];
+      if (tiers.length === 0) return null;
+      const sorted = [...tiers].sort((a, b) => num(a.minAffection, 30) - num(b.minAffection, 30));
+      let activeTier = null;
+      let activeIdx = -1;
+      for (let i = 0; i < sorted.length; i += 1) {
+        if (aff >= num(sorted[i].minAffection, 30)) {
+          activeTier = sorted[i];
+          activeIdx = i;
+        }
+      }
+      const nextTier = sorted.find((t) => aff < num(t.minAffection, 30)) || null;
+      return { activeTier, activeIdx, nextTier, totalTiers: sorted.length, isBorrowed: borrowedSet.has(npc.id) };
+    };
+
+    const filteredNpcs = metNpcs.filter((npc) => {
+      const st = run.npcState?.[npc.id] || {};
+      const aff = Math.round(num(st.affection));
+      const def = getLiveNpcBlockDef(npc);
+      if (filter === 'lover') {
+        return st.relationship === 'lover' || def?.relationTag === 'lover' || def?.relationTag === 'spouse' || def?.relationTag === 'secret_partner';
+      }
+      if (filter === 'trait') {
+        const tv = resolveNpcTraitView(npc, aff);
+        return Boolean(tv && tv.activeTier);
+      }
+      return true;
+    });
+
+    if (countEl) {
+      countEl.textContent = `${metNpcs.length + childBlocks.length} 位`;
+    }
+
+    const inviteDefs = typeof actions.getNpcInviteBlockDefs === 'function' ? actions.getNpcInviteBlockDefs() : [];
+    const inviteSectionHtml = inviteDefs.length > 0
+      ? `
+        <section class="bp-invite-section" aria-label="限時即時邀約方塊">
+          <div class="bp-invite-section__head">💌 限時即時事件方塊（先放親友塊解鎖）</div>
+          ${inviteDefs.map((inv) => {
+            const rot = getPaletteRotation('activity', inv.id);
+            const rotShape = actions.rotateShape(inv.shape, rot);
+            const kindBadge = inv.kind === 'low_point' ? '🌧️ 低潮求助' : '✨ 主動邀約';
+            const cells = cellCountOf(inv.shape);
+            if (inv.invitePlaced) {
+              return `
+                <div class="bp-invite-card is-placed">
+                  <div class="bp-invite-card__head">
+                    <strong>${esc(inv.name)}</strong>
+                    <span class="px-tag px-tag--gold">✅ 本回結算觸發</span>
+                  </div>
+                  <div class="bp-invite-card__meta">${kindBadge} · ${esc(inv.npcName)} · ⏳ 剩 ${inv.remainingTurns} 回合</div>
+                </div>
+              `;
+            }
+            if (!inv.companionPlaced) {
+              return `
+                <div class="bp-invite-card is-locked" title="請先將「${esc(inv.npcName)}」的陪伴方塊放入棋盤，即可解鎖此限時事件方塊！">
+                  <div class="bp-invite-card__head">
+                    <strong>🔒 ${esc(inv.name)}</strong>
+                    <span class="px-tag">⏳ 剩 ${inv.remainingTurns} 回合</span>
+                  </div>
+                  <div class="bp-invite-card__teaser">${esc(inv.teaser)}</div>
+                  <div class="bp-invite-card__gate">需先將「${esc(inv.npcName)}」拖入棋盤才解鎖</div>
+                </div>
+              `;
+            }
+            const hover = hoverAttrStr({
+              name: inv.name,
+              catLabel: kindBadge,
+              color: inv.color,
+              cells,
+              cost: formatCostText(inv.cost),
+              effect: `與「${inv.npcName}」同時在場即觸發專屬事件`,
+              extra: inv.teaser,
+            });
+            return `
+              <button class="palette-item bp-invite-card is-unlocked" type="button" data-kind="activity" data-id="${esc(inv.id)}" data-cat="special" data-rot="${rot}" ${hover}>
+                <div class="bp-npc-card__row">
+                  <div class="bp-npc-card__info">
+                    <div class="bp-invite-card__head">
+                      <strong>💌 ${esc(inv.name)}</strong>
+                      <span class="px-tag px-tag--gold">⏳ 剩 ${inv.remainingTurns} 回合</span>
+                    </div>
+                    <div class="bp-invite-card__teaser">${esc(inv.teaser)}</div>
+                    <div class="bp-invite-card__ready">✨ 已解鎖！拖入棋盤即觸發專屬劇情</div>
+                  </div>
+                  <div class="bp-npc-card__right">
+                    ${miniShapeHtml(rotShape, inv.color, 'palette-item__shape', {})}
+                    ${rotBtnHtml(true)}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </section>
+      `
+      : '';
+
+    const cards = [];
+    for (const npc of filteredNpcs) {
+      const def = getLiveNpcBlockDef(npc);
+      if (!def) continue;
+      const rot = getPaletteRotation('npc', npc.id);
+      const portrait = resolveNpcPortrait(npc, run.age, 'normal', gameData.assetsManifest);
+      const basePortInfo = portInfoOf('npc', npc.id, 0);
+      const pInfo = rot === 0 ? basePortInfo : portInfoOf('npc', npc.id, rot);
+      const rotShape = actions.rotateShape(def.shape, rot);
+      const color = (PORT_CATEGORY_META[resolvePortCategoryFromPorts(basePortInfo.rotatedPorts)] || PORT_CATEGORY_META.rest).color;
+      const pTags = formatPortTagsHtml(pInfo.rotatedPorts, null, true);
+      const cellCount = cellCountOf(def.shape);
+      const st = run.npcState?.[npc.id] || {};
+      const affNow = Math.round(num(st.affection));
+      const pct = Math.max(0, Math.min(100, affNow));
+      const attInfo = typeof actions.getNpcAttachmentInfo === 'function' ? actions.getNpcAttachmentInfo(npc.id) : null;
+      const relPill = def.relationTag === 'spouse'
+        ? '<span class="romance-stage-pill romance-stage-pill--married">💍配偶</span>'
+        : def.relationTag === 'secret_partner'
+          ? `<span class="romance-stage-pill romance-stage-pill--secret">${def.hasAllocatedEstate ? '🏡私邸' : '🥂紅顏'}</span>`
+          : def.relationTag === 'lover' || st.relationship === 'lover'
+            ? `<span class="lover-badge">💕${attInfo ? esc(attInfo.label) : '情侶'}</span>`
+            : '<span class="bp-npc-rel-pill">🤝朋友</span>';
+
+      const tv = resolveNpcTraitView(npc, affNow);
+      let traitRowHtml = '<div class="bp-npc-trait bp-npc-trait--none">尚無可借詞條</div>';
+      if (tv) {
+        if (tv.activeTier) {
+          const tName = tv.activeTier.name || tv.activeTier.label || '專屬詞條';
+          const tLv = tv.totalTiers > 1 ? `Lv.${tv.activeIdx + 1} ` : '';
+          const tDesc = tv.activeTier.desc || tv.activeTier.summary || '';
+          traitRowHtml = `
+            <div class="bp-npc-trait${tv.isBorrowed ? ' is-borrowed' : ' is-ready'}" title="${esc(tDesc)}">
+              <span class="bp-npc-trait__label">✨ ${tLv}${esc(tName)}</span>
+              <span class="bp-npc-trait__btn" role="button" tabindex="0" data-bp-borrow-npc="${esc(npc.id)}">${tv.isBorrowed ? '✓ 已借' : '借用'}</span>
+            </div>
+          `;
+        } else if (tv.nextTier) {
+          const nextName = tv.nextTier.name || tv.nextTier.label || '詞條';
+          const needAff = num(tv.nextTier.minAffection, 30);
+          traitRowHtml = `<div class="bp-npc-trait bp-npc-trait--locked" title="好感達 ${needAff}% 解鎖「${esc(nextName)}」">🔒 好感 ${needAff}% 解鎖「${esc(nextName)}」</div>`;
+        }
+      }
+
+      const hover = hoverAttrStr({
+        name: def.name,
+        catLabel: '親友陪伴',
+        color,
+        cells: cellCount,
+        cost: formatCostText(def.cost),
+        effect: `好感 ${affNow}% · ${cellCount} 格`,
+        ports: pTags,
+        extra: tv && tv.activeTier ? `可借詞條：${tv.activeTier.name || ''}（${tv.activeTier.desc || ''}）` : '貼在同色活動插頭旁即接通光橋，雙倍成長並提升好感',
+      });
+
+      const mems = Array.isArray(st.sharedMemories) ? st.sharedMemories : [];
+      const latestMem = mems.length > 0 ? mems[mems.length - 1] : null;
+      const memHtml = latestMem
+        ? `<div class="bp-npc-memory" title="共 ${mems.length} 段共同回憶">📖 ${latestMem.age}歲 · ${esc(latestMem.tag)}</div>`
+        : '';
+
+      cards.push(`
+        <button class="palette-item bp-npc-card" type="button" data-kind="npc" data-id="${esc(npc.id)}" data-cat="npc" data-rot="${rot}" ${hover}>
+          <div class="bp-npc-card__row">
+            <div class="bp-npc-card__left">
+              ${portrait ? `<img class="palette-item__avatar bp-npc-card__avatar" src="${esc(portrait)}" alt="${esc(npc.name)}" loading="lazy">` : '<span class="bp-npc-card__avatar bp-npc-card__avatar--empty"></span>'}
+              <div class="bp-npc-card__info">
+                <div class="palette-item__name">${esc(def.name)} ${def.isGolden ? '<span class="gold-badge">金</span>' : ''} ${relPill}</div>
+                <div class="bp-npc-card__aff">
+                  <span class="bp-npc-card__aff-bar"><span style="width:${pct}%;background:${esc(color)}"></span></span>
+                  <span class="bp-npc-card__aff-num">💗${affNow} · ${cellCount}格</span>
+                </div>
+              </div>
+            </div>
+            <div class="bp-npc-card__right">
+              ${miniShapeHtml(rotShape, color, 'palette-item__shape', pInfo.rotatedPorts)}
+              ${rotBtnHtml(def.rotatable !== false)}
+            </div>
+          </div>
+          ${pTags ? `<div class="port-tag-row">${pTags}</div>` : ''}
+          ${traitRowHtml}
+          ${memHtml}
+        </button>
+      `);
+    }
+
+    if (filter === 'all' && childBlocks.length > 0) {
+      for (const cDef of childBlocks) {
+        const rot = getPaletteRotation('child', cDef.childId);
+        const pInfo = portInfoOf('child', cDef.childId, rot);
+        const rotShape = actions.rotateShape(cDef.shape, rot);
+        const pTags = formatPortTagsHtml(pInfo.rotatedPorts, null, true);
+        const cCells = cellCountOf(cDef.shape);
+        const hover = hoverAttrStr({
+          name: cDef.name,
+          catLabel: '親子陪伴',
+          color: cDef.color,
+          cells: cCells,
+          cost: formatCostText(cDef.cost),
+          effect: `${cCells} 格 · ${cDef.age} 歲 · 四邊萬用接口`,
+          ports: pTags,
+        });
+        cards.push(`
+          <button class="palette-item bp-npc-card" type="button" data-kind="child" data-id="${esc(cDef.childId)}" data-cat="npc" data-rot="${rot}" ${hover}>
+            <div class="bp-npc-card__row">
+              <div class="bp-npc-card__left">
+                <span class="bp-npc-card__avatar bp-npc-card__avatar--child">👶</span>
+                <div class="bp-npc-card__info">
+                  <div class="palette-item__name">${esc(cDef.name)} ${cDef.nannyOutsourced ? '<span class="px-tag">👩‍🍼縮格</span>' : '<span class="px-tag px-tag--gold">親陪</span>'}</div>
+                  <div class="bp-npc-card__aff-num">${cCells}格 · ${esc(cDef.age)}歲 · 萬用接口</div>
+                </div>
+              </div>
+              <div class="bp-npc-card__right">
+                ${miniShapeHtml(rotShape, cDef.color, 'palette-item__shape', pInfo.rotatedPorts)}
+                ${rotBtnHtml(true)}
+              </div>
+            </div>
+            ${pTags ? `<div class="port-tag-row">${pTags}</div>` : ''}
+          </button>
+        `);
+      }
+    }
+
+    if (cards.length === 0 && !inviteSectionHtml) {
+      listEl.innerHTML = `<div class="palette-empty-tip">${
+        filter === 'lover'
+          ? '目前尚無戀人／配偶。在「電話簿」提升好感並告白即可成為情侶。'
+          : filter === 'trait'
+            ? '尚無已解鎖可借詞條的親友（好感達 30% 起逐步解鎖 3 階詞條）。'
+            : '尚未結識任何親友。推進至 6.5 歲上學或外出社交即可認識夥伴，拖進棋盤與活動對齊插頭即可雙倍成長！'
+      }</div>`;
+      return;
+    }
+
+    listEl.innerHTML = `${inviteSectionHtml}<div class="bp-npc-cards">${cards.join('')}</div>`;
+
+    const triggerCardRotate = (cardBtn) => {
+      const kind = cardBtn.dataset.kind;
+      const id = cardBtn.dataset.id;
+      if (!kind || !id) return;
+      const nextRot = (getPaletteRotation(kind, id) + 1) % 4;
+      setPaletteRotation(kind, id, nextRot);
+      syncPaletteCardVisual(kind, id);
+      const brush = buildBrushFromPaletteBtn(cardBtn);
+      if (brush) selectBrush(brush);
+      playSfx('click');
+    };
+
+    for (const btn of listEl.querySelectorAll('.palette-item')) {
+      const rotEl = btn.querySelector('[data-rot-btn]');
+      if (rotEl) {
+        rotEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+        rotEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          triggerCardRotate(btn);
+        });
+        rotEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.stopPropagation();
+            e.preventDefault();
+            triggerCardRotate(btn);
+          }
+        });
+      }
+      const borrowEl = btn.querySelector('[data-bp-borrow-npc]');
+      if (borrowEl) {
+        borrowEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+        borrowEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          if (typeof actions.toggleBorrowNpcTrait !== 'function') return;
+          const res = actions.toggleBorrowNpcTrait(borrowEl.dataset.bpBorrowNpc);
+          if (!res?.ok) toast(res?.reason || '無法切換借用詞條', 'warn');
+          else toast(res.borrowed ? `✨ 已借用詞條「${res.trait?.name || ''}」！` : '已卸下借用詞條。', 'gold');
+          renderBackpackNpcPanel();
+          renderBackpackSummary();
+        });
+      }
+      btn.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && (e.target.closest('[data-rot-btn]') || e.target.closest('[data-bp-borrow-npc]'))) return;
+        if (bpPointerDnd && bpPointerDnd.shouldSuppressClick()) return;
+        selectBrush(buildBrushFromPaletteBtn(btn));
+      });
+      if (bpPointerDnd) {
+        bpPointerDnd.bindPaletteItem(btn);
+      }
+    }
+
+    bindPaletteHoverCards(listEl);
     renderPaletteSelection();
   }
 
@@ -2698,6 +3029,20 @@ export function initRoomUI({ getState, gameData, actions }) {
         cost: govDef.cost || {},
       });
     }
+    if (!act && String(btn.dataset.id || '').startsWith('npc_inv_') && typeof actions.getNpcInviteBlockDefs === 'function') {
+      const invDef = actions.getNpcInviteBlockDefs().find((d) => d.id === btn.dataset.id);
+      if (!invDef) return null;
+      return withRot({
+        kind: 'activity',
+        id: invDef.id,
+        name: invDef.name,
+        baseShape: invDef.shape,
+        shape: invDef.shape,
+        color: invDef.color,
+        rotatable: true,
+        cost: invDef.cost || {},
+      });
+    }
     if (!act && String(btn.dataset.id || '').startsWith('legacy_bp_') && typeof actions.getLegacyBlueprintBlockDefs === 'function') {
       const bpDef = actions.getLegacyBlueprintBlockDefs().find((d) => d.id === btn.dataset.id);
       if (!bpDef) return null;
@@ -2767,6 +3112,9 @@ export function initRoomUI({ getState, gameData, actions }) {
       def = typeof actions.getCompanyBackpackBlockDef === 'function' ? actions.getCompanyBackpackBlockDef() : null;
     } else if (block.isWealthGovBlock || block.activityId === 'wealth_gov_block') {
       def = typeof actions.getWealthGovernanceBlockDef === 'function' ? actions.getWealthGovernanceBlockDef() : null;
+    } else if (block.isNpcInviteBlock || String(block.activityId || '').startsWith('npc_inv_')) {
+      def = (typeof actions.getNpcInviteBlockDefs === 'function' ? actions.getNpcInviteBlockDefs() : [])
+        .find((d) => d.id === block.activityId) || null;
     } else if (block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_')) {
       def = (typeof actions.getLegacyBlueprintBlockDefs === 'function' ? actions.getLegacyBlueprintBlockDefs() : [])
         .find((d) => d.id === block.activityId) || null;
@@ -2781,7 +3129,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       baseShape: def.shape,
       shape: block.shape || def.shape,
       color: def.color || (mandatory ? '#8d8d96' : def.isRestOrLeisure ? '#3fbf6f' : '#4a90e2'),
-      rotatable: !mandatory && def.rotatable !== false,
+      rotatable: def.rotatable !== false,
       mandatory,
       rotation: block.rotation || 0,
       cost: def.cost || {},
@@ -3213,6 +3561,9 @@ export function initRoomUI({ getState, gameData, actions }) {
     const legacyBpDefsMap = new Map(
       (typeof actions.getLegacyBlueprintBlockDefs === 'function' ? actions.getLegacyBlueprintBlockDefs() : []).map((d) => [d.id, d])
     );
+    const inviteDefsMap = new Map(
+      (typeof actions.getNpcInviteBlockDefs === 'function' ? actions.getNpcInviteBlockDefs() : []).map((d) => [d.id, d])
+    );
     for (const block of bp.placedBlocks || []) {
       const compBlockDef = (block.isCompanyBlock || block.activityId === 'company_block_hq') && typeof actions.getCompanyBackpackBlockDef === 'function'
         ? actions.getCompanyBackpackBlockDef()
@@ -3223,7 +3574,10 @@ export function initRoomUI({ getState, gameData, actions }) {
       const legacyBpDef = (block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_'))
         ? (legacyBpDefsMap.get(block.activityId) || null)
         : null;
-      const act = block.isNpcBlock ? null : (compBlockDef || govBlockDef || legacyBpDef || (gameData.activities || []).find((a) => a.id === block.activityId));
+      const inviteDef = (block.isNpcInviteBlock || String(block.activityId || '').startsWith('npc_inv_'))
+        ? (inviteDefsMap.get(block.activityId) || null)
+        : null;
+      const act = block.isNpcBlock ? null : (compBlockDef || govBlockDef || inviteDef || legacyBpDef || (gameData.activities || []).find((a) => a.id === block.activityId));
       const childDef = block.isChildBlock ? (childDefsMap.get(block.childId) || null) : null;
       const npc = (block.isNpcBlock && !block.isChildBlock) ? (gameData.npcs || []).find((n) => n.id === block.npcId) : null;
       const npcDef = npc ? getLiveNpcBlockDef(npc) : null;
@@ -3335,19 +3689,18 @@ export function initRoomUI({ getState, gameData, actions }) {
       inner.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         const instanceId = inner.dataset.instance;
-        if (inner.dataset.mandatory === 'true') {
-          toast('強制活動不可旋轉！', 'warn');
-          return;
-        }
         const curBlock = (bp.placedBlocks || []).find((b) => b.instanceId === instanceId);
         if (!curBlock) return;
         const nextRot = ((curBlock.rotation || 0) + 1) % 4;
         const res = actions.moveBlock(instanceId, { r: curBlock.r, c: curBlock.c, rotation: nextRot });
         if (!res.ok) {
-          toast(res.reason || '原地空間不足以旋轉，請先移出再旋轉放置！', 'warn');
+          toast(res.reason || '原地空間不足以旋轉，請先拖移到空曠處再旋轉！', 'warn');
           return;
         }
         renderBackpackModal();
+        if (curBlock.isMandatory && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
+          onboardingUI.notifyTutorialAction('move_mandatory');
+        }
       });
     }
     for (const outBtn of blockLayer.querySelectorAll('[data-outsource]')) {
@@ -3380,7 +3733,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       if (block) {
         const lockedByMandatory = Boolean(block.isMandatory);
         parts.push('<span class="bp-float-bar__label">已選取方塊</span>');
-        parts.push(`<button class="px-btn px-btn--small px-btn--accent" type="button" data-float="rotate"${lockedByMandatory ? ' disabled' : ''}>🔄 旋轉 90°</button>`);
+        parts.push('<button class="px-btn px-btn--small px-btn--accent" type="button" data-float="rotate">🔄 旋轉 90°</button>');
         parts.push(`<button class="px-btn px-btn--small" type="button" data-float="remove"${lockedByMandatory ? ' disabled' : ''}>🗑 移除</button>`);
         parts.push('<button class="px-btn px-btn--small" type="button" data-float="cancel">✕ 取消</button>');
       } else {
@@ -3412,7 +3765,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       if (!instanceId) return;
       const { run } = state();
       const block = (run.backpack.placedBlocks || []).find((b) => b.instanceId === instanceId);
-      if (!block || block.isMandatory) {
+      if (!block || (action === 'remove' && block.isMandatory)) {
         ui.selectedPlacedInstance = null;
         renderBackpackGrid();
         return;
@@ -3421,9 +3774,14 @@ export function initRoomUI({ getState, gameData, actions }) {
         const nextRot = ((block.rotation || 0) + 1) % 4;
         const res = actions.moveBlock(instanceId, { r: block.r, c: block.c, rotation: nextRot });
         if (!res.ok) {
-          toast(res.reason || '原地空間不足以旋轉，請先移出再旋轉放置！', 'warn');
+          toast(res.reason || '原地空間不足以旋轉，請先拖移到空曠處再旋轉！', 'warn');
           return;
         }
+        renderBackpackModal();
+        if (block.isMandatory && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
+          onboardingUI.notifyTutorialAction('move_mandatory');
+        }
+        return;
       } else {
         actions.removeBlock(instanceId);
         ui.selectedPlacedInstance = null;
@@ -3672,43 +4030,53 @@ export function initRoomUI({ getState, gameData, actions }) {
     const overflowLinkCount = (ev.overflowLinks || []).length;
     const hasLinkDetails = bonuses.length > 0 || activeLinkCount > 0 || overflowLinkCount > 0;
 
+    const vitalsBarEl = document.getElementById('backpack-vitals-bar');
+    if (vitalsBarEl) {
+      vitalsBarEl.innerHTML = `
+        <div class="bp-vitals-grid">
+          ${rowMeta.map(barRow).join('')}
+        </div>
+        <div class="bp-vitals-warnings">${warnings.join('')}</div>
+      `;
+    }
+
     summaryEl.innerHTML = `
-      <div class="panel-subtitle">即時結算</div>
-      <section class="bp-summary-vitals">
-        ${rowMeta.map(barRow).join('')}
-      </section>
+      <div class="bp-summary-bottom__head">
+        <span class="panel-subtitle">本回預期收穫（基礎成效 ×1.0 預估）</span>
+        ${fixedMandatory.length > 0 ? `<span class="bp-summary-note">必做：${fixedMandatory.map((a) => esc(a.name)).join('、')}</span>` : ''}
+      </div>
       ${
         gainPills.length > 0
-          ? `<section class="bp-gain-strip">
-              <div class="panel-subtitle">本回預期收穫（基礎成效 ×1.0 預估）</div>
-              <div class="bp-gain-pills">${gainPills.join('')}</div>
-            </section>`
-          : '<div class="empty-note">尚未放入方塊：把左側方塊拖進中間棋盤，這裡會即時顯示本回預期收穫。</div>'
+          ? `<div class="bp-gain-pills">${gainPills.join('')}</div>`
+          : '<div class="empty-note">把左側活動或右側親友方塊拖進棋盤，這裡會即時顯示本回預期技能與收穫。</div>'
       }
-      <section class="bp-summary-warnings">${warnings.join('')}</section>
-      ${outsourceableMandatory.length > 0 ? `<section><div class="panel-subtitle">強制排程外判</div>${outsourceableMandatory.map((a) => `<button class="px-btn px-btn--small px-btn--accent" style="width:100%;margin-bottom:4px;" type="button" data-summary-outsource="${esc(a.id)}">外判「${esc(a.name)}」($${a.outsourceCost})</button>`).join('')}</section>` : ''}
-      ${fixedMandatory.length > 0 ? `<section><div class="panel-subtitle">當前必做（不可外判）</div><div class="bp-summary-note">${fixedMandatory.map((a) => esc(a.name)).join('、')}</div></section>` : ''}
-      ${lesion && lesion.cells && lesion.cells.length > 0 ? `<section><div class="panel-subtitle">🫀 病變治療介入</div>${lesion.cells.map((k) => `<button class="px-btn px-btn--small" style="width:100%;margin-bottom:4px;" type="button" data-summary-lesion="${esc(k)}">治療灰格 ${esc(k)}</button>`).join('')}</section>` : ''}
-      <details class="bp-summary-fold"${hasLinkDetails ? ' open' : ''}>
-        <summary class="bp-summary-fold__head">插頭接通與相鄰效應 (⚡${activeLinkCount}${overflowLinkCount ? ` · 🔒${overflowLinkCount}` : ''})</summary>
-        <div class="bp-summary-fold__body">
-          ${bonuses.length ? `<ul class="effect-list">${bonuses.join('')}</ul>` : '<div class="empty-note">將活動與人物的同色（或白色萬用）插頭對齊相鄰即可發光接通！</div>'}
+      ${outsourceableMandatory.length > 0 || (lesion && lesion.cells && lesion.cells.length > 0) ? `
+        <div class="bp-bottom-actions">
+          ${outsourceableMandatory.map((a) => `<button class="px-btn px-btn--tiny px-btn--accent" type="button" data-summary-outsource="${esc(a.id)}">外判「${esc(a.name)}」($${a.outsourceCost})</button>`).join('')}
+          ${(lesion && lesion.cells ? lesion.cells : []).map((k) => `<button class="px-btn px-btn--tiny" type="button" data-summary-lesion="${esc(k)}">🫀 治療病變 ${esc(k)}</button>`).join('')}
         </div>
-      </details>
-      <details class="bp-summary-fold">
-        <summary class="bp-summary-fold__head">元敘事與浪潮複利 · 偏移 ${num(run.worldlineDrift)}/3 · 遺物 ${(meta.equippedEraRelics || []).length}/3</summary>
-        <div class="bp-summary-fold__body">
-          <div class="drift-meter">世界線偏移：${num(run.worldlineDrift)}/3 · 遺物 ${(meta.equippedEraRelics || []).length}/3 · 金箔券 ${num(meta.oracleFoilTickets)} 張${num(run.twinCalamityFlags?.insightCards) > 0 ? ` · 頓悟卡 ×${num(run.twinCalamityFlags.insightCards)}` : ''}</div>
-          <div class="track-strip">${trackChips}</div>
-          <div class="legend-row">
-            <span class="lg-green">合法</span>
-            <span class="lg-orange">透支灰格(×3)</span>
-            <span class="lg-red">重疊/越界</span>
-            <span class="lg-lesion">病變灰格(可治療)</span>
+      ` : ''}
+      <div class="bp-bottom-folds">
+        <details class="bp-summary-fold"${hasLinkDetails ? ' open' : ''}>
+          <summary class="bp-summary-fold__head">插頭接通與相鄰效應 (⚡${activeLinkCount}${overflowLinkCount ? ` · 🔒${overflowLinkCount}` : ''})</summary>
+          <div class="bp-summary-fold__body">
+            ${bonuses.length ? `<ul class="effect-list">${bonuses.join('')}</ul>` : '<div class="empty-note">將左側活動與右側親友的同色（或白色萬用）插頭對齊相鄰即可發光接通！</div>'}
           </div>
-        </div>
-      </details>
-      ${buildRelationsRosterHtml()}
+        </details>
+        <details class="bp-summary-fold">
+          <summary class="bp-summary-fold__head">元敘事與浪潮複利 · 偏移 ${num(run.worldlineDrift)}/3 · 遺物 ${(meta.equippedEraRelics || []).length}/3</summary>
+          <div class="bp-summary-fold__body">
+            <div class="drift-meter">世界線偏移：${num(run.worldlineDrift)}/3 · 遺物 ${(meta.equippedEraRelics || []).length}/3 · 金箔券 ${num(meta.oracleFoilTickets)} 張${num(run.twinCalamityFlags?.insightCards) > 0 ? ` · 頓悟卡 ×${num(run.twinCalamityFlags.insightCards)}` : ''}</div>
+            <div class="track-strip">${trackChips}</div>
+            <div class="legend-row">
+              <span class="lg-green">合法</span>
+              <span class="lg-orange">透支灰格(×3)</span>
+              <span class="lg-red">重疊/越界</span>
+              <span class="lg-lesion">病變灰格(可治療)</span>
+            </div>
+          </div>
+        </details>
+      </div>
     `;
 
     for (const btn of summaryEl.querySelectorAll('[data-summary-lesion]')) {
@@ -3727,6 +4095,7 @@ export function initRoomUI({ getState, gameData, actions }) {
 
   function renderBackpackModal() {
     renderBackpackPalette();
+    renderBackpackNpcPanel();
     renderBrushInfo();
     renderBackpackGrid();
     renderBackpackSummary();
@@ -4192,8 +4561,12 @@ export function initRoomUI({ getState, gameData, actions }) {
               onboardingUI.startCompanionTutorial();
             }
           });
-        } else if (Array.isArray(adv.newlyMetNpcs) && adv.newlyMetNpcs.length > 0 && experienceUI) {
-          experienceUI.showNewlyMetNpcsBanner(adv.newlyMetNpcs);
+        } else if (Array.isArray(adv.newlyMetNpcs) && adv.newlyMetNpcs.length > 0) {
+          if (experienceUI) experienceUI.showNewlyMetNpcsBanner(adv.newlyMetNpcs);
+          const withIntro = adv.newlyMetNpcs.filter((m) => m && m.meetIntro);
+          if (withIntro.length > 0 && !ui.cruiseRunning) {
+            openNpcMeetSequence(withIntro);
+          }
         }
         if (Array.isArray(latestRun?.recentUnlocks) && latestRun.recentUnlocks.length > 0) {
           const u0 = latestRun.recentUnlocks[0];
@@ -4644,6 +5017,125 @@ export function initRoomUI({ getState, gameData, actions }) {
     modal.hidden = false;
   }
 
+  /* ================================================================== */
+  /* NPC 初遇演出彈窗（場景圖＋立繪＋歲數自介＋金色前世印象＋2 選 1）       */
+  /* ================================================================== */
+  let npcMeetQueue = [];
+
+  function openNpcMeetSequence(list) {
+    if (!Array.isArray(list) || list.length === 0) return;
+    npcMeetQueue = list.slice();
+    renderCurrentNpcMeetModal();
+  }
+
+  function renderCurrentNpcMeetModal() {
+    const modal = document.getElementById('modal-npc-meet');
+    const body = document.getElementById('npc-meet-body');
+    const titleEl = document.getElementById('npc-meet-title');
+    const badgeEl = document.getElementById('npc-meet-route-badge');
+    if (!modal || !body) return;
+    const item = npcMeetQueue[0];
+    if (!item) {
+      closeModal('npc-meet');
+      return;
+    }
+    const { run } = state();
+    const npc = (gameData.npcs || []).find((n) => n && n.id === item.id) || {};
+    const portrait = resolveNpcPortrait(npc, run?.age || 12, 'normal', gameData.assetsManifest);
+    const bgPath = item.meetSceneBg || 'assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png';
+    const bgSrc = bgPath.startsWith('./') ? bgPath : `./${bgPath}`;
+    if (titleEl) {
+      titleEl.textContent = `${item.isGolden ? '🌟 ' : '✨ '}${item.meetTitle || `初遇 · ${item.name}`}`;
+    }
+    if (badgeEl) {
+      badgeEl.textContent = item.routeTag || item.cohortName || (item.isGolden ? '金色人物' : '新結識');
+    }
+
+    const choices = Array.isArray(item.choices) && item.choices.length > 0
+      ? item.choices
+      : [
+          { label: '主動打招呼認識（好感 +5）', reply: `${item.name}微笑著向你點頭，記下了彼此的聯絡方式。`, affectionDelta: 5 },
+          { label: '禮貌寒暄並留個好印象（好感 +3）', reply: `${item.name}禮貌地回應，期待下次再碰面。`, affectionDelta: 3 },
+        ];
+
+    const pastLifeHtml = item.pastLifeImpression
+      ? `
+        <div class="npc-meet-pastlife">
+          <div class="npc-meet-pastlife__label">✦ 模糊的前世印象（第一周目直覺）</div>
+          <p class="npc-meet-pastlife__text">${esc(item.pastLifeImpression)}</p>
+        </div>
+      `
+      : '';
+
+    body.innerHTML = `
+      <div class="npc-meet-stage">
+        <img class="npc-meet-stage__bg" src="${esc(bgSrc)}" alt="" />
+        <div class="npc-meet-stage__overlay">
+          ${portrait ? `<img class="npc-meet-stage__portrait" src="${esc(portrait)}" alt="${esc(item.name)}" />` : ''}
+          <div class="npc-meet-stage__meta">
+            <div class="npc-meet-stage__name">${esc(item.name)} ${item.isGolden ? '<span class="gold-badge">金色人物</span>' : ''}</div>
+            <div class="npc-meet-stage__work">${esc(item.work || '')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="npc-meet-dialogue">
+        <p class="npc-meet-dialogue__intro">${esc(item.meetIntro || `在 ${Math.floor(num(run?.age, 12))} 歲這一年，你結識了 ${item.name}。`)}</p>
+        ${pastLifeHtml}
+        <div id="npc-meet-reply-box" class="npc-meet-reply" hidden></div>
+        <div id="npc-meet-choices" class="npc-meet-choices">
+          ${choices
+            .map(
+              (ch, i) => `
+            <button class="px-btn px-btn--small ${i === 0 ? 'px-btn--gold' : ''}" type="button" data-meet-choice="${i}">
+              ${esc(ch.label || `回應 ${i + 1}`)}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+        <div id="npc-meet-next-row" class="npc-meet-next-row" hidden>
+          <button class="px-btn px-btn--primary" type="button" id="btn-npc-meet-next">
+            ${npcMeetQueue.length > 1 ? `認識下一位（尚餘 ${npcMeetQueue.length - 1} 位）→` : '收進聯絡簿，繼續人生 →'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    openModal('npc-meet');
+    playSfx('affection_up');
+
+    for (const btn of body.querySelectorAll('[data-meet-choice]')) {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.meetChoice || 0);
+        const res = typeof actions.resolveNpcMeetChoice === 'function'
+          ? actions.resolveNpcMeetChoice(item.id, idx)
+          : { ok: true, reply: choices[idx]?.reply || '', affectionDelta: num(choices[idx]?.affectionDelta) };
+        const replyBox = body.querySelector('#npc-meet-reply-box');
+        const choiceBox = body.querySelector('#npc-meet-choices');
+        const nextRow = body.querySelector('#npc-meet-next-row');
+        if (choiceBox) choiceBox.hidden = true;
+        if (replyBox) {
+          replyBox.hidden = false;
+          replyBox.innerHTML = `
+            <p>${esc(res?.reply || choices[idx]?.reply || '彼此留下了不錯的第一印象。')}</p>
+            ${num(res?.affectionDelta) > 0 ? `<span class="px-tag px-tag--gold">💗 好感 +${num(res.affectionDelta)}</span>` : ''}
+          `;
+        }
+        if (nextRow) nextRow.hidden = false;
+        refreshMainView();
+      });
+    }
+
+    body.querySelector('#btn-npc-meet-next')?.addEventListener('click', () => {
+      npcMeetQueue.shift();
+      if (npcMeetQueue.length > 0) {
+        renderCurrentNpcMeetModal();
+      } else {
+        closeModal('npc-meet');
+      }
+    });
+  }
+
   function renderPhoneModal() {
     const { run } = state();
     const el = document.getElementById('phone-content');
@@ -5092,6 +5584,53 @@ export function initRoomUI({ getState, gameData, actions }) {
       ${listNpcs.length > shownNpcs.length
         ? `<div class="npc-load-more"><button class="px-btn px-btn--small px-btn--accent" type="button" data-npc-load-more="1">載入更多（尚有 ${listNpcs.length - shownNpcs.length} 位）</button></div>`
         : ''}
+      ${(() => {
+        const deadlines = typeof actions.getNpcDeadlineWarnings === 'function' ? actions.getNpcDeadlineWarnings() : [];
+        const dlHtml = deadlines.length > 0
+          ? `<section class="phone-deadline-strip">
+              <strong>⏳ 離別倒數提醒：</strong>
+              ${deadlines.map((d) => `<span class="px-tag px-tag--gold">${esc(d.name)}（約剩 ${d.remainYears} 年 · ${d.deadlineAge} 歲離開）</span>`).join(' ')}
+            </section>`
+          : '';
+        const meetingsMap = gameData.npcMeetings || {};
+        const curAge = num(run.age, 6);
+        const unmetClues = (gameData.npcs || [])
+          .filter((n) => {
+            if (!n || !n.id) return false;
+            const st = run.npcState?.[n.id];
+            if (st && (st.met || st.deceased)) return false;
+            if (n.deadlineAge !== undefined && n.deadlineAge !== null && curAge > num(n.deadlineAge)) return false;
+            return num(n.meetAge, 6) <= curAge + 10;
+          })
+          .sort((a, b) => num(a.meetAge, 6) - num(b.meetAge, 6))
+          .slice(0, 16);
+        const clueHtml = unmetClues.length > 0
+          ? `<details class="phone-silhouette-box">
+              <summary class="phone-silhouette-box__head">🔮 未結識人物剪影與邂逅線索（目前／近期可遇 ${unmetClues.length} 位 · 走對應路線即可邂逅）</summary>
+              <div class="phone-silhouette-grid">
+                ${unmetClues.map((n) => {
+                  const mEntry = meetingsMap[n.id] || {};
+                  const hint = mEntry.unlockHint || n.unlockHint || `年齡達 ${num(n.meetAge, 12)} 歲後有機會在對應路線遇見。`;
+                  const rTag = mEntry.routeTag || n.routeTag || (n.is_golden ? '金色奇遇' : '路線邂逅');
+                  const portrait = resolveNpcPortrait(n, Math.max(curAge, num(n.meetAge, 12)), 'normal', gameData.assetsManifest);
+                  return `
+                    <div class="phone-silhouette-card">
+                      ${portrait ? `<img class="phone-silhouette-card__img" src="${esc(portrait)}" alt="未知人物剪影" loading="lazy" />` : '<span class="phone-silhouette-card__img phone-silhouette-card__img--empty">?</span>'}
+                      <div class="phone-silhouette-card__body">
+                        <div class="phone-silhouette-card__head">
+                          <strong>??? ${n.is_golden ? '<span class="gold-badge">金色線索</span>' : ''}</strong>
+                          <span class="px-tag">${esc(rTag)} · ${num(n.meetAge, 12)}歲+</span>
+                        </div>
+                        <p class="phone-silhouette-card__hint">${esc(hint)}</p>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </details>`
+          : '';
+        return dlHtml + clueHtml;
+      })()}
     `;
     for (const tab of el.querySelectorAll('[data-phone-cohort]')) {
       tab.addEventListener('click', () => {
@@ -7377,7 +7916,13 @@ export function initRoomUI({ getState, gameData, actions }) {
     catBtn.addEventListener('click', () => {
       ui.paletteCat = catBtn.dataset.bpCat || 'all';
       renderBackpackPalette();
-      if (ui.paletteCat === 'npc' && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
+    });
+  }
+  for (const npcFilterBtn of document.querySelectorAll('#bp-npc-filter-bar [data-bp-npc-filter]')) {
+    npcFilterBtn.addEventListener('click', () => {
+      ui.bpNpcFilter = npcFilterBtn.dataset.bpNpcFilter || 'all';
+      renderBackpackNpcPanel();
+      if (onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
         onboardingUI.notifyTutorialAction('open_npc_cat');
       }
     });
@@ -7496,14 +8041,31 @@ export function initRoomUI({ getState, gameData, actions }) {
     updateHoverPreview,
     placeBrushAt,
     movePlacedBlockTo: (instanceId, r, c, rotation) => {
+      const beforeBlock = (state()?.run?.backpack?.placedBlocks || []).find((b) => b && b.instanceId === instanceId);
+      const isMand = Boolean(beforeBlock && beforeBlock.isMandatory);
+      const prevR = beforeBlock ? beforeBlock.r : null;
+      const prevC = beforeBlock ? beforeBlock.c : null;
+      const prevRot = beforeBlock ? beforeBlock.rotation : null;
       const res = actions.moveBlock(instanceId, { r, c, rotation });
       if (!res || !res.ok) {
         toast(res?.reason || '無法移動到此位置', 'warn');
+        return;
+      }
+      const changed = prevR !== r || prevC !== c || prevRot !== rotation;
+      if (isMand && changed && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
+        onboardingUI.notifyTutorialAction('move_mandatory');
       }
     },
     removePlacedBlock: (instanceId) => {
       const res = actions.removeBlock(instanceId);
-      if (res?.ok) toast('已將方塊移出背包', 'info');
+      if (res?.ok) {
+        toast(
+          res.removedInvites > 0
+            ? '已移出親友方塊，並連帶收起其限時事件方塊。'
+            : '已將方塊移出背包',
+          'info'
+        );
+      }
     },
     renderBackpackModal,
     clearSelection: () => {

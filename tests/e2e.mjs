@@ -1581,7 +1581,7 @@ async function runTests() {
       assert.equal(gridInfo.legendCount, 5, '插頭圖例列應呈現 5 種插頭說明（四色 + 休閒萬用）');
 
       // 13b. 點選金色 NPC Vienna 並點擊旋轉鈕，驗證金色 NPC 可旋轉且插頭方向即時順時針跟轉
-      await cdp.click('#block-palette .palette-item[data-kind="npc"][data-id="golden_npc_vienna"]');
+      await cdp.click('#backpack-npc-list .palette-item[data-kind="npc"][data-id="golden_npc_vienna"]');
       await sleep(140);
       const brushRot0 = await cdp.eval(`
         const txt = document.getElementById('brush-info')?.textContent || '';
@@ -1825,7 +1825,7 @@ async function runTests() {
       const bpVisual = await cdp.eval(`
         const ev = window.RebirthLife.actions.evaluateBackpack();
         const embraceBridges = document.querySelectorAll('#link-layer .port-bridge.is-embrace').length;
-        const childPalette = document.querySelectorAll('#block-palette .palette-item[data-kind="child"]').length;
+        const childPalette = document.querySelectorAll('#backpack-npc-list .palette-item[data-kind="child"]').length;
         const summaryText = document.getElementById('backpack-summary')?.textContent || '';
         return {
           embraceBridges,
@@ -2947,8 +2947,8 @@ async function runTests() {
       await cdp.click('[data-object="desk"]');
       await sleep(220);
       const bpDeceasedCheck = await cdp.eval(`
-        const lincheInPalette = Boolean(document.querySelector('#block-palette .palette-item[data-kind="npc"][data-id="golden_npc_linche"]'));
-        const rachelInPalette = Boolean(document.querySelector('#block-palette .palette-item[data-kind="npc"][data-id="golden_npc_rachel"]'));
+        const lincheInPalette = Boolean(document.querySelector('#backpack-npc-list .palette-item[data-kind="npc"][data-id="golden_npc_linche"]'));
+        const rachelInPalette = Boolean(document.querySelector('#backpack-npc-list .palette-item[data-kind="npc"][data-id="golden_npc_rachel"]'));
         const tryPlace = window.RebirthLife.actions.placeBlock({ npcId: 'golden_npc_linche', isNpcBlock: true, r: 0, c: 0, rotation: 0 });
         return { lincheInPalette, rachelInPalette, tryPlaceOk: Boolean(tryPlace?.ok) };
       `);
@@ -3099,49 +3099,87 @@ async function runTests() {
       // 24b. 點「開始新人生」→ 驗證世界觀簡介、性別切換、以及「不可只選喜愛不選抗拒」
       await cdp.click('#btn-title-new');
       await sleep(240);
-      await cdp.screenshot('35_batch_i_new_game_intro.png');
-      const beforePref = await cdp.eval(`
+      // 五幕重生開場序章：Scene 1 病床彌留
+      const scene1 = await cdp.eval(`
         const body = document.getElementById('onboarding-modal-body');
         return {
-          hasIntro: body.querySelectorAll('.onboard-intro-step').length === 3,
-          samePageFormula:
-            Boolean(body.querySelector('#input-player-name')) &&
-            Boolean(body.querySelector('[data-onboard-gender="neutral"]')) &&
-            Boolean(body.querySelector('.onboard-pref-box')) &&
-            Boolean(body.querySelector('#btn-onboard-save')),
-          onboardTitle: document.getElementById('onboarding-title')?.textContent || '',
-          saveDisabledInitially: Boolean(document.getElementById('btn-onboard-save')?.disabled),
+          title: document.getElementById('onboarding-title')?.textContent || '',
+          step0: Boolean(body.querySelector('[data-prologue-step="0"]')),
+          hasSkip: Boolean(body.querySelector('#btn-prologue-skip')),
+          text: body.textContent || '',
         };
       `);
-      assert.equal(beforePref.hasIntro, true, '新遊戲創角應顯示 3 步玩法簡介卡片');
-      assert.equal(
-        beforePref.samePageFormula,
-        true,
-        '開場簡介與主角設定應合併在同一頁（一頁完成開局）：姓名／立繪性別／偏好／確認鈕同頁'
-      );
-      assert.equal(
-        beforePref.onboardTitle.includes('開始新人生'),
-        true,
-        `全新的「開始新人生」流程應顯示對應標題（實際「${beforePref.onboardTitle}」）`
-      );
-      assert.equal(beforePref.saveDisabledInitially, true, '尚未選滿熱愛與排斥前不可提交開始新人生');
+      assert.equal(scene1.step0 && scene1.hasSkip, true, '新遊戲應先呈現第 1 幕「病床彌留」重生序章並附跳過鈕');
+      assert.ok(scene1.text.includes('遺憾') && scene1.text.includes('重來'), '第 1 幕應交代庸碌一生病床彌留與遺憾');
+      await cdp.screenshot('35_batch_i_new_game_intro.png');
 
+      // Scene 2 睜眼照鏡子選性別與名字
+      await cdp.click('#btn-prologue-next');
+      await sleep(160);
+      const scene2 = await cdp.eval(`
+        const body = document.getElementById('onboarding-modal-body');
+        return {
+          step1: Boolean(body.querySelector('[data-prologue-step="1"]')),
+          hasMirrorImg: Boolean(body.querySelector('.prologue-mirror-img')),
+          hasGenderBtns: body.querySelectorAll('[data-onboard-gender]').length === 3,
+          hasNameInput: Boolean(body.querySelector('#input-player-name')),
+        };
+      `);
+      assert.equal(scene2.step1 && scene2.hasMirrorImg && scene2.hasGenderBtns && scene2.hasNameInput, true, '第 2 幕應在鏡子前選擇性別與名字');
       await cdp.click('[data-onboard-gender="female"]');
-      await sleep(140);
+      await sleep(120);
+
+      // Scene 3 看日曆與童年房間確認重生
+      await cdp.click('#btn-prologue-next');
+      await sleep(160);
+      const scene3 = await cdp.eval(`
+        const body = document.getElementById('onboarding-modal-body');
+        return {
+          step2: Boolean(body.querySelector('[data-prologue-step="2"]')),
+          hasRoomImg: Boolean(body.querySelector('.prologue-room-img')),
+          mentionsRebirth: (body.textContent || '').includes('重生'),
+        };
+      `);
+      assert.equal(scene3.step2 && scene3.hasRoomImg && scene3.mentionsRebirth, true, '第 3 幕應透過舊日曆與童年房間確認自己重生');
+
+      // Scene 4 痛定思痛選最熱愛與最抗拒（未選滿前禁下一步）
+      await cdp.click('#btn-prologue-next');
+      await sleep(160);
+      const scene4Init = await cdp.eval(`
+        const body = document.getElementById('onboarding-modal-body');
+        return {
+          step3: Boolean(body.querySelector('[data-prologue-step="3"]')),
+          nextDisabled: Boolean(document.getElementById('btn-prologue-next')?.disabled),
+        };
+      `);
+      assert.equal(scene4Init.step3 && scene4Init.nextDisabled, true, '第 4 幕未選滿熱愛與抗拒前不可前往下一幕');
       await cdp.click('[data-onboard-love="study"]');
-      await sleep(140);
+      await sleep(120);
       const onlyLoveState = await cdp.eval(`
         return {
-          disabled: Boolean(document.getElementById('btn-onboard-save')?.disabled),
+          disabled: Boolean(document.getElementById('btn-prologue-next')?.disabled),
           hasWarn: Boolean(document.querySelector('#onboarding-modal-body .onboard-pref-warn')),
         };
       `);
-      assert.equal(onlyLoveState.disabled && onlyLoveState.hasWarn, true, '只選喜愛未選抗拒時必須禁止儲存並顯示紅字警示');
-
+      assert.equal(onlyLoveState.disabled && onlyLoveState.hasWarn, true, '只選喜愛未選抗拒時必須禁止前進並顯示警示');
       await cdp.click('[data-onboard-dislike="work"]');
-      await sleep(140);
-      const bothReady = await cdp.eval(`return !document.getElementById('btn-onboard-save')?.disabled;`);
-      assert.equal(bothReady, true, '同時選好熱愛與排斥後應解鎖踏入新人生按鈕');
+      await sleep(120);
+      const bothReady = await cdp.eval(`return !document.getElementById('btn-prologue-next')?.disabled;`);
+      assert.equal(bothReady, true, '同時選好熱愛與排斥後應解鎖下一步');
+
+      // Scene 5 父母離婚記憶選模式 + 模糊致富記憶碎片 → 踏入 6 歲新人生
+      await cdp.click('#btn-prologue-next');
+      await sleep(160);
+      const scene5 = await cdp.eval(`
+        const body = document.getElementById('onboarding-modal-body');
+        return {
+          step4: Boolean(body.querySelector('[data-prologue-step="4"]')),
+          modeCards: body.querySelectorAll('[data-prologue-mode]').length,
+          frags: body.querySelectorAll('.prologue-frag-chip').length,
+          saveEnabled: !document.getElementById('btn-onboard-save')?.disabled,
+        };
+      `);
+      assert.equal(scene5.step4 && scene5.modeCards === 2 && scene5.frags >= 3 && scene5.saveEnabled, true, '第 5 幕應呈現父母離婚模式選擇與模糊致富碎片字');
 
       await cdp.click('#btn-onboard-save');
       await sleep(280);
@@ -3183,9 +3221,9 @@ async function runTests() {
         const rotBtnCount = document.querySelectorAll('#block-palette .palette-item [data-rot-btn]').length;
         const chipBg =
           document.querySelector('#block-palette [data-cat-panel="study_work"] .palette-cat-panel__chip')?.style.background || '';
-        const roster = document.querySelector('#backpack-summary .relations-roster');
-        const deltaCount = document.querySelectorAll('#backpack-summary .bp-delta').length;
-        const hintCount = document.querySelectorAll('#backpack-summary .resource-row__hint').length;
+        const npcPanel = document.getElementById('backpack-npc-panel');
+        const deltaCount = document.querySelectorAll('#backpack-vitals-bar .bp-delta').length;
+        const hintCount = document.querySelectorAll('#backpack-vitals-bar .resource-row__hint').length;
         const gainPillCount = document.querySelectorAll('#backpack-summary .bp-gain-pill').length;
         const catBtns = document.querySelectorAll('#palette-cat-tabs [data-bp-cat]').length;
         const effectsCount = document.querySelectorAll('#block-palette .palette-item__effect').length;
@@ -3196,9 +3234,9 @@ async function runTests() {
           panelCount,
           grid2Count,
           rotBtnCount,
-          hasChipDesc: Boolean(document.querySelector('#block-palette .palette-cat-panel__desc')),
+          hasChipShort: Boolean(document.querySelector('#block-palette .palette-cat-panel__short')),
           chipBg,
-          hasRoster: Boolean(roster),
+          hasNpcPanel: Boolean(npcPanel),
           deltaCount,
           hintCount,
           gainPillCount,
@@ -3207,24 +3245,38 @@ async function runTests() {
         };
       `);
       assert.equal(
-        bpUpgradeCheck.floatVisible && bpUpgradeCheck.isBackpackBar && bpUpgradeCheck.floatText.includes('第 2 步'),
+        bpUpgradeCheck.floatVisible && bpUpgradeCheck.isBackpackBar && bpUpgradeCheck.floatText.includes('第 2 步') && bpUpgradeCheck.floatText.includes('強制方塊') && bpUpgradeCheck.floatText.includes('逃避不了'),
         true,
-        `打開書檯後教學浮卡應保持可見並自動切換為頂部精簡條「第 2 步」（實際：${bpUpgradeCheck.floatText}）`
+        `打開書檯後教學浮卡應保持可見並進入「第 2 步：強制方塊」且說明無法逃避的責任（實際：${bpUpgradeCheck.floatText}）`
       );
-      assert.ok(bpUpgradeCheck.panelCount >= 3, `左側應以一層層分類面板列出已解鎖方塊（實際 ${bpUpgradeCheck.panelCount}）`);
+      const spotlightCheck = await cdp.eval(`
+        const layer = document.getElementById('tutorial-spotlight-layer');
+        return {
+          visible: Boolean(layer && !layer.hidden),
+          scrims: layer ? layer.querySelectorAll('.tut-spotlight-scrim').length : 0,
+          hasFrame: Boolean(layer && layer.querySelector('.tut-spotlight-frame')),
+          hasGateHint: Boolean(document.querySelector('#tutorial-guide-float .tut-card__gate-hint')),
+        };
+      `);
+      assert.equal(
+        spotlightCheck.visible && spotlightCheck.scrims === 4 && spotlightCheck.hasFrame && spotlightCheck.hasGateHint,
+        true,
+        `教學應啟用四向灰幕聚焦遮罩並鎖定動作門檻（實際：${JSON.stringify(spotlightCheck)}）`
+      );
+      assert.ok(bpUpgradeCheck.panelCount >= 3, `左側應以緊湊分類面板列出已解鎖活動方塊（實際 ${bpUpgradeCheck.panelCount}）`);
       assert.ok(bpUpgradeCheck.grid2Count >= 3, `左側方塊應以緊湊 2 欄格排列（實際 ${bpUpgradeCheck.grid2Count}）`);
       assert.ok(bpUpgradeCheck.rotBtnCount >= 3, `可旋轉方塊卡片應內建 ↻ 原地旋轉按鈕（實際 ${bpUpgradeCheck.rotBtnCount}）`);
-      assert.equal(bpUpgradeCheck.hasChipDesc, true, '每個分類旁應有精簡用途短標');
+      assert.equal(bpUpgradeCheck.hasChipShort, true, '每個分類標題列應內嵌精簡用途短標');
       assert.equal(
         /rgb\(59,\s*130,\s*246\)/.test(bpUpgradeCheck.chipBg),
         true,
         `同分類方塊應與插頭同色（學習職場＝藍色插頭，實際色塊 ${bpUpgradeCheck.chipBg}）`
       );
-      assert.equal(bpUpgradeCheck.hasRoster, true, '右側應保留「親友表」區塊（關係愈好排得愈高）');
-      assert.equal(bpUpgradeCheck.deltaCount, 4, `右欄即時結算應顯示 4 維淨變化標籤（實際 ${bpUpgradeCheck.deltaCount}）`);
-      assert.equal(bpUpgradeCheck.hintCount, 4, `右欄 4 個數值應各附極短白話副標（實際 ${bpUpgradeCheck.hintCount}）`);
-      assert.ok(bpUpgradeCheck.gainPillCount >= 1, `右欄應顯示本回預期收穫膠囊（實際 ${bpUpgradeCheck.gainPillCount}）`);
-      assert.equal(bpUpgradeCheck.catBtns, 6, '時間背包調盤應提供 6 個分類膠囊');
+      assert.equal(bpUpgradeCheck.hasNpcPanel, true, '右側應為獨立的親友方塊與詞條專區');
+      assert.equal(bpUpgradeCheck.deltaCount, 4, `中欄上方狀態列應顯示 4 維淨變化標籤（實際 ${bpUpgradeCheck.deltaCount}）`);
+      assert.equal(bpUpgradeCheck.hintCount, 4, `中欄上方 4 個數值應各附極短白話副標（實際 ${bpUpgradeCheck.hintCount}）`);
+      assert.ok(bpUpgradeCheck.gainPillCount >= 1, `中欄下方應顯示本回預期收穫膠囊（實際 ${bpUpgradeCheck.gainPillCount}）`);
+      assert.equal(bpUpgradeCheck.catBtns, 5, '左側活動調盤應提供 5 個分類膠囊（親友已獨立至右欄）');
       assert.ok(bpUpgradeCheck.effectsCount >= 3, '方塊卡片應顯示白話收益標籤');
 
       // Mouse over 方塊即顯示屬性卡（名稱／分類／佔格／花費／效果／插頭）
@@ -3242,6 +3294,26 @@ async function runTests() {
       `);
       assert.equal(hoverCard.ok, true, '滑鼠移到方塊上應顯示該方塊的屬性浮卡');
       assert.ok(hoverCard.text.includes(hoverCard.expected), `屬性浮卡應顯示方塊名稱（預期含「${hoverCard.expected}」）`);
+
+      // 先依第 2 步教學指示，右鍵旋轉強制方塊（或拖移）→ 應自動解鎖進入第 3 步（拖入活動方塊）
+      const mandTutUnlock = await cdp.eval(`
+        const st = window.RebirthLife.getState();
+        const school = (st.run.backpack?.placedBlocks || []).find((b) => b && b.isMandatory && b.activityId === 'mandatory_school_class');
+        const initRot = school ? Number(school.rotation || 0) : -1;
+        const inner = document.querySelector('#block-layer .block-piece__inner[data-mandatory="true"]');
+        if (!school || !inner) return { ok: false, initRot };
+        inner.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+        const afterRot = Number(school.rotation || 0);
+        const tutTxt = document.getElementById('tutorial-guide-float')?.textContent || '';
+        return {
+          ok: afterRot !== initRot,
+          initRot,
+          afterRot,
+          step3: tutTxt.includes('第 3 步'),
+        };
+      `);
+      assert.notEqual(mandTutUnlock.initRot, 0, `上課強制方塊預設不應以 rotation=0 讓上插頭頂牆（實際 rotation=${mandTutUnlock.initRot}）`);
+      assert.equal(mandTutUnlock.ok && mandTutUnlock.step3, true, `旋轉強制方塊後應成功轉動並自動解鎖第 3 步教學（實際：${JSON.stringify(mandTutUnlock)}）`);
 
       // 切換到「⭐ 推薦」分類：先點卡片右上角 ↻ 原地旋轉 90°，再以 Pointer Events Drag & Drop 拖入空格並驗證旋轉朝向保留
       await cdp.click('#palette-cat-tabs [data-bp-cat="recommended"]');
@@ -3272,15 +3344,21 @@ async function runTests() {
           placedRot: lastPlaced ? Number(lastPlaced.rotation || 0) : -1,
           beforeCount,
           afterCount,
-          tutStep3: tutTxt.includes('第 3 步') && tutTxt.includes('即時結算'),
+          tutStep4: tutTxt.includes('第 4 步') && tutTxt.includes('即時結算'),
         };
       `);
       assert.equal(dndRes.rotAfterClick, 1, `點擊卡片內 ↻ 後卡片角度應變為 1（90°），實際 ${dndRes.rotAfterClick}`);
       assert.equal(dndRes.ok, true, `Pointer Events Drag & Drop 應成功將方塊拖入背包：${JSON.stringify(dndRes)}`);
       assert.equal(dndRes.placedRot, 1, `卡片內 ↻ 旋轉後直接拖入棋盤應保留旋轉朝向（預期 1，實際 ${dndRes.placedRot}）`);
-      assert.equal(dndRes.tutStep3, true, '拖入首個活動方塊後新手導引應自動推進至第 3 步（讀懂右欄 4 數值與留空位休息）');
+      assert.equal(dndRes.tutStep4, true, '拖入首個活動方塊後新手導引應自動推進至第 4 步（讀懂上下即時結算）');
 
-      // 強制方塊可拖移換位、但不可移除（僅能花錢外判免除）
+      // 點「✓ 我懂了」收起教學遮罩，確認灰幕已解除
+      await cdp.click('#btn-tut-finish');
+      await sleep(120);
+      const maskClosed = await cdp.eval(`return Boolean(document.getElementById('tutorial-spotlight-layer')?.hidden);`);
+      assert.equal(maskClosed, true, '點擊「✓ 我懂了」後應解除教學聚焦灰幕遮罩');
+
+      // 強制方塊拖離網格放手仍不可被移除（僅能花錢外判免除）
       const mandatoryCheck = await cdp.eval(`
         const inner = document.querySelector('#block-layer .block-piece__inner[data-mandatory="true"]');
         if (!inner) return { found: false };
@@ -3398,25 +3476,23 @@ async function runTests() {
       await sleep(240);
       const npcTabCheck = await cdp.eval(`
         const txt = document.getElementById('tutorial-guide-float')?.textContent || '';
-        const npcBtns = document.querySelectorAll('#block-palette .palette-item[data-kind="npc"]').length;
-        const rows = Array.from(document.querySelectorAll('#backpack-summary .relations-roster__row'));
-        const affs = rows.map((r) => Number((r.querySelector('.relations-roster__meta')?.textContent || '').replace(/[^0-9]/g, '')) || 0);
+        const cards = Array.from(document.querySelectorAll('#backpack-npc-list .bp-npc-card[data-kind="npc"]'));
+        const affs = cards.map((c) => Number((c.querySelector('.bp-npc-card__aff-num')?.textContent || '').replace(/[^0-9]/g, ' ').trim().split(/\s+/)[0]) || 0);
         return {
           step2Ports: txt.includes('對齊同色插頭'),
-          npcBtns,
-          rosterRows: rows.length,
-          hasAvatar: rows.some((r) => Boolean(r.querySelector('.relations-roster__avatar'))),
-          hasShape: rows.some((r) => Boolean(r.querySelector('.relations-roster__shape'))),
+          npcBtns: cards.length,
+          hasAvatar: cards.some((c) => Boolean(c.querySelector('.bp-npc-card__avatar'))),
+          hasShape: cards.some((c) => Boolean(c.querySelector('.palette-item__shape'))),
+          hasTraitRow: cards.some((c) => Boolean(c.querySelector('.bp-npc-trait'))),
           sortedDesc: affs.every((v, i) => i === 0 || affs[i - 1] >= v),
         };
       `);
-      assert.equal(npcTabCheck.step2Ports, true, '點擊親友教學按鈕應打開背包親友頁並引導對齊同色插頭');
-      assert.ok(npcTabCheck.npcBtns >= 2, `親友分頁應顯示 2 位剛認識的同班同學方塊（實際 ${npcTabCheck.npcBtns}）`);
-      assert.ok(npcTabCheck.rosterRows >= 2, `右側親友表應列出已結識摯友（實際 ${npcTabCheck.rosterRows} 列）`);
+      assert.equal(npcTabCheck.step2Ports, true, '點擊親友教學按鈕應打開背包並引導對齊同色插頭');
+      assert.ok(npcTabCheck.npcBtns >= 2, `右側親友專區應顯示 2 位剛認識的同班同學方塊（實際 ${npcTabCheck.npcBtns}）`);
       assert.equal(
-        npcTabCheck.hasAvatar && npcTabCheck.hasShape && npcTabCheck.sortedDesc,
+        npcTabCheck.hasAvatar && npcTabCheck.hasShape && npcTabCheck.hasTraitRow && npcTabCheck.sortedDesc,
         true,
-        '親友表每列應有頭像與他的陪伴方塊，且依好感由高至低排序'
+        '右側親友卡應有頭像、陪伴方塊縮圖、詞條資訊且依好感由高至低排序'
       );
       await cdp.click('[data-close="backpack"]');
       await sleep(160);
