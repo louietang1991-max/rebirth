@@ -789,7 +789,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_vienna.jpg",
     "memoryTag": "見證愛侶簽回本名 Vienna 並約定攜手白首共度晨昏",
     "story": "午後金光灑滿你們經營多年的畫廊咖啡角，空氣裡飄著淺焙耶加雪菲的溫潤香氣。康復後的 Vienna 鬢角微添幾絲柔亮銀絲，卻依然別著那枚小雛菊髮飾。她先替深愛半生的你盛好熱咖啡，接著握緊舊木調色盤，在復出代表作的右下角從容簽下「Vienna」本名——最後放下畫筆轉過身，眼眶微濕地挽住你的手臂。",
     "choices": [
@@ -1601,7 +1601,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_j.jpg",
     "memoryTag": "接住伴侶信任的傳球，在夕陽下牽手走回共度餘生的家",
     "story": "週末暖陽斜照翻新過的社區街場，鬢角已染上幾縷銀絲的 J 穿著洗得泛黃的舊球衣站在三分線外。半生風雨過去，他早就戒掉了凡事精算掌控的執念，也再不畏懼任何別離。見你笑著朝他張開雙手，他眼底流淌著溫柔深情，手腕輕抖，將那顆陪他走過一輩子的橙色籃球穩穩傳進你懷裡。",
     "choices": [
@@ -2420,7 +2420,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_joyce.jpg",
     "memoryTag": "在海濱長廊拍下依偎合影並換上新頭像，約定把家與鑰匙圈一同安放白首",
     "story": "晚霞把整片海港染成溫柔的蜜糖金色，Joyce 站在欄杆前任由海風吹起長髮，靠在你懷裡笑得從容明媚。她先將那枚陪伴半生的奶奶貓咪鑰匙圈妥帖收進口袋，接著笑著舉起手機依偎過來，邀請你拍下並肩看海的親密合影。按下快門幾秒後，她當著你的面點擊確認，親手換掉了停駐十年的舊頭像——從此以後，你們的家與往後餘生只按兩人的心意展開。",
     "choices": [
@@ -3209,7 +3209,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_klay.jpg",
     "memoryTag": "白髮漸生之際，Klay 把親手練就的糖醋排骨與一輩子安穩留給了你",
     "requiresInviteId": "inv_klay_l08",
     "story": "壁爐裡木柴劈啪作響，木屋餐桌上點著柔和暖燈。鬢角微霜的 Klay 繫著深藍圍裙走出來，把一盤色澤紅亮、酸甜香氣四溢的糖醋排骨擺在兩人正中，又貼心將熱湯碗耳轉到你順手的一側。他在桌對面落座後隔著熱氣凝望你，眼角全是歲月沉澱的深情，輕聲笑說原來只要遇見對的人並願意留下來，家就真的會一輩子亮著燈。",
@@ -3631,7 +3631,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_ethan.jpg",
     "memoryTag": "四十七歲死劫獲救後，他向救命摯友笑著致謝這條撿回來的餘生",
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
@@ -3894,7 +3894,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_ethan.jpg",
     "memoryTag": "四十七歲生死關頭被愛人救回，他顫抖著吻住你許諾珍惜餘生每一個清晨",
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
@@ -3998,7 +3998,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_ethan.jpg",
     "memoryTag": "歷經四十七歲死劫重逢後，他把後半生的每一頁留白都交給了摯愛",
     "requiresInviteId": "inv_ethan_l08",
     "requiresCrisisSurvived": true,
@@ -4314,7 +4314,7 @@
     "cost": {
       "energy": 8
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_rachel.jpg",
     "memoryTag": "三十二歲碼頭死劫獲救後，經歷雙重背叛的她向救命戰友致上最重承諾",
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
@@ -4586,7 +4586,7 @@
     "cost": {
       "energy": 8
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_rachel.jpg",
     "memoryTag": "差點在三十二歲碼頭永遠失去彼此，重逢後在愛人懷裡放聲顫抖",
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
@@ -4799,7 +4799,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_rachel.jpg",
     "memoryTag": "走過三十二歲劫難後白首相伴，把往後二十年的海風與日落寫進同一份清單",
     "requiresInviteId": "inv_rachel_l08",
     "requiresCrisisSurvived": true,
@@ -5584,7 +5584,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_nora.jpg",
     "requiresInviteId": "inv_nora_l09",
     "memoryTag": "清晨山居木屋裡與伴侶 Nora 對飲杯耳一致的熱茶共寫餘生新冊",
     "story": "推開山居木窗便是層疊松影與薄霧，壁爐餘溫未散，滿室都是雪松與紅茶交織的暖香。Nora 剛替兩人沏好早餐紅茶，兩隻溫潤陶杯並排擺在原木桌面上，杯耳不約而同朝向同一側。她案頭那本早已換了不知第幾冊的深藍硬皮筆記本攤開著，頁角標上嶄新頁碼——裡面再也沒有孤單與驚險，只等著寫滿你們相伴老去的日常。",
@@ -6372,7 +6372,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_dave.jpg",
     "requiresInviteId": "inv_dave_l09",
     "memoryTag": "與愛人 Dave 吃碗熱蘿蔔牛雜再牽手回家窩沙發重溫老遊戲",
     "story": "週五夜晚的巷弄微涼靜謐，拳館早已交給得力大徒弟提前關門。Dave 熟門熟路地在老鋪點了兩碗加倍蘿蔔的熱牛雜，與你並肩坐在角落木桌先暖暖胃，再拎著玻璃瓶汽水牽手散步回家。他腕間還收著那條褪色的舊護腕，一路興致勃勃地複盤今晚要在客廳沙發雙打的《GTA》舊關卡——歲月染白了雙鬢，他看你的眼神卻始終帶著少年般的熾熱。",
@@ -7156,7 +7156,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_karen.jpg",
     "requiresInviteId": "inv_karen_l09",
     "memoryTag": "大雨午後與愛人 Karen 在老茶餐廳喝完熱鴛鴦後共撐雙人傘回家",
     "story": "熟悉的舊街騎樓外忽然落下一陣滂沱午後雨，換作二十歲的許嘉琳肯定早已不撐傘衝進雨幕裡搶拍畫面。如今她卻安穩站在茶餐廳屋簷下，手裡拎著一把足夠遮住兩人的深色長柄傘，見你趕到便笑盈盈地牽手進店，在當年的卡座點上兩杯滾燙熱鴛鴦。她撥開耳邊銀絲依偎著你，說再大的風雨都不必急著趕路，因為傘下永遠有兩個人一起回家。",
@@ -7983,7 +7983,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_terry.jpg",
     "memoryTag": "方卓霖在山間清晨坦蕩打開深藍天鵝絨對戒方盒求婚",
     "story": "山間木屋的露台迎來澄澈朝陽，松針香氣混著現煮黑咖啡的暖味在空氣裡流轉。方卓霖如幾十年前那樣替你擰鬆瓶蓋遞來清水，只是這回他眼神平靜清亮，再無半點需要遮掩的陰影。他從口袋取出那只陪伴多年的深藍天鵝絨小方盒緩緩打開，在晨光裡單膝微曲，微笑問你願不願意把往後所有平凡的清晨，都交給這個終於坦蕩乾淨的男人。",
     "choices": [
@@ -8317,7 +8317,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_linche.jpg",
     "memoryTag": "二十六歲暴雨夜得救後，林澈與摯友在晴朗天台致謝重生",
     "story": "秋高氣爽的午後陽光灑滿天台水泥地，徹底洗去了二十六歲那場深秋暴雨夜留下的窒息記憶。若不是當時你及時趕到、死死攔下那個險些在風雨裡消失的身影，今天的日光林澈或許再也看不見。他靠在已經重新刷漆的欄杆旁，手裡提著兩杯熱騰騰的檸檬茶遞給這位救命摯友，眼眶雖仍有些泛紅，神情卻已不再被無邊孤寂吞沒。他深吸一口乾淨的空氣，鄭重向你道謝，說是你的出現把他硬生生從黑暗裡拉回了光明人間。",
     "choices": [
@@ -8598,7 +8598,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_linche.jpg",
     "memoryTag": "二十六歲暴雨夜得救後，林澈在天台含淚擁抱戀人許下活下去的約定",
     "story": "晚霞將天台染成柔和的淡金色，二十六歲那夜暴雨沖刷過的痕跡早已乾透。望著當時差點讓他墜落的生鏽護欄，林澈走近幾步，伸手將拉住他性命的你緊緊擁進懷裡，力道大得彷彿害怕一鬆手就會從這場劫後餘生裡醒來。他把額頭抵在你肩窩，溫熱的眼淚浸濕了你的衣領，聲音微顫卻字字清晰地低語：謝謝你那天沒有晚到一分鐘，往後他要為了你，把每一個秋天都好好活下去。",
     "choices": [
@@ -8821,7 +8821,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_linche.jpg",
     "memoryTag": "林澈在海濱長廊把筆遞進戀人掌心，並肩寫下不再留白的餘生末頁",
     "story": "傍晚的海濱長廊捲起溫柔海風，對岸燈火映在起落的水面上碎成一片金箔。林澈坐在長椅上，懷裡抱著那本早已工工整整編滿頁碼的新活頁本，裡頭記著劫後重生的書室茶香、晴天麻雀與你們相伴走過的所有四季。他翻到最後一張尚未書寫的紙頁停住，轉身把鋼筆輕輕放進你掌心，笑著說世上最幸福的事不是填滿時間，而是所愛之人就在身旁，讓這一頁終於不必再留白。",
     "choices": [
@@ -31986,7 +31986,7 @@
     },
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_su_yingxue.jpg",
     "memoryTag": "三十八歲威亞生死劫獲救後，蘇映雪向伸出援手的過命摯友鄭重致謝",
     "story": "三十八歲那場震驚影壇的跨國資本圍剿與深夜高空威亞致命危機，終究在你的強勢介入與不計代價的救援下化險為夷。康復病房外清晨的陽光乾淨透亮，瘦了一圈的蘇映雪披著披肩慢慢走來。看著你風塵僕僕趕來探望，這位歷盡千帆的三金影后眼眶微濕，卻笑得比任何頒獎典禮都明亮。她鄭重向你伸出右手，感嘆這條命與這份清白，都是你這名過命摯友硬生生替她從深淵搶回來的。",
     "choices": [
@@ -32147,7 +32147,7 @@
     },
     "requiresCrisisSurvived": true,
     "crisisPhase": "post_rescue",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_rescue_su_yingxue.jpg",
     "memoryTag": "三十八歲死劫獲救後，蘇映雪在露台緊握你的手哭著依偎，誓言餘生相守",
     "story": "三十八歲那場險象環生的資本封殺與片場威亞意外終於徹查落幕。這晚你在私人露台陪她透氣，原以為她已平復情緒，不料微風拂過時，蘇映雪卻猛地撲進你懷裡，手指死死抓緊你的衣襟微微發抖。這位在銀幕上無數次上演生死別離的影后，此刻只是一個劫後餘生的戀人。她抬起淚眼望著你，哽咽訴說懸在半空那一瞬滿腦子只有你，從今往後這條撿回來的命，只屬於你一人。",
     "choices": [

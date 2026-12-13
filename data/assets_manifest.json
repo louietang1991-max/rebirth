@@ -85,7 +85,22 @@
     "./assets/game/cg/events/cg_child_graduate.png",
     "./assets/game/cg/events/cg_family_generations.png",
     "./assets/game/cg/events/evt_expedition_peril.png",
-    "./assets/game/cg/events/evt_expedition_discovery.png"
+    "./assets/game/cg/events/evt_expedition_discovery.png",
+    "assets/game/cg/events/evt_rescue_linche.jpg",
+    "assets/game/cg/events/evt_rescue_rachel.jpg",
+    "assets/game/cg/events/evt_rescue_su_yingxue.jpg",
+    "assets/game/cg/events/evt_rescue_ethan.jpg",
+    "assets/game/cg/events/evt_lover_finale_vienna.jpg",
+    "assets/game/cg/events/evt_lover_finale_j.jpg",
+    "assets/game/cg/events/evt_lover_finale_joyce.jpg",
+    "assets/game/cg/events/evt_lover_finale_klay.jpg",
+    "assets/game/cg/events/evt_lover_finale_ethan.jpg",
+    "assets/game/cg/events/evt_lover_finale_rachel.jpg",
+    "assets/game/cg/events/evt_lover_finale_nora.jpg",
+    "assets/game/cg/events/evt_lover_finale_dave.jpg",
+    "assets/game/cg/events/evt_lover_finale_karen.jpg",
+    "assets/game/cg/events/evt_lover_finale_terry.jpg",
+    "assets/game/cg/events/evt_lover_finale_linche.jpg"
   ],
   "endings_cg": [
     "./assets/game/cg/endings/cg_dave_ending.png",

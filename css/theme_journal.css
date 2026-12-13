@@ -3243,6 +3243,31 @@ body {
   white-space: nowrap;
 }
 
+/* ==========================================================================
+   U12：Title 首頁動態循環背景影片（Google Flow 720p）
+   ========================================================================== */
+.title-screen__backdrop {
+  overflow: hidden;
+}
+
+.title-screen__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.title-screen__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 @media (max-width: 1120px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;

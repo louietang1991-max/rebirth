@@ -12,7 +12,12 @@
 <body>
   <!-- ============================= 全螢幕首頁（Title Screen） ============================= -->
   <section id="title-screen" class="title-screen" aria-label="重生人生首頁" hidden>
-    <div class="title-screen__backdrop" aria-hidden="true"></div>
+    <div class="title-screen__backdrop" aria-hidden="true">
+      <video class="title-screen__video" autoplay muted loop playsinline preload="metadata" poster="./assets/game/cg/events/evt_life_rebirth_memory_room.png">
+        <source src="./assets/game/video/title_bg_loop.mp4" type="video/mp4">
+      </video>
+      <div class="title-screen__scrim"></div>
+    </div>
     <div class="title-screen__card pixel-frame">
       <div class="title-screen__eyebrow">REBIRTH LIFE · 多周目時間背包人生模擬</div>
       <h1 class="title-screen__logo">重生人生</h1>
