@@ -8,7 +8,7 @@ import { TRACK_LABELS } from './engine.js';
 import { getBlockPreferenceEffect, PREFERENCE_AXIS_LABELS } from './vitals.js';
 import { formatMoneyShort, getWealthTierInfo } from './wealth.js';
 import { renderVentureModal } from './ui_venture.js';
-import { renderEndingGalleryInObserver, enhanceEndingModalWithLegacy, renderOriginModal } from './ui_legacy.js';
+import { renderEndingGalleryInObserver, enhanceEndingModalWithLegacy, renderOriginModal, openCgLightbox } from './ui_legacy.js';
 import { createOnboardingUI } from './ui_onboarding.js';
 import { createRoomLifeUI } from './ui_room_life.js';
 import { createBackpackPresetsAndShortcutsUI } from './ui_backpack_presets.js';
@@ -1098,7 +1098,19 @@ export function initRoomUI({ getState, gameData, actions }) {
       `;
     }
 
+    const curAge = num(run.age, 6);
+    const parentStageScene = curAge >= 50
+      ? { cg: './assets/game/cg/events/evt_parents_autumn.jpg', caption: '🍂 歲月靜好 · 牽手走過半世紀後的秋日散步' }
+      : curAge >= 22
+        ? { cg: './assets/game/cg/events/evt_parents_proud.jpg', caption: '💐 欣慰目光 · 父母永遠是替你鼓掌的後盾' }
+        : { cg: './assets/game/cg/events/evt_parents_dinner.jpg', caption: '🍲 燈火晚餐 · 餐桌上永遠為你留一碗熱湯' };
+
     body.innerHTML = `
+      <div class="parents-cg-banner">
+        <img class="parents-cg-banner__img" src="${esc(parentStageScene.cg)}" alt="雙親時光插畫" loading="lazy" />
+        <div class="parents-cg-banner__cap">${esc(parentStageScene.caption)}</div>
+      </div>
+
       <div class="parents-hero tone-${esc(ps.statusTone)}">
         <div class="parents-hero__head">
           <div>
@@ -5472,6 +5484,69 @@ export function initRoomUI({ getState, gameData, actions }) {
                 </div>`
               : '';
             const portrait = resolveNpcPortrait(npc, run.age, st.affection >= 60 ? 'happy' : 'normal', gameData.assetsManifest);
+            const completedInviteIds = new Set(Array.isArray(run.completedNpcInviteIds) ? run.completedNpcInviteIds : []);
+            const npcAllInvites = (gameData.npcInvites || [])
+              .filter((inv) => inv && inv.npcId === npc.id)
+              .slice()
+              .sort((a, b) => num(a.stage, 0) - num(b.stage, 0) || String(a.branch || '').localeCompare(String(b.branch || '')));
+            const unlockedTimelineCount = npcAllInvites.filter((inv) => completedInviteIds.has(inv.id)).length;
+            const memoryMapByTag = new Map(
+              (Array.isArray(st.sharedMemories) ? st.sharedMemories : []).filter((m) => m && m.tag).map((m) => [m.tag, m])
+            );
+            const timelineHtml = npcAllInvites.length > 0
+              ? `<details class="npc-memory-timeline">
+                  <summary class="npc-memory-timeline__head">
+                    <span>📖 歲月回憶時間軸</span>
+                    <span class="npc-memory-timeline__count">已解鎖 ${unlockedTimelineCount} / ${npcAllInvites.length} 幕</span>
+                  </summary>
+                  <div class="npc-memory-timeline__list">
+                    ${npcAllInvites
+                      .map((inv) => {
+                        const done = completedInviteIds.has(inv.id);
+                        const branchLbl = inv.branch === 'lover' ? '💕 戀人線' : '🤝 摯友線';
+                        const hasCustomCg = typeof inv.sceneBg === 'string' && inv.sceneBg.includes('cg/events/');
+                        const memRec = inv.memoryTag ? memoryMapByTag.get(inv.memoryTag) : null;
+                        if (!done) {
+                          return `
+                            <div class="npc-tl-item is-locked">
+                              <span class="npc-tl-item__dot">🔒</span>
+                              <div class="npc-tl-item__body">
+                                <div class="npc-tl-item__top">
+                                  <span class="npc-tl-item__tag">${branchLbl} · 第 ${num(inv.stage, 1)} 階段</span>
+                                  <span class="npc-tl-item__age">${num(inv.minAge, 6)}歲+</span>
+                                </div>
+                                <div class="npc-tl-item__title">未解鎖回憶</div>
+                                <div class="npc-tl-item__hint">${esc(inv.teaser || `好感達 ${num(inv.minAffection, 10)}% 並於限時邀約完成互動`)}</div>
+                              </div>
+                            </div>
+                          `;
+                        }
+                        return `
+                          <div class="npc-tl-item is-done">
+                            <span class="npc-tl-item__dot">${inv.branch === 'lover' ? '💖' : '✨'}</span>
+                            <div class="npc-tl-item__body">
+                              <div class="npc-tl-item__top">
+                                <span class="npc-tl-item__tag">${branchLbl}${memRec ? ` · ${memRec.age}歲記憶` : ''}</span>
+                                ${hasCustomCg ? '<span class="npc-tl-item__cgbadge">🖼️ 專屬 CG</span>' : ''}
+                              </div>
+                              <div class="npc-tl-item__title">${esc(inv.title || inv.blockName || '專屬回憶')}</div>
+                              <div class="npc-tl-item__story">${esc((inv.story || '').slice(0, 88))}${(inv.story || '').length > 88 ? '…' : ''}</div>
+                              ${
+                                hasCustomCg
+                                  ? `<button class="npc-tl-cg-btn" type="button" data-open-timeline-cg="${esc(inv.id)}" title="點擊放大檢視專屬回憶 CG">
+                                      <img class="npc-tl-cg-thumb" src="${esc(inv.sceneBg)}" alt="${esc(inv.title || npc.name)}" loading="lazy" />
+                                      <span>🔍 點擊放大檢視 CG</span>
+                                    </button>`
+                                  : ''
+                              }
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </details>`
+              : '';
             const borrowBlock = (() => {
               const tiers = Array.isArray(npc.borrowTraits) && npc.borrowTraits.length > 0 ? npc.borrowTraits : null;
               if (!tiers && !npc.borrowTrait) return '';
@@ -5639,6 +5714,7 @@ export function initRoomUI({ getState, gameData, actions }) {
                     ${layers}
                     ${uqHtml}
                     ${dlgHtml}
+                    ${timelineHtml}
                     ${borrowBlock}
                   `
                 }
@@ -5814,6 +5890,19 @@ export function initRoomUI({ getState, gameData, actions }) {
         if (!scene) return;
         const npc = (gameData.npcs || []).find((n) => n.id === scene.npcId) || null;
         openDialogueModal(scene, npc);
+      });
+    }
+    for (const btn of el.querySelectorAll('[data-open-timeline-cg]')) {
+      btn.addEventListener('click', () => {
+        const inv = (gameData.npcInvites || []).find((x) => x && x.id === btn.dataset.openTimelineCg);
+        if (!inv || !inv.sceneBg) return;
+        const npc = (gameData.npcs || []).find((n) => n.id === inv.npcId);
+        openCgLightbox({
+          cg: inv.sceneBg,
+          title: `${npc ? npc.name + ' · ' : ''}${inv.title || '歲月回憶'}`,
+          desc: inv.story || inv.teaser || '',
+          unlocked: true,
+        });
       });
     }
     for (const btn of el.querySelectorAll('[data-borrow-npc]')) {

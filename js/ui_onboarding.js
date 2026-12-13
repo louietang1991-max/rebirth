@@ -377,7 +377,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
           <h3 class="prologue-scene__title">「……如果，能重來一次就好了……」</h3>
           <div class="prologue-room-grid">
             <div class="prologue-room-preview">
-              <img src="./assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png" alt="病床彌留" class="prologue-room-img" />
+              <img src="./assets/game/cg/events/evt_prologue_01.jpg" alt="病床彌留" class="prologue-room-img" />
               <div class="prologue-calendar-tag">🏥 庸碌一生的盡頭</div>
             </div>
             <div class="prologue-story">
@@ -398,6 +398,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         <div class="prologue-scene prologue-scene--mirror" data-prologue-step="1">
           <div class="prologue-scene__eyebrow">序章 2/5 · 睜開眼，鏡子裡的孩子</div>
           <h3 class="prologue-scene__title">這雙手……怎麼變這麼小？</h3>
+          <div class="prologue-banner">
+            <img src="./assets/game/cg/events/evt_prologue_02.jpg" alt="重返清晨房間" class="prologue-banner__img" />
+          </div>
           <div class="prologue-mirror-grid">
             <div class="prologue-mirror-frame">
               <img src="${esc(childPortrait)}" alt="6 歲鏡中模樣" class="prologue-mirror-img" />
@@ -446,7 +449,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
           <h3 class="prologue-scene__title">這不是夢——我真的重生回到 6 歲了！</h3>
           <div class="prologue-room-grid">
             <div class="prologue-room-preview">
-              <img src="${esc(roomImg)}" alt="童年房間" class="prologue-room-img" />
+              <img src="./assets/game/cg/events/evt_prologue_03.jpg" alt="童年房間與日曆" class="prologue-room-img" />
               <div class="prologue-calendar-tag">📅 6 歲 · 春季 · 第 1 回合</div>
             </div>
             <div class="prologue-story">
@@ -469,6 +472,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         <div class="prologue-scene prologue-scene--vow" data-prologue-step="3">
           <div class="prologue-scene__eyebrow">序章 4/5 · 痛定思痛，許下今生誓願</div>
           <h3 class="prologue-scene__title">這一輩子，我一定要彌補所有遺憾！</h3>
+          <div class="prologue-banner">
+            <img src="./assets/game/cg/events/evt_prologue_04.jpg" alt="立下今生誓願" class="prologue-banner__img" />
+          </div>
           <div class="prologue-story">
             <p>你坐在床沿胡思亂想了好一會兒，心跳才漸漸平復。上輩子什麼都想兼顧、最後什麼都沒做成；這一次，你握緊拳頭在心底立下最清晰的誓言——</p>
           </div>
@@ -512,6 +518,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         <div class="prologue-scene prologue-scene--memory" data-prologue-step="4">
           <div class="prologue-scene__eyebrow">序章 5/5 · 正在褪色的前世記憶</div>
           <h3 class="prologue-scene__title">父母離婚的那一年……還有能賺大錢的模糊記憶</h3>
+          <div class="prologue-banner">
+            <img src="./assets/game/cg/events/evt_prologue_05.jpg" alt="正在消散的前世記憶碎片" class="prologue-banner__img" />
+          </div>
           <div class="prologue-story">
             <p>你努力想把上輩子所有大事背下來，記憶卻像潮水般飛快褪色，只剩兩段最深的殘影——</p>
             <p>其一，是<strong>上一輩子父母離婚的那個陰雨天</strong>。你隱約記得那個年紀家裡爆發了無法挽回的裂痕……這一世，你想用哪種步調面對命運？</p>

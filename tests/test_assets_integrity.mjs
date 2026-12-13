@@ -105,11 +105,11 @@ test('5. 檢查音檔、徽章、家具、毛孩、場景背景與動態清單�
   for (const pf of ppFiles) {
     assert.ok(manifestStr.includes(pf), `主角立繪 ${pf} 未於 assets_manifest.json 註冊`);
   }
-  // Batch H：10 張殿堂名流全新立繪 100% 註冊於 assets_manifest.json 且與 data/npcs.json 角色 ID 一一對應
+  // Batch H＋Phase 1：10 張殿堂名流基礎立繪＋30 張表情差分（happy/sad/serious）100% 註冊於 assets_manifest.json
   const apexPortraits = walkFiles(path.join(ROOT, 'assets', 'game', 'portraits'))
     .map((f) => path.basename(f))
     .filter((n) => n.startsWith('npc_apex_'));
-  assert.equal(apexPortraits.length, 10, `Batch H 殿堂名流立繪應為 10 張，實際 ${apexPortraits.length}`);
+  assert.equal(apexPortraits.length, 40, `殿堂名流立繪含表情差分應為 40 張，實際 ${apexPortraits.length}`);
   const npcs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'npcs.json'), 'utf8'));
   const apexNpcIds = npcs.filter((n) => n && String(n.id).startsWith('apex_')).map((n) => n.id);
   assert.equal(apexNpcIds.length, 10, 'data/npcs.json 應包含 10 位 apex_* 殿堂名流角色');

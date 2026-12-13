@@ -157,7 +157,26 @@
     "assets/game/cg/events/evt_lover_finale_apex_victoria_roth.jpg",
     "assets/game/cg/events/evt_lover_finale_apex_princess_astrid.jpg",
     "assets/game/cg/events/evt_lover_finale_apex_pres_alexander.jpg",
-    "assets/game/cg/events/evt_lover_finale_apex_elena_von.jpg"
+    "assets/game/cg/events/evt_lover_finale_apex_elena_von.jpg",
+    "assets/game/cg/events/evt_friend_finale_vienna.jpg",
+    "assets/game/cg/events/evt_friend_finale_j.jpg",
+    "assets/game/cg/events/evt_friend_finale_joyce.jpg",
+    "assets/game/cg/events/evt_friend_finale_klay.jpg",
+    "assets/game/cg/events/evt_friend_finale_ethan.jpg",
+    "assets/game/cg/events/evt_friend_finale_rachel.jpg",
+    "assets/game/cg/events/evt_friend_finale_nora.jpg",
+    "assets/game/cg/events/evt_friend_finale_dave.jpg",
+    "assets/game/cg/events/evt_friend_finale_karen.jpg",
+    "assets/game/cg/events/evt_friend_finale_terry.jpg",
+    "assets/game/cg/events/evt_friend_finale_linche.jpg",
+    "assets/game/cg/events/evt_prologue_01.jpg",
+    "assets/game/cg/events/evt_prologue_02.jpg",
+    "assets/game/cg/events/evt_prologue_03.jpg",
+    "assets/game/cg/events/evt_prologue_04.jpg",
+    "assets/game/cg/events/evt_prologue_05.jpg",
+    "assets/game/cg/events/evt_parents_dinner.jpg",
+    "assets/game/cg/events/evt_parents_proud.jpg",
+    "assets/game/cg/events/evt_parents_autumn.jpg"
   ],
   "endings_cg": [
     "./assets/game/cg/endings/cg_dave_ending.png",
@@ -877,34 +896,64 @@
       "./assets/game/portraits/vienna_young_adult_serious.png"
     ],
     "apex_su_yingxue": [
-      "./assets/game/portraits/npc_apex_su_yingxue.png"
+      "./assets/game/portraits/npc_apex_su_yingxue.png",
+      "./assets/game/portraits/npc_apex_su_yingxue_happy.png",
+      "./assets/game/portraits/npc_apex_su_yingxue_sad.png",
+      "./assets/game/portraits/npc_apex_su_yingxue_serious.png"
     ],
     "apex_lin_xingyao": [
-      "./assets/game/portraits/npc_apex_lin_xingyao.png"
+      "./assets/game/portraits/npc_apex_lin_xingyao.png",
+      "./assets/game/portraits/npc_apex_lin_xingyao_happy.png",
+      "./assets/game/portraits/npc_apex_lin_xingyao_sad.png",
+      "./assets/game/portraits/npc_apex_lin_xingyao_serious.png"
     ],
     "apex_lu_zhenxiao": [
-      "./assets/game/portraits/npc_apex_lu_zhenxiao.png"
+      "./assets/game/portraits/npc_apex_lu_zhenxiao.png",
+      "./assets/game/portraits/npc_apex_lu_zhenxiao_happy.png",
+      "./assets/game/portraits/npc_apex_lu_zhenxiao_sad.png",
+      "./assets/game/portraits/npc_apex_lu_zhenxiao_serious.png"
     ],
     "apex_gu_tingchuan": [
-      "./assets/game/portraits/npc_apex_gu_tingchuan.png"
+      "./assets/game/portraits/npc_apex_gu_tingchuan.png",
+      "./assets/game/portraits/npc_apex_gu_tingchuan_happy.png",
+      "./assets/game/portraits/npc_apex_gu_tingchuan_sad.png",
+      "./assets/game/portraits/npc_apex_gu_tingchuan_serious.png"
     ],
     "apex_isabella_vale": [
-      "./assets/game/portraits/npc_apex_isabella_vale.png"
+      "./assets/game/portraits/npc_apex_isabella_vale.png",
+      "./assets/game/portraits/npc_apex_isabella_vale_happy.png",
+      "./assets/game/portraits/npc_apex_isabella_vale_sad.png",
+      "./assets/game/portraits/npc_apex_isabella_vale_serious.png"
     ],
     "apex_chen_mohan": [
-      "./assets/game/portraits/npc_apex_chen_mohan.png"
+      "./assets/game/portraits/npc_apex_chen_mohan.png",
+      "./assets/game/portraits/npc_apex_chen_mohan_happy.png",
+      "./assets/game/portraits/npc_apex_chen_mohan_sad.png",
+      "./assets/game/portraits/npc_apex_chen_mohan_serious.png"
     ],
     "apex_victoria_roth": [
-      "./assets/game/portraits/npc_apex_victoria_roth.png"
+      "./assets/game/portraits/npc_apex_victoria_roth.png",
+      "./assets/game/portraits/npc_apex_victoria_roth_happy.png",
+      "./assets/game/portraits/npc_apex_victoria_roth_sad.png",
+      "./assets/game/portraits/npc_apex_victoria_roth_serious.png"
     ],
     "apex_princess_astrid": [
-      "./assets/game/portraits/npc_apex_princess_astrid.png"
+      "./assets/game/portraits/npc_apex_princess_astrid.png",
+      "./assets/game/portraits/npc_apex_princess_astrid_happy.png",
+      "./assets/game/portraits/npc_apex_princess_astrid_sad.png",
+      "./assets/game/portraits/npc_apex_princess_astrid_serious.png"
     ],
     "apex_pres_alexander": [
-      "./assets/game/portraits/npc_apex_pres_alexander.png"
+      "./assets/game/portraits/npc_apex_pres_alexander.png",
+      "./assets/game/portraits/npc_apex_pres_alexander_happy.png",
+      "./assets/game/portraits/npc_apex_pres_alexander_sad.png",
+      "./assets/game/portraits/npc_apex_pres_alexander_serious.png"
     ],
     "apex_elena_von": [
-      "./assets/game/portraits/npc_apex_elena_von.png"
+      "./assets/game/portraits/npc_apex_elena_von.png",
+      "./assets/game/portraits/npc_apex_elena_von_happy.png",
+      "./assets/game/portraits/npc_apex_elena_von_sad.png",
+      "./assets/game/portraits/npc_apex_elena_von_serious.png"
     ]
   },
   "furniture": {

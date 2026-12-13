@@ -3396,6 +3396,166 @@ body {
   display: none;
 }
 
+/* ==========================================================================
+   Phase 1：序章橫幅 CG × 雙親圖卡 × 角色歲月回憶時間軸（純 Token）
+   ========================================================================== */
+#modal-onboarding .prologue-banner {
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-subtle);
+  background: var(--bg-inset);
+}
+
+#modal-onboarding .prologue-banner__img {
+  display: block;
+  width: 100%;
+  max-height: 148px;
+  object-fit: cover;
+}
+
+#modal-parents .parents-cg-banner {
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+#modal-parents .parents-cg-banner__img {
+  display: block;
+  width: 100%;
+  max-height: 176px;
+  object-fit: cover;
+}
+
+#modal-parents .parents-cg-banner__cap {
+  padding: 6px 10px;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+  border-top: 1px solid var(--border-subtle);
+}
+
+#modal-phone .npc-memory-timeline {
+  margin-top: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  padding: 6px 10px;
+}
+
+#modal-phone .npc-memory-timeline__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+  list-style: none;
+}
+
+#modal-phone .npc-memory-timeline__count {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-micro);
+}
+
+#modal-phone .npc-memory-timeline__list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#modal-phone .npc-tl-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+#modal-phone .npc-tl-item.is-locked {
+  opacity: 0.72;
+  background: var(--bg-inset);
+}
+
+#modal-phone .npc-tl-item__dot {
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+}
+
+#modal-phone .npc-tl-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--fs-micro);
+  color: var(--ink-muted);
+}
+
+#modal-phone .npc-tl-item__cgbadge {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+#modal-phone .npc-tl-item__title {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 2px;
+}
+
+#modal-phone .npc-tl-item__hint,
+#modal-phone .npc-tl-item__story {
+  font-size: var(--fs-micro);
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+#modal-phone .npc-tl-cg-btn {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+#modal-phone .npc-tl-cg-btn:hover {
+  border-color: var(--accent);
+}
+
+#modal-phone .npc-tl-cg-thumb {
+  width: 72px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
 @media (max-width: 1120px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;
