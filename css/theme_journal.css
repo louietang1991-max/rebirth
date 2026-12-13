@@ -3268,6 +3268,134 @@ body {
   pointer-events: none;
 }
 
+/* ==========================================================================
+   U13：Diegetic 物品互動房間（空房間＋6 件獨立去背傢俬沿輪廓平滑放大）
+   ========================================================================== */
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:hover,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+  z-index: 6;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object .room-object__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object .room-object__sprite {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  filter: drop-shadow(0 4px 6px var(--scrim));
+}
+
+/* 依牆面／地面透視微調各件傢俬自然比例（不改動 style.css 熱區位置） */
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--bookshelf .room-object__art,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--phone .room-object__art {
+  align-items: center;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--bookshelf .room-object__sprite {
+  max-height: 82%;
+  object-position: center center;
+  transform-origin: center center;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--phone .room-object__sprite {
+  max-height: 70%;
+  object-position: center center;
+  transform-origin: center center;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--mirror .room-object__sprite {
+  max-height: 82%;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object--drawer .room-object__sprite {
+  max-height: 80%;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:hover .room-object__sprite,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:focus-visible .room-object__sprite,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object.tutorial-spotlight-ring .room-object__sprite {
+  transform: scale(1.08) translateY(-6px);
+  filter: drop-shadow(0 12px 18px var(--scrim));
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object__label {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 8;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:hover .room-object__label,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object:focus-visible .room-object__label,
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-object.tutorial-spotlight-ring .room-object__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* 讓出房間中央地板，把原底部大按鈕收至右下角精簡浮動列（保留所有 DOM ID 與無障礙／測試相容） */
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-cta {
+  left: auto;
+  right: 12px;
+  bottom: 10px;
+  transform: none;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-cta__row {
+  gap: 6px;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-cta .px-btn--huge {
+  padding: 5px 10px;
+  font-size: var(--fs-caption);
+  min-height: 0;
+}
+
+.room-scene[data-has-bg="true"][data-diegetic="true"] .room-cta__hint {
+  display: none;
+}
+
 @media (max-width: 1120px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;

@@ -15,7 +15,8 @@
     "./assets/game/backgrounds/rooms/bg_room_tier1_studio.jpg",
     "./assets/game/backgrounds/rooms/bg_room_tier2_apartment.jpg",
     "./assets/game/backgrounds/rooms/bg_room_tier3_villa.jpg",
-    "./assets/game/backgrounds/rooms/bg_room_tier4_estate.jpg"
+    "./assets/game/backgrounds/rooms/bg_room_tier4_estate.jpg",
+    "./assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg"
   ],
   "scenes": [
     "./assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
@@ -882,6 +883,14 @@
       "./assets/game/furniture/furn_tier4_grand_piano.png",
       "./assets/game/furniture/furn_tier4_museum_showcase.png",
       "./assets/game/furniture/furn_tier4_royal_sofa.png"
+    ],
+    "diegetic_tier1": [
+      "./assets/game/furniture/diegetic_tier1_bed.png",
+      "./assets/game/furniture/diegetic_tier1_desk.png",
+      "./assets/game/furniture/diegetic_tier1_bookshelf.png",
+      "./assets/game/furniture/diegetic_tier1_mirror.png",
+      "./assets/game/furniture/diegetic_tier1_phone.png",
+      "./assets/game/furniture/diegetic_tier1_drawer.png"
     ]
   },
   "luxury": [

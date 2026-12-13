@@ -1154,17 +1154,32 @@ export function initRoomUI({ getState, gameData, actions }) {
     `;
   }
 
+  const DIEGETIC_TIER1_SPRITES = {
+    bed: './assets/game/furniture/diegetic_tier1_bed.png',
+    desk: './assets/game/furniture/diegetic_tier1_desk.png',
+    bookshelf: './assets/game/furniture/diegetic_tier1_bookshelf.png',
+    mirror: './assets/game/furniture/diegetic_tier1_mirror.png',
+    phone: './assets/game/furniture/diegetic_tier1_phone.png',
+    drawer: './assets/game/furniture/diegetic_tier1_drawer.png',
+  };
+
   function renderRoomArt() {
     const { run } = state();
     const manifest = gameData.assetsManifest;
     const tier = computeHousingTier(run);
+    const useDiegetic = tier === 1;
     const scene = document.getElementById('room-scene');
     if (scene) {
       scene.dataset.roomTier = String(tier);
-      const bgUrl = resolveRoomBackground(tier, manifest);
+      scene.dataset.diegetic = useDiegetic ? 'true' : 'false';
+      const bgUrl = useDiegetic
+        ? './assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg'
+        : resolveRoomBackground(tier, manifest);
       if (bgUrl) {
         scene.dataset.hasBg = 'true';
-        scene.style.backgroundImage = `linear-gradient(180deg, rgba(250, 242, 226, 0.14), rgba(35, 23, 36, 0.22)), url("${bgUrl}")`;
+        scene.style.backgroundImage = useDiegetic
+          ? `url("${bgUrl}")`
+          : `linear-gradient(180deg, rgba(250, 242, 226, 0.14), rgba(35, 23, 36, 0.22)), url("${bgUrl}")`;
       } else {
         scene.dataset.hasBg = 'false';
         scene.style.backgroundImage = '';
@@ -1172,7 +1187,9 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
     for (const artEl of document.querySelectorAll('.room-object__art[data-art]')) {
       const kind = artEl.dataset.art;
-      const spriteUrl = resolveFurnitureSprite(kind, tier, manifest);
+      const spriteUrl = useDiegetic
+        ? DIEGETIC_TIER1_SPRITES[kind]
+        : resolveFurnitureSprite(kind, tier, manifest);
       if (spriteUrl) {
         const img = document.createElement('img');
         img.className = 'room-object__sprite';
@@ -1192,11 +1209,17 @@ export function initRoomUI({ getState, gameData, actions }) {
     const deskLabel = document.querySelector('.room-object--desk .room-object__label');
     const phoneLabel = document.querySelector('.room-object--phone .room-object__label');
     const bedLabel = document.querySelector('.room-object--bed .room-object__label');
+    const bookshelfLabel = document.querySelector('.room-object--bookshelf .room-object__label');
+    const mirrorLabel = document.querySelector('.room-object--mirror .room-object__label');
+    const drawerLabel = document.querySelector('.room-object--drawer .room-object__label');
     if (deskLabel) {
-      deskLabel.textContent = tier >= 4 ? '家族主控桌 · 時間背包' : tier === 3 ? '總裁書桌 · 時間背包' : upgraded ? '電腦桌 · 時間背包' : '書檯 · 時間背包';
+      deskLabel.textContent = tier >= 4 ? '🧳 家族主控桌 · 時間背包' : tier === 3 ? '🧳 總裁書桌 · 時間背包' : upgraded ? '🧳 電腦桌 · 時間背包' : '🧳 書檯 · 時間背包';
     }
-    if (phoneLabel) phoneLabel.textContent = upgraded ? '人脈聯絡簿' : '電話簿';
-    if (bedLabel) bedLabel.textContent = tier >= 2 ? '休憩 · 執行本回合' : '床 · 執行本回合';
+    if (phoneLabel) phoneLabel.textContent = upgraded ? '📞 人脈聯絡簿' : '📞 電話簿 · 聯絡親友';
+    if (bedLabel) bedLabel.textContent = tier >= 2 ? '🌙 休憩 · 下一回合' : '🌙 上床睡覺 · 下一回合';
+    if (bookshelfLabel) bookshelfLabel.textContent = '📚 書架 · 技能與詞條';
+    if (mirrorLabel) mirrorLabel.textContent = '🪞 鏡子 · 屬性與宗師';
+    if (drawerLabel) drawerLabel.textContent = '🃏 抽屜 · 刮刮卡簿';
   }
 
   function renderLogAndOracle() {
