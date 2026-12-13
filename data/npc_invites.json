@@ -9352,7 +9352,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_chloe_trajectories.jpg",
     "memoryTag": "與 Chloe 在天台夜景下交換沒有期限的餘生約定",
     "story": "夜風柔和地掠過天台露台，城市燈火在腳下鋪成一條金色河流。步入中年的 Chloe 端起熱茶與你碰杯，從包裡拿出一張沒有數字、只寫滿兩人心願的卡片。她說這輩子算清過無數份合約，唯獨與你攜手這筆帳，從一開始就打算算到白頭。",
     "choices": [
@@ -9875,7 +9875,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_chloe_liubai.jpg",
     "memoryTag": "海島星空下與阿滿宣告生命裡每一場冒險皆有彼此",
     "story": "海浪輕拍著潔白沙灘，步入中年的阿滿換上碎花長裙，與你並肩坐在椰樹下的躺椅上。她不再背著沉重的生鏽鐵盒四處奔波，而是笑著牽起你的手，調皮推了一下並不存在的眼鏡，宣布這場名為餘生的冒險模組正式開啟，而你們已經雙雙投出滿分幸運。",
     "choices": [
@@ -10399,7 +10399,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_mandy.jpg",
     "memoryTag": "在方芷晴親手設計的山屋裡，見證五年表格化作踏實日常",
     "story": "步入中年的方芷晴已是獨當一面的設計總監，親手替無數人畫出了理想居所，而眼前這座落地窗正對山嵐的暖木小屋，則是她替你們兩人畫得最用心的一張圖。茶几上擺著兩支無線手掣與當年那本舊色卡，她微笑靠過來，說那張「五年計劃表格」早已變成每一天觸手可及的幸福。",
     "choices": [
@@ -10918,7 +10918,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_vicky.jpg",
     "memoryTag": "山屋夜裡聽著 Vicky 熟悉踏實的呼吸聲，微笑擁抱圓滿餘生",
     "story": "壁爐餘燼散發柔和暖意，白天還帶著你輕鬆登頂兩座山頭的 Vicky，此刻在柔軟羊毛被裡早早沉入香甜夢鄉。過了幾分鐘，那傳說中像極了通宵掘路的熟悉鼾聲果然準時響起。望著身邊依舊充滿生命力的愛人，你忍不住失笑，伸手替她掖好被角，心裡只覺得無比踏實。",
     "choices": [
@@ -11441,7 +11441,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_tang_zihao.jpg",
     "memoryTag": "與唐子豪在山屋爐邊翻閱共同署名的《城市地底誌》，共度安穩歲月",
     "story": "離塵囂很遠的山間木屋溫暖舒適，唐子豪把那只綁著紅繩的舊彈珠鐵罐擺在壁爐架最顯眼處，翻開剛印好的《城市地底誌》遞給你。書末謝詞頁上，你的名字就緊緊挨在他的署名旁。他笑著攬過你的肩望向窗外晴空，說地底千萬條道路走遍了，最喜歡的還是牽著你走過人間這條長路。",
     "choices": [
@@ -11966,7 +11966,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_lin_yuchen.jpg",
     "memoryTag": "秋日山屋裡聽愛人林語晨朗讀獻給彼此的餘生散文集",
     "story": "深秋山林被銀杏與楓葉染成溫暖金色，木屋露台上飄著現煮花茶的清甜。步入中年的林語晨戴上細框老花眼鏡，手裡捧著剛裝訂好的手寫稿，輕聲念起那些屬於你們共度的數十年光陰。念到最溫柔處，她停下來「嗯……」了一秒，抬眸朝你笑著問這輩子的故事還滿意嗎。",
     "choices": [
@@ -12492,7 +12492,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_zhou_bocheng.jpg",
     "memoryTag": "中年重回吃冰老店，聽周柏丞笑認遇見你是他最棒的無解變數",
     "story": "熟悉的小店依舊播放著輕快老歌，桌上擺著兩碗加滿煉乳的紅豆剉冰。步入中年的周柏丞不再用原子筆在餐巾紙上急切驗算分數，卻仍習慣性地用中指頂一下眼鏡。望著對面笑眼彎彎的你，他溫柔地握住你的手，微笑承認在這場嚴密推演的人生裡，遇見你是他算不透、卻最慶幸遇上的無解變數。",
     "choices": [
@@ -13031,7 +13031,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_xu_nianqi.jpg",
     "memoryTag": "與白髮漸生的伴侶許念琪在海濱分食懷舊雪條，回望並肩彩繪的半生",
     "story": "歷經異城風雨後，許念琪把團隊交給年輕一輩打理，終於肯放慢腳步享受屬於兩人的清晨與黃昏。海濱落日把她的銀絲染成暖金色，她依然背著那個掛滿鐵皮青蛙的褪色帆布袋，輕輕靠進你臂彎。她遞來剛拆封的懷舊雪條，笑問你這輩子陪她畫了這麼多面牆，下一張白紙願不願意只畫兩人的晚年。",
     "choices": [
@@ -13555,7 +13555,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_he_peixuan.jpg",
     "memoryTag": "與伴侶何沛軒在夏夜海濱共用耳機聆聽錄有兩人年輕腳步聲的秘密磁帶",
     "story": "康復後的何沛軒將城市聲音博物館打理得安寧優雅，自己則騰出更多傍晚牽著你散步。這晚海風溫柔拂過港灣長廊，他停下腳步取出那台細心保養的卡帶隨身聽，替你戴上一邊耳機。磁帶沙沙轉動著，裡頭流淌出數十年前某個夏夜你陪他走過街頭的腳步與輕笑，而此刻十指緊扣的兩人正與年輕時的自己重疊。",
     "choices": [
@@ -14080,7 +14080,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_chen_kexin.jpg",
     "memoryTag": "在伴侶陳可欣細心替你修剪白髮後，十指緊扣漫步在海濱晨光中",
     "story": "經過細心復健，陳可欣的手腕終於恢復靈活，如今每天只需到店指導單親媽媽學徒，其餘時間都留給兩人的小日子。清晨出門前，她先在陽光下溫柔替你修淨微白的鬢角，笑著低語說這輩子最好看的歲月都留在她店裡和身邊。走出店門踏上海濱長廊，海風輕揚起她耳邊幾縷銀絲，她自然地把你的手放進她風衣口袋。",
     "choices": [
@@ -14609,7 +14609,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_zhang_shaofeng.jpg",
     "memoryTag": "與康復後的伴侶張少鋒在山間木屋步道悠閒健走，相守健康晚年",
     "story": "踏實復健加上改教社區銀髮肌力課後，張少鋒的膝傷保養得極為出色，甚至能陪你出門短途旅行。趁著假日住進山腰木屋，清晨薄霧裡他仔細替你檢查登山鞋帶是否繫緊，又貼心地把熱保溫瓶塞進自己背包。走上松針覆蓋的緩坡時他自然伸過手掌，笑說這輩子不搶快也不掉隊，正好陪你一步一步慢慢看風景。",
     "choices": [
@@ -15141,7 +15141,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_ye_jiaying.jpg",
     "memoryTag": "與伴侶葉家穎在山間木屋迎向晨霧，互許不需演技的真實後半生",
     "story": "雖然沒再接演耗費聲帶的狂烈悲劇，轉向社區戲劇療癒工坊的葉家穎卻活得比從前更從容明亮。趁著學期空檔，你們在雲霧繚繞的木屋陽台泡了兩杯熱可可。她披著毛毯靠在你肩窩，輕聲念出一句新寫的台詞：「人生沒有完美無瑕的劇本，但我最慶幸的是從序幕到謝幕，愛人始終坐在台下。」",
     "choices": [
@@ -15666,7 +15666,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_lu_zhiyuan.jpg",
     "memoryTag": "與伴侶陸致遠在海灣夕陽下留下老相機慢了半拍卻剛好對準彼此的合影",
     "story": "海邊暗房咖啡館成了旅人最愛駐足的小天堂，他的眼睛與身體也都在慢節奏的海風裡休養得安穩健康。趁著店休週末，你們坐在溫暖海岸木棧道看金色夕陽落進海平線。他重新舉起那台早已斑駁的老機械相機，透過磨砂對焦屏凝望你笑得從容的臉龐，輕聲笑說當年慢了半拍的快門，這輩子終於剛剛好對準了你。",
     "choices": [
@@ -16195,7 +16195,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_shen_qinglan.jpg",
     "memoryTag": "在山間清晨看見伴侶沈清嵐紅絨速寫本最後一頁兩人白髮看日出的定格畫面",
     "story": "工作室順利熬過浪潮成為亞洲手繪美學標竿，那些曾被視為笨拙的炭筆原畫終究贏得了時間的敬意。這趟山居休假清晨，天色剛透出魚肚白，沈清嵐披著羊絨披肩把你拉到木屋陽台看日出。她小心翻開那本陪伴一輩子的發毛紅絨速寫本最後一頁——在溫暖橘紅朝霞裡，畫著白髮漸生的你與她並肩牽手站在山巔靜幀，筆觸細膩得連睫毛光影都在呼吸。",
     "choices": [
@@ -16727,7 +16727,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_gao_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_gao_minghao.jpg",
     "memoryTag": "與愛人高銘浩在晚秋海濱交換承諾，讓十一點半成為專屬兩人的餘生報時",
     "story": "把《城市頻率》的主麥交給新一代主播後，高銘浩終於能把完整的夜晚還給你們的小家。經歷過那場暴雨夜的心靈相依，他不再把脆弱藏在門外，反而更珍惜與你執手同行的每一刻。十一點半整，海濱長椅的街燈映著他染霜的鬢角，他像三十多年前初遇那晚一樣遞給你一顆薄荷潤喉糖，隨後十指緊扣，溫柔地對你宣告餘生報時。",
     "choices": [
@@ -17270,7 +17270,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_fang_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_fang_ruoxi.jpg",
     "memoryTag": "與愛人方若曦並肩在雲海前許下慢行餘生的白首約定",
     "story": "經歷過那場病房裡的相擁與復健，方若曦徹底放下要強的盔甲，將救援基金會交由年輕人主持，自己只保留總顧問的名銜。清朗的秋日早晨，她挽著你的手臂，步履安穩地走上木屋山莊後方能俯瞰整片雲海的木棧道。海風一樣清冽，她卻不再急著測定海拔或找逃生梯，只是從大衣口袋裡抽出你的手一起塞進暖口袋，笑著說人生最險峻的路都已經被你們倆溫柔踏平。",
     "choices": [
@@ -17813,7 +17813,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_zhong_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_zhong_wenbo.jpg",
     "memoryTag": "與愛人鍾文博在港邊重溫舊錢包車票的記憶，並肩走向白首慢旅",
     "story": "每月兩千份《夜市副刊》順利交由年輕編輯團隊接力後，鍾文博終於能牽著你的手，把步調放慢下來。黃昏的海濱長廊金光閃爍，白髮在海風中輕舞的他停下腳步，從那只用了幾十年的舊錢包裡抽出一張泛黃的過期車票——原來那不是哪次孤身遠行的票根，而是當年你陪他趕印創刊號後一起搭早班車去海邊看日出的那一張。他牽緊你的手指，溫柔笑道原來最狂最美的詩早就寫在兩人牽手走過的每一天。",
     "choices": [
@@ -18353,7 +18353,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_liang_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_liang_yiting.jpg",
     "memoryTag": "在年輕人接棒體育館後，與愛人梁苡婷迎著海島晚霞共赴餘生假期",
     "story": "把社區體育館交由第一批長大成人的學員們共同營運後，那個一輩子像陀螺一樣不停奔跑的梁苡婷，終於兌現諾言陪你飛到南國海島渡過長假。日落前的沙灘平緩開闊，她不再戴著哨子也不必盯著記分板，只把那張永遠直白熱烈的笑臉轉向你。海浪輕拍腳踝，她反手與你十指緊扣，大聲宣告就算過了五十歲，她對你的喜歡依然是一記毫無保留的直球。",
     "choices": [
@@ -18894,7 +18894,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_han_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_han_jinyan.jpg",
     "memoryTag": "與愛人韓錦言在卸下重任後的陽光房煮茶對坐，相守餘生清歡",
     "story": "走出那場風雨飄搖的反訴戰役並將公益法律基金安頓妥當後，韓錦言終於決定給前半生的血雨腥風畫下句點。午後斜陽照進你們共同佈置的小陽台，曾經銳利如刀、令商界巨賈頭痛的男人此刻正穿著柔軟針織衫專心替你燙杯泡茶，指尖再也不必推演誰的陷阱，只剩下歲月打磨後的溫潤平和。他把那枚舊銀打火機擺在花盆旁當紀念，執起你的手輕吻指背，笑言拆掉枷鎖後才懂，平淡陪心上人喝茶是最難得的福氣。",
     "choices": [
@@ -19435,7 +19435,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_wu_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_wu_shuyu.jpg",
     "memoryTag": "與愛人吳舒羽退隱山腰品茗書齋，在細雨茶香中白首相依",
     "story": "把祖傳茶行交到下一代手裡那天，吳舒羽沒帶走多少繁華名利，只將山腰茶園那間可望見整片青翠梯田的小品茗書齋留給了你們倆。細雨輕敲木簷的早晨，歲月在她溫婉眉眼上沉澱出珍珠般的潤澤，四季茶架永遠為你備好最愛的那罐高山烏龍。她跪坐席間把溫熱茶湯送進你手裡，隨後靠上你的胸膛與你對坐聽雨，輕聲道：「急不來的，咱們有一整輩子可以慢慢喝。」",
     "choices": [
@@ -19982,7 +19982,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_gu_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_gu_chengze.jpg",
     "memoryTag": "與退任休養的愛人顧承澤在南國海岸度假，細數二十四歲留住彼此的半生豪賭",
     "story": "把公司徹底交給新世代後，顧承澤再也沒被連夜電話吵醒過，偶爾只在硬科技創業營當當毒舌導師消遣。夏末的南國海灣木屋露台涼風習習，他穿著亞麻襯衫靠在躺椅上，手裡依然習慣性地把玩著那支褪色的紅漆鋼筆，眉眼卻再無半點商戰戾氣。他伸手把端著果茶的你拉坐到身旁，凝望著夕陽映紅的海面低聲笑道：「別人都說我顧承澤最懂豪賭，其實我這輩子贏得最漂亮的一局，是二十四歲那年會議室裡把你留了下來。」",
     "choices": [
@@ -20518,7 +20518,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_zhuang_wanqing.jpg",
     "memoryTag": "與伴侶莊婉晴在阿爾卑斯木屋將舊薪資單收入雙人紀念冊",
     "story": "將危機公關王國穩妥交棒給親手培養的接班團隊後，莊婉晴終於徹底關掉工作群組通知，牽著你飛往覆雪的阿爾卑斯山間木屋。壁爐火光噼啪作響，她取出那張陪她走過半生的便利店舊薪資單，輕手放進兩人共同整理的旅途相冊裡，笑說從公屋走到山頂，沿途最珍貴的風景其實一直是身邊的你。",
     "choices": [
@@ -21048,7 +21048,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_zhao_tianyou.jpg",
     "memoryTag": "與伴侶趙天佑在巷口老咖啡館共享寫滿溫情的慢生活清晨",
     "story": "自那次急診室約定後，趙天佑徹底改掉通宵灌黑咖啡的習慣。如今的他專心打理長輩防詐騙簡易系統，每天清晨騎著腳踏車載你來巷口這家暖黃咖啡館吃早餐。陽光落在他略帶銀絲的髮梢，他推過來一杯溫熱的少奶拿鐵和寫滿長輩測試回饋的小本子，微笑著說人生最穩固的底層協議，就是醒來時你在對面。",
     "choices": [
@@ -21579,7 +21579,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_xu_manling.jpg",
     "memoryTag": "與伴侶徐曼鈴在山間木屋共度平靜溫暖的讀報清晨",
     "story": "挺過官司並將獨立媒體穩妥交棒給年輕總編後，徐曼鈴總算願意放下緊繃了大半輩子的神經，與你在山間木屋共享靜謐假期。清晨薄霧尚未散盡，她披著厚針織衫端來兩杯熱茶，依偎在你懷裡一同翻閱早報評論，嘴上依然習慣追問你對時事的看法，神情卻滿是歷盡千帆後的安寧甜蜜。",
     "choices": [
@@ -22107,7 +22107,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_cheng_haoxuan.jpg",
     "memoryTag": "與伴侶程浩軒在南洋海島夕陽下小酌紅酒共許餘生",
     "story": "徹底卸下高壓戰袍的程浩軒，如今只偶爾處理幾件心儀的穩健併購顧問案。黃昏時分，他穿著鬆散的白色亞麻襯衫陪你坐在南洋海灣露台，面前擺著剛醒好的紅酒與兩人在古董市集淘來的小玩意。晚霞將海面染成金紅，不再拿命去賭的他神情溫柔從容，握著你的手細數想一起慢逛的每一座小城。",
     "choices": [
@@ -22633,7 +22633,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_lu_yonglin.jpg",
     "memoryTag": "與伴侶盧泳琳挽手逛完早市沿著海濱把平凡三餐過成煙火詩",
     "story": "將事業重心轉向大眾食譜出版與銀髮營養公益後，盧泳琳終於不必再守著連軸轉的商業廚房。這天清晨微風清甜，她早早拉著你逛完傳統菜市場，兩人手裡分別提著剛摘的嫩青菜與新鮮海魚，沿著朝陽映照的海濱長廊慢慢走回家。她笑著輕晃你相牽的手臂說，這世上最完美的化學反應，就是與你把平凡三餐過成一輩子的煙火詩。",
     "choices": [
@@ -23163,7 +23163,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_deng_zixian.jpg",
     "memoryTag": "與伴侶鄧子賢在冬季山間木屋的清晨享受平靜溫柔的雙人時光",
     "story": "妥善把義務診所與律所事務交接得井井有條後，鄧子賢養成了每年冬天帶你來山間木屋休養的習慣。壁爐暖意融融，他戴著老花眼鏡坐在窗邊木桌前，仍保持著備好兩支藍筆的習慣——只是這回桌上攤開的不是冰冷起訴狀，而是兩人下一趟旅行的行程單與生活瑣記。他抬眸望向你時，理性嚴謹的眼神裡盛滿了只給愛人的深情。",
     "choices": [
@@ -23693,7 +23693,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_luo_ziqi.jpg",
     "memoryTag": "與伴侶羅紫琪在熱帶海灣夕陽下牽手漫步並定格一生的光影",
     "story": "放下續作執念、將獨立美術孵化營穩妥交給年輕一輩打理後，羅紫琪終於體會到不趕死線的生活樂趣。金紅夕照鋪滿溫暖海灘，她只帶了一本輕便速寫簿與那支褪色貼紙觸控筆，赤腳挽著你沿海岸線慢慢散步。走著走著，她突然停下腳步盯著海風吹拂你的襯衫衣褶定格三秒，隨即狡黠一笑踮腳吻上你的臉頰：「這道光影太犯規了，我要留著畫一輩子。」",
     "choices": [
@@ -24233,7 +24233,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_huo_junting.jpg",
     "memoryTag": "與伴侶霍峻廷在暖陽花影下立下卸甲共度餘生之約",
     "story": "暖陽灑在海島度假屋的白色露台上，康復後的霍峻廷已將家族基金會完全交給專業團隊與年輕一代，只為實現大病時許下的諾言——帶你遠離所有鐘聲與會議，好好過兩人自己的歲月。他在餐桌旁為你戴上一枚不帶任何家徽的素面指環，並打開那枚陪伴一生的銀懷錶，把原本空著的另一側內蓋換成了你們的合照。他說百億身家皆可歸還世間，唯獨這段並肩共老的時光他絕不相讓。",
     "choices": [
@@ -24780,7 +24780,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_vip_airport_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_bai_yunshu.jpg",
     "memoryTag": "與伴侶白韻書搭機展開世界小眾畫廊慢旅，共賞歲月從容",
     "story": "機場貴賓室窗外晨光灑在機翼上，白韻書今天穿了一身剪裁極簡的米白針織裙，手裡沒拿沉重的鑑價報告，只提著一個裝滿兩人護照與素描本的輕便皮包。歷經那夜火災驚魂，她徹底想通人生不能只為守護舊物件而繃緊神經，於是正式將美術館交付接班門生。她替你整理好圍巾，眼底閃著清澈愛意，笑說這回我們不趕拍賣會，只用餘生慢慢逛遍世界角落的小畫廊。",
     "choices": [
@@ -25318,7 +25318,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_song_jiahao.jpg",
     "memoryTag": "與伴侶宋家豪把名流酒會拋在身後，在老街人間煙火裡相伴到老",
     "story": "當年那場被家族斷供的風波早已過去，憑著你當初並肩支持與兩人聯手開創的獨立顧問業務，宋家豪不但重新贏回集團尊重，還把整個老街保育模式推廣到海外幾座歷史港城。今晚原本有一場盛大的名流晚宴，他卻故意悄悄帶你提前離席，換上舒服便服躲進老街夜茶檔。他一邊熟練替你剝蝦殼一邊笑說，這輩子最幸福的決定不是贏過誰，而是把煙火人間與你一起留在了身邊。",
     "choices": [
@@ -25848,7 +25848,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_jiang_jingtong.jpg",
     "memoryTag": "與伴侶江靜彤在山林木屋實踐早睡早起慢活約定，攜手養生共老",
     "story": "清涼山風穿過松林露台，退下手術台主力位置、只保留遠距偏鄉會診與倫理課的江靜彤，終於有時間穿上柔暖毛衣與你並肩坐在木屋長椅上看山嵐散開。經歷那次住院後，她徹底兌現了「多陪你」的諾言，甚至學著下廚煮起清淡暖胃的藥膳湯。她靠進你肩窩挽住你的手臂，輕笑說救了一輩子別人，往後餘生最重要的項目只剩一個——監督好自己最愛的人按時吃飯睡覺、長命百歲。",
     "choices": [
@@ -26388,7 +26388,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_wen_zhaoming.jpg",
     "memoryTag": "與康復後的伴侶溫兆明移居暖陽海島，把江湖風波留給年輕人",
     "story": "碧海藍天映著純白沙灘，經歷那場健康驚魂後徹底聽話戒菸減壓的溫兆明，把所有家族投資與茶座事務都穩妥交給可靠門生打理，只保留了每年看一次報告的顧問名銜。此刻他穿著亞麻花襯衫赤腳站在海邊露台，手裡端著兩杯鮮榨果汁走向你。白髮襯著陽光格外瀟灑，他把一份寫上兩人共同名字的海岸居所產權證推到你面前，笑說半輩子都在替別人的夢想點火，從今以後只想全心守著你這束最暖的光。",
     "choices": [
@@ -26924,7 +26924,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_fu_peishan.jpg",
     "memoryTag": "與伴侶傅佩珊在冬日雪屋互許餘生，寫下沒有保留條款的共老承諾",
     "story": "窗外雪花無聲飄落木屋松枝，壁爐裡的木柴噼啪作響。經過那場攜手反擊的風波後，傅佩珊徹底體會到什麼才是一生最值得守護的東西，於是瀟灑辦完退休手續，把整條冬日山谷包了下來陪你過個只看雪景的長假。她從手提箱取出兩份沒有律師章、只用鋼筆寫在手工棉紙上的「餘生互託書」笑著遞給你，說自己起草過無數份防範人心的遺產契約，唯有這一紙承諾不需要任何退場條款。",
     "choices": [
@@ -27451,7 +27451,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_guan_shugen.jpg",
     "memoryTag": "與康健的伴侶根叔在暖陽海灣慢飲清茶，將餘生每陣風都過成晴天",
     "story": "南方小島的冬日陽光暖融融地灑滿白色陽台，經過這段時間悉心調養並減少木工場重活的根叔，氣色紅潤精神十足。海灣裡停泊著當地漁民色彩斑斕的小木船，他在竹桌上重新擺開那隻陪伴半生的麻繩紫砂小壺，只是這回茶盤旁多了一隻與他成雙成對的素雅白瓷杯。他握緊你的手掌貼在溫熱茶壺旁，笑著說大海記住所有經過它的船，而他這一輩子所有的好光景，全都記在了與你朝夕相守的日子裡。",
     "choices": [
@@ -27984,7 +27984,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_su_wanyun.jpg",
     "memoryTag": "在雨夜窗邊與伴侶蘇婉筠分食桂花酒釀並許下白首不離的溫柔註腳",
     "story": "退居二線後的冬至雨夜，書店交給了年輕一代的熟客守護，唯有窗邊那張木桌仍專屬於你們倆。蘇婉筠把那盞陪伴半生的黃銅小夜燈擦得溫潤發亮，披著羊毛披肩倚在你身側翻書，手邊放著只煮給兩個人的桂花酒釀。雨點敲打巷口青石板的節奏安詳緩慢，她合上書頁輕吻你的手背，說這便是人生最溫柔的註腳。",
     "choices": [
@@ -28521,7 +28521,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_mo_yanqing.jpg",
     "memoryTag": "與莫彥清戴上對時同頻的成對機械錶在山腰穹頂下許諾一生相守",
     "story": "經過耐心復健後，莫彥清的手腕雖不復壯年靈巧，卻已足以穩穩牽起你的手。山腰木屋的陽台正對著白色天文穹頂，暮色漸濃時，天邊已亮起金星與初月。他取出一對親手改製好、錶盤背面相互嵌入齒輪紋的機械錶，替你細心扣上錶帶，輕聲嘆道能與摯愛同頻走過這場漫長光陰，便是宇宙給過他最奢華的奇蹟。",
     "choices": [
@@ -29051,7 +29051,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_ma_meifeng.jpg",
     "memoryTag": "在海濱夕陽下接過鳳姨交出的家門鑰匙並許下晚年安穩相守",
     "story": "海風吹散了社區的喧鬧，年逾古稀的馬美鳳終於把整串三十把社區備用鑰匙交給了年輕接班人，只剩下一枚繫著紅繩的黃銅鑰匙留在口袋裡。黃昏的海濱步道被夕陽染成溫柔橘紅，她停下腳步轉身望著相伴多年的你，笑著把那枚自己家的備用鑰匙放進你手心，說照顧了一輩子街坊，往後的歲月只想與你安安穩穩牽手走完。",
     "choices": [
@@ -29581,7 +29581,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_yan_wuyan.jpg",
     "memoryTag": "在海濱晨曦裡陪退休後的摯愛阿無卸下所有警戒安心變老",
     "story": "昨天交還了社區管理室鑰匙，今天是嚴無言三十多年來第一次不必看更錶、不必辨別任何腳步聲的早晨。清晨六點的海濱步道微風清甜，他換上一件溫暖米色針織衫牽起你的手並肩慢步，眼神再也不必習慣性掃視四周警戒。行至觀海長椅停步時，他替你理好被風吹亂的髮絲，低笑說往後每天醒來第一件事，就是牽著身邊這個人喝早茶。",
     "choices": [
@@ -30120,7 +30120,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_orig_qin_lanxin.jpg",
     "memoryTag": "與摯愛秦嵐心在熱帶海島陽光下合寫只屬於兩人的餘生寫生畫冊",
     "story": "歷經半年的畫冊全國巡展圓滿收官，秦嵐心一恢復健康便訂好兩張飛往溫暖海島的單程度假券。白色遮陽傘下海浪閃耀著翡翠光芒，她擺開一本全新的空白硬皮寫生本，在首頁畫下並肩的野百合與雞蛋花，接著抬眼含笑望著坐在對面替她剝芒果的你。她輕聲說以前畫遍世界花草只為追尋春天，現在才發現只要身邊有你，哪裡都是最好的年華。",
     "choices": [
@@ -30648,7 +30648,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_suqing.jpg",
     "memoryTag": "與升任護理主管的愛侶蘇晴舉杯共慶並許下家裡永遠亮著一盞燈的約定",
     "story": "多年後成為街坊口中最可靠護理主管的蘇晴，依然忙碌於整條街的健康守護，只不過如今值班表旁邊總是貼著你倆週末買菜、看展與海邊散步的可愛便條。慶祝升職的溫馨晚餐上，她穿著淡雅連身裙坐在燭光對面，將一張寫滿「下班回家吃熱飯」的專屬門禁卡放進你手心。她柔聲笑道，照顧整條街雖然很累，但只要想到家裡永遠有人留著一盞燈等她，就一點都不辛苦。",
     "choices": [
@@ -31186,7 +31186,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_vip_airport_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_ahao.jpg",
     "memoryTag": "在巡演落幕與度假啟程前接過阿豪獻上的裂紋定情鼓棒並約定一生同拍",
     "story": "萬人體育館的巡演最終場在雷鳴掌聲中落幕，隔天清晨你們已經坐在機場貴賓室準備飛往海島補過遲來的長假。阿豪手裡拎著那對昨晚剛敲出細微裂紋卻光彩奪目的舞台鼓棒，笑著放到桌上並推過兩張印著兩人姓名的登機證。他說昨晚台上千萬盞燈光再亮，他眼神尋找的始終是第一排那個沒缺席的你，往後餘生每一拍節奏都只想與愛人共譜。",
     "choices": [
@@ -31718,7 +31718,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_chen_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_npc_chen.jpg",
     "memoryTag": "在山間木屋的陽光裡讀出陳秘書用鋼筆寫在舊日程夾首頁的餘生晚飯約定",
     "story": "退居二線後的某個山間午後，壁爐火光把原木餐桌照得暖融融。陳秘書端來剛煮好的咖啡，將那本珍藏了幾十年的泛黃舊日程夾推到你掌心。翻開最前頁，當年精確到分鐘的路演與會議紀錄早已被溫柔抹去，只剩下她用鋼筆反覆描寫的一行字——寫著往後每個春夏秋冬，兩個人約好準時回家吃晚飯的時間。她俯身輕吻你的額角，眼神比任何星光都澄澈。",
     "choices": [
@@ -32251,7 +32251,7 @@
     },
     "requiresCrisisSurvived": true,
     "requiresInviteId": "inv_w7_su_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_su_yingxue.jpg",
     "memoryTag": "威尼斯終身致敬夜裡，蘇映雪對著全球鏡頭向台下的你深情告白餘生劇本",
     "story": "威尼斯電影節終身致敬之夜，全世界的轉播鏡頭都對準了舞台中央氣場絕代的蘇映雪。經歷過三十八歲的生死風霜與十餘載相濡以沫，她接過獎座後並沒有照著英文講稿唸下去，而是抬眸穿透燦爛追光，精準望進台下首排你的雙眼。她對著話筒溫柔一笑，聲音透過全球轉播傳遍四海：「很多人問我演過最動人的戲是什麼——最好的劇本，是我與你共度的餘生。」",
     "choices": [
@@ -32775,7 +32775,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_lin_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_lin_xingyao.jpg",
     "memoryTag": "在星空音樂廳全球轉播夜領受林星瑤的最後追光告白，牽手許諾下半生的寧靜樂章",
     "story": "在全球同步轉播的星空音樂廳告別巡禮夜，萬眾矚目之下，林星瑤唱罷最後一個宛如天籟的長音。全場熄燈只留一束溫柔追光，筆直照向二樓包廂裡望著她的你。她摘下耳返，對著話筒輕聲道出心底最深的誓言：「唱遍五大洲，最想留住的聽眾始終只有一位。」散場後的燭光私宴裡，她換下華服笑盈盈地等你戴上永不卸下的情意。",
     "choices": [
@@ -33301,7 +33301,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_lu_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_lu_zhenxiao.jpg",
     "memoryTag": "與康復後的陸震霄十指緊扣漫跑於海濱落日餘暉中，將餘生每一步都走成彼此的冠軍路",
     "story": "康復後的悠長假期，陽光將南國椰林與細白沙灘染成金橘色。昔日在百米跑道風馳電掣的傳奇飛人，如今放慢了所有步伐，十指緊扣牽著你的手，沿著退潮海岸線慢悠悠地並肩慢跑。海浪輕拍腳踝，他停下步子在海天一色的夕陽裡吻上你的唇角，笑稱這個不計時、沒有槍響的慢跑速度，早已刷新他這生最幸福的紀錄。",
     "choices": [
@@ -33827,7 +33827,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_gu_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_gu_tingchuan.jpg",
     "memoryTag": "在雪山木屋壁爐旁聽顧霆川告白：演戲總要喊卡，幸好與你的這場戲永不殺青",
     "story": "雪夜裡的阿爾卑斯木屋溫暖靜謐，壁爐正烘烤著橘皮與松木的香氣。媒體總愛用傳奇讚美顧霆川在銀幕上演活過上百種截然不同的人生，此刻這位被封神的老影帝卻只穿著舒適毛衣，愜意地將頭靠在你肩頭翻看舊相冊。他牽起你的指尖吻了吻，眼中滿載著歷經歲月沉澱的深情笑道：「演戲總要喊卡，幸好與你的這場戲永不殺青。」",
     "choices": [
@@ -34354,7 +34354,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_isa_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_isabella_vale.jpg",
     "memoryTag": "與伊莎貝拉創立以兩人姓氏並列的頂級高訂品牌，成為她一生最昂貴也最珍視的收藏",
     "story": "俯瞰巴黎鐵塔的私人晚宴廳裡，水晶吊燈映著桌上那枚刻有你們兩人姓氏縮寫的新品牌鎏金家徽。多年來橫掃歐亞時尚界的伊莎貝拉，如今把所有輝煌版圖與你徹底綁定在一起。她身著親自為自己縫製的象牙白高訂長裙靠在桌邊，端起香檳倚進你懷裡笑得既驕傲又迷人：「全世界的奢華與目光我都要，但最昂貴的收藏永遠是你的心。」",
     "choices": [
@@ -34879,7 +34879,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_mohan_l06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_chen_mohan.jpg",
     "memoryTag": "在《平行光影》致謝名單只見己名後與陳默寒海濱漫步，收下大導一生光影的終極告白",
     "story": "收山自傳電影《平行光影》全球首映落幕，影迷與影評人都在熱議片尾那張只孤零零印著你姓名的致謝黑屏。你與陳默寒悄然避開媒體長槍短炮，披著暖和羊絨大衣十指緊扣漫步在暮色港灣長廊。海風輕拂他銀白的鬢角，這位不擅用華麗辭藻的大師停下步子，望定你的雙眼低柔微笑道：「我花了一輩子追逐光影，後來才明白，每道光影的終點都只是為了回到你身邊。」",
     "choices": [
@@ -35438,7 +35438,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_victoria_roth.jpg",
     "memoryTag": "與愛人維多利亞隱退阿爾卑斯雪屋並肩走入銀髮歲月",
     "story": "阿爾卑斯山巔積雪皚皚，木屋內爐火正暖。經歷半世紀資本風浪的維多利亞雙鬢已染銀霜，卻依舊優雅動人。她靠在你身邊翻看年輕時一起簽下的第一份併購檔，輕輕把刻著兩人縮寫的家族金戒套進你無名指：「外界都在算計羅斯柴爾德究竟坐擁多少萬億，只有我知道，這一生最暴利也最無悔的投資，就是把餘生交給你。」",
     "choices": [
@@ -35999,7 +35999,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_princess_astrid.jpg",
     "memoryTag": "與摯愛阿斯特麗德褪盡王室繁華在陽光海島攜手白首",
     "story": "南歐私人海島的晨光溫柔灑進白色涼亭，海風帶著柑橘與海鹽的清香。走過半生風雪與流言的阿斯特麗德，此刻只盤著鬆軟銀髮，穿著淡藍連衣裙靠在你肩頭讀早報。她輕輕吻了吻你戴著婚戒的手背，眼神比二十歲初遇那天更清澈：「百年教堂的鐘聲終會停歇，但能像這樣每個清晨醒來都看見你在身邊，才是我這輩子真正擁有的奇蹟。」",
     "choices": [
@@ -36555,7 +36555,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_pres_alexander.jpg",
     "memoryTag": "卸任後與愛人亞歷山大在夕陽海灣長廊漫步宣告餘生只為彼此而活",
     "story": "金黃色夕陽鋪滿港灣石板步道，遠處沒有任何隨行車隊或攝影鏡頭。剛把國家權杖和平交接給繼任者的亞歷山大滿頭銀絲卻神采奕奕，他停下腳步，鄭重將貼身佩戴了半輩子的黃金總統紋章袖扣別在你的袖口上，再自然地牽起你的手往前走：「權力終究要交棒給歷史，棋盤也該收起來了。從今天起我不做世界秩序的執棋者，餘生只專心做你一個人的伴侶。」",
     "choices": [
@@ -37118,7 +37118,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rebirth_sanctum.png",
+    "sceneBg": "assets/game/cg/events/evt_lover_finale_apex_elena_von.jpg",
     "memoryTag": "在量子聖殿與愛人艾琳娜交換幾何對戒約定跨越所有世界線相認",
     "story": "觀測聖殿內不再有任何刺耳警報，只剩下柔和星光如水波般緩緩流動。兩鬢斑白的艾琳娜關掉最後一組演算視窗，轉身替你戴上一枚極簡莫比烏斯環幾何鉑金戒指，自己指間也戴著同款。她笑著倚進你懷裡，聲音輕柔得像量子低語：「我終於把所有謎題都解開了——不管未來宇宙或世界線還會重啟多少次，我的海馬迴都會先於理智一步，在人海裡率先認出你的名字。」",
     "choices": [
