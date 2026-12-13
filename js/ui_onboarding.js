@@ -115,6 +115,14 @@ const CONTEXT_TIPS = {
     title: '⚡ 流派主動技解鎖（技能達 Lv.40）',
     text: '你的拿手技能突破 Lv.40 了！可從主房間右側快捷鈕或頂欄「⚡ 主動技」施放強力主動技，關鍵時刻扭轉局勢。',
   },
+  npc_invite_block: {
+    title: '💌 首次出現限時 NPC 邀約方塊',
+    text: '右欄出現了限時專屬事件方塊（過期即錯過）！必須先將該親友的陪伴方塊放入棋盤才會解鎖，兩者同時在場結算就能觸發專屬劇情並刻錄共同回憶。',
+  },
+  npc_silhouette_clues: {
+    title: '🔮 首次發現未結識人物剪影線索',
+    text: '不同人生路線會遇見不同夥伴！展開電話簿下方的「未結識剪影與邂逅線索」，即可查看走哪條技能或活動路線能邂逅還沒認識的關鍵人物。',
+  },
 };
 
 export function createOnboardingUI({ getState, gameData, actions, helpers }) {

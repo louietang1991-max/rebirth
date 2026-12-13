@@ -2645,6 +2645,10 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
 
     const inviteDefs = typeof actions.getNpcInviteBlockDefs === 'function' ? actions.getNpcInviteBlockDefs() : [];
+    if (inviteDefs.length > 0 && onboardingUI && typeof onboardingUI.showContextTip === 'function') {
+      const bpEl = document.getElementById('modal-backpack');
+      if (bpEl && !bpEl.hidden) onboardingUI.showContextTip('npc_invite_block');
+    }
     const inviteSectionHtml = inviteDefs.length > 0
       ? `
         <section class="bp-invite-section" aria-label="限時即時邀約方塊">
@@ -5604,6 +5608,10 @@ export function initRoomUI({ getState, gameData, actions }) {
           })
           .sort((a, b) => num(a.meetAge, 6) - num(b.meetAge, 6))
           .slice(0, 16);
+        if (unmetClues.length > 0 && onboardingUI && typeof onboardingUI.showContextTip === 'function') {
+          const phoneEl = document.getElementById('modal-phone');
+          if (phoneEl && !phoneEl.hidden) onboardingUI.showContextTip('npc_silhouette_clues');
+        }
         const clueHtml = unmetClues.length > 0
           ? `<details class="phone-silhouette-box">
               <summary class="phone-silhouette-box__head">🔮 未結識人物剪影與邂逅線索（目前／近期可遇 ${unmetClues.length} 位 · 走對應路線即可邂逅）</summary>
