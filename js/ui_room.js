@@ -1154,26 +1154,65 @@ export function initRoomUI({ getState, gameData, actions }) {
     `;
   }
 
-  const DIEGETIC_TIER1_SPRITES = {
-    bed: './assets/game/furniture/diegetic_tier1_bed.png',
-    desk: './assets/game/furniture/diegetic_tier1_desk.png',
-    bookshelf: './assets/game/furniture/diegetic_tier1_bookshelf.png',
-    mirror: './assets/game/furniture/diegetic_tier1_mirror.png',
-    phone: './assets/game/furniture/diegetic_tier1_phone.png',
-    drawer: './assets/game/furniture/diegetic_tier1_drawer.png',
+  const DIEGETIC_ROOMS = {
+    1: {
+      bg: './assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg',
+      sprites: {
+        bed: './assets/game/furniture/diegetic_tier1_bed.png',
+        desk: './assets/game/furniture/diegetic_tier1_desk.png',
+        bookshelf: './assets/game/furniture/diegetic_tier1_bookshelf.png',
+        mirror: './assets/game/furniture/diegetic_tier1_mirror.png',
+        phone: './assets/game/furniture/diegetic_tier1_phone.png',
+        drawer: './assets/game/furniture/diegetic_tier1_drawer.png',
+      },
+    },
+    2: {
+      bg: './assets/game/backgrounds/rooms/bg_room_tier2_empty.jpg',
+      sprites: {
+        bed: './assets/game/furniture/diegetic_tier2_bed.png',
+        desk: './assets/game/furniture/diegetic_tier2_desk.png',
+        bookshelf: './assets/game/furniture/diegetic_tier2_bookshelf.png',
+        mirror: './assets/game/furniture/diegetic_tier2_mirror.png',
+        phone: './assets/game/furniture/diegetic_tier2_phone.png',
+        drawer: './assets/game/furniture/diegetic_tier2_drawer.png',
+      },
+    },
+    3: {
+      bg: './assets/game/backgrounds/rooms/bg_room_tier3_empty.jpg',
+      sprites: {
+        bed: './assets/game/furniture/diegetic_tier3_bed.png',
+        desk: './assets/game/furniture/diegetic_tier3_desk.png',
+        bookshelf: './assets/game/furniture/diegetic_tier3_bookshelf.png',
+        mirror: './assets/game/furniture/diegetic_tier3_mirror.png',
+        phone: './assets/game/furniture/diegetic_tier3_phone.png',
+        drawer: './assets/game/furniture/diegetic_tier3_drawer.png',
+      },
+    },
+    4: {
+      bg: './assets/game/backgrounds/rooms/bg_room_tier4_empty.jpg',
+      sprites: {
+        bed: './assets/game/furniture/diegetic_tier4_bed.png',
+        desk: './assets/game/furniture/diegetic_tier4_desk.png',
+        bookshelf: './assets/game/furniture/diegetic_tier4_bookshelf.png',
+        mirror: './assets/game/furniture/diegetic_tier4_mirror.png',
+        phone: './assets/game/furniture/diegetic_tier4_phone.png',
+        drawer: './assets/game/furniture/diegetic_tier4_drawer.png',
+      },
+    },
   };
 
   function renderRoomArt() {
     const { run } = state();
     const manifest = gameData.assetsManifest;
     const tier = computeHousingTier(run);
-    const useDiegetic = tier === 1;
+    const diegeticRoom = DIEGETIC_ROOMS[tier] || DIEGETIC_ROOMS[1];
+    const useDiegetic = Boolean(diegeticRoom);
     const scene = document.getElementById('room-scene');
     if (scene) {
       scene.dataset.roomTier = String(tier);
       scene.dataset.diegetic = useDiegetic ? 'true' : 'false';
       const bgUrl = useDiegetic
-        ? './assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg'
+        ? diegeticRoom.bg
         : resolveRoomBackground(tier, manifest);
       if (bgUrl) {
         scene.dataset.hasBg = 'true';
@@ -1188,7 +1227,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     for (const artEl of document.querySelectorAll('.room-object__art[data-art]')) {
       const kind = artEl.dataset.art;
       const spriteUrl = useDiegetic
-        ? DIEGETIC_TIER1_SPRITES[kind]
+        ? diegeticRoom.sprites[kind]
         : resolveFurnitureSprite(kind, tier, manifest);
       if (spriteUrl) {
         const img = document.createElement('img');

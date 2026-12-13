@@ -16,7 +16,10 @@
     "./assets/game/backgrounds/rooms/bg_room_tier2_apartment.jpg",
     "./assets/game/backgrounds/rooms/bg_room_tier3_villa.jpg",
     "./assets/game/backgrounds/rooms/bg_room_tier4_estate.jpg",
-    "./assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg"
+    "./assets/game/backgrounds/rooms/bg_room_tier1_empty.jpg",
+    "./assets/game/backgrounds/rooms/bg_room_tier2_empty.jpg",
+    "./assets/game/backgrounds/rooms/bg_room_tier3_empty.jpg",
+    "./assets/game/backgrounds/rooms/bg_room_tier4_empty.jpg"
   ],
   "scenes": [
     "./assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
@@ -891,6 +894,30 @@
       "./assets/game/furniture/diegetic_tier1_mirror.png",
       "./assets/game/furniture/diegetic_tier1_phone.png",
       "./assets/game/furniture/diegetic_tier1_drawer.png"
+    ],
+    "diegetic_tier2": [
+      "./assets/game/furniture/diegetic_tier2_bed.png",
+      "./assets/game/furniture/diegetic_tier2_desk.png",
+      "./assets/game/furniture/diegetic_tier2_bookshelf.png",
+      "./assets/game/furniture/diegetic_tier2_mirror.png",
+      "./assets/game/furniture/diegetic_tier2_phone.png",
+      "./assets/game/furniture/diegetic_tier2_drawer.png"
+    ],
+    "diegetic_tier3": [
+      "./assets/game/furniture/diegetic_tier3_bed.png",
+      "./assets/game/furniture/diegetic_tier3_desk.png",
+      "./assets/game/furniture/diegetic_tier3_bookshelf.png",
+      "./assets/game/furniture/diegetic_tier3_mirror.png",
+      "./assets/game/furniture/diegetic_tier3_phone.png",
+      "./assets/game/furniture/diegetic_tier3_drawer.png"
+    ],
+    "diegetic_tier4": [
+      "./assets/game/furniture/diegetic_tier4_bed.png",
+      "./assets/game/furniture/diegetic_tier4_desk.png",
+      "./assets/game/furniture/diegetic_tier4_bookshelf.png",
+      "./assets/game/furniture/diegetic_tier4_mirror.png",
+      "./assets/game/furniture/diegetic_tier4_phone.png",
+      "./assets/game/furniture/diegetic_tier4_drawer.png"
     ]
   },
   "luxury": [
