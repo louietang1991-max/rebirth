@@ -3944,6 +3944,51 @@ body {
   font-weight: 600;
 }
 
+/* 創角路線前瞻提示（純表層 Token） */
+#modal-onboarding .onboard-route-hint {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+}
+
+/* 觀測者記憶室：真結局探索線索（嚴守裏層 --obs-* Token） */
+#modal-observer .observer-clue-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--obs-border);
+  background: var(--obs-surface);
+  color: var(--obs-ink);
+}
+
+#modal-observer .observer-clue-box__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--obs-gold);
+  margin-bottom: 6px;
+}
+
+#modal-observer .observer-clue-box__list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--obs-ink-muted);
+}
+
+#modal-observer .observer-clue-box__list strong {
+  color: var(--obs-ink);
+}
+
 
 
 

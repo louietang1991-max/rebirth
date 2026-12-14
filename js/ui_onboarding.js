@@ -499,6 +499,17 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
                   </button>`
                 ).join('')}
               </div>
+              ${(() => {
+                const routeHints = {
+                  study: '📘 學習線：易結識學霸／醫研圈人物，解鎖高分獎學金與頂尖學術期刊。',
+                  work: '💼 工作／投資線：易結識商界與創投圈人物，直通個人創業 IPO 與家族辦公室。',
+                  art: '🎨 藝術線：易結識藝文與演藝圈人物，解鎖畫展策展與暢銷作品。',
+                  social: '💬 社交線：易拓寬多元生活圈，獲得更多人物引薦減免與摯友連攜。',
+                };
+                return curLove && routeHints[curLove]
+                  ? `<div class="onboard-route-hint">${esc(routeHints[curLove])}</div>`
+                  : '';
+              })()}
             </div>
             <div class="onboard-gender-group">
               <span class="onboard-gender-lbl">🌧️「這一輩子，我不再沉迷、最抗拒……」<small>（放該領域方塊：心態 -6、正心態回復減半；家人與休養豁免）</small></span>

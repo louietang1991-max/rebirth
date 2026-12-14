@@ -7314,6 +7314,13 @@ export function initRoomUI({ getState, gameData, actions }) {
           《星光之外：零號世界線》解鎖進度：輪迴周目 ${summary.runCount}/${req.minRunCount || 2} · 生還死劫 ${summary.crises.survivedCount}/${req.minSurvivedCrises} · 改寫世界線專案 ${summary.worldlineRewrites}/${req.minWorldlineRewrites} · ARK-OS 日誌 ${summary.arkLogs.collectedCount}/${req.minArkLogs}
           ${summary.zeroWorldline.canEnter ? ' → ★ 條件已達成！點擊右下角按鈕即可踏入零號世界線。' : ''}
         </div>
+        <div class="observer-clue-box">
+          <div class="observer-clue-box__title">🔭 真結局與零號世界線探索線索</div>
+          <ul class="observer-clue-box__list">
+            <li><strong>《方舟領航員》真結局：</strong>完成核心金色夥伴們的心結任務，同時保持初心不被世俗貪念吞噬（世俗分低於 80,000，無需追求巨額財富）。</li>
+            <li><strong>《星光之外：零號世界線》4 大條件指引：</strong>① 開啟第 2 周目以上 ② 生還並突破九大死亡危機 ③ 成年後於家族辦公室資助完成世界專案 ④ 透過時代浪潮動用超時代遺物、達成單軌 3 連勝（時代造浪者）或於高周目突破刮刮卡干擾，收集 <strong>ARK-OS 異常日誌</strong>。</li>
+          </ul>
+        </div>
       `;
     } else if (ui.observerTab === 'badges') {
       const badgeCards = summary.achievements.items

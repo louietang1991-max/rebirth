@@ -276,7 +276,7 @@ export function createExperienceUI({ getState, gameData, actions, helpers }) {
   function renderRoomGoalNote() {
     const el = document.getElementById('room-goal-note');
     if (!el) return;
-    const { run } = getState();
+    const { meta, run } = getState();
     if (!run || !run.alive) {
       el.hidden = true;
       return;
@@ -286,6 +286,33 @@ export function createExperienceUI({ getState, gameData, actions, helpers }) {
     const nonMandCount = placed.filter((b) => b && !b.isMandatory).length;
     const hasNpcPlaced = placed.some((b) => b && b.isNpcBlock);
     const maxSkill = Math.max(0, ...Object.values(run.skills || {}).map((v) => num(v)));
+
+    const urgentGoals = [];
+    const pState = run.parents;
+    if (pState && !pState.disabled) {
+      if (!pState.reconciled && !pState.divorced && age >= 12 && age <= 17) {
+        urgentGoals.push({ done: false, text: '👨‍👩‍👧 雙親裂痕前兆：適時陪父母並在家庭事件居中調解' });
+      } else if (pState.reconciled && num(pState.neglectTurns) >= 3 && (pState.fatherAlive || pState.motherAlive)) {
+        urgentGoals.push({ done: false, text: '👨‍👩‍👧 雙親思念提醒：記得在時間背包安排「陪伴父母」防疏離' });
+      }
+    }
+    if (num(meta?.runCount, 1) >= 2) {
+      const knownCrises = new Set(Array.isArray(meta?.knownNpcCrises) ? meta.knownNpcCrises : []);
+      const triggeredCrises = new Set(Array.isArray(run.npcCrises?.triggeredIds) ? run.npcCrises.triggeredIds : []);
+      const rescuedCrises = new Set(Array.isArray(run.npcCrises?.rescuedIds) ? run.npcCrises.rescuedIds : []);
+      const crisisWatch = [
+        { id: 'npc_crisis_linche_26', npcName: '林澈', triggerAge: 26, tip: '先結識陪伴或備 $50 萬' },
+        { id: 'npc_crisis_rachel_32', npcName: '黃詠詩', triggerAge: 32, tip: '社交體格或備 $800 萬' },
+        { id: 'npc_crisis_su_yingxue_38', npcName: '蘇映雪', triggerAge: 38, tip: '藝文人脈或備 $5,000 萬' },
+        { id: 'npc_crisis_ethan_47', npcName: '陳醫生', triggerAge: 47, tip: '先結識科研或私人醫療' },
+      ];
+      for (const cw of crisisWatch) {
+        if (!knownCrises.has(cw.id) || triggeredCrises.has(cw.id) || rescuedCrises.has(cw.id)) continue;
+        if (age >= cw.triggerAge - 2 && age <= cw.triggerAge) {
+          urgentGoals.push({ done: false, text: `⚠️ 宿命倒數：${cw.npcName} ${cw.triggerAge} 歲死劫將至（${cw.tip}）` });
+        }
+      }
+    }
 
     let stageTitle = '🌱 求學期目標';
     let goals = [];
@@ -328,11 +355,12 @@ export function createExperienceUI({ getState, gameData, actions, helpers }) {
       ];
     }
 
+    const finalGoals = [...urgentGoals, ...goals];
     el.hidden = false;
     el.innerHTML = `
       <div class="room-goal-note__head">${stageTitle}</div>
       <ul class="room-goal-note__list">
-        ${goals
+        ${finalGoals
           .map(
             (g) => `<li class="${g.done ? 'is-done' : ''}">${g.done ? '✅' : '⬜'} ${esc(g.text)}</li>`
           )
