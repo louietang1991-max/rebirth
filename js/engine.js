@@ -2429,57 +2429,172 @@ export function getBackpackDimsForAge(age, body = 10, hasButler = false) {
 const SKILL_NAME_MAP = { study: '學習', work: '職場', invest: '投資', social: '社交', art: '藝術' };
 
 export function getActivityUnlockStatus(run, activity, gameData, meta = null) {
-  if (!isObj(activity)) return { unlocked: false, canUnlock: false, unmetReasons: ['活動不存在'], costMoney: 0, discoveredInPastRun: false };
+  if (!isObj(activity)) {
+    return {
+      unlocked: false,
+      canUnlock: false,
+      unmetReasons: ['活動不存在'],
+      conditions: [],
+      costMoney: 0,
+      baseCostMoney: 0,
+      discoveredInPastRun: false,
+      freeTags: [],
+    };
+  }
   const discoveredInPastRun =
     isObj(meta) && Array.isArray(meta.discoveredActivities) && meta.discoveredActivities.includes(activity.id);
 
   if (activity.isMandatory || !isObj(activity.unlock)) {
-    return { unlocked: true, canUnlock: true, unmetReasons: [], costMoney: 0, discoveredInPastRun };
+    return {
+      unlocked: true,
+      canUnlock: true,
+      unmetReasons: [],
+      conditions: [],
+      costMoney: 0,
+      baseCostMoney: 0,
+      discoveredInPastRun,
+      freeTags: [],
+    };
   }
   prepareRun(run);
   if (run.unlockedActivities.includes(activity.id)) {
-    return { unlocked: true, canUnlock: true, unmetReasons: [], costMoney: 0, discoveredInPastRun };
+    return {
+      unlocked: true,
+      canUnlock: true,
+      unmetReasons: [],
+      conditions: [],
+      costMoney: 0,
+      baseCostMoney: 0,
+      discoveredInPastRun,
+      freeTags: [],
+    };
   }
 
   const u = activity.unlock;
-  const baseCost = Math.max(0, toNum(u.costMoney));
-  const costMoney = discoveredInPastRun ? Math.round(baseCost * 0.7) : baseCost;
+  const rawBaseCost = Math.max(0, toNum(u.costMoney));
+  let costMoney = discoveredInPastRun ? Math.round(rawBaseCost * 0.7) : rawBaseCost;
   const unmetReasons = [];
+  const conditions = [];
+  const freeTags = [];
 
-  if (activity.minAge !== undefined && toNum(run.age) < toNum(activity.minAge)) {
-    unmetReasons.push(`需達 ${activity.minAge} 歲`);
+  if (activity.minAge !== undefined) {
+    const minAge = toNum(activity.minAge);
+    const curAge = toNum(run.age);
+    const met = curAge >= minAge;
+    conditions.push({ met, text: `年齡達 ${minAge} 歲（目前 ${Math.floor(curAge)} 歲）` });
+    if (!met) unmetReasons.push(`需達 ${minAge} 歲`);
   }
+
   if (!discoveredInPastRun) {
-    if (u.requireExamScore !== undefined && toNum(run.bestExamScore) < toNum(u.requireExamScore)) {
-      unmetReasons.push(`需考試檢定曾達 ${u.requireExamScore} 分（目前最高 ${toNum(run.bestExamScore)}）`);
+    if (u.requireExamScore !== undefined) {
+      const reqEx = toNum(u.requireExamScore);
+      const curEx = toNum(run.bestExamScore);
+      const met = curEx >= reqEx;
+      conditions.push({ met, text: `考試檢定最高達 ${reqEx} 分（目前 ${curEx}）` });
+      if (!met) unmetReasons.push(`需考試檢定曾達 ${reqEx} 分（目前最高 ${curEx}）`);
     }
     if (isObj(u.requireSkill)) {
-      const cur = toNum(run.skills && run.skills[u.requireSkill.key]);
+      const cur = Math.floor(toNum(run.skills && run.skills[u.requireSkill.key]));
       const req = toNum(u.requireSkill.value);
-      if (cur < req) {
-        unmetReasons.push(`需${SKILL_NAME_MAP[u.requireSkill.key] || u.requireSkill.key}技能 ≥ ${req}（目前 ${cur}）`);
-      }
+      const label = SKILL_NAME_MAP[u.requireSkill.key] || u.requireSkill.key;
+      const met = cur >= req;
+      conditions.push({ met, text: `${label}技能 ≥ ${req}（目前 ${cur}）` });
+      if (!met) unmetReasons.push(`需${label}技能 ≥ ${req}（目前 ${cur}）`);
     }
     if (isObj(u.requireActivity)) {
       const reqId = u.requireActivity.id;
       const reqCount = toNum(u.requireActivity.count) || 1;
       const curCount = toNum(run.activityUsage && run.activityUsage[reqId]);
-      if (curCount < reqCount) {
-        const reqAct = findById(gameData && gameData.activities, reqId);
-        unmetReasons.push(`需先進行「${reqAct ? reqAct.name : reqId}」${reqCount} 次（目前 ${curCount}/${reqCount}）`);
-      }
+      const reqAct = findById(gameData && gameData.activities, reqId);
+      const reqName = reqAct ? reqAct.name : reqId;
+      const met = curCount >= reqCount;
+      conditions.push({ met, text: `進行「${reqName}」${reqCount} 次（目前 ${curCount}/${reqCount}）` });
+      if (!met) unmetReasons.push(`需先進行「${reqName}」${reqCount} 次（目前 ${curCount}/${reqCount}）`);
     }
   }
-  if (costMoney > 0 && toNum(run.money) < costMoney) {
-    unmetReasons.push(`金錢不足（需要 $${costMoney}）`);
+
+  // 多元減免／免費解鎖途徑：時間累積（freeByTime）、考試優異保送（freeByExam）、NPC 關係引薦（npcSponsor）
+  let timeFreeMet = false;
+  let examFreeMet = false;
+  let sponsorMet = false;
+  let sponsorLabel = '';
+
+  if (isObj(u.freeByTime) && u.freeByTime.id) {
+    const fId = u.freeByTime.id;
+    const fCount = toNum(u.freeByTime.count) || 3;
+    const curUse = toNum(run.activityUsage && run.activityUsage[fId]);
+    const fAct = findById(gameData && gameData.activities, fId);
+    const fName = fAct ? fAct.name : fId;
+    if (curUse >= fCount) {
+      timeFreeMet = true;
+      costMoney = 0;
+      freeTags.push(`⏳ 時間熟練免費（${fName} ${curUse}/${fCount}）`);
+    } else {
+      conditions.push({ met: false, text: `省錢途徑：多做「${fName}」至 ${fCount} 次可免費領悟（目前 ${curUse}/${fCount}）` });
+    }
+  }
+
+  if (!timeFreeMet && u.freeByExam !== undefined) {
+    const fEx = toNum(u.freeByExam);
+    const curEx = toNum(run.bestExamScore);
+    if (curEx >= fEx) {
+      examFreeMet = true;
+      costMoney = 0;
+      freeTags.push(`🎓 考試 ≥ ${fEx} 資優免費`);
+    } else {
+      conditions.push({ met: false, text: `省錢途徑：考試曾達 ${fEx} 分可免學費（目前 ${curEx}）` });
+    }
+  }
+
+  if (!timeFreeMet && !examFreeMet && isObj(u.npcSponsor) && u.npcSponsor.npcId) {
+    const sp = u.npcSponsor;
+    const npcDef = findById(gameData && gameData.npcs, sp.npcId);
+    const npcName = npcDef ? npcDef.name : sp.npcId;
+    const reqAff = toNum(sp.minAffection, 40);
+    const disc = Math.max(0.1, Math.min(1, toNum(sp.discountRate, 1)));
+    const stNpc = run.npcState?.[sp.npcId];
+    const curAff = stNpc && stNpc.met && !stNpc.deceased ? Math.floor(toNum(stNpc.affection)) : 0;
+    const metSp = Boolean(stNpc && stNpc.met && !stNpc.deceased && curAff >= reqAff);
+    const discText = disc >= 1 ? '免費引薦' : `${Math.round((1 - disc) * 10)} 折優惠`;
+    if (metSp) {
+      sponsorMet = true;
+      costMoney = disc >= 1 ? 0 : Math.round(costMoney * (1 - disc));
+      sponsorLabel = `🤝 ${npcName} ${discText}`;
+      freeTags.push(sponsorLabel);
+    } else {
+      conditions.push({
+        met: false,
+        text: `人脈途徑：${npcName} 好感達 ${reqAff} 可獲${discText}（目前 ${stNpc?.met ? curAff : '未結識'}）`,
+      });
+    }
+  }
+
+  if (timeFreeMet || examFreeMet || sponsorMet) {
+    for (const tag of freeTags) conditions.push({ met: true, text: tag });
+  }
+
+  if (costMoney > 0) {
+    const hasMoney = toNum(run.money) >= costMoney;
+    conditions.push({
+      met: hasMoney,
+      text: `解鎖費用 $${costMoney.toLocaleString('en-US')}${discoveredInPastRun ? '（前世 7 折）' : ''}`,
+    });
+    if (!hasMoney) {
+      unmetReasons.push(`金錢不足（需要 $${costMoney}）`);
+    }
+  } else {
+    conditions.push({ met: true, text: '解鎖費用：$0（已達成免費用途徑）' });
   }
 
   return {
     unlocked: false,
     canUnlock: unmetReasons.length === 0,
     unmetReasons,
+    conditions,
     costMoney,
+    baseCostMoney: rawBaseCost,
     discoveredInPastRun,
+    freeTags,
   };
 }
 
@@ -2498,9 +2613,14 @@ export function unlockActivity(run, meta, activity, gameData) {
     if (!meta.discoveredActivities.includes(activity.id)) meta.discoveredActivities.push(activity.id);
     saveMeta(meta);
   }
-  pushLog(run, `解鎖新活動：「${activity.name}」${status.costMoney > 0 ? `（花費 $${status.costMoney}${status.discoveredInPastRun ? '·前世7折' : ''}）` : ''}。`, 'system');
+  const tagNote = Array.isArray(status.freeTags) && status.freeTags.length > 0 ? ` · ${status.freeTags.join('／')}` : '';
+  pushLog(
+    run,
+    `解鎖新活動：「${activity.name}」${status.costMoney > 0 ? `（花費 $${status.costMoney}${status.discoveredInPastRun ? '·前世7折' : ''}${tagNote}）` : `（免費解鎖${tagNote}）`}。`,
+    'system'
+  );
   saveRun(run);
-  return { ok: true, costMoney: status.costMoney, discoveredInPastRun: status.discoveredInPastRun };
+  return { ok: true, costMoney: status.costMoney, discoveredInPastRun: status.discoveredInPastRun, freeTags: status.freeTags };
 }
 
 /* ------------------------------------------------------------------ */

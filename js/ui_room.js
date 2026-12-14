@@ -2091,6 +2091,24 @@ export function initRoomUI({ getState, gameData, actions }) {
     return true;
   }
 
+  function renderUnlockChecklistHtml(st) {
+    const conds = Array.isArray(st?.conditions) ? st.conditions : [];
+    if (conds.length === 0) {
+      return st?.unmetReasons?.length
+        ? `<div class="tree-card__reasons">${esc(st.unmetReasons.join(' · '))}</div>`
+        : '';
+    }
+    return `<ul class="tree-card__conds">${conds
+      .map((c) => `<li class="tree-card__cond ${c.met ? 'is-met' : 'is-unmet'}">${c.met ? '✅' : '⬜'} ${esc(c.text)}</li>`)
+      .join('')}</ul>`;
+  }
+
+  function renderUnlockBtnLabel(st) {
+    if (st.costMoney > 0) return `解鎖 ($${st.costMoney.toLocaleString('en-US')})`;
+    if (Array.isArray(st.freeTags) && st.freeTags.length > 0) return '✨ 免費解鎖';
+    return '免費解鎖';
+  }
+
   function getFogState(act) {
     const st = actions.getActivityUnlockStatus(act.id);
     if (st.unlocked) return { mode: 'unlocked', st };
@@ -2215,9 +2233,9 @@ export function initRoomUI({ getState, gameData, actions }) {
                 st.unlocked
                   ? '<div style="color:#1f7a43;font-weight:700;">✓ 已解鎖（切換到「可用方塊」即可放置）</div>'
                   : `
-                    ${st.unmetReasons.length ? `<div class="tree-card__reasons">${esc(st.unmetReasons.join(' · '))}</div>` : ''}
+                    ${renderUnlockChecklistHtml(st)}
                     <button class="px-btn px-btn--tiny ${st.canUnlock ? 'px-btn--accent' : ''}" type="button" data-unlock-act="${esc(act.id)}" ${st.canUnlock ? '' : 'disabled'}>
-                      ${st.costMoney > 0 ? `解鎖 ($${st.costMoney})` : '解鎖'}
+                      ${renderUnlockBtnLabel(st)}
                     </button>
                   `
               }
@@ -6487,9 +6505,9 @@ export function initRoomUI({ getState, gameData, actions }) {
                   mode === 'unlocked'
                     ? '<div style="color:#1f7a43;font-weight:700;font-size:11px;">✓ 已解鎖</div>'
                     : `<div>
-                        ${st.unmetReasons.length ? `<div class="tree-card__reasons" style="margin-bottom:4px;">${esc(st.unmetReasons.join(' · '))}</div>` : ''}
+                        ${renderUnlockChecklistHtml(st)}
                         <button class="px-btn px-btn--tiny ${st.canUnlock ? 'px-btn--accent' : ''}" style="width:100%;" type="button" data-tree-unlock="${esc(act.id)}" ${st.canUnlock ? '' : 'disabled'}>
-                          ${st.costMoney > 0 ? `解鎖 ($${st.costMoney})` : '解鎖'}
+                          ${renderUnlockBtnLabel(st)}
                         </button>
                       </div>`
                 }

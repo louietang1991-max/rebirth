@@ -269,7 +269,12 @@
     "color": "#3A7BD5",
     "unlock": {
       "costMoney": 200,
-      "desc": "需 10 歲以上並支付學費 $200 解鎖"
+      "desc": "需 10 歲以上並支付學費 $200 解鎖",
+      "freeByTime": {
+        "id": "mandatory_school_class",
+        "count": 4
+      },
+      "freeByExam": 14
     },
     "cost": {
       "energy": 12,
@@ -322,7 +327,12 @@
     "color": "#2E86DE",
     "unlock": {
       "costMoney": 200,
-      "desc": "需 10 歲以上並支付學費 $200 解鎖"
+      "desc": "需 10 歲以上並支付學費 $200 解鎖",
+      "freeByTime": {
+        "id": "act_read_books",
+        "count": 3
+      },
+      "freeByExam": 14
     },
     "cost": {
       "energy": 11,
@@ -380,7 +390,12 @@
     "unlock": {
       "costMoney": 600,
       "requireExamScore": 16,
-      "desc": "需考試檢定曾達 16 分以上，並花費 $600 解鎖"
+      "desc": "需考試檢定曾達 16 分以上，並花費 $600 解鎖",
+      "npcSponsor": {
+        "npcId": "golden_npc_linche",
+        "minAffection": 40,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 15,
@@ -442,7 +457,13 @@
         "id": "act_tutor_elite",
         "count": 2
       },
-      "desc": "需完成名校私教衝刺 2 次、學習技能 ≥ 35，並投入 $6,000 研究經費解鎖"
+      "desc": "需完成名校私教衝刺 2 次、學習技能 ≥ 35，並投入 $6,000 研究經費解鎖",
+      "requireExamScore": 18,
+      "npcSponsor": {
+        "npcId": "golden_npc_linche",
+        "minAffection": 65,
+        "discountRate": 0.5
+      }
     },
     "cost": {
       "energy": 14,
@@ -535,7 +556,11 @@
     "color": "#26A69A",
     "unlock": {
       "costMoney": 150,
-      "desc": "需 8 歲以上，支付場館證 $150 解鎖"
+      "desc": "需 8 歲以上，支付場館證 $150 解鎖",
+      "freeByTime": {
+        "id": "act_sport_jog",
+        "count": 3
+      }
     },
     "cost": {
       "energy": 12,
@@ -592,7 +617,11 @@
         "id": "act_sport_jog",
         "count": 1
       },
-      "desc": "需進行過慢跑 1 次，並花費 $150 購買裝備解鎖"
+      "desc": "需進行過慢跑 1 次，並花費 $150 購買裝備解鎖",
+      "freeByTime": {
+        "id": "act_sport_jog",
+        "count": 4
+      }
     },
     "cost": {
       "energy": 14,
@@ -652,7 +681,16 @@
         "id": "act_sport_jog",
         "count": 2
       },
-      "desc": "需 16 歲以上、慢跑達 2 次，並付會費 $400 解鎖"
+      "desc": "需 16 歲以上、慢跑達 2 次，並付會費 $400 解鎖",
+      "freeByTime": {
+        "id": "act_sport_jog",
+        "count": 6
+      },
+      "npcSponsor": {
+        "npcId": "golden_npc_klay",
+        "minAffection": 45,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 16,
@@ -852,7 +890,11 @@
         "id": "act_art_watercolor",
         "count": 2
       },
-      "desc": "需完成水彩畫 2 次，並花費 $250 解鎖"
+      "desc": "需完成水彩畫 2 次，並花費 $250 解鎖",
+      "freeByTime": {
+        "id": "act_art_watercolor",
+        "count": 4
+      }
     },
     "cost": {
       "energy": 10,
@@ -913,7 +955,11 @@
         "id": "act_art_sketch",
         "count": 2
       },
-      "desc": "需完成素描 2 次，並花費 $500 購置畫架解鎖"
+      "desc": "需完成素描 2 次，並花費 $500 購置畫架解鎖",
+      "freeByTime": {
+        "id": "act_art_sketch",
+        "count": 4
+      }
     },
     "cost": {
       "energy": 14,
@@ -972,7 +1018,12 @@
         "id": "act_art_oil",
         "count": 2
       },
-      "desc": "需完成油畫創作 2 次、藝術技能 ≥ 35，並投入 $8,000 策展經費解鎖"
+      "desc": "需完成油畫創作 2 次、藝術技能 ≥ 35，並投入 $8,000 策展經費解鎖",
+      "npcSponsor": {
+        "npcId": "golden_npc_vienna",
+        "minAffection": 60,
+        "discountRate": 0.5
+      }
     },
     "cost": {
       "energy": 12,
@@ -1084,7 +1135,16 @@
         "id": "act_music_piano",
         "count": 2
       },
-      "desc": "需練習鋼琴 2 次，並花費 $450 購入小提琴解鎖"
+      "desc": "需練習鋼琴 2 次，並花費 $450 購入小提琴解鎖",
+      "freeByTime": {
+        "id": "act_music_piano",
+        "count": 4
+      },
+      "npcSponsor": {
+        "npcId": "golden_npc_joyce",
+        "minAffection": 45,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 11,
@@ -1613,7 +1673,16 @@
         "id": "act_soc_call",
         "count": 1
       },
-      "desc": "需打過電話 1 次並花費 $100 解鎖約吃飯"
+      "desc": "需打過電話 1 次並花費 $100 解鎖約吃飯",
+      "freeByTime": {
+        "id": "act_soc_call",
+        "count": 3
+      },
+      "npcSponsor": {
+        "npcId": "golden_npc_dave",
+        "minAffection": 35,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 7,
@@ -1669,7 +1738,11 @@
         "id": "act_soc_dinner",
         "count": 1
       },
-      "desc": "需約吃飯 1 次並花費 $200 解鎖看戲"
+      "desc": "需約吃飯 1 次並花費 $200 解鎖看戲",
+      "freeByTime": {
+        "id": "act_soc_dinner",
+        "count": 3
+      }
     },
     "cost": {
       "energy": 8,
@@ -2050,7 +2123,11 @@
         "id": "act_read_books",
         "count": 2
       },
-      "desc": "需看課外書 2 次，並花費 $80 購置筆記鋼筆解鎖"
+      "desc": "需看課外書 2 次，並花費 $80 購置筆記鋼筆解鎖",
+      "freeByTime": {
+        "id": "act_read_books",
+        "count": 4
+      }
     },
     "cost": {
       "energy": 7
@@ -2102,7 +2179,8 @@
         "id": "act_write_diary",
         "count": 2
       },
-      "desc": "需寫日記／散文 2 次，並花費 $300 排版印製解鎖"
+      "desc": "需寫日記／散文 2 次，並花費 $300 排版印製解鎖",
+      "freeByExam": 16
     },
     "cost": {
       "energy": 12,
@@ -2675,7 +2753,12 @@
     "color": "#9C36B5",
     "unlock": {
       "costMoney": 3000000,
-      "desc": "需 22 歲以上並出資 $3,000,000 成立天使基金解鎖"
+      "desc": "需 22 歲以上並出資 $3,000,000 成立天使基金解鎖",
+      "npcSponsor": {
+        "npcId": "golden_npc_j",
+        "minAffection": 60,
+        "discountRate": 0.5
+      }
     },
     "cost": {
       "energy": 12,
@@ -3102,7 +3185,8 @@
         "id": "act_charity_volunteer",
         "count": 2
       },
-      "desc": "需完成社區公益志工 2 次，並投入 $5,000 助學啟動金解鎖"
+      "desc": "需完成社區公益志工 2 次，並投入 $5,000 助學啟動金解鎖",
+      "freeByExam": 18
     },
     "cost": {
       "energy": 9,
@@ -3342,7 +3426,13 @@
         "key": "art",
         "value": 12
       },
-      "desc": "需藝術技能 ≥ 12，並準備 $600 成立個人專欄解鎖"
+      "desc": "需藝術技能 ≥ 12，並準備 $600 成立個人專欄解鎖",
+      "freeByExam": 18,
+      "npcSponsor": {
+        "npcId": "golden_npc_karen",
+        "minAffection": 50,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 9
@@ -3448,7 +3538,12 @@
     "color": "#00897B",
     "unlock": {
       "costMoney": 1500,
-      "desc": "需 18 歲以上並添購 $1,500 底片相機與旅費解鎖"
+      "desc": "需 18 歲以上並添購 $1,500 底片相機與旅費解鎖",
+      "npcSponsor": {
+        "npcId": "golden_npc_terry",
+        "minAffection": 45,
+        "discountRate": 1
+      }
     },
     "cost": {
       "energy": 7,
