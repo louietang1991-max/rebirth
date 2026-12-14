@@ -195,6 +195,7 @@ function prepareRun(run) {
   if (!Array.isArray(run.discardedCards)) run.discardedCards = [];
   if (!Array.isArray(run.triggeredCrossEventIds)) run.triggeredCrossEventIds = [];
   if (!Number.isFinite(Number(run.lastCrossEventTurn))) run.lastCrossEventTurn = 0;
+  if (!Number.isFinite(Number(run.lastMarriedEventTurn))) run.lastMarriedEventTurn = 0;
   if (!isObj(run.attributes)) run.attributes = {};
   if (!isObj(run.skills)) run.skills = {};
   ensureSkillMasteryState(run);
@@ -4147,6 +4148,22 @@ export function pickPendingEvents(run, meta, gameData) {
     break;
   }
 
+  // 跨角色群像／修羅場／婚後同居日常事件（僅於無重要主線事件時穿插觸發）
+  if (pending.length === 0) {
+    const curTurn = toNum(run.turn, 1);
+    const spouseId = run.marriage?.stage === 'married' ? run.marriage.spouseId : null;
+    if (spouseId && curTurn - toNum(run.lastMarriedEventTurn, 0) >= 3 && !run.npcState?.[spouseId]?.deceased) {
+      const mList = asArray(gameData?.marriedLifeStories?.dailyEvents).filter(
+        (ev) => ev && ev.spouseId === spouseId && curAge >= toNum(ev.minAge, 22) && !run.triggeredEvents.includes(ev.id)
+      );
+      if (mList.length > 0 && Math.random() < 0.65) {
+        const picked = mList[0];
+        run.lastMarriedEventTurn = curTurn;
+        pending.push({ ...picked, type: 'married_daily' });
+      }
+    }
+  }
+
   // 跨角色群像／修羅場事件（僅於無重要主線事件時穿插觸發）
   if (pending.length === 0) {
     const placedIds = new Set(
@@ -5492,6 +5509,7 @@ export function triggerZeroWorldlineEnding(run, meta, gameData, branchId) {
       karmaBreakdown: legacyRes.breakdown,
       newlyUnlockedCgs: legacyRes.newlyUnlockedCgs,
       completedChallengesNow: legacyRes.completedChallengesNow,
+      spouseLetter: pickEndingSpouseLetter(run, gameData),
       nextRunPreview: nextRunPreview(run, meta, gameData),
     },
   };
@@ -5500,6 +5518,24 @@ export function triggerZeroWorldlineEnding(run, meta, gameData, branchId) {
 /* ------------------------------------------------------------------ */
 /* 結局                                                                */
 /* ------------------------------------------------------------------ */
+
+function pickEndingSpouseLetter(run, gameData) {
+  if (!isObj(run) || !isObj(gameData)) return null;
+  const letters = gameData?.marriedLifeStories?.goldenYearsLetters;
+  if (!isObj(letters)) return null;
+  const spouseId = run.marriage?.stage === 'married' ? run.marriage.spouseId : null;
+  if (spouseId && letters[spouseId] && !run.npcState?.[spouseId]?.deceased) {
+    return letters[spouseId];
+  }
+  const goldenLovers = asArray(gameData.npcs)
+    .filter((n) => n && n.is_golden && letters[n.id])
+    .filter((n) => {
+      const st = run.npcState?.[n.id];
+      return st && st.met && !st.deceased && st.relationship === 'lover';
+    })
+    .sort((a, b) => toNum(run.npcState[b.id]?.affection) - toNum(run.npcState[a.id]?.affection));
+  return goldenLovers.length > 0 ? letters[goldenLovers[0].id] : null;
+}
 
 const ENDINGS = {
   ending_early_death: {
@@ -5668,6 +5704,7 @@ export function computeEnding(run, meta, gameData) {
     worldlyScore: toNum(run.worldlyScore),
     generatedLetter: run._generatedUnsentLetter || null,
     completedLegacyBlueprints: asArray(run.legacyBlueprints?.completed),
+    spouseLetter: pickEndingSpouseLetter(run, data),
     canEnterZeroWorldline: Boolean(observerSummary?.zeroWorldline?.canEnter),
     nextRunPreview: nextRunPreview(run, meta, data),
   };

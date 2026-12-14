@@ -3607,6 +3607,57 @@ body {
   min-height: 0;
 }
 
+/* ==========================================================================
+   Phase 3：伴侶晚年回顧手寫信羊皮紙信箋（純 Token）
+   ========================================================================== */
+#modal-ending .ending-spouse-letter {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  border-left: 4px solid var(--accent);
+}
+
+#modal-ending .ending-spouse-letter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+}
+
+#modal-ending .ending-spouse-letter__head strong {
+  color: var(--accent-strong);
+}
+
+#modal-ending .ending-spouse-letter__salutation {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+#modal-ending .ending-spouse-letter__body {
+  font-family: var(--font-serif);
+  font-size: var(--fs-caption);
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  margin: 0 0 8px;
+}
+
+#modal-ending .ending-spouse-letter__sign {
+  text-align: right;
+  font-family: var(--font-serif);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
 @media (max-width: 1120px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;

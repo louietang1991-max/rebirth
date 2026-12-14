@@ -1,0 +1,842 @@
+{
+  "dailyEvents": [
+    {
+      "id": "mar_vienna_01",
+      "spouseId": "golden_npc_vienna",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "🎨 畫布邊角偷偷留下的顏料印",
+      "desc": "新婚搬進同一間公寓的第三個月，清晨妳準備煎蛋時才發現圍裙口袋上多了一抹天藍色壓克力顏料——Vienna 昨晚熬夜修改畫稿時不小心順手把畫筆抹在妳睡衣袖口上。此刻她正站在流理台旁揉著惺忪睡眼，耳根微紅地主動搶下鍋鏟說今天她請假陪妳逛花市。",
+      "cg": "assets/game/cg/events/evt_arc_vienna_l06.jpg",
+      "choices": [
+        {
+          "id": "smile_kiss",
+          "text": "笑著不擦掉袖口顏料，挽起她的手出門買向日葵",
+          "successText": "妳們在花市挑了一整束陽光色向日葵插在窗台，連客廳都亮了起來。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_vienna": 6 } }
+        },
+        {
+          "id": "brew_coffee",
+          "text": "先幫她泡一杯黑咖啡，讓她在沙發多補眠半小時",
+          "successText": "Vienna 靠在沙發抱枕上安靜地喝完咖啡，直說嫁給懂自己節奏的人最幸運。",
+          "successEffects": { "energy": 4, "mood": 6, "npcAffectionMap": { "golden_npc_vienna": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_vienna_02",
+      "spouseId": "golden_npc_vienna",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🌧️ 展期撞期那週的深夜無聲陪伴",
+      "desc": "步入中年後各自背負著事業責任，Vienna 遇上大展布展前最後修改，妳也在忙著手頭專案幾乎整週早出晚歸。週五深夜妳回到家時，發現玄關留著一盞暖黃壁燈，畫室裡她正默默替妳熱好一鍋番茄牛肉湯，桌面還壓著一張只寫了「記得吃」的小便條。",
+      "cg": "assets/game/cg/events/evt_arc_vienna_l06.jpg",
+      "choices": [
+        {
+          "id": "hug_studio",
+          "text": "放下公事包走進畫室從身後抱住她，陪她一起盯最後兩筆色調",
+          "successText": "兩個人並肩啃完宵夜再互相靠著肩膀打盹，所有奔波的疲累都融化了。",
+          "successEffects": { "health": 3, "mood": 8, "npcAffectionMap": { "golden_npc_vienna": 6 } }
+        },
+        {
+          "id": "weekend_off",
+          "text": "直接預約下週末海邊小民宿兩天一夜完全關機",
+          "successText": "Vienna 眼睛立刻亮了起來，馬上在行事曆畫滿小雛菊標記。",
+          "successEffects": { "money": -1800, "mood": 10, "npcAffectionMap": { "golden_npc_vienna": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_vienna_03",
+      "spouseId": "golden_npc_vienna",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "💍 結婚週年海風陽台寫生畫",
+      "desc": "週年紀念日這天，Vienna 沒有收昂貴珠寶，反而把妳拉到海風陽台的木椅上，笑著讓妳不要亂動十分鐘。夕陽灑在你們各自添了幾許銀絲卻始終十指相扣的輪廓上，她用最純熟也最溫柔的筆觸，畫下這幅只署名給愛人的私人畫作。",
+      "cg": "assets/game/cg/events/evt_lover_finale_vienna.jpg",
+      "choices": [
+        {
+          "id": "frame_wall",
+          "text": "將這幅畫掛進臥室正中央最醒目的位置",
+          "successText": "每天清晨醒來第一眼都是海風與愛人的笑顏，世間最平靜的幸福不過如此。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_vienna": 8 } }
+        },
+        {
+          "id": "dinner_candle",
+          "text": "開一瓶珍藏年份甜酒，對飲細數這半輩子的點滴",
+          "successText": "Vienna 靠在妳肩上笑著說：「下輩子也要記得在走廊幫我撿調色盤。」",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_vienna": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_j_01",
+      "spouseId": "golden_npc_j",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "📊 被 J 悄悄寫進人生財務表裡的安全感",
+      "desc": "新婚整理書房抽屜時，妳無意間看見 J 的加密平板正開著一份細緻到令人心軟的表格——標題寫著「兩人共同未來備用金與蜜月旅行試算」，連妳愛喝的豆漿店休息日都被記在備註欄裡。發現妳在看的 J 耳尖微紅，合上平板走過來把下巴輕輕靠在妳肩上。",
+      "cg": "assets/game/cg/events/evt_arc_j_l06.jpg",
+      "choices": [
+        {
+          "id": "tease_kiss",
+          "text": "調侃這位機率控：「連蜜月每天吃幾碗糖水也算好啦？」",
+          "successText": "J 輕輕嘆了一口氣卻笑得格外真實，牽著妳的手去巷口買熱糖水。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_j": 6 } }
+        },
+        {
+          "id": "add_wishlist",
+          "text": "親手在他的表格最後一欄添上一條「隨興不去算數的一天」",
+          "successText": "他盯著這行字看了三秒，隨即把這一欄設定成最高優先度加粗。",
+          "successEffects": { "mood": 7, "npcAffectionMap": { "golden_npc_j": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_j_02",
+      "spouseId": "golden_npc_j",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "⚖️ 重大市場波動夜裡的並肩熱茶",
+      "desc": "市場急劇震盪的那晚，J 難得在十點前推門回家，脫下深灰西裝後沒有再打開任何分析軟體，只坐到妳身邊要了一杯溫水。他說年輕時怕輸給全世界的算計，現在有妳撐住後背，即使遇上短暫逆風也覺得心裡亮堂得很。",
+      "cg": "assets/game/cg/events/evt_arc_j_l06.jpg",
+      "choices": [
+        {
+          "id": "massage_shoulder",
+          "text": "替他揉開緊繃的肩頸，陪他在陽台看二十分鐘海港夜色",
+          "successText": "J 閉上眼握住妳停在肩頭的手指，緊繃一整週的眉頭終於舒展開來。",
+          "successEffects": { "health": 3, "mood": 7, "npcAffectionMap": { "golden_npc_j": 6 } }
+        },
+        {
+          "id": "night_walk",
+          "text": "換上平底鞋拉他去樓下靜靜散步買宵夜",
+          "successText": "霓虹路燈下的慢步比任何策略簡報都更能替兩人找回步調。",
+          "successEffects": { "energy": 3, "mood": 8, "npcAffectionMap": { "golden_npc_j": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_j_03",
+      "spouseId": "golden_npc_j",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🌅 結婚週年的零日程海港早餐",
+      "desc": "結婚週年早晨，J 特意把手機切換成飛航模式放進客廳抽屜，親自替妳烤好鬆軟吐司並擠好柳橙汁。面對窗外澄澈晨光，這位算過無數大案的合夥人笑說，人生報酬率最高的一筆投入永遠不必開試算表。",
+      "cg": "assets/game/cg/events/evt_lover_finale_j.jpg",
+      "choices": [
+        {
+          "id": "toast_future",
+          "text": "舉起柳橙汁碰杯：「慶祝我們繼續做彼此的無解變數！」",
+          "successText": "J 眼角彎成溫柔的弧度，與妳在陽光灑落的餐桌邊吻別早安。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_j": 8 } }
+        },
+        {
+          "id": "street_court",
+          "text": "下午一起回當年那座公屋街場投十顆紀念籃球",
+          "successText": "歲月雖然帶走少年體力，那份乾淨笑聲卻跟十幾歲那天一模一樣。",
+          "successEffects": { "health": 5, "mood": 9, "npcAffectionMap": { "golden_npc_j": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_joyce_01",
+      "spouseId": "golden_npc_joyce",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "😺 玄關那兩把掛上同一條貓咪繩的鑰匙",
+      "desc": "剛結束外地出差的 Joyce 凌晨回到你們的家，照例輕手輕腳在玄關掛好鑰匙，順手把妳那枚門卡也扣在同一條奶奶留下來的貓咪鑰匙圈旁。早上妳醒來看見桌上的機場手信和一張「我回來了，不許掀被子太早」便條，心口瞬間暖熱起來。",
+      "cg": "assets/game/cg/events/evt_arc_joyce_l06.jpg",
+      "choices": [
+        {
+          "id": "make_breakfast",
+          "text": "躡手躡腳去廚房替還在補眠的她煲一鍋熱粥",
+          "successText": "她循著米香走出來抱住妳的腰，嘴裡雖然嘴硬說不餓卻喝了兩大碗。",
+          "successEffects": { "mood": 8, "health": 3, "npcAffectionMap": { "golden_npc_joyce": 6 } }
+        },
+        {
+          "id": "cuddle_sleep",
+          "text": "索性鑽回被窩把時差還沒倒過來的女王摟進懷裡再睡半小時",
+          "successText": "向來在會議室雷厲風行的 Joyce 像隻貓一樣安穩窩在妳心口睡熟了。",
+          "successEffects": { "energy": 6, "mood": 7, "npcAffectionMap": { "golden_npc_joyce": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_joyce_02",
+      "spouseId": "golden_npc_joyce",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "☔ 暴雨散會後不再嘴硬的熱可可",
+      "desc": "商界一場硬仗剛落幕，窗外又刮起熟悉的滂沱大雨。換作從前一定會在車上默默消化壓力的 Joyce，今晚一進家門就直接脫下高跟鞋塞進妳提前鋪好的暖拖鞋裡，主動伸手討要一杯熱可可與十分鐘不准講話的擁抱。",
+      "cg": "assets/game/cg/events/evt_arc_joyce_l06.jpg",
+      "choices": [
+        {
+          "id": "quiet_embrace",
+          "text": "立刻遞上厚毛毯與熱可可，安靜地替她擦乾微濕的髮梢",
+          "successText": "外頭風雨交加，家裡的壁燈卻把兩人的影子烘得格外柔軟。",
+          "successEffects": { "mood": 8, "health": 3, "npcAffectionMap": { "golden_npc_joyce": 7 } }
+        },
+        {
+          "id": "listen_vent",
+          "text": "當她的專屬聽眾，陪她把那些對外不能說的吐槽全部倒出來",
+          "successText": "講完之後她忍不住笑出聲，說在妳面前終於不用時刻披著盔甲。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_joyce": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_joyce_03",
+      "spouseId": "golden_npc_joyce",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🍷 週年紀念夜不接任何商務來電的燭光宴",
+      "desc": "結婚週年晚上，Joyce 親自預訂了安靜的私房菜包廂，把整晚的助理群組全都設成靜音。她笑著幫妳滿上年份香檳，眼底閃著當年自修室借筆記那樣真誠又驕傲的光芒。",
+      "cg": "assets/game/cg/events/evt_lover_finale_joyce.jpg",
+      "choices": [
+        {
+          "id": "harbor_stroll",
+          "text": "飯後牽著手沿維港慢慢走回家，吹吹夜裡的自由海風",
+          "successText": "Joyce 把手放進妳大衣口袋裡微笑道：「這座城很大，還好每晚都有家可歸。」",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_joyce": 8 } }
+        },
+        {
+          "id": "gift_watch",
+          "text": "送上刻有兩人結婚年份的極簡紀念對飾",
+          "successText": "她低頭端詳了許久，當場戴上並親了妳的臉頰一口。",
+          "successEffects": { "money": -3000, "mood": 10, "npcAffectionMap": { "golden_npc_joyce": 9 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_klay_01",
+      "spouseId": "golden_npc_klay",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "🍲 週六早晨為了愛人研發的新款排骨湯",
+      "desc": "結婚後的每個週末，Klay 最愛繫著深藍圍裙在廚房搗鼓各種暖胃家常菜。今天才早上七點，他已經滿頭大汗站在湯鍋邊試味道，見妳揉著眼睛走出臥室立刻一臉得意舀了一小碗吹涼端過來，像只等著被稱讚的大金毛。",
+      "cg": "assets/game/cg/events/evt_arc_klay_l06.jpg",
+      "choices": [
+        {
+          "id": "praise_chef",
+          "text": "誠心誇到他眉開眼笑：「比城裡任何老牌茶樓都暖一百倍！」",
+          "successText": "Klay 開心得原地小跳了一下，立刻多添了一碗飯跟妳分享。",
+          "successEffects": { "health": 4, "mood": 8, "npcAffectionMap": { "golden_npc_klay": 6 } }
+        },
+        {
+          "id": "wash_together",
+          "text": "吃飽後與他一起站到流理台前邊玩水泡邊洗碗",
+          "successText": "生活裡平平淡淡的小確幸，在他爽朗笑聲裡變成最飽滿的幸福。",
+          "successEffects": { "mood": 7, "npcAffectionMap": { "golden_npc_klay": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_klay_02",
+      "spouseId": "golden_npc_klay",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🏡 山腰家宴結束後的屋頂看星",
+      "desc": "步入中年後 Klay 把小餐館經營得紅紅火火，卻始終記得每周預留一晚不對外營業，只留給家人與最親近的妳。收拾好碗筷後，他搬來兩張藤椅放在院子裡吹晚風，握著妳的手說幸好這輩子沒弄丟最珍惜的人。",
+      "cg": "assets/game/cg/events/evt_arc_klay_l06.jpg",
+      "choices": [
+        {
+          "id": "lean_shoulder",
+          "text": "安靜靠在他厚實可靠的肩上，一起數天邊的夜星",
+          "successText": "蟲鳴微風與溫暖心跳相伴，整個人被安全感包裹得滿滿噹噹。",
+          "successEffects": { "energy": 5, "mood": 9, "npcAffectionMap": { "golden_npc_klay": 7 } }
+        },
+        {
+          "id": "share_tea",
+          "text": "泡一壺桂花烏龍陪他聊聊明年一起去旅遊的願望清單",
+          "successText": "Klay 興奮地掏出小筆記本把每個地方都記下來，連要吃什麼小吃都不放過。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_klay": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_klay_03",
+      "spouseId": "golden_npc_klay",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🕯️ 半百歲月依然誠懇的週年手寫菜單",
+      "desc": "週年紀念這天，Klay 親手用鋼筆寫了一整張從你們十幾歲便當開始、一路排到白髮歲月的專屬家宴菜單。雖然桌邊依然冒著糖醋排骨與老火湯的香氣，他卻一如當年求婚那夜正經又誠懇地看著妳笑。",
+      "cg": "assets/game/cg/events/evt_lover_finale_klay.jpg",
+      "choices": [
+        {
+          "id": "save_menu",
+          "text": "小心折起菜單壓進臥室床頭相框裡保存",
+          "successText": "Klay 笑得比拿米芝蓮推薦還要燦爛，說往後還要幫妳煮一輩子。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_klay": 8 } }
+        },
+        {
+          "id": "hug_hard",
+          "text": "笑著撲過去給這位廚師先生一個大大擁抱",
+          "successText": "滿室煙火氣與溫暖笑語，正是歲月給有情人最好的獎賞。",
+          "successEffects": { "mood": 10, "npcAffectionMap": { "golden_npc_klay": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_ethan_01",
+      "spouseId": "golden_npc_ethan",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "🩺 下班進門前一定先洗去消毒水味的習慣",
+      "desc": "外科輪值總是辛苦，可無論幾點回來，陳醫生總會先在門口更換乾淨家居服、擦上淡淡柑橘護手霜，才笑著走來抱抱已經睡眼惺忪的妳。他胸前那枚豆青平安扣微涼又帶著體溫，每晚陪你們安心入眠。",
+      "cg": "assets/game/cg/events/evt_arc_ethan_l06.jpg",
+      "choices": [
+        {
+          "id": "warm_milk",
+          "text": "替剛下手術台的他溫一杯牛奶，順便替他量量體溫",
+          "successText": "陳醫生無奈笑嘆居然換自己被照護，眼底卻是滿到溢出的甜意。",
+          "successEffects": { "health": 4, "mood": 8, "npcAffectionMap": { "golden_npc_ethan": 6 } }
+        },
+        {
+          "id": "magic_card",
+          "text": "遞上舊撲克牌要他休假前表演一張放鬆魔術",
+          "successText": "這回他終於沒有切散牌堆，一秒摸出紅心 Q 與紅心 K 塞到妳掌心。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_ethan": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_ethan_02",
+      "spouseId": "golden_npc_ethan",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🍷 共守體檢紅字與慢活飲食的約定",
+      "desc": "步入中年、走過命懸一線的風險後，陳醫生格外珍惜每天清晨與妳並肩慢跑半小時的平靜時光。這天休假他照例在露台替你們倆打好蔬果精力湯，望著太陽升起笑說活著陪愛人變老，比任何醫療論文都了不起。",
+      "cg": "assets/game/cg/events/evt_arc_ethan_l06.jpg",
+      "choices": [
+        {
+          "id": "jog_together",
+          "text": "牽著他的手沿港畔多散步一圈再回家吃早餐",
+          "successText": "海風柔和，兩人的步伐與體檢指標都維持在最令人安心的狀態。",
+          "successEffects": { "health": 6, "mood": 8, "npcAffectionMap": { "golden_npc_ethan": 7 } }
+        },
+        {
+          "id": "take_photo",
+          "text": "趁陽光正好靠在一起自拍留下一張沒穿白袍的合照",
+          "successText": "照片裡的他卸下醫生盔甲，笑得格外溫柔清朗。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_ethan": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_ethan_03",
+      "spouseId": "golden_npc_ethan",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "💎 結婚週年的南洋露台星光牌局",
+      "desc": "推掉所有醫學協會晚宴後的週年紀念夜，兩鬢染上一抹淡淡霜白的陳醫生穿起亞麻襯衫陪妳坐在露台吹海風。他再度拿起那副陪了你們數十年的舊撲克牌笑問：「今晚不賭輸贏，賭明年我們再去哪座島上看日出？」",
+      "cg": "assets/game/cg/events/evt_lover_finale_ethan.jpg",
+      "choices": [
+        {
+          "id": "pick_card",
+          "text": "抽一張牌親吻他的指背：「不管抽中哪一張，我都跟定陳醫生。」",
+          "successText": "這位一向冷靜的外科醫師瞬間紅了耳廓，把妳穩穩攬進懷裡。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_ethan": 8 } }
+        },
+        {
+          "id": "plan_trip",
+          "text": "立刻訂下兩個月後兩人放空長假的頭等機票",
+          "successText": "他開心地說終於能像普通旅人一樣，整趟行程只照顧好妳一個人。",
+          "successEffects": { "money": -2500, "mood": 9, "npcAffectionMap": { "golden_npc_ethan": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_rachel_01",
+      "spouseId": "golden_npc_rachel",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "🥣 凌晨留燈的一碗溫熱花膠湯",
+      "desc": "剛結束夜間重案搜證回到家的黃詠詩，一推門就看見玄關貼著一張條理分明的小清單：『一、熱湯在灶上；二、乾淨睡衣在沙發；三、不用再回隊裡群組』。向來冷靜果決的警隊督察坐在飯桌前喝下一口湯，眼底柔得幾乎要融化。",
+      "cg": "assets/game/cg/events/evt_arc_rachel_l07.jpg",
+      "choices": [
+        {
+          "id": "dry_hair",
+          "text": "拿出風筒親自幫洗完熱水澡的她慢慢吹乾頭髮",
+          "successText": "Rachel 靠在妳腿邊打起小盹，整個人徹底交給最信任的港灣。",
+          "successEffects": { "mood": 8, "health": 3, "npcAffectionMap": { "golden_npc_rachel": 7 } }
+        },
+        {
+          "id": "set_alarm",
+          "text": "體貼地幫她多調晚一小時的明早鬧鐘再一塊休息",
+          "successText": "她醒來時緊緊握住妳的手心，說以前以為這輩子只能跟工作結婚，幸好遇見了妳。",
+          "successEffects": { "energy": 5, "mood": 8, "npcAffectionMap": { "golden_npc_rachel": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_rachel_02",
+      "spouseId": "golden_npc_rachel",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🧤 一起離開危險火線後的日常散步清單",
+      "desc": "經過三十二歲那場與死神擦肩的港口風波後，黃詠詩把高危衝鋒工作交給了年輕隊員，休假時間全都按你們共同寫下的生活清單進行：這天下午她拎著運動包，拉著妳去海濱步道快走曬太陽。",
+      "cg": "assets/game/cg/events/evt_arc_rachel_l07.jpg",
+      "choices": [
+        {
+          "id": "check_list",
+          "text": "順手在她的清單上多勾選一項『陪對方平安變老』",
+          "successText": "她看見之後微微一笑，指腹輕輕摩挲腕上陪伴半生的金屬錶。",
+          "successEffects": { "health": 5, "mood": 8, "npcAffectionMap": { "golden_npc_rachel": 7 } }
+        },
+        {
+          "id": "eat_ice",
+          "text": "散步完一起買兩支菠蘿包配熱奶茶歇腳",
+          "successText": "爽朗的街坊笑語與她放鬆的笑臉，是這輩子最踏實的風景。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_rachel": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_rachel_03",
+      "spouseId": "golden_npc_rachel",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🌅 結婚週年零點準時響起的錶聲",
+      "desc": "週年紀念傍晚的海風格外暖和，黃詠詩停在燈塔長廊前笑看著錶盤恰好跳到整點，從西裝口袋掏出寫滿兩人未來五年小旅行計畫的小筆記本——每一頁最末都畫著一顆只有你們看得懂的平安星星。",
+      "cg": "assets/game/cg/events/evt_lover_finale_rachel.jpg",
+      "choices": [
+        {
+          "id": "hold_close",
+          "text": "牽起她的手並肩看海：「這張清單我們用下半輩子慢慢勾完！」",
+          "successText": "在金色晚霞中，曾經硬撐所有案件的她笑得像個完全無憂的旅人。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_rachel": 8 } }
+        },
+        {
+          "id": "hot_tea",
+          "text": "從隨身保溫壺倒出兩杯暖茶一起敬給彼此與歲月",
+          "successText": "海浪拍打堤岸的聲音裡，平靜與愛意綿長得望不到頭。",
+          "successEffects": { "mood": 9, "health": 4, "npcAffectionMap": { "golden_npc_rachel": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_nora_01",
+      "spouseId": "golden_npc_nora",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "☕ 朝向左手邊擺好的雙人份瓷杯",
+      "desc": "搬進共同小宅的每個早晨，Nora 依然維持著從前替別人整理物件時養成的溫柔潔癖——唯獨每次沖泡兩杯早餐紅茶時，會特意把那只屬於妳的瓷杯杯耳朝左轉好，安靜擺在妳伸手剛好觸及的桌角。看見她小心保護每個小習慣的模樣，連空氣都變得特別溫順。",
+      "cg": "assets/game/cg/events/evt_arc_nora_l06.jpg",
+      "choices": [
+        {
+          "id": "kiss_cheek",
+          "text": "端起紅茶之前先輕吻一下她的臉頰道早安",
+          "successText": "Nora 稍微一愣隨即耳根飛紅，輕聲把妳領口微歪的扣子替妳理平。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_nora": 7 } }
+        },
+        {
+          "id": "label_jar",
+          "text": "替她買來一排木塞玻璃罐，一起標註家裡的茶葉與點心",
+          "successText": "這個兩人親手建立起來的小空間，從此每一寸都存著被好好記住的溫度。",
+          "successEffects": { "mood": 7, "npcAffectionMap": { "golden_npc_nora": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_nora_02",
+      "spouseId": "golden_npc_nora",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "📓 只寫著你們幸福瞬間的藍色厚筆記",
+      "desc": "看盡世間孤獨離散的 Nora，婚後把對未來的敬畏都寫進一本專屬於你們小家的藍色硬皮日記本裡。偶爾外頭工作遇上沉重案例回家時，只要聽妳替她念兩行去年夏天出去野餐的快樂備忘，她的眼淚總能化成安穩的笑意。",
+      "cg": "assets/game/cg/events/evt_arc_nora_l06.jpg",
+      "choices": [
+        {
+          "id": "write_entry",
+          "text": "拿過鋼筆在今天那頁寫下：「今晚的雨很大，但我跟她都很安全。」",
+          "successText": "Nora 靠在妳胸前安靜聽著心跳，所有深夜的焦慮瞬間被安撫下來。",
+          "successEffects": { "mood": 9, "health": 3, "npcAffectionMap": { "golden_npc_nora": 7 } }
+        },
+        {
+          "id": "lavender_bath",
+          "text": "放好一池暖水與雪松香氛，陪她徹底洗去一天的塵埃",
+          "successText": "她走出浴室時神情清朗柔和，笑說有這座小家真好。",
+          "successEffects": { "energy": 5, "mood": 8, "npcAffectionMap": { "golden_npc_nora": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_nora_03",
+      "spouseId": "golden_npc_nora",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🌲 結婚週年飄著雪松茶香的山中小屋",
+      "desc": "週年假期，你們暫時離開了喧囂都市，回到那座拉開木窗就看見薄霧松林的暖居木屋。Nora 打開她寫滿學員感謝信的筆記後，在最後貼了一張當年儲物室發條青蛙的照片，對妳輕聲笑道：「謝謝你一直記得我，也一直留在我身邊。」",
+      "cg": "assets/game/cg/events/evt_lover_finale_nora.jpg",
+      "choices": [
+        {
+          "id": "promise_forever",
+          "text": "合起筆記牽著她的手：「只要我還有一口氣，就會記得妳每一個樣子。」",
+          "successText": "Nora 眼角帶著水光微笑點頭，在木屋餘燼暖光中緊緊依偎著妳。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_nora": 8 } }
+        },
+        {
+          "id": "morning_tea",
+          "text": "兩個人一起看山霧散盡後的萬里晴空並乾杯熱紅茶",
+          "successText": "無須多餘言語的默契，正是長久伴侶最奢侈的浪漫。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_nora": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_dave_01",
+      "spouseId": "golden_npc_dave",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "🎮 打烊後雙人沙發上的半夜電動重播賽",
+      "desc": "過去總怕負責任的大男孩 Dave，婚後意外變成了超可靠的護家隊長——每日準時幫妳留一盞玄關燈、清晨幫妳把鞋子擦亮擺好，唯獨週五半夜還是會像十二歲那天一樣把兩個無線手掣塞到妳手心裡討戰。只是現在輸了的一方不用買牛雜，要負責幫對方揉肩十分鐘！",
+      "cg": "assets/game/cg/events/evt_arc_dave_l06.jpg",
+      "choices": [
+        {
+          "id": "play_coop",
+          "text": "拿過手掣笑著放水讓他贏一關：「好吧，今晚讓我的英雄當一次頭號玩家。」",
+          "successText": "Dave 爽朗笑開懷，打完關卡馬上把妳整個人抱起來在客廳轉半圈。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_dave": 7 } }
+        },
+        {
+          "id": "snack_midnight",
+          "text": "切一盤冰鎮西瓜邊看他破關邊當最強啦啦隊",
+          "successText": "他一路吹牛說有妳加 Buff 手速快三成，家裡笑聲一直沒停過。",
+          "successEffects": { "energy": 3, "mood": 8, "npcAffectionMap": { "golden_npc_dave": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_dave_02",
+      "spouseId": "golden_npc_dave",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🥊 新館名額爆滿卻留給妳的私人護腕時間",
+      "desc": "拳館越做越大，Dave 每天被學員與雜務團團轉得腳不沾地，可每周三晚上八點後的半小時永遠被他寫上「不接預約」。只要妳穿運動服走進木地板練習室，他就會立刻戴上那雙陪伴半生的黑色護腕，親自幫妳做肩背拉筋順便聊這週家常。",
+      "cg": "assets/game/cg/events/evt_arc_dave_l06.jpg",
+      "choices": [
+        {
+          "id": "pad_work",
+          "text": "帶上拳套對著他手裡拿的靶打一組漂亮直拳洩壓",
+          "successText": "流過一場痛快大汗後，兩人在街口喝著凍汽水走回家，心態瞬間回滿。",
+          "successEffects": { "health": 5, "mood": 9, "npcAffectionMap": { "golden_npc_dave": 7 } }
+        },
+        {
+          "id": "eat_stew",
+          "text": "訓練完直接拉去街尾熟悉的老店補吃一頓熱蘿蔔牛雜",
+          "successText": "Dave 說就算開十間分館，味道還是街口配著愛人的這碗最香。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_dave": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_dave_03",
+      "spouseId": "golden_npc_dave",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🥤 結婚週年依然並肩逛夜市的少年心",
+      "desc": "週年紀念這晚，Dave 特地穿上當年求婚那件洗軟了的運動夾克牽著妳重回夜市老巷口。一路上逢人便驕傲介紹說「這是我老婆／這是我一輩子的靠山」，看著這位男人雖然鬢邊微白卻眼裡發亮的真誠笑容，怎麼可能不動容呢。",
+      "cg": "assets/game/cg/events/evt_lover_finale_dave.jpg",
+      "choices": [
+        {
+          "id": "share_soda",
+          "text": "接過冰涼玻璃瓶汽水清脆碰瓶：「乾杯，我最可靠的護家隊友！」",
+          "successText": "Dave 開懷大笑，在街燈暖黃下牽緊妳的手心往家裡走去。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_dave": 8 } }
+        },
+        {
+          "id": "buy_snack",
+          "text": "多帶兩盒消夜回去配著重播球賽一起看完全場",
+          "successText": "吵吵鬧鬧卻又極度踏實的愛意，讓人打從心底覺得此生值得。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_dave": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_karen_01",
+      "spouseId": "golden_npc_karen",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "📷 鏡頭裡不再只有頭條人物的新相冊",
+      "desc": "跑新聞跑得飛快的許嘉琳婚後買了一部輕便隨身底片機，以前底片裡裝滿的都是社會現場與採訪背影，現在最新洗出來的整整兩捲卻全是在家啃多士的妳、清晨陽台曬衣的妳，以及睡眼惺忪幫她倒咖啡的妳。",
+      "cg": "assets/game/cg/events/evt_arc_karen_l06.jpg",
+      "choices": [
+        {
+          "id": "shoot_her",
+          "text": "奪過相機反過來幫一臉驚訝的她拍一張居家微笑特寫",
+          "successText": "快門按下那秒她剛好耳根微紅，成了整本家庭相冊裡最動人的首頁。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_karen": 7 } }
+        },
+        {
+          "id": "sort_album",
+          "text": "週日下午一起買本麻布相簿，替每張生活照片手寫年份與標題",
+          "successText": "原本急性子的她在陽台寫了一整個下午的字，笑說這些回憶就是她最好的頭條。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_karen": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_karen_02",
+      "spouseId": "golden_npc_karen",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "☔ 暴雨午後茶餐廳窗邊的長柄黑傘",
+      "desc": "午夜編輯截稿日遇上大雷雨，這回不必等到半夜——五點半還沒下大雨前，早早帶好那把雙人長柄黑傘站在報館門口等她的就是妳。許嘉琳一衝出大門看見傘下的妳立刻跳過來挽住手臂，直拉著去對面茶記點兩杯滾燙熱鴛鴦。",
+      "cg": "assets/game/cg/events/evt_arc_karen_l06.jpg",
+      "choices": [
+        {
+          "id": "milk_tea",
+          "text": "幫她把多士切好邊配著熱鴛鴦：「先暖胃，明天版面明早再戰。」",
+          "successText": "她咬著多士直點頭，窗外雨再大也吹不散卡座裡滿滿的暖氣。",
+          "successEffects": { "health": 3, "mood": 9, "npcAffectionMap": { "golden_npc_karen": 7 } }
+        },
+        {
+          "id": "walk_rain",
+          "text": "喝完茶共撐一把大傘聽著雨聲慢悠悠走回家",
+          "successText": "步調慢下來以後，連雨點落在傘面上的節拍都變得好聽。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_karen": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_karen_03",
+      "spouseId": "golden_npc_karen",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🗞️ 週年紀念「家庭頭版」特別號手稿",
+      "desc": "結婚週年這早，Karen 神秘兮兮把一張用複古新聞版面排版打印的小報紙放上餐桌——大標題寫著『本世紀最賺買賣：與最懂我的人續約下半生』，底下記滿這幾十年裡妳陪她頂住的所有危機與笑聲。",
+      "cg": "assets/game/cg/events/evt_lover_finale_karen.jpg",
+      "choices": [
+        {
+          "id": "sign_renew",
+          "text": "用紅筆在右下角簽下自己的名字並註明：「無限期無條件續約！」",
+          "successText": "許嘉琳笑得眼睛亮晶晶的，一把摟住妳脖子在臉頰留下一聲清脆親吻。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_karen": 8 } }
+        },
+        {
+          "id": "tea_celebration",
+          "text": "立刻帶她去當年常去的老字號茶樓開一頓豪華早茶",
+          "successText": "老夥計端來蝦餃燒賣笑讚兩位越來越夫妻相，滿滿生活煙火令人陶醉。",
+          "successEffects": { "mood": 9, "npcAffectionMap": { "golden_npc_karen": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_terry_01",
+      "spouseId": "golden_npc_terry",
+      "phase": "newlywed",
+      "minAge": 23,
+      "title": "💧 永遠擺在妳床頭的預先擰鬆瓶蓋礦泉水",
+      "desc": "從高中籃球場邊走到同居結婚後的新居，方卓霖依舊保留著讓人心軟的細微習慣——無論多早出門談案子，床頭櫃上永遠放著一瓶他已經悄悄擰鬆瓶蓋、只剩輕輕一轉就開的溫礦泉水。只是如今他出門前不再壓抑冷靜，總會回身吻一下妳額頭才笑著離開。",
+      "cg": "assets/game/cg/events/evt_arc_terry_l06.jpg",
+      "choices": [
+        {
+          "id": "adjust_tie",
+          "text": "替準備出門的他打理好領帶：「外面風聲再大，晚上我在家等你吃飯。」",
+          "successText": "Terry 指節輕輕壓住妳停在他胸口的手掌，眼底冷峻徹底化為溫潤如水。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_terry": 7 } }
+        },
+        {
+          "id": "pack_fruit",
+          "text": "塞進一盒切好的水果放進他公事包裡照顧他的胃",
+          "successText": "他微怔之後無聲勾唇一笑，整天談判節奏都變得格外平和從容。",
+          "successEffects": { "health": 3, "mood": 8, "npcAffectionMap": { "golden_npc_terry": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_terry_02",
+      "spouseId": "golden_npc_terry",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "☕ 把過往陰影鎖在門外的清晨手沖時刻",
+      "desc": "徹底清算舊帳、告別過去那段身不由己的暗線後，方卓霖終於換掉深色防備大衣，週末早晨親自磨豆煮手沖咖啡。他說以前總習慣把人心算成九步棋局，現在每天只要猜妳愛加幾分熱奶就心滿意足。",
+      "cg": "assets/game/cg/events/evt_arc_terry_l06.jpg",
+      "choices": [
+        {
+          "id": "hold_hands",
+          "text": "握住他倒完咖啡微溫的手心：「過去的事翻篇了，往後只過我們的好日子。」",
+          "successText": "方卓霖低頭輕吻妳的指關節，眉宇間再無一絲壓抑與陰霾。",
+          "successEffects": { "mood": 9, "health": 4, "npcAffectionMap": { "golden_npc_terry": 7 } }
+        },
+        {
+          "id": "quiet_book",
+          "text": "兩個人不開電視也不看訊息，在陽光露台各自看書曬一上午太陽",
+          "successText": "安靜無聲卻充滿安全感的時光，治癒了他前半生走過的所有寒冬。",
+          "successEffects": { "energy": 5, "mood": 8, "npcAffectionMap": { "golden_npc_terry": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_terry_03",
+      "spouseId": "golden_npc_terry",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "🌲 結婚週年晨霧散盡的山間煮茶",
+      "desc": "週年清晨の山林木屋露台上，朝霧正一縷一縷從松林間散開。方卓霖穿著柔暖羊絨開衫把一杯剛濾好的黑咖啡遞給妳，微笑輕道：「多謝你在這輩子還沒完全變冷之前，伸手接住了最狼狽的我。」",
+      "cg": "assets/game/cg/events/evt_lover_finale_terry.jpg",
+      "choices": [
+        {
+          "id": "clink_mugs",
+          "text": "用馬克杯輕輕碰一下他的杯沿：「因為我們從少年起就註定要站在一起啊。」",
+          "successText": "澄澈陽光灑在兩人肩頭，昔日的所有鋒芒早已修成最溫潤的守望。",
+          "successEffects": { "mood": 10, "health": 4, "npcAffectionMap": { "golden_npc_terry": 8 } }
+        },
+        {
+          "id": "take_walk",
+          "text": "趁空氣清甜牽著他沿着松林小徑散步去山腳買剛出爐的麵包",
+          "successText": "這份簡單踏實的自由，是他大半輩子夢寐以求卻終於握在手裡的歸宿。",
+          "successEffects": { "health": 5, "mood": 9, "npcAffectionMap": { "golden_npc_terry": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_linche_01",
+      "spouseId": "golden_npc_linche",
+      "phase": "newlywed",
+      "minAge": 26,
+      "title": "📱 草稿箱永久清零後的每日清晨問安",
+      "desc": "結婚同居後，林澈手機裡那個曾存放數百段未送出遺言與胡思亂想的草稿箱早已徹底清空。即使兩個人就睡在同一張雙人床上，他偶爾半夜醒來看見窗外月光很美，還是會用微涼卻安穩的手指輕輕勾住妳尾指，低聲念一句「明天也要一起吃早飯」。",
+      "cg": "assets/game/cg/events/evt_arc_linche_l07.jpg",
+      "choices": [
+        {
+          "id": "intertwine",
+          "text": "閉著眼睛反手握緊他一整隻手掌：「好，每天都要準時喊我起床。」",
+          "successText": "林澈在被窩裡輕輕笑出了一口暖氣，整夜睡得比任何安眠藥都更香甜。",
+          "successEffects": { "energy": 5, "mood": 9, "npcAffectionMap": { "golden_npc_linche": 7 } }
+        },
+        {
+          "id": "warm_tea",
+          "text": "睡前特意泡好無咖啡因洋甘菊蜜茶放在床頭保溫",
+          "successText": "他喝完茶枕在妳心口安靜入夢，過往的失眠與焦慮日漸消散。",
+          "successEffects": { "health": 4, "mood": 8, "npcAffectionMap": { "golden_npc_linche": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_linche_02",
+      "spouseId": "golden_npc_linche",
+      "phase": "midlife",
+      "minAge": 34,
+      "title": "🐦 晴天窗台共同喂食麻雀的活頁詩篇",
+      "desc": "走過二十六歲那年冬天的生離死別關口後，林澈與妳養成了每天早晨在書室窗台撒一點燕麥喂麻雀的靜好儀式。他打開那本早已有完整頁碼的新活頁本，笑著把剛寫下的一行句子唸給正替他整理圍巾的妳聽。",
+      "cg": "assets/game/cg/events/evt_arc_linche_l07.jpg",
+      "choices": [
+        {
+          "id": "listen_poem",
+          "text": "把下巴擱在他肩上靜靜聽完他念出最後一個溫柔韻腳",
+          "successText": "麻雀在窗沿輕輕跳躍，這段普通晴天成為兩人永遠忘不掉的寶藏。",
+          "successEffects": { "mood": 9, "health": 4, "npcAffectionMap": { "golden_npc_linche": 7 } }
+        },
+        {
+          "id": "write_back",
+          "text": "接過鋼筆在底下補寫一行：「謝謝你的生命裡有我，沒有留白。」",
+          "successText": "林澈盯著那行筆跡紅了眼眶卻帶著微笑輕輕親吻妳指尖。",
+          "successEffects": { "mood": 10, "npcAffectionMap": { "golden_npc_linche": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "mar_linche_03",
+      "spouseId": "golden_npc_linche",
+      "phase": "anniversary",
+      "minAge": 45,
+      "title": "✒️ 編寫至銀髮歲月仍從未空頁的《共度春秋》",
+      "desc": "結婚週年黃昏的海濱長廊下，雙鬢早已滲入微霜的林澈依舊繫著一條暖和的格紋圍巾，與妳並肩坐在看得見夕陽與燈塔的長椅上。他翻開那本厚厚的活頁冊說：「以前總覺得時間太趕、活著太累；遇見你以後才知道，原來漫長的日子只要兩個人分著過，每一頁都是禮物。」",
+      "cg": "assets/game/cg/events/evt_lover_finale_linche.jpg",
+      "choices": [
+        {
+          "id": "lean_together",
+          "text": "把暖和的手塞進他大衣口袋裡牽好：「以後每一個春夏秋冬，都寫進這一本吧。」",
+          "successText": "金色海風裡，這份從死劫裡救回來的相濡以沫顯得格外明亮。",
+          "successEffects": { "mood": 10, "health": 5, "npcAffectionMap": { "golden_npc_linche": 9 } }
+        },
+        {
+          "id": "walk_home",
+          "text": "合起活頁本牽著他慢慢迎著海港燈火走回家喝熱湯",
+          "successText": "再也不必擔心未送出的草稿箱，因為最重要的人此刻就在身旁。",
+          "successEffects": { "mood": 10, "npcAffectionMap": { "golden_npc_linche": 8 } }
+        }
+      ]
+    }
+  ],
+  "goldenYearsLetters": {
+    "golden_npc_vienna": {
+      "npcId": "golden_npc_vienna",
+      "npcName": "Vienna",
+      "salutation": "致陪我畫完一輩子畫作的你：",
+      "body": "等我們頭髮都白得像畫布最初那層底色時再回頭看，原來最慶幸的從不是哪幅畫進了美術館，而是十幾歲走廊邊那次彎腰撿起的磨損調色盤，竟一路換來了與你並肩走過的整整半世紀。畫室窗邊的向日葵又開了，下個清晨醒來，我們繼續慢慢散步吧。",
+      "signature": "永遠只在你畫布旁簽真名的 Vienna"
+    },
+    "golden_npc_j": {
+      "npcId": "golden_npc_j",
+      "npcName": "J (Jayden)",
+      "salutation": "致我一生唯一無須精算的愛人：",
+      "body": "年輕時我總怕算漏一步就失去安穩，直到把你娶進門後才徹底看懂——世上所有機率與公式加起來，都抵不過你推開會議室門對我伸出手的瞬間。這輩子能把所有計劃表都空出來留給你的笑容，是我做過最完美、也最值得的選擇。",
+      "signature": "永遠算進你名字的 Jayden"
+    },
+    "golden_npc_joyce": {
+      "npcId": "golden_npc_joyce",
+      "npcName": "Joyce",
+      "salutation": "致這輩子唯一能看見我眼淚的人：",
+      "body": "外人總以為我無堅不摧、連簽合約都手不抖半下，其實只有你知道，每次颱風夜撐傘或高燒下飛機時，我有多想有個不用強裝完美的擁抱。謝謝你從校慶筆記一直等到我身無分文返港、再陪我走到銀髮滿頭。那枚奶奶留的貓咪吊飾旁，早已刻滿你的名字。",
+      "signature": "只在你懷裡示弱的 Joyce"
+    },
+    "golden_npc_klay": {
+      "npcId": "golden_npc_klay",
+      "npcName": "Klay",
+      "salutation": "致這世上我最想一直煮飯給他／她吃的人：",
+      "body": "回頭想起十幾歲天台落選那晚，要不是你坐下來聽我講那些藏不住的心事，我大概還要靠浮誇笑話硬撐好多年。這輩子能把廚房裡的煙火氣、冬日裡的糖醋排骨，還有往後每一寸白髮的歲月都捧到你面前，比我年輕時想過的任何球場喝采都更幸福百倍！",
+      "signature": "你的專屬大廚兼愛人 Klay"
+    },
+    "golden_npc_ethan": {
+      "npcId": "golden_npc_ethan",
+      "npcName": "陳醫生 / Ethan Chan",
+      "salutation": "致從診間外把我接回家的人：",
+      "body": "當了一輩子醫生，看過太多次來不及說的告別與生離死別，曾經以為自己終其一生都只能孤身站在急診白燈下強撐理性。是你把我從四十七歲的鬼門關拉回來，更教會我脫下白袍後如何好好活一次。胸口這枚豆青平安扣一直都在跳動著，只因為身旁有你。",
+      "signature": "永遠不設防的 Ethan"
+    },
+    "golden_npc_rachel": {
+      "npcId": "golden_npc_rachel",
+      "npcName": "黃詠詩 / Rachel Wong",
+      "salutation": "致唯一看穿我硬脾氣底下軟肋的伴侶：",
+      "body": "以前我把所有人生清單都排給案件、體測與正義，從不肯在自己安危上留一絲餘地。三十二歲那場風波過後，是你替我重新列出一張寫著喝熱湯、看晚霞、牽手散步的慢生活清單。走過火線與黑白兩極，這一生最後這程夕陽路有你在身側，我再無半點遺憾。",
+      "signature": "把最後一張清單留給你的 Rachel"
+    },
+    "golden_npc_nora": {
+      "npcId": "golden_npc_nora",
+      "npcName": "Nora",
+      "salutation": "致一直把我的每個細節都記在心裡的人：",
+      "body": "那些年我替許多無處安放的人收好最後的物件，心底其實悄悄怕過有一天自己也會被時代忘在房間角落。還好這輩子有你——記得我的茶杯耳永遠要轉向左邊，記得替我把發條青蛙上滿弦。我那本寫了大半輩子的深藍筆記本最後一頁，只工整寫著三個字：很幸福。",
+      "signature": "永遠被你記住的 Nora"
+    },
+    "golden_npc_dave": {
+      "npcId": "golden_npc_dave",
+      "npcName": "Dave",
+      "salutation": "致陪我從少年蠢事一路走到白頭的唯一戰友：",
+      "body": "老實說我年輕時真的混帳又膽小，一講到承諾就想往外逃；可是每次轉身看見你在街口、在拳館燈下等著，我就突然湧出把整個世界扛在肩上的力氣！謝謝你從牛雜攤一直信我到開館那天，以後不管哪一關都好，我們依然是最無敵的雙人隊友！",
+      "signature": "這輩子絕不再逃的 Dave"
+    },
+    "golden_npc_karen": {
+      "npcId": "golden_npc_karen",
+      "npcName": "許嘉琳 / Karen",
+      "salutation": "致我人生每份獨家報導都想第一個念給你聽的人：",
+      "body": "追了半輩子城市真相，寫過幾百萬字報導，其實我心底一直最清楚——唯有你凌晨拎著熱食走進編輯室那盞燈光，才是我真正能放心靠岸的終點。謝謝你忍耐我這個急性子的壞脾氣與滿屋舊底片，下半輩子我不趕截稿了，只專心記錄每天在你身邊變老的日常。",
+      "signature": "永遠保留你頭版席位的 Karen"
+    },
+    "golden_npc_terry": {
+      "npcId": "golden_npc_terry",
+      "npcName": "方卓霖 / Terry",
+      "salutation": "致在漫長寒夜之後終於等來的天光：",
+      "body": "過去幾十年為了替家人還債與自保，我學會把所有情緒藏在微笑之下，連對自己都不敢說半句真心話。只有牽住你的手走進這座山居小屋時，我才真正感到胸口那道鎖終於打開。謝謝你接住了不完美的我，這輩子的晨霧與清茶，能有你分飲一半已經遠超所願。",
+      "signature": "再無陰影可藏的卓霖"
+    },
+    "golden_npc_linche": {
+      "npcId": "golden_npc_linche",
+      "npcName": "林澈",
+      "salutation": "致把我從留白深淵里抱出來的知己與愛人：",
+      "body": "二十六歲那個下雨的冬天，我原以為自己只是一頁很快會被人合起忘記的空白活頁紙；是你走進那場大雨，把滾燙的餘生一點一點塞進我手心。如今我這本活頁冊早已寫得滿滿噹噹，裡面全是晴天麻雀、書室茶香，還有每天醒來你對我笑的樣子。有你在，真好。",
+      "signature": "一頁都捨不得漏掉你的林澈"
+    }
+  }
+}

@@ -224,6 +224,7 @@ const DATA_FILES = {
   npcMeetings: './data/npc_meetings.json',
   npcInvites: './data/npc_invites.json',
   crossNpcEvents: './data/cross_npc_events.json',
+  marriedLifeStories: './data/married_life_stories.json',
 };
 const OVERRIDE_FILE = './mods/override.json';
 const UI_ROOM_FILE = './ui_room.js';
@@ -354,6 +355,7 @@ export async function loadGameData() {
     npcMeetings,
     npcInvites,
     crossNpcEvents,
+    marriedLifeStories,
   ] = await Promise.all([
     loadOne('activities'),
     loadOne('npcs'),
@@ -378,6 +380,7 @@ export async function loadGameData() {
     loadObj('npcMeetings', {}),
     loadOne('npcInvites'),
     loadObj('crossNpcEvents', { groupBanterEvents: [], shurabaTemplates: [], iconicTrianglePairs: [] }),
+    loadObj('marriedLifeStories', { dailyEvents: [], goldenYearsLetters: {} }),
   ]);
 
   const gameData = {
@@ -410,6 +413,9 @@ export async function loadGameData() {
     crossNpcEvents: isObj(crossNpcEvents)
       ? crossNpcEvents
       : { groupBanterEvents: [], shurabaTemplates: [], iconicTrianglePairs: [] },
+    marriedLifeStories: isObj(marriedLifeStories)
+      ? marriedLifeStories
+      : { dailyEvents: [], goldenYearsLetters: {} },
   };
 
   try {

@@ -9197,7 +9197,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_chloe_trajectories.jpg",
     "memoryTag": "中年海濱與摯友 Chloe 飲茶漫步，歲月靜好如昔",
     "story": "海風拂過維港長廊，步入中年的 Chloe 已能將工作與生活的節奏拿捏得收放自如。剛飲完一壺陳年壽眉茶，她披著淺米風衣並肩走在你身側，聊起年輕時熬夜核帳的拼勁與那些跨過的難關。她的神態依舊平穩清醒，像極了當年球場邊最令人安心的身影。",
     "choices": [
@@ -9721,7 +9721,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_chloe_liubai.jpg",
     "memoryTag": "與阿滿在山間木屋封存過往遺憾，笑迎嶄新旅程",
     "story": "松林外飄著微涼山霧，木屋壁爐裡柴火劈啪作響。步入中年的阿滿成了溫暖可靠的大人，衣領上依舊別著那枚擦得鋥亮的黃銅星形徽章。她給老友倒上熱蘋果茶，笑說終於能把生鏽鐵盒與五角星銀戒安放進回憶深處，現在只想和信得過的人開啟下一場快樂冒險。",
     "choices": [
@@ -10242,7 +10242,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_mandy.jpg",
     "memoryTag": "出席方芷晴設計總監回顧展，共慶昔日色卡夢成真",
     "story": "美術館展廳燈光清亮，牆上掛滿方芷晴十年來親手打造的理想居所攝影。站在壓軸展區前，她從容優雅地應對媒體訪談，轉過身來卻調皮地朝你比了個握遊戲手掣的手勢。展櫃最角落竟擺著當年校慶那本磨損的舊色卡本，卡片上寫著感謝老友一路同行。",
     "choices": [
@@ -10765,7 +10765,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_vicky.jpg",
     "memoryTag": "中年仍被好友 Vicky 拎著電子食物磅拖回訓練墊流汗續命",
     "story": "陽光灑滿室外運動場，已是知名運動工作室老闆的 Vicky 站在場中央，身姿依舊筆挺俐落，看不出半點歲月痕跡。才聽你在電話裡抱怨了兩句最近偶爾腰酸，她立刻拎著那台傳奇電子食物磅親自登門押人，笑著宣布老友終身售後保固課現在開張，不准偷懶。",
     "choices": [
@@ -11285,7 +11285,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_tang_zihao.jpg",
     "memoryTag": "捧讀唐子豪出版的《城市地底誌》，看見首頁夾著童年歪斜地圖",
     "story": "靜謐的圖書館閱覽桌上擺著一本精裝厚重的《城市地底誌》，步入中年的唐子豪兩鬢微霜，眼神卻依舊帶著當年鑽舊排水渠時的少年光彩。他神秘地翻開扉頁遞給你——上頭竟原封不動印著你們童年畫的那張歪斜巷弄地圖，下方還有他用工具箱裡那支紅筆親手寫下的摯友致謝詞。",
     "choices": [
@@ -11807,7 +11807,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_lin_yuchen.jpg",
     "memoryTag": "出席林語晨創辦的口述歷史檔案室開幕，見證舊城記憶長存",
     "story": "陽光斜照進改建後的老屋書架，民間口述歷史檔案室裡年輕志工正細心錄製街坊長者的訪談。步入中年的林語晨溫柔從容，櫃檯玻璃罩裡正展示著當年那本寫滿鉛筆字的牛皮紙冊與銀杏葉借書證套。看見老友走進門，她笑說你早已被她寫進這輩子最珍貴的章節。",
     "choices": [
@@ -12335,7 +12335,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_zhou_bocheng.jpg",
     "memoryTag": "陪摯友周柏丞把公益解謎教具送進偏鄉教室，見證孩子愛上思考",
     "story": "偏鄉小學的木窗透進清爽山風，教室裡孩子們正圍著周柏丞親手設計的木質邏輯方塊熱烈討論。不再苛求考卷滿分的他站在講台邊耐心引導，神態比當年那個孤高學霸溫和了太多。下課後他順手頂回眼鏡，遞給你一碗小鎮剉冰，笑說老友看他這樣算不算解開了人生終極題。",
     "choices": [
@@ -12871,7 +12871,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_xu_nianqi.jpg",
     "memoryTag": "與老友許念琪在海濱長廊分食懷舊雪條，細數數十年壁畫團隊走過的城鎮",
     "story": "多年過去，許伯早已康復退休，而許念琪的壁畫團隊也彩繪了十餘座老城，讓褪色社區重現笑聲。兩鬢染上微霜的她仍背著那個洗得發白的帆布袋，袋口依舊叮叮噹噹掛著鐵皮青蛙。她攔住散步的你，從口袋掏出五元硬幣，笑問老伙計今天願不願意再合買支懷舊雪條。",
     "choices": [
@@ -13400,7 +13400,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_he_peixuan.jpg",
     "memoryTag": "在城市聲音博物館聽老友何沛軒播放封存數十年的夏夜腳步聲磁帶",
     "story": "「城市聲音博物館」如今已是市民懷念老時光的靜謐聖地，館內留存著早已停駛的叮叮電車鈴聲與手推車叫賣。閉館後的木質聽音室只亮著一盞小檯燈，兩鬢微白的何沛軒從深鎖鐵盒裡取出一捲未公開標籤的磁帶放入卡座。耳機傳來幾十年前夏夜你陪他走過騎樓時的輕快腳步聲與笑談，令你一時恍惚。",
     "choices": [
@@ -13923,7 +13923,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_chen_kexin.jpg",
     "memoryTag": "在社區造型屋打烊後讓康復的老友陳可欣親手修剪漸生的銀白鬢角",
     "story": "學徒們已能穩穩撐起白天營業與單親媽媽培訓課，陳可欣的手腕也恢復得不錯，平日只留給幾位老街坊親自動剪。黃昏打烊後她拉上鐵門的一半，把你叫上樓頂吹風乘涼的理髮椅坐下，手法輕快地替你修剪兩鬢漸生的銀絲。她從鏡中望著你爽朗笑道，說一句真心話，你這輩子最精神的模樣全都在她這把剪刀下留下過。",
     "choices": [
@@ -14453,7 +14453,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_zhang_shaofeng.jpg",
     "memoryTag": "與老友張少鋒在海濱晨練肌力，約定後半生也要各自保持硬朗身骨",
     "story": "轉型帶領社區長輩防跌與肌力課後，張少鋒依舊把每次課堂當成決賽般嚴謹，站姿始終如年輕選手般穩健。這天早晨他見你最近總說肩頸僵硬，二話不說就把你拎到海濱長廊欄杆旁做起標準拉伸。一掌拍在你背上時依舊厚實有力，他認真叮囑老友，後半輩子可別偷懶，大家都要把身體練得夠硬朗才行。",
     "choices": [
@@ -14982,7 +14982,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_ye_jiaying.jpg",
     "memoryTag": "參與老友葉家穎主持的社區戲劇療癒工坊，見證她引導普通人說出心事",
     "story": "歷經失聲與轉型後，葉家穎創辦了「社區戲劇療癒工坊」，專門帶領壓抑的上班族與退休長輩透過角色扮演誠實說出心聲。陽光明媚的大學草坪外場課程結束後，她捧著保溫杯走來與你這個半生知己並肩坐下。望著剛才敢在眾人面前大哭又大笑的學員，她輕聲感嘆人生哪有完美劇本，幸好前半場與下半場都有你這個老友坐在台下。",
     "choices": [
@@ -15511,7 +15511,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_lu_zhiyuan.jpg",
     "memoryTag": "在老友陸致遠的海邊暗房咖啡館喝咖啡敘舊，欣賞年輕學徒等待顯影的靜謐時刻",
     "story": "放下到處流浪的背包後，陸致遠真在海邊老平房開了一間明亮又安靜的暗房咖啡館，專教習慣滑手機的年輕人感受等待底片顯影的緩慢儀式。推開木門風鈴響起時，他正替剛沖出第一張海浪照片的學生鼓掌，轉頭看見老友立刻親切地遞來一杯剛手沖好的耶加雪菲，滿面笑容。",
     "choices": [
@@ -16037,7 +16037,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_shen_qinglan.jpg",
     "memoryTag": "出席老友沈清嵐的紙本手繪原畫回顧展，見證炭筆筆觸依然呼吸",
     "story": "熬過家族資產風暴後，沈清嵐主理的獨立動畫工作室終於站穩亞洲手繪美學標竿地位，至今堅持每張原畫都保留紙本炭筆的真實呼吸感。大型美術館回顧展開幕前夜，她親自為你這位當年天橋旁唯一的評論者導覽。走過上萬張裝裱原稿前，她微笑停在最早那張修改過肩線的行人草圖旁，誠懇感謝老友數十年的並肩守望。",
     "choices": [
@@ -16570,7 +16570,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_gao_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_gao_minghao.jpg",
     "memoryTag": "見證摯友高銘浩將主麥交棒後，於夜風海濱並肩聽完十一點半報時",
     "story": "退居幕後那天，高銘浩沒有辦盛大酒會，只帶著剛交接完畢的輕鬆神色約你沿著海濱步道散步。當年宿舍衣櫃裡的青年如今鬢角微白，口袋裡卻依舊常備薄荷潤喉糖。走過那場停電雨夜後，他顯得更加通透豁達。海風裡十一點半整點鐘聲剛響，他抬腕看表，像幾十年來習慣的那樣對空氣輕輕報時，然後笑著遞給你一顆潤喉糖。",
     "choices": [
@@ -17112,7 +17112,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_fang_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_fang_ruoxi.jpg",
     "memoryTag": "與康復的摯友方若曦再登高處看雲海，紀念數十載風雨同袍情",
     "story": "傷癒之後的方若曦不再執著高難度雪線，而是將基金會交給一眾幹練的年輕救援隊長。初冬清晨，她拎著保溫壺拉你慢悠悠走上近郊觀景台——那枚黃銅指北針依然安靜躺在她外套口袋裡，只是指向早已從未知險峰變成了安穩的歸途。腳下雲海翻騰如浪，她擰開保溫壺倒出兩杯滾燙大麥茶，笑說半生險峻都走過來了，往後咱們兩位老戰友只負責慢慢看風景。",
     "choices": [
@@ -17650,7 +17650,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_zhong_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_zhong_wenbo.jpg",
     "memoryTag": "陪摯友鍾文博派送月刊並看到他錢包裡珍藏數十年的過期車票",
     "story": "將合作社運作理順之後，每月發報日成了鍾文博最期待的散步時光。滿頭亂髮已添了大半銀絲，他照舊推著貼滿文學貼紙的小推車，陪你走過醫院候診室、碼頭長椅與熟悉的老夜市報架。在港邊吹風歇腳時，他從磨得發亮的舊錢包裡小心抽出那張保存完好的過期車票與褪色楓葉，哈哈大笑地說這張票見證了這輩子最狂傲也最不後悔的青春。",
     "choices": [
@@ -18196,7 +18196,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_liang_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_liang_yiting.jpg",
     "memoryTag": "與摯友梁苡婷在場邊見證受助少年成為新一代教練的熱血接力",
     "story": "成功保住場館後的幾年裡，第一批在燈塔館長大的孩子紛紛考取教練證或事業有成，回來擔任義務導師與贊助人。今天是年度社區邀請賽決賽，年過半百的梁苡婷早已不再輕易起跳搶板，卻穿著整齊運動服站在場邊，嗓音依舊洪亮地大喊傳球走位。中場休息時她跑過來把冰水塞進你手裡，笑得燦爛無比：「老戰友，你看咱們當年種下的種子，現在長成一片森林了！」",
     "choices": [
@@ -18736,7 +18736,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_han_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_han_jinyan.jpg",
     "memoryTag": "與卸下鋒芒的摯友韓錦言對飲清茶，見證青年公益法律基金落地",
     "story": "成功保住吹哨者並讓青年公益法律基金步上軌道後，當年那個眼眸冷冽、事事算計到骨子裡的韓錦言，眉宇間竟然添了幾分溫潤從容。他在老城巷弄包了間安靜茶室約你小聚，不再穿緊繃的三件式西裝，只是把那枚銀打火機擱在茶盤邊當鎮紙。他替你斟滿一杯老白茶，淡淡笑道以前總忙著拆別人的局與掙脫家族枷鎖，走過半生方知能坐下來和老朋友平淡喝茶，才是最奢侈的勝局。",
     "choices": [
@@ -19275,7 +19275,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_wu_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_wu_shuyu.jpg",
     "memoryTag": "與摯友吳舒羽在山腰茶園小書齋對坐聽雨，回甘半生情誼",
     "story": "走過寒害那一關，百年茶行在下一代年輕主理人手裡越發穩健，吳舒羽便安心退下來，在海拔八百公尺的茶園旁築起一間木造品茗書齋。窗外飄著綿密山雨，青翠茶坡在霧裡若隱若現。她眉眼沉澱出歲月賦予的溫潤光澤，親手在炭爐上替你溫著這輩子最合你口味的高山烏龍，微笑著說以前總忙著趕報告與穩住帳本，現在終於能和老朋友整整坐上一天，安靜聽雨。",
     "choices": [
@@ -19821,7 +19821,7 @@
       "energy": 6
     },
     "requiresInviteId": "inv_w3_gu_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_gu_chengze.jpg",
     "memoryTag": "與退任後的摯友顧承澤聯手主持硬科技創業營，笑談數十年商戰風雲",
     "story": "正式卸下董事長重擔並調養好身體後，顧承澤創辦了一座專注硬科技青年的免費創業營。講台上的他依然保持著當年拆旋紅漆鋼筆、一句點破盲點的毒舌風格，只是眼中多了許多惜才的寬厚。第一期開營路演日，他早早替你在主評審席留好位置，坐下後笑著偏過頭來低聲道：「老戰友，今天咱們不賭身家了，就看看這幫小傢伙裡有幾個能像咱們當年那樣狂。」",
     "choices": [
@@ -20360,7 +20360,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_zhuang_wanqing.jpg",
     "memoryTag": "受邀出席老友莊婉晴的基層女性導師計畫首講",
     "story": "功成名就的莊婉晴將多年人脈化為實質資源，創辦了專為公屋與基層女學生設立的職場導師計畫。開學典禮這天，她在大學禮堂把當年那張裱框的便利店舊薪資單投上大銀幕，極度護短地告訴後輩往後有她在不必怕被人看輕。她特地在第一排留了座位給你這位一路同行的摯友，會後還拉你擔任客座實務導師。",
     "choices": [
@@ -20892,7 +20892,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_zhao_tianyou.jpg",
     "memoryTag": "陪老友趙天佑在海濱步道實測長輩防詐騙簡易系統",
     "story": "年過半百的趙天佑乾脆把龐大的開源基金會交給全球年輕維護者，自己則回到最純粹的編碼快樂，專心替不熟科技的長輩編寫防詐騙簡易系統。微涼的午後，他帶著兩支測試手機約你沿著海濱長廊散步，笑稱你這位多年摯友是最佳銀髮體驗測試員，兩人幾十年的交情才是真正零漏洞的完美架構。",
     "choices": [
@@ -21423,7 +21423,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_xu_manling.jpg",
     "memoryTag": "受老友徐曼鈴之邀見證新一代調查記者的結案匯報",
     "story": "度過經費難關的獨立調查媒體如今運作穩健，徐曼鈴也漸漸退居幕後擔任總編兼導師，不再像年輕時魯莽單挑虎穴，卻依舊嫉惡如仇。這天她約你在新聞系館旁聽年輕一輩記者的調查結案匯報，會後與你並肩喝茶，仍習慣追問你近況與想法，只是眼底盡是歲月沉澱下來的敬重與老友關切。",
     "choices": [
@@ -21951,7 +21951,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_cheng_haoxuan.jpg",
     "memoryTag": "陪老友程浩軒卸下西裝逛藝術展與尋覓古董懷錶",
     "story": "徹底與激進圈子分道揚鑣後，專營穩健實體併購的程浩軒整個人鬆弛了許多。這天他沒打領帶，穿著亞麻外套約你同逛城中獨立藝廊與旁邊的古董市集。兩位老友邊品評老懷錶的機械結構，邊聊起當年差點同歸於盡的荒唐商戰，危險氣息早化為相視一笑的坦蕩默契。",
     "choices": [
@@ -22479,7 +22479,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_lu_yonglin.jpg",
     "memoryTag": "與摯友盧泳琳在午後書房校對銀髮營養與居家食譜書稿",
     "story": "將連鎖店務交給專業團隊營運後，盧泳琳投入心血將多年來的黃金配方出版成大眾居家食譜，並同步推動社區銀髮營養餐計畫。午後陽光靜靜灑在書房長桌，她泡了一壺陳皮紅棗茶約你這名老友共同校對版面步驟，感嘆兩人從年輕試湯一路走到頭髮添霜，這份跨過數十年的老友誼比陳年老湯還醇厚。",
     "choices": [
@@ -23007,7 +23007,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_deng_zixian.jpg",
     "memoryTag": "與老友鄧子賢在大學義務法律診所續寫終身免收費的友誼約定",
     "story": "步入半退休狀態的鄧子賢將律所主力交棒給正派的合夥人們，自己則回到法學院開辦實務義務診所，手把手教年輕法學生如何看懂真實世界的證據鏈與公平正義。這天你順道來校園找他敘舊，他依舊從口袋摸出那兩支同款藍筆坐你對面，難得露出促狹笑意說：「老友帶來的任何合約或人生難題，鄧律師這裡永遠終身免收費。」",
     "choices": [
@@ -23537,7 +23537,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_luo_ziqi.jpg",
     "memoryTag": "受老友羅紫琪邀請在校園獨立美術孵化營聯手扶持年輕小團隊",
     "story": "步入後期的羅紫琪收起拼命三郎的熬夜作息，把精力和資金拿來經營獨立遊戲美術孵化營，專挑沒資源卻有靈魂的小團隊無償扶持。這天她硬把你這名認識大半輩子的摯友拖去大學校園擔任「精神評審」，兩人坐在樹蔭長椅上邊看年輕學生的怪奇試玩邊毒舌點評，笑稱這輩子最慶幸沒把熱愛交給冰冷數據。",
     "choices": [
@@ -24074,7 +24074,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_huo_junting.jpg",
     "memoryTag": "在老宅書房見證摯友霍峻廷封存家族舊怨與銀懷錶",
     "story": "經歷那場醫院虛驚後，霍峻廷真正放下了百億權柄，每天在老宅花園修剪茶花，氣色紅潤得像換了個人。今天他在書房把霍家三代恩怨的舊文書悉數整理裝箱，連同那枚伴隨半生的純銀懷錶也一併抹亮放入樟木盒。他笑著把盒蓋扣上，對你說高處不勝寒的歲月裡，最慶幸的不是算贏了多少場資本博弈，而是交到了能一直說真話的生死之交。",
     "choices": [
@@ -24619,7 +24619,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_bai_yunshu.jpg",
     "memoryTag": "出席知音白韻書的傳承禮，見證她把畢生匠心交棒後輩",
     "story": "走過那場抹黑風波，美術館的十週年特展人潮絡繹不絕。典禮結束後的清場時分，白韻書在聚光燈下鄭重將那枚擦得鋥亮的黃銅折疊放大鏡交到最出色的年輕門生掌心，隨後笑盈盈地走向站在角落的老友。歲月在她眼角添了幾道細紋，雍容氣韻卻更勝往昔。她邀你一同去看各地不為人知的小眾畫廊，打趣說兩位退居幕後的老夥計終於可以純粹看畫，不再管拍賣行那套虛妄標籤了。",
     "choices": [
@@ -25156,7 +25156,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_song_jiahao.jpg",
     "memoryTag": "與一生摯友宋家豪重返舊碼頭巷口吃熱魚蛋，細數半生俠氣",
     "story": "夏夜海風裡飄著熟悉的豉油與沙茶香氣，已是集團資深常務董事的宋家豪穿回素色POLO衫，依舊會笑著跟整條巷子熱情喊他「阿豪」的街坊揮手。經歷過前幾年的審計風波後，文創保育板塊早已固若金湯，全城數十家老字號都安穩傳給了下一代。他替你夾起幾顆剛起鍋的滾燙魚蛋，感嘆年輕時幸虧遇見你這個敢說真話的死黨，才沒讓自己真的活成只算地價數字的冰冷繼承人。",
     "choices": [
@@ -25690,7 +25690,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_jiang_jingtong.jpg",
     "memoryTag": "陪摯友江靜彤走過醫學院銀杏大道，見證她從手術台轉向育人仁心",
     "story": "秋意微涼的大學中庭灑滿金色葉片，剛替青年醫師上完一堂「醫者初心」倫理課的江靜彤抱著講義步出階梯教室，神采比當年連台開刀時更為澄澈豁達。她手腕復健得很好，雖不再親自執刀高難度開顱，卻透過遠距會診系統救回了比從前更多山區病患。她笑著問你這位認識三十年的老友今天有沒有記得喝水，並順手邀你一塊去吃那家她挑了半輩子才滿意的少油私房菜。",
     "choices": [
@@ -26231,7 +26231,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_wen_zhaoming.jpg",
     "memoryTag": "與生死摯友溫兆明在海旁共飲陳茶，為半生江湖寫下痛快句點",
     "story": "海風吹散了前陣子的烏雲，洗淨冤屈並追回全數款項的溫兆明今天滿面春風，特意買下老茶座旁邊的小亭，把「青年火種茶座」正式交給當年一起救活的兩位年輕創業者主持。他笑呵呵地用那把陪伴半生的精鋼雪茄剪開了一餅珍藏三十年的老普洱，替你倒滿茶碗，豪邁說錢財本來就生不帶來死不帶去，這輩子能看著你我共同護住的火種一代代傳下去，實在太過痛快。",
     "choices": [
@@ -26764,7 +26764,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_fu_peishan.jpg",
     "memoryTag": "陪摯友傅佩珊看著孩子們觸摸新印的點字書，共飲恬淡下午茶",
     "story": "暖陽透過窗戶照在擺滿木質書架的兒童閱讀室裡，幾名視障小朋友正開心地用指尖觸摸新印製的法律常識與故事點字書。贏下那場惡意禁制官司後，書稿銷售一空，全部收益都化作了眼前這間亮堂溫柔的小天地。正式封刀退休的傅佩珊今天卸下了所有冷豔戒備，陪孩子們讀完故事後走到角落找老友喝茶，笑著輕點兩下膝蓋，打趣猜你今天又給她帶來了什麼好消息。",
     "choices": [
@@ -27299,7 +27299,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_guan_shugen.jpg",
     "memoryTag": "陪康復後的忘年摯友根叔在舊碼頭看夕陽飲功夫茶，體會無為而安的自在",
     "story": "金色晚霞鋪滿整個海港，遠處那艘大徒弟接手保養的木帆船正隨著港灣微浪輕輕搖曳。戴著保暖護腕、氣色卻好得像剛退潮後的晴空般的根叔，今天把那隻跟著他一輩子的紫砂小壺擺在石墩上，舒舒坦坦地為老友斟滿兩杯岩茶。經過那場冬季關節風波，他徹底放下了非得親手做到底的執念，笑看徒弟們忙進忙出。他碰了碰你的茶杯笑道：年輕時總想留住船，老來才懂，能遇上個一塊安靜看海的知音，便已贏過半世風塵。",
     "choices": [
@@ -27825,7 +27825,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_su_wanyun.jpg",
     "memoryTag": "冬至夜見證老友將書店交棒熟客共治並共嚐一碗熱桂花酒釀",
     "story": "步入古稀的蘇婉筠頭髮添了銀霜，神態卻比十幾年前更從容清朗。今晚她正式把書店鑰匙交給熟客組成的共治委員會，自己只保留冬至夜來掌廚煮甜湯的權利。打烊前的窗邊仍點著那盞舊黃銅小夜燈，她端出一碗撒滿金黃桂花的熱酒釀放到你面前，笑說半生歲月沉香，最難得是這條街上一直有位不疾不徐的老友同行。",
     "choices": [
@@ -28361,7 +28361,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_mo_yanqing.jpg",
     "memoryTag": "在山腰涼亭收下摯友莫彥清親手校準的機械錶並共數星光",
     "story": "晚年的莫彥清依然習慣每晚仰頭數雲層隙縫裡的星位，山腰那座白色穹頂已成了整座城市共享的記憶。秋高氣爽的傍晚，他邀你坐進木屋涼亭泡茶，從絨布盒裡取出一枚他親手重校過誤差、背面刻著星座齒輪圖騰的古董機械錶。他笑著推到你面前，說萬物皆有停擺之時，但在浩瀚宇宙尺度裡能與一位同頻老友走過半生光陰，何其有幸。",
     "choices": [
@@ -28895,7 +28895,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_ma_meifeng.jpg",
     "memoryTag": "見證摯友鳳姨光榮卸任主委並共嚐這碗敬情義的陳皮紅豆沙",
     "story": "社區天台花園曬著溫暖午後陽光，年過七旬的鳳姨精神矍鑠地坐在藤椅上，把那串陪伴她二十年的黃銅鑰匙細心擦亮，只留下幾戶最熟老鄰居的備用鑰匙當紀念。見你走上天台，她立刻端來兩碗熬得起沙的熱陳皮紅豆沙，爽朗地說有街坊和這位老戰友在，這棟樓永遠有人守望，誰都不會孤單。",
     "choices": [
@@ -29423,7 +29423,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_harbor_promenade.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_yan_wuyan.jpg",
     "memoryTag": "與退休後的摯友阿無在清晨海濱打太極並聽見他最珍重的道謝",
     "story": "卸下二十幾年夜班制服的阿無，如今每天清晨都在海濱公園柳樹下安靜打一套緩慢勻稱的太極。見你這名老友拎著熱燒餅走近，他早已默契地在石桌上倒好兩杯熱濃茶。太陽剛躍出遠處海平線，他依然寡言，卻在臨別前重重握住你的手掌，緩緩道出一句：能陪著普通老友在這條街上平安變老，比任何跨國任務都值得。",
     "choices": [
@@ -29956,7 +29956,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_orig_qin_lanxin.jpg",
     "memoryTag": "收下摯友秦嵐心在新出版畫冊扉頁親繪的迎風野百合並共慶銀髮風華",
     "story": "《留給下個世紀的花與歌》甫上市便加印三次，連帶讓無數銀髮讀者寄信感謝她重新點亮創作熱情。山中木屋的松木露台上，養好腳傷的秦嵐心擺開手沖咖啡與點心，把一本精裝燙金的編號首刷版推給你。翻開扉頁，她用熟練流暢的筆鋒在上面手繪了一株迎風挺立的野百合，笑言只要心裡永遠住著春天，幾歲都是彼此最好的年華。",
     "choices": [
@@ -30491,7 +30491,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_suqing.jpg",
     "memoryTag": "舉杯慶賀摯友蘇晴升任社區護理主管並盤點二十年來的互助情誼",
     "story": "落地窗外華燈初上，升任舊區衛生站護理主管的蘇晴特意挑選了這家評價極高的景觀餐廳，只為報答當年從義診攤位、國考夜讀到高燒病倒時都沒缺席的你。她舉起果汁杯與老友清脆碰杯，笑說如今排班表與社區聯絡網越來越大，雖然照顧整條街還是很累，但只要想到城裡總有個隨時能替自己頂住後背的老朋友，就一點都不辛苦。",
     "choices": [
@@ -31023,7 +31023,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_ahao.jpg",
     "memoryTag": "在萬人巡演慶功露台收下摯友阿豪敲出裂紋的紀念鼓棒並暢笑當年青春",
     "story": "萬人體育館的安可燈光亮起時，滿場歡呼聲浪久久不歇。如今已是業界搶手金牌現場鼓手與編曲人的阿豪，把肩上的汗濕毛巾往後一甩，大步走下台穿過工作人員通道來到慶功露台。他從萬眾矚目之中走來，卻把今晚親手敲出裂紋的那對楓木鼓棒鄭重塞進老友手裡，笑罵台下掌聲再響，自己始終最在意第一排那個從中學到現在都沒缺席的位子。",
     "choices": [
@@ -31563,7 +31563,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_chen_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_npc_chen.jpg",
     "memoryTag": "翻開舊日程夾最前頁鋼筆寫就的老友飯約，見證數十年不變的生死之交",
     "story": "歲月染白了鬢角些許髮絲，交棒給年輕團隊前的最後一個夜晚，陳秘書約你在安靜的私人餐廳聚餐。當年那本三色日程夾早已換過十幾本，她卻仍把最初那本泛黃舊夾擺在餐桌旁。翻開最前頁，上面不再塞滿併購路演或緊急預案，只用藍色鋼筆工整寫著一行字：『老友晚飯——無期限延長』。她微笑舉杯，感謝這半生彼此從未辜負的信任。",
     "choices": [
@@ -32092,7 +32092,7 @@
     },
     "requiresCrisisSurvived": true,
     "requiresInviteId": "inv_w7_su_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_su_yingxue.jpg",
     "memoryTag": "見證蘇映雪站上終身致敬殿堂，在慶功私宴上領受她對生死摯友的最高敬意",
     "story": "國際電影節終身致敬晚宴燈火輝煌，蘇映雪手捧沉甸甸的獎座，在全場起立鼓掌中特意點名感謝一位陪她走過至暗時刻的摯友。典禮結束後，她避開閃光燈走進為你準備的私人慶功小廳，親自替你斟滿一杯陳年紅酒。回望三十八歲那夜的高空生死線，如今兩人都能微笑對坐，那份超越名利的肝膽相照，已成為彼此人生最厚重的勳章。",
     "choices": [
@@ -32620,7 +32620,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_lin_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_lin_xingyao.jpg",
     "memoryTag": "受邀坐進星空音樂廳最佳聲學包廂，見證老友林星瑤將終曲獻給真正聽懂音樂的知己",
     "story": "當年備受爭議的交響實驗作，幾年後終於登上世界頂級星空音樂廳殿堂並全球同步轉播。林星瑤將全場聲學位置最佳的包廂留給了你。安可時刻，這座容納萬人的穹頂廳內萬籟俱寂，她彈起你們曾在低潮夜即興合奏的旋律片段，微笑望向包廂致意，將這首交響送給那位始終相信藝術價值的終生知音。",
     "choices": [
@@ -33147,7 +33147,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_lu_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_lu_zhenxiao.jpg",
     "memoryTag": "與摯友陸震霄並肩站在聯合創辦的青訓學院中線，見證數十年鐵血義氣的共同結晶",
     "story": "嶄新的青訓運動學院內彩旗飄揚，數百名朝氣蓬勃的少年運動員正在館內熱身。克服寒冬傷痛後的陸震霄精神矍鑠，換上一身筆挺運動外套拉著你站到球場中央。他舉起麥克風向全場介紹你不僅是學院投資人，更是他一生最信賴的至交與戰友——當年慈善跑道上的那份驚鴻一瞥，竟真的讓兩人並肩築起一座守護體育夢想的殿堂。",
     "choices": [
@@ -33673,7 +33673,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_gu_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_gu_tingchuan.jpg",
     "memoryTag": "與老友顧霆川並肩主持經典電影修復館開幕，見證一世伯樂與影帝的長青情誼",
     "story": "藝術館展廳內陳列著幾十年來從世界各地搶救回來的珍貴老電影海報與修復膠片。走過半生光影沉浮的顧霆川鬢角雖添幾許銀絲，風采卻愈發沉穩迷人。開幕剪綵時，他執意將你拉到身旁並肩而立，告訴滿場年輕影人：沒有當年露台上一眼看穿微表情的這位摯友，就沒有後來這座屬於所有愛電影之人的殿堂。",
     "choices": [
@@ -34200,7 +34200,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_isa_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_isabella_vale.jpg",
     "memoryTag": "夜訪伊莎貝拉的巴黎服裝回顧展廳，領受這位時尚女王對一生摯友的最高禮讚",
     "story": "夜深人靜的巴黎展館內，柔和射燈打在數十尊穿著經典高訂禮服的雕塑人台上，記錄著伊莎貝拉傳奇的三十餘載風華。對外賓客滿盈的開幕典禮還沒開始，她已先發給唯一老友的你私人鑰匙，邀你安靜散步欣賞。走到展廳最中央那件曾經歷抄襲風波卻贏得最終勝利的禮服前，銘牌上除了設計師簽名，還特別感謝了你這位一輩子並肩守護工藝的至交。",
     "choices": [
@@ -34725,7 +34725,7 @@
       "energy": 5
     },
     "requiresInviteId": "inv_w7_mohan_f06",
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_chen_mohan.jpg",
     "memoryTag": "觀看陳默寒封鏡自傳作《平行光影》，見證片尾致謝名單只印著唯一伯樂摯友的名字",
     "story": "術後康復的陳默寒用盡最後心力完成封鏡自傳體電影《平行光影》，並在藝術館私人放映廳舉辦只邀請少數老友的終剪試映。銀幕緩緩暗下，片尾長長的演職員名單滾動過後，最後整張黑色致謝畫面上，沒有任何官方單位或金主名號，只孤零零卻無比清晰地印著你的名字。廳燈亮起，這位白髮蒼蒼的大導向老友微微頷首致敬，無聲道盡半生知遇。",
     "choices": [
@@ -35271,7 +35271,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_victoria_roth.jpg",
     "memoryTag": "退隱後在阿爾卑斯山木屋與一生摯友維多利亞共掌百年慈善信託",
     "story": "大雪覆蓋阿爾卑斯山谷，壁爐裡的松木燒得噼啪作響。曾呼風喚雨的維多利亞換上米色羊絨毛衣，神態是前所未見的從容恬淡。她從橡木盒中取出一枚百年家族慈善信託聯名印信推到你面前：「當年療養院走廊那晚，我就決定這份跨世代遺澤必須有你的一半署名。這輩子能交到你這麼一位並肩到老的戰友，足以慰平生。」",
     "choices": [
@@ -35835,7 +35835,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tropical_resort.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_princess_astrid.jpg",
     "memoryTag": "卸下王室重擔後與畢生摯友阿斯特麗德在南歐海灣回顧半世紀風雲",
     "story": "蔚藍海灣微風和煦，白色石砌露台旁開滿九重葛。正式將日常政務交棒給年輕一代後，阿斯特麗德換上一身輕便亞麻長裙，氣色紅潤恬靜。她親自替這位陪伴自己走過半世紀風浪的摯友沏上花茶：「以前每次看報紙都怕見血雨腥風，現在終於能只管今天海風好不好。這一生遇見你這麼一位從不求回報的好友，是我做過最幸運的事。」",
     "choices": [
@@ -36391,7 +36391,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_pres_alexander.jpg",
     "memoryTag": "在總統圖書館接過摯友亞歷山大贈予的未刪減回憶錄與紋章袖扣",
     "story": "午後陽光穿過總統圖書館高窗落在原木長桌上。卸下所有公職的亞歷山大戴著老花眼鏡，把一本厚重的手稿裝訂本推到你面前——扉頁印著當年那場地緣危機的真實決策內幕，以及他親自手寫的致謝詞。「史書只會記載總統簽了什麼命令，但這份留在我們之間的手稿寫得很明白：沒有你這個一輩子的鐵哥們，我早就在那幾個夜晚撐不住了。」",
     "choices": [
@@ -36953,7 +36953,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rebirth_sanctum.png",
+    "sceneBg": "assets/game/cg/events/evt_friend_finale_apex_elena_von.jpg",
     "memoryTag": "與一生科學知己艾琳娜在量子聖殿完成跨世紀長壽奇點共同署名",
     "story": "幾何穹頂折射著幽藍與暖金交錯的微光，這座由你們共同建成的私人觀測聖殿如今已成為人類對抗衰老與維度極限的燈塔。完全康復的艾琳娜精神矍鑠，親手將兩人的姓名並排刻入白皮書紀念銅牌中。「單靠一個大腦走不到宇宙邊界，」她轉身笑著朝你伸出拳頭輕碰，「謝謝你這一生從沒在任何一場危機裡放棄過這個怪人朋友，我們贏了時間一局。」",
     "choices": [

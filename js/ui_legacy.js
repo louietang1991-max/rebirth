@@ -232,8 +232,20 @@ export function enhanceEndingModalWithLegacy({ actions, ending, toast, openOrigi
   const karmaEarned = Number(ending?.karmaEarned) || 0;
   const breakdown = Array.isArray(ending?.karmaBreakdown) ? ending.karmaBreakdown : [];
   const svgText = typeof actions.buildChronicleSvg === 'function' ? actions.buildChronicleSvg(ending) : '';
+  const spouseLetter = ending && typeof ending.spouseLetter === 'object' ? ending.spouseLetter : null;
 
   extraWrap.innerHTML = `
+    ${spouseLetter ? `
+      <div class="ending-spouse-letter">
+        <div class="ending-spouse-letter__head">
+          <strong>✉️ 伴侶晚年回顧手寫信 · ${esc(spouseLetter.npcName)}</strong>
+          <span>白髮歲月的親筆告白</span>
+        </div>
+        <div class="ending-spouse-letter__salutation">${esc(spouseLetter.salutation)}</div>
+        <p class="ending-spouse-letter__body">${esc(spouseLetter.body)}</p>
+        <div class="ending-spouse-letter__sign">—— ${esc(spouseLetter.signature)}</div>
+      </div>
+    ` : ''}
     <div class="ending-karma-bar">
       <div class="ending-karma-bar__head">
         <span>✨ 本局結算獲得輪迴記憶點：<strong>+${karmaEarned}</strong></span>
