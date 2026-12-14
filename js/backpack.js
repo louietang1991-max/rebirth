@@ -286,6 +286,13 @@ export function isPortCompatible(portA, portB) {
   return portA === portB || portA === 'omni' || portB === 'omni';
 }
 
+/** 童年期（6–12 歲）簡化為相鄰即連攜；未傳 run.age 時維持嚴格四色插頭規則。 */
+export function isChildhoodSimplePorts(run) {
+  if (!run || run.age === undefined || run.age === null) return false;
+  const age = Number(run.age);
+  return Number.isFinite(age) && age < 13;
+}
+
 /**
  * 取得活動的同行人數上限（maxCompanions：0=獨處、1=雙人先放先得、2~3=多人活動）
  */
@@ -307,10 +314,11 @@ export function getActivityMaxCompanions(actOrDef, gameData = null) {
  * 3. 檢查活動方塊 A 與 NPC 方塊 B 的貼合邊是否成功對接
  *    支援傳入 { cells: [[r,c], ...] } 或標準 placedBlock ({ shape, r, c })。
  */
-export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts) {
+export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts, opts = {}) {
   const actCoords = Array.isArray(actBlock && actBlock.cells) ? actBlock.cells : blockCellCoords(actBlock);
   const npcCoords = Array.isArray(npcBlock && npcBlock.cells) ? npcBlock.cells : blockCellCoords(npcBlock);
   const npcCellSet = new Set(npcCoords.map(([r, c]) => cellKey(r, c)));
+  const simpleAdjacency = Boolean(opts && opts.simpleAdjacency);
   const edges = [];
   const physicalSides = new Set();
   let physicalSharedCount = 0;
@@ -324,11 +332,15 @@ export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts) {
       physicalSides.add(dir);
       physicalSharedCount += 1;
 
-      const portA = actPorts ? actPorts[dir] : null;
-      const portB = npcPorts ? npcPorts[OPPOSITE[dir]] : null;
-      if (isPortCompatible(portA, portB)) {
-        const matchedPort = portA === 'omni' ? portB : portA;
-        edges.push({ r, c, dir, nr, nc, matchedPort });
+      if (simpleAdjacency) {
+        edges.push({ r, c, dir, nr, nc, matchedPort: 'omni' });
+      } else {
+        const portA = actPorts ? actPorts[dir] : null;
+        const portB = npcPorts ? npcPorts[OPPOSITE[dir]] : null;
+        if (isPortCompatible(portA, portB)) {
+          const matchedPort = portA === 'omni' ? portB : portA;
+          edges.push({ r, c, dir, nr, nc, matchedPort });
+        }
       }
     }
   }
@@ -406,7 +418,8 @@ export function resolveCompanionLinks(placedBlocks, gameData = null, run = null)
         { cells: act.coords },
         { cells: npc.coords },
         act.rotatedPorts,
-        npc.rotatedPorts
+        npc.rotatedPorts,
+        { simpleAdjacency: isChildhoodSimplePorts(run) }
       );
       if (res.connected) {
         const embraceMap = (npc.def && npc.def.embraceEdgeBonuses) || {};
@@ -2174,5 +2187,223 @@ export function applyRecommendedPresetTemplate(run, templateId, gameData) {
   }
 
   return { ok: true, templateId, templateName, appliedCount };
+}
+
+/* ------------------------------------------------------------------ */
+/* 方案 A：4 大優先目標一鍵智能自動排程（自動尋找最多插頭連攜與方向）       */
+/* ------------------------------------------------------------------ */
+
+export function autoArrangeBackpack(run, meta, gameData, mode = 'social', helpers = {}) {
+  if (!run || !run.backpack || !gameData) {
+    return { ok: false, reason: '背包或遊戲資料未就緒', placedCount: 0, linkCount: 0 };
+  }
+  const bp = run.backpack;
+  bp.placedBlocks = (Array.isArray(bp.placedBlocks) ? bp.placedBlocks : []).filter((b) => b && b.isMandatory);
+
+  const allActs = Array.isArray(gameData.activities) ? gameData.activities : [];
+  const unlockedSet = new Set(Array.isArray(run.unlockedActivities) ? run.unlockedActivities : []);
+  const canUseAct = (act) => {
+    if (!act || act.isMandatory) return false;
+    if (!isActivityAvailableForRun(act, run)) return false;
+    if (typeof helpers.getActivityUnlockStatus === 'function') {
+      return Boolean(helpers.getActivityUnlockStatus(run, act, gameData, meta)?.unlocked);
+    }
+    if (act.unlockReq && !unlockedSet.has(act.id)) return false;
+    return true;
+  };
+
+  let estMoney = Number(run.money) || 0;
+  let estEnergy = Number(run.energy) || 0;
+  let nextOrder = Math.max(1, Number(bp.nextPlacedOrder) || bp.placedBlocks.length + 1);
+  let placedCount = 0;
+
+  const placeBestSpot = (candBase, { rotatable = true, costMoney = 0, netEnergy = 0, ignoreEnergyGuard = false } = {}) => {
+    if (costMoney > estMoney) return false;
+    if (!ignoreEnergyGuard && netEnergy < 0 && estEnergy + netEnergy < 12) return false;
+    const rots = rotatable === false ? [0] : [0, 1, 2, 3];
+    const baseShape = candBase.shape || [[1]];
+    let best = null;
+    for (const rot of rots) {
+      const shape = rotateShape(baseShape, rot);
+      for (let r = 0; r < bp.rows; r++) {
+        for (let c = 0; c < bp.cols; c++) {
+          const chk = canPlaceBlock(bp, shape, r, c);
+          if (!chk.valid || (chk.overdraftCells?.length || 0) > 0) continue;
+          const prev = previewBlockConnections(
+            bp,
+            { ...candBase, r, c, rotation: rot, shape, placedOrder: nextOrder },
+            gameData,
+            run
+          );
+          const links = (prev.activeLinks || []).length;
+          if (!best || links > best.links) {
+            best = { r, c, rot, shape, links };
+            if (links >= 2 && candBase.isNpcBlock) break;
+          }
+        }
+      }
+    }
+    if (!best) return false;
+    bp.placedBlocks.push({
+      ...candBase,
+      instanceId: `auto_${mode}_${candBase.activityId || candBase.npcId}_${nextOrder}`,
+      r: best.r,
+      c: best.c,
+      rotation: best.rot,
+      shape: best.shape,
+      isMandatory: false,
+      placedOrder: nextOrder,
+    });
+    nextOrder += 1;
+    bp.nextPlacedOrder = nextOrder;
+    estMoney -= costMoney;
+    estEnergy += netEnergy;
+    placedCount += 1;
+    return true;
+  };
+
+  const findAct = (id) => allActs.find((a) => a && a.id === id) || null;
+  const tryPlaceAct = (act, opts = {}) => {
+    if (!act || !canUseAct(act)) return false;
+    const cm = Number(act.cost?.money) || 0;
+    const ne = (Number(act.effects?.energy) || 0) - (Number(act.cost?.energy) || 0);
+    return placeBestSpot(
+      {
+        activityId: act.id,
+        isNpcBlock: false,
+        shape: act.shape || [[1]],
+        rotatable: act.rotatable !== false,
+      },
+      { rotatable: act.rotatable !== false, costMoney: cm, netEnergy: ne, ...opts }
+    );
+  };
+
+  const activeInvDefs = typeof helpers.getNpcInviteBlockDefs === 'function' ? helpers.getNpcInviteBlockDefs(run, gameData) : [];
+  const activeInvNpcIds = new Set(activeInvDefs.map((d) => d.npcId));
+  const curAge = Number(run.age) || 6;
+  const metNpcs = (Array.isArray(gameData.npcs) ? gameData.npcs : [])
+    .filter((n) => {
+      const st = run.npcState?.[n.id];
+      if (!st || !st.met || isNpcDeceased(run, n.id)) return false;
+      if (n.deadlineAge !== undefined && curAge > Number(n.deadlineAge)) return false;
+      return true;
+    })
+    .map((n) => ({ npc: n, def: getDynamicNpcBlockDef(n, run, gameData) }))
+    .filter((x) => x.def);
+
+  const tryPlaceNpc = (entry) => {
+    const cm = Number(entry.def.cost?.money) || 0;
+    const ne = (Number(entry.def.effects?.energy) || 0) - (Number(entry.def.cost?.energy) || 0);
+    const ok = placeBestSpot(
+      {
+        activityId: null,
+        npcId: entry.npc.id,
+        isNpcBlock: true,
+        shape: entry.def.shape || [[1, 1]],
+        rotatable: entry.def.rotatable !== false,
+      },
+      { rotatable: entry.def.rotatable !== false, costMoney: cm, netEnergy: ne }
+    );
+    if (ok) {
+      const invForNpc = activeInvDefs.find((d) => d.npcId === entry.npc.id);
+      if (invForNpc) {
+        placeBestSpot(
+          {
+            activityId: invForNpc.id,
+            isNpcBlock: false,
+            isNpcInviteBlock: true,
+            inviteId: invForNpc.inviteId,
+            inviteNpcId: invForNpc.npcId,
+            shape: invForNpc.shape || [[1]],
+            rotatable: invForNpc.rotatable !== false,
+          },
+          { rotatable: invForNpc.rotatable !== false, costMoney: Number(invForNpc.cost?.money) || 0, netEnergy: -(Number(invForNpc.cost?.energy) || 6) }
+        );
+      }
+    }
+    return ok;
+  };
+
+  // 若精力／健康偏低或休養模式，先放 1 個休息塊穩住三維
+  if (mode === 'recovery' || Number(run.energy) < 45 || Number(run.health) < 55 || Number(run.mood) < 45) {
+    tryPlaceAct(findAct('vanilla_act_rest'), { ignoreEnergyGuard: true });
+  }
+
+  if (mode === 'recovery') {
+    for (const id of ['act_accompany_parents', 'act_family_reunion_trip', 'act_sport_gym', 'act_sport_swim', 'vanilla_act_cafe', 'act_travel_hike', 'vanilla_act_rest']) {
+      tryPlaceAct(findAct(id), { ignoreEnergyGuard: true });
+    }
+    metNpcs
+      .sort((a, b) => (Number(run.npcState[b.npc.id]?.affection) || 0) - (Number(run.npcState[a.npc.id]?.affection) || 0))
+      .slice(0, 2)
+      .forEach(tryPlaceNpc);
+  } else if (mode === 'wealth') {
+    const compDef = typeof helpers.getCompanyBackpackBlockDef === 'function' ? helpers.getCompanyBackpackBlockDef(run, gameData) : null;
+    if (compDef) {
+      placeBestSpot(
+        { activityId: 'company_block_hq', isNpcBlock: false, isCompanyBlock: true, shape: compDef.shape || [[1, 1]], rotatable: compDef.rotatable !== false },
+        { rotatable: compDef.rotatable !== false, costMoney: Number(compDef.cost?.money) || 0, netEnergy: -(Number(compDef.cost?.energy) || 8) }
+      );
+    }
+    const govDef = typeof helpers.getWealthGovernanceBlockDef === 'function' ? helpers.getWealthGovernanceBlockDef(run, gameData) : null;
+    if (govDef) {
+      placeBestSpot(
+        { activityId: 'wealth_gov_block', isNpcBlock: false, isWealthGovBlock: true, shape: govDef.shape || [[1, 1]], rotatable: govDef.rotatable !== false },
+        { rotatable: govDef.rotatable !== false, costMoney: Number(govDef.cost?.money) || 0, netEnergy: -(Number(govDef.cost?.energy) || 6) }
+      );
+    }
+    const wealthActs = allActs
+      .filter((a) => canUseAct(a) && ((Number(a.effects?.money) || 0) > 0 || (Number(a.effects?.skills?.invest) || 0) > 0 || (Number(a.effects?.skills?.work) || 0) > 0))
+      .sort((a, b) => (Number(b.effects?.money) || 0) - (Number(a.effects?.money) || 0));
+    for (const act of wealthActs.slice(0, 5)) tryPlaceAct(act);
+    metNpcs
+      .sort((a, b) => {
+        const fa = (a.npc.category === 'business' || a.npc.category === 'tycoon' || a.npc.category === 'apex') ? 100 : 0;
+        const fb = (b.npc.category === 'business' || b.npc.category === 'tycoon' || b.npc.category === 'apex') ? 100 : 0;
+        return (fb + (Number(run.npcState[b.npc.id]?.affection) || 0)) - (fa + (Number(run.npcState[a.npc.id]?.affection) || 0));
+      })
+      .slice(0, 2)
+      .forEach(tryPlaceNpc);
+  } else if (mode === 'growth') {
+    const loveAxis = run.preferences?.love || null;
+    const growthActs = allActs
+      .filter((a) => canUseAct(a) && a.effects?.skills && Object.keys(a.effects.skills).length > 0)
+      .sort((a, b) => {
+        const sumA = Object.values(a.effects.skills).reduce((s, v) => s + (Number(v) || 0), 0) + (loveAxis && a.category === loveAxis ? 10 : 0);
+        const sumB = Object.values(b.effects.skills).reduce((s, v) => s + (Number(v) || 0), 0) + (loveAxis && b.category === loveAxis ? 10 : 0);
+        return sumB - sumA;
+      });
+    for (const act of growthActs.slice(0, 4)) tryPlaceAct(act);
+    metNpcs
+      .sort((a, b) => (Number(run.npcState[b.npc.id]?.affection) || 0) - (Number(run.npcState[a.npc.id]?.affection) || 0))
+      .slice(0, 2)
+      .forEach(tryPlaceNpc);
+    tryPlaceAct(findAct('vanilla_act_rest'), { ignoreEnergyGuard: true });
+  } else {
+    // social：限時邀約親友 ＋ 高好感／戀人優先，再搭配社交與日常活動亮起最大光橋
+    const rankedNpcs = metNpcs.slice().sort((a, b) => {
+      const sa = run.npcState[a.npc.id] || {};
+      const sb = run.npcState[b.npc.id] || {};
+      const ia = activeInvNpcIds.has(a.npc.id) ? 300 : 0;
+      const ib = activeInvNpcIds.has(b.npc.id) ? 300 : 0;
+      const la = sa.relationship === 'lover' ? 120 : 0;
+      const lb = sb.relationship === 'lover' ? 120 : 0;
+      return (ib + lb + (Number(sb.affection) || 0)) - (ia + la + (Number(sa.affection) || 0));
+    });
+    const socialActs = allActs
+      .filter((a) => canUseAct(a) && ((Number(a.effects?.skills?.social) || 0) > 0 || a.id === 'vanilla_act_cafe' || a.id === 'act_soc_dinner' || a.id === 'act_travel_hike'))
+      .sort((a, b) => (Number(b.effects?.skills?.social) || 0) - (Number(a.effects?.skills?.social) || 0));
+    for (const act of socialActs.slice(0, 2)) tryPlaceAct(act);
+    for (const entry of rankedNpcs.slice(0, 3)) tryPlaceNpc(entry);
+    for (const act of allActs.filter((a) => canUseAct(a) && a.id !== 'vanilla_act_rest').slice(0, 3)) tryPlaceAct(act);
+  }
+
+  const evalRes = evaluateBackpack(run, gameData);
+  return {
+    ok: true,
+    mode,
+    placedCount,
+    linkCount: (evalRes.activeLinks || []).length,
+  };
 }
 import { isNpcDeceased } from './npc_crises.js';

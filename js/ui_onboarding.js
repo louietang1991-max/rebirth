@@ -123,6 +123,10 @@ const CONTEXT_TIPS = {
     title: '🔮 首次發現未結識人物剪影線索',
     text: '不同人生路線會遇見不同夥伴！展開電話簿下方的「未結識剪影與邂逅線索」，即可查看走哪條技能或活動路線能邂逅還沒認識的關鍵人物。',
   },
+  ports_unlock_13: {
+    title: '🔌 13 歲解鎖：四色插頭與不同人物喜好',
+    text: '長大後每個人都有自己的興趣與步調（藍學習／紫藝文／黃社交／綠理財）！現在起需把人物與活動的「同色插頭」或白色萬用插頭轉向對齊，才會亮起連攜光橋（也可用「✨ 幫我排程」一鍵對齊）。',
+  },
 };
 
 export function createOnboardingUI({ getState, gameData, actions, helpers }) {

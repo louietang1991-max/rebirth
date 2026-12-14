@@ -172,6 +172,8 @@ import {
   applyBackpackPreset as bpApplyPreset,
   clearBackpackPreset as bpClearPreset,
   applyRecommendedPresetTemplate as bpApplyTemplate,
+  autoArrangeBackpack as bpAutoArrange,
+  isChildhoodSimplePorts,
 } from './backpack.js';
 import { getStatCaps, getVitalsSummary } from './vitals.js';
 import {
@@ -1718,6 +1720,19 @@ function buildActions(ctx) {
       const res = bpApplyTemplate(ctx.run, templateId, gameData);
       if (res && res.ok) persist(['run']);
       return res;
+    },
+    autoArrangeBackpack(mode = 'social') {
+      const res = bpAutoArrange(ctx.run, ctx.meta, gameData, mode, {
+        getActivityUnlockStatus,
+        getNpcInviteBlockDefs,
+        getCompanyBackpackBlockDef,
+        getWealthGovernanceBlockDef,
+      });
+      if (res && res.ok) persist(['run']);
+      return res;
+    },
+    isChildhoodSimplePorts() {
+      return isChildhoodSimplePorts(ctx.run);
     },
     isQuickResolveUnlocked() {
       return Number(ctx.meta?.runCount || 1) >= 2 || Number(ctx.run?.age || 6) >= 40;

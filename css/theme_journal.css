@@ -3880,6 +3880,46 @@ body {
   font-size: var(--fs-body);
 }
 
+/* 時間背包「✨ 幫我排程」4 重心選單（純 Token） */
+#modal-backpack .bp-auto-arrange-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+#modal-backpack .bp-auto-arrange-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 2600;
+  min-width: 210px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#modal-backpack .bp-auto-arrange-menu[hidden] {
+  display: none;
+}
+
+#modal-backpack .bp-auto-arrange-menu__head {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-line);
+}
+
+#modal-backpack .bp-auto-arrange-menu .px-btn {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
 
 
 

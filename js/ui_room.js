@@ -630,6 +630,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     paletteTab: 'available',
     paletteCat: 'all',
     paletteRotations: new Map(), // U4：左欄各張方塊卡片的原地旋轉角度（key: `${kind}:${id}` → 0..3）
+    manualRotatedKeys: new Set(), // 玩家手動按 R 或 ↻ 的方塊鍵值，放入時尊重其朝向不做自動重轉
     bookshelfTab: 'skills',
     wealthTab: 'staff',
     luxuryCategory: '全部',
@@ -720,6 +721,9 @@ export function initRoomUI({ getState, gameData, actions }) {
       }
       if (onboardingUI && typeof onboardingUI.renderTutorialFloat === 'function') {
         onboardingUI.renderTutorialFloat();
+      }
+      if (num(state().run?.age, 6) >= 13 && onboardingUI && typeof onboardingUI.showContextTip === 'function') {
+        onboardingUI.showContextTip('ports_unlock_13');
       }
     }
     if (name === 'phone') {
@@ -1998,10 +2002,13 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
   }
 
-  function selectBrush(item) {
+  function selectBrush(item, opts = {}) {
     if (!item) return;
     const baseShape = item.baseShape || item.shape;
     const rot = ((num(item.rotation, getPaletteRotation(item.kind, item.id)) % 4) + 4) % 4;
+    if (!opts.keepManual && item.kind && item.id) {
+      ui.manualRotatedKeys.delete(`${item.kind}:${item.id}`);
+    }
     ui.brush = { ...item, baseShape, rotation: rot, shape: actions.rotateShape(baseShape, rot) };
     ui.selectedPlacedInstance = null;
     renderBrushInfo();
@@ -2018,6 +2025,9 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
     ui.brush.rotation = (ui.brush.rotation + 1) % 4;
     ui.brush.shape = actions.rotateShape(ui.brush.baseShape, ui.brush.rotation);
+    if (ui.brush.kind && ui.brush.id) {
+      ui.manualRotatedKeys.add(`${ui.brush.kind}:${ui.brush.id}`);
+    }
     setPaletteRotation(ui.brush.kind, ui.brush.id, ui.brush.rotation);
     syncPaletteCardVisual(ui.brush.kind, ui.brush.id);
     renderBrushInfo();
@@ -2651,8 +2661,9 @@ export function initRoomUI({ getState, gameData, actions }) {
       const nextRot = (getPaletteRotation(kind, id) + 1) % 4;
       setPaletteRotation(kind, id, nextRot);
       syncPaletteCardVisual(kind, id);
+      ui.manualRotatedKeys.add(`${kind}:${id}`);
       const brush = buildBrushFromPaletteBtn(cardBtn);
-      if (brush) selectBrush(brush);
+      if (brush) selectBrush(brush, { keepManual: true });
       playSfx('block_rotate');
     };
 
@@ -2988,8 +2999,9 @@ export function initRoomUI({ getState, gameData, actions }) {
       const nextRot = (getPaletteRotation(kind, id) + 1) % 4;
       setPaletteRotation(kind, id, nextRot);
       syncPaletteCardVisual(kind, id);
+      ui.manualRotatedKeys.add(`${kind}:${id}`);
       const brush = buildBrushFromPaletteBtn(cardBtn);
-      if (brush) selectBrush(brush);
+      if (brush) selectBrush(brush, { keepManual: true });
       playSfx('block_rotate');
     };
 
@@ -3399,18 +3411,64 @@ export function initRoomUI({ getState, gameData, actions }) {
       toast('請先從左側點選一個活動方塊！', 'info');
       return;
     }
+    const { run } = state();
+    const brushKey = `${ui.brush.kind}:${ui.brush.id}`;
+    let chosenRot = ui.brush.rotation;
+    let autoRotatedToConnect = false;
+
+    // 方案 B：若玩家未手動旋轉且年滿 13 歲，放入時自動嘗試 4 個朝向並選最多連攜光橋的角度
+    if (
+      !ui.manualRotatedKeys.has(brushKey) &&
+      ui.brush.rotatable !== false &&
+      num(run?.age, 6) >= 13 &&
+      typeof actions.previewBlockConnections === 'function' &&
+      ui.brush.baseShape
+    ) {
+      const evalRotLinks = (rotIdx) => {
+        const sh = actions.rotateShape(ui.brush.baseShape, rotIdx);
+        const chk = actions.canPlaceBlock(sh, r, c);
+        if (!chk || !chk.valid || (chk.overdraftCells?.length || 0) > 0) return -1;
+        const prev = actions.previewBlockConnections({
+          activityId: ui.brush.kind === 'activity' ? ui.brush.id : null,
+          npcId: ui.brush.kind === 'npc' ? ui.brush.id : ui.brush.kind === 'child' ? `child_block_${ui.brush.id}` : undefined,
+          childId: ui.brush.kind === 'child' ? ui.brush.id : undefined,
+          isNpcBlock: ui.brush.kind === 'npc' || ui.brush.kind === 'child',
+          isChildBlock: ui.brush.kind === 'child',
+          r,
+          c,
+          rotation: rotIdx,
+          shape: sh,
+        });
+        return (prev.activeLinks || []).length;
+      };
+      let bestLinks = evalRotLinks(chosenRot);
+      for (let step = 1; step < 4; step++) {
+        const candRot = (ui.brush.rotation + step) % 4;
+        const cnt = evalRotLinks(candRot);
+        if (cnt > bestLinks) {
+          bestLinks = cnt;
+          chosenRot = candRot;
+          autoRotatedToConnect = true;
+        }
+      }
+    }
+
     const payload =
       ui.brush.kind === 'child'
-        ? { childId: ui.brush.id, isChildBlock: true, isNpcBlock: true, r, c, rotation: ui.brush.rotation }
+        ? { childId: ui.brush.id, isChildBlock: true, isNpcBlock: true, r, c, rotation: chosenRot }
         : ui.brush.kind === 'npc'
-          ? { npcId: ui.brush.id, isNpcBlock: true, r, c, rotation: ui.brush.rotation }
-          : { activityId: ui.brush.id, isNpcBlock: false, r, c, rotation: ui.brush.rotation };
+          ? { npcId: ui.brush.id, isNpcBlock: true, r, c, rotation: chosenRot }
+          : { activityId: ui.brush.id, isNpcBlock: false, r, c, rotation: chosenRot };
     const res = actions.placeBlock(payload);
     if (!res.ok) {
       toast(res.reason || '無法放置方塊', 'error');
       return;
     }
+    ui.manualRotatedKeys.delete(brushKey);
     playSfx('block_place');
+    if (autoRotatedToConnect) {
+      toast('🔌 已自動旋轉至最佳插頭方向，成功亮起連攜光橋！', 'gold');
+    }
     if (res.overdraftCells && res.overdraftCells.length > 0) {
       toast(`已透支 ${res.overdraftCells.length} 格灰格（下回合隨機鎖死 ${res.overdraftCells.length * 3} 格）`, 'warn');
       if (onboardingUI && typeof onboardingUI.showContextTip === 'function') {
@@ -4233,12 +4291,31 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
   }
 
+  function renderPortLegendMode() {
+    const bar = document.getElementById('port-legend-bar');
+    if (!bar) return;
+    const { run } = state();
+    if (num(run?.age, 6) < 13) {
+      bar.innerHTML = `<span class="port-legend-tip">🌱 童年期（6–12 歲）：親友擺在活動旁邊（上下左右相鄰）即直接連攜；13 歲起解鎖四色插頭與不同人物喜好！</span>`;
+    } else {
+      bar.innerHTML = `
+        <span class="port-legend-item"><i class="port-dot port-dot--art"></i>藝術(活動左↔人右)</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--study_work"></i>學工(活動上↔人下)</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--social"></i>社交(活動下↔人上)</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--invest_home"></i>投家(活動右↔人左)</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--omni"></i>休閒萬用(四邊)</span>
+        <span class="port-legend-tip">放置時自動對齊插頭 · 按 R／↻ 可手動微調</span>
+      `;
+    }
+  }
+
   function renderBackpackModal() {
     renderBackpackPalette();
     renderBackpackNpcPanel();
     renderBrushInfo();
     renderBackpackGrid();
     renderBackpackSummary();
+    renderPortLegendMode();
     if (bpPresetsUI) bpPresetsUI.renderPresetBar();
     syncQuickResolveControls();
   }
@@ -8142,6 +8219,55 @@ export function initRoomUI({ getState, gameData, actions }) {
     actions.clearNonMandatory();
     renderBackpackModal();
   });
+  // 方案 A：4 大優先目標「✨ 幫我排程」下拉按鈕與面板
+  const bpFootLeft = document.querySelector('#modal-backpack .modal__foot .foot-actions');
+  if (bpFootLeft && !document.getElementById('btn-auto-arrange-bp')) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bp-auto-arrange-wrap';
+    wrap.innerHTML = `
+      <button id="btn-auto-arrange-bp" class="px-btn px-btn--small px-btn--gold" type="button" title="依本回合最優先目標自動挑選方塊並接通最多插頭（排後仍可手動微調）">✨ 幫我排程</button>
+      <div id="bp-auto-arrange-menu" class="bp-auto-arrange-menu" hidden>
+        <div class="bp-auto-arrange-menu__head">選擇本回合優先重心（1 秒自動排好）</div>
+        <button class="px-btn px-btn--small" type="button" data-auto-mode="social">💬 親友與邀約優先</button>
+        <button class="px-btn px-btn--small" type="button" data-auto-mode="growth">📘 成長與熱愛優先</button>
+        <button class="px-btn px-btn--small" type="button" data-auto-mode="wealth">💰 賺錢與事業優先</button>
+        <button class="px-btn px-btn--small" type="button" data-auto-mode="recovery">🌿 回血休養優先</button>
+      </div>
+    `;
+    bpFootLeft.appendChild(wrap);
+    const btnAutoBp = wrap.querySelector('#btn-auto-arrange-bp');
+    const menuAutoBp = wrap.querySelector('#bp-auto-arrange-menu');
+    const modeLabels = {
+      social: '親友與邀約優先',
+      growth: '成長與熱愛優先',
+      wealth: '賺錢與事業優先',
+      recovery: '回血休養優先',
+    };
+    btnAutoBp?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menuAutoBp) menuAutoBp.hidden = !menuAutoBp.hidden;
+    });
+    for (const mBtn of wrap.querySelectorAll('[data-auto-mode]')) {
+      mBtn.addEventListener('click', () => {
+        const mode = mBtn.dataset.autoMode || 'social';
+        if (menuAutoBp) menuAutoBp.hidden = true;
+        if (typeof actions.autoArrangeBackpack !== 'function') return;
+        const res = actions.autoArrangeBackpack(mode);
+        if (!res?.ok) {
+          toast(res?.reason || '自動排程失敗', 'error');
+          return;
+        }
+        playSfx('block_place');
+        renderBackpackModal();
+        toast(`✨ 已依「${modeLabels[mode] || mode}」排入 ${res.placedCount} 個方塊、接通 ${res.linkCount} 條光橋（仍可隨時手調）！`, 'gold');
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (menuAutoBp && !menuAutoBp.hidden && !wrap.contains(e.target)) {
+        menuAutoBp.hidden = true;
+      }
+    });
+  }
   document.getElementById('btn-confirm-backpack')?.addEventListener('click', startTurnFlow);
   document.getElementById('btn-toggle-quick-resolve')?.addEventListener('click', () => {
     if (typeof actions.toggleQuickResolve !== 'function') return;
