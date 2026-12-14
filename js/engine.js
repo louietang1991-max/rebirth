@@ -3497,11 +3497,75 @@ function generateNpcDailySms(run, gameData, placedNpcIds) {
   const curAge = toNum(run.age, 6);
   if (curAge < 8 || toNum(run.turn, 1) < 2) return null;
   const placed = placedNpcIds instanceof Set ? placedNpcIds : new Set();
-  const candidates = asArray(gameData.npcs).filter((n) => {
+
+  // 優先檢查財富與人生高光里程碑祝賀短訊（每個里程碑每局只祝賀一次）
+  const metAll = asArray(gameData.npcs).filter((n) => {
     if (!n || !n.id) return false;
     const st = run.npcState?.[n.id];
-    return Boolean(st && st.met && !st.deceased && !placed.has(n.id));
+    return Boolean(st && st.met && !st.deceased);
   });
+  if (metAll.length > 0) {
+    if (!Array.isArray(run._wealthSmsMilestones)) run._wealthSmsMilestones = [];
+    const seenM = run._wealthSmsMilestones;
+    const hasEstate = asArray(run.wealth?.luxuryIds).some((lid) => {
+      const lx = asArray(gameData?.wealth?.luxuries).find((x) => x && x.id === lid);
+      return lx && (String(lx.category || '').includes('房') || String(lx.category || '').includes('宅') || /villa|penthouse|manor|estate|island/i.test(lid));
+    });
+    let milestoneKey = null;
+    if (run.company?.ipoCompleted && !seenM.includes('ipo')) milestoneKey = 'ipo';
+    else if (toNum(run.money) >= 100000000 && !seenM.includes('hundred_million')) milestoneKey = 'hundred_million';
+    else if (hasEstate && !seenM.includes('mansion')) milestoneKey = 'mansion';
+    else if (curAge >= 18 && toNum(run.money) >= 1000000 && !seenM.includes('million')) milestoneKey = 'million';
+
+    if (milestoneKey) {
+      seenM.push(milestoneKey);
+      const spouseId = run.marriage?.stage === 'married' ? run.marriage.spouseId : null;
+      const picked =
+        (spouseId && metAll.find((n) => n.id === spouseId)) ||
+        metAll
+          .slice()
+          .sort((a, b) => {
+            const sa = run.npcState[a.id] || {};
+            const sb = run.npcState[b.id] || {};
+            const la = sa.relationship === 'lover' ? 1 : 0;
+            const lb = sb.relationship === 'lover' ? 1 : 0;
+            if (la !== lb) return lb - la;
+            return toNum(sb.affection) - toNum(sa.affection);
+          })[0];
+      if (picked) {
+        const pst = run.npcState[picked.id] || {};
+        const isLoverM = pst.relationship === 'lover' || picked.id === spouseId;
+        const msgMap = {
+          ipo: isLoverM
+            ? '電視直播看到你敲響上市鐘聲那一刻，我比自己還激動！晚上回家不談公事，只想好好抱你慶祝。'
+            : '新聞全在報你公司敲鐘上市啦！誰還記得當年我們擠在小吃店啃餅乾的樣子？今晚我請客乾一杯！',
+          hundred_million: isLoverM
+            ? '聽說你在圈子裡已經站上億萬身家了……但對我來說，最珍貴的還是每天牽你的那雙手，別把自己累垮。'
+            : '老天，破億了啊！以前總聽你說要改寫人生，沒想到你真的辦到了，改天一定要帶我開開眼界！',
+          mansion: isLoverM
+            ? '聽說你入手了新的宅邸，那陽台晚風一定很舒服吧？改天帶我一起挑一盆窗台植物好嗎？'
+            : '喬遷之喜啊大富豪！以後去你新家作客，可別忘記我們當年那群舊相識喔！',
+          million: isLoverM
+            ? '恭喜賺到人生第一桶金！看著你一步步走出前世的陰影，我由衷替你開心。'
+            : '厲害啊，終於存到第一桶金百萬了！找個週末出來聚聚，替你好好慶祝一下！',
+        };
+        const mText = msgMap[milestoneKey];
+        run.lastNpcSms = {
+          npcId: picked.id,
+          npcName: picked.name,
+          text: mText,
+          age: Math.floor(curAge),
+          turn: toNum(run.turn, 1),
+          isLover: isLoverM,
+          dismissed: false,
+        };
+        pushLog(run, `🥂【高光時刻短訊 · ${picked.name}】「${mText}」`, 'gold');
+        return run.lastNpcSms;
+      }
+    }
+  }
+
+  const candidates = metAll.filter((n) => !placed.has(n.id));
   if (candidates.length === 0) return null;
 
   const prevId = run.lastNpcSms?.npcId || '';

@@ -4816,7 +4816,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     const btnCont = document.getElementById('btn-event-continue');
     if (!modal) return;
 
-    const { run } = state();
+    const { meta, run } = state();
     const evCtx = actions.getEventContext(ev);
     const effectiveChoices = evCtx.choices || ev.choices || [];
     if (
@@ -4962,6 +4962,14 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
     if (evCtx.trackSurferActive) {
       banners.push(`🌊 【時代造浪者啟用】「${esc(TRACK_LABELS[ev.track] || ev.track)}」單軌連勝生效，本次歷史事件金錢與世俗分回報 ×1.5！`);
+    }
+    if (num(meta?.runCount, 1) >= 2 && (ev.type === 'history' || ev.type === 'windfall')) {
+      const knownWave = Array.isArray(meta?.knownHistoryEvents) && meta.knownHistoryEvents.includes(ev.id);
+      banners.push(
+        knownWave
+          ? `⚡ 【前世先知記憶覺醒】上輩子你曾眼白白錯過這場「${esc(ev.title || '時代浪潮')}」轉折——這一世你早已看穿風口所在，大膽佈局改寫命運吧！`
+          : `⚡ 【重生先知直覺】前世記憶在腦海閃過一絲亮光：這正是當年最關鍵的財富分水嶺，把握先機！`
+      );
     }
     if (ev.type === 'npc_crisis') {
       if (ev.isNewsMode) {
