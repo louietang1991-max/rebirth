@@ -1036,9 +1036,11 @@ export function getEventEffectiveContext(ev, run, meta, gameData) {
     crisisVitalDelta -
     lowEnergyDiffPenalty;
 
+  const ageTierDiffBump = toNum(run.age, 6) >= 35 ? 6 : toNum(run.age, 6) >= 22 ? 3 : 0;
   const baseChoices = asArray(ev.choices).map((ch) => {
     const scar = getScratchScarInfo(meta, ev.id, ch.id);
     const origDiff = ch.difficulty !== undefined ? toNum(ch.difficulty) : 12;
+    const scaledDiff = ch.requireCheck ? origDiff + ageTierDiffBump : origDiff;
     const reqAttr = String(ch.requireAttr || '').toLowerCase();
     let skillSpecificReduction = 0;
     if (
@@ -1048,10 +1050,10 @@ export function getEventEffectiveContext(ev, run, meta, gameData) {
       skillSpecificReduction += 5;
     }
     const totalDifficultyReduction = baseGlobalDifficultyReduction + skillSpecificReduction;
-    const effectiveDifficulty = ch.requireCheck ? Math.max(4, origDiff - totalDifficultyReduction) : origDiff;
+    const effectiveDifficulty = ch.requireCheck ? Math.max(6, scaledDiff - totalDifficultyReduction) : origDiff;
     return {
       ...ch,
-      _baseDifficulty: origDiff,
+      _baseDifficulty: scaledDiff,
       difficulty: effectiveDifficulty,
       _difficultyReduction: totalDifficultyReduction,
       _scarStacks: scar.stacks,
@@ -4843,8 +4845,23 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
     consumeScepterMediation(run, data);
     pushLog(run, '【波斯萬國黃金權杖】動用本局唯一一次免檢定王者斡旋，危機瞬間化解！', 'gold');
   }
+  let greatSuccess = false;
   if (choiceObj.requireCheck) {
-    passed = isObj(scratchResult) && (scratchResult.oracleFoilFlipped === true || toNum(scratchResult.total) >= difficulty);
+    if (!isObj(scratchResult)) {
+      passed = false;
+    } else if (scratchResult.oracleFoilFlipped === true) {
+      passed = true;
+    } else if (toNum(scratchResult.roll) === 1) {
+      passed = false;
+    } else if (toNum(scratchResult.roll) === 20) {
+      passed = true;
+    } else {
+      passed = toNum(scratchResult.total) >= difficulty;
+    }
+    greatSuccess =
+      passed &&
+      isObj(scratchResult) &&
+      (toNum(scratchResult.roll) === 20 || toNum(scratchResult.total) >= difficulty + 6);
   }
 
   // 需求六：第 4 周目起偵測先知記憶優勢累積異常度，並在干擾中突破檢定給予回報
@@ -5063,11 +5080,23 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
   }
 
   const detail = describeEffects(effects, rewardMultiplier);
+  let greatSuccessNote = '';
+  if (greatSuccess) {
+    const bonusMood = 4;
+    const bonusWorldly = 20;
+    const bonusMoney = toNum(run.age, 6) >= 35 ? 3000 : toNum(run.age, 6) >= 18 ? 1500 : 0;
+    const caps = getStatCaps(run, data);
+    run.mood = clamp(toNum(run.mood) + bonusMood, 0, caps.mood);
+    run.worldlyScore = Math.round(toNum(run.worldlyScore) + bonusWorldly);
+    if (bonusMoney > 0) run.money = Math.min(9.99e13, toNum(run.money) + bonusMoney);
+    greatSuccessNote = ` ✨【完美大成功】心態 +${bonusMood}、世俗分 +${bonusWorldly}${bonusMoney > 0 ? `、額外獎勵 $${bonusMoney.toLocaleString('en-US')}` : ''}`;
+  }
   const parts = [`【${eventObj.title || eventObj.id}】選擇「${choiceObj.text || choiceObj.id}」：`];
   if (choiceObj.requireCheck) {
     const roll = isObj(scratchResult) ? toNum(scratchResult.total) : '—';
     const foilTag = scratchResult?.oracleFoilFlipped ? '（先知金箔翻盤）' : '';
-    parts.push(`${passed ? '成功' : '失敗'}${foilTag}（判定 ${roll} vs 難度 ${difficulty}）`);
+    const critFailTag = !passed && toNum(scratchResult?.roll) === 1 ? '【刮出 1 必敗】' : '';
+    parts.push(`${passed ? (greatSuccess ? '完美大成功' : '成功') : '失敗'}${foilTag}${critFailTag}（判定 ${roll} vs 難度 ${difficulty}）`);
   } else {
     parts.push('已執行');
   }
@@ -5075,12 +5104,14 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
   const outcomeNarrative = String((passed ? choiceObj.successText : choiceObj.failText) || '').trim();
   if (outcomeNarrative) parts.push(` ${outcomeNarrative}`);
   if (detail) parts.push(`（${detail}）`);
+  if (greatSuccessNote) parts.push(greatSuccessNote);
   const logText = parts.join('');
   pushLog(run, logText, died ? 'death' : eventObj.type || 'event');
   if (died) pushLog(run, `死亡：${run.deathReason}`, 'death');
 
   return {
     passed,
+    greatSuccess,
     died: !run.alive,
     logText,
     scarAdded,

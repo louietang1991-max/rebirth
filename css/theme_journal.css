@@ -3851,6 +3851,35 @@ body {
   }
 }
 
+/* 刮刮卡小教室內嵌提示條（純 Token） */
+#modal-scratchcard .scratch-tut-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 14px 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-scratchcard .scratch-tut-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+#modal-scratchcard .scratch-tut-banner__body strong {
+  color: var(--accent-strong);
+  font-size: var(--fs-body);
+}
+
 
 
 

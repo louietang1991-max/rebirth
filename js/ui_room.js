@@ -4312,10 +4312,12 @@ export function initRoomUI({ getState, gameData, actions }) {
         insightBonus: activeInsightBonus,
       });
       if (formulaEl) {
-        const diffTxt = checkConfig.difficulty ? ` · 目標難度：${checkConfig.difficulty}` : '';
+        const diffTxt = checkConfig.difficulty
+          ? ` · 目標難度：${checkConfig.difficulty}（✨ 大成功 ≥ ${checkConfig.difficulty + 6}）`
+          : '（✨ 大成功 ≥ 24）';
         const scarTxt = scarBonus > 0 ? ` + 前世刮痕${scarBonus}` : '';
         const insTxt = activeInsightBonus > 0 ? ` + 劫後頓悟${activeInsightBonus}` : '';
-        formulaEl.textContent = `基礎分 = floor(${SKILL_LABELS[checkConfig.skillKey] || checkConfig.skillKey || '技能'}/5 + ${ATTR_LABELS[checkConfig.attrKey] || checkConfig.attrKey || '能力'}/2 + 運氣/5)${checkConfig.bonusFlat ? ` + 詞條${checkConfig.bonusFlat}` : ''}${scarTxt}${insTxt} = ${preview.base}${diffTxt}（出1 -10 / 出20 +10）`;
+        formulaEl.textContent = `基礎分 = 能力加成(${SKILL_LABELS[checkConfig.skillKey] || checkConfig.skillKey || '技能'}/${ATTR_LABELS[checkConfig.attrKey] || checkConfig.attrKey || '能力'}/運氣，上限 12)${checkConfig.bonusFlat ? ` + 詞條${checkConfig.bonusFlat}` : ''}${scarTxt}${insTxt} = ${preview.base}${diffTxt}（出1必敗 / 出20必成）`;
       }
       if (metaBarEl) {
         const insightCount = num(run.twinCalamityFlags?.insightCards);
@@ -4356,8 +4358,62 @@ export function initRoomUI({ getState, gameData, actions }) {
     if (btnDiscard) btnDiscard.disabled = false;
     if (btnAuto) btnAuto.hidden = checkConfig.allowQuickAuto !== true;
 
+    const renderScratchTutorialBanner = (cardDataNow) => {
+      const { meta } = state();
+      if (!meta.uiPrefs || typeof meta.uiPrefs !== 'object') meta.uiPrefs = {};
+      if (!meta.uiPrefs.seenContextTips || typeof meta.uiPrefs.seenContextTips !== 'object') {
+        meta.uiPrefs.seenContextTips = {};
+      }
+      const seen = meta.uiPrefs.seenContextTips;
+      const hasRevealed = (cardDataNow?.cells || []).some((c) => c.state === 'revealed');
+      let tipKey = null;
+      let tipTitle = '';
+      let tipText = '';
+      if (hasRevealed && !seen.scratch_memory) {
+        tipKey = 'scratch_memory';
+        tipTitle = '🔮 刮刮卡進階：前世記憶透視格';
+        tipText = '同編號刮刮卡的 1–20 排列跨周目永遠固定！亮起數字的格子是你上輩子已刮開過的位置——直接點選高分格，把大數留給關鍵考試或死劫！';
+      } else if (!seen.scratch_first) {
+        tipKey = 'scratch_first';
+        tipTitle = '💡 刮刮卡小教室：算牌與止蝕';
+        tipText = '每張卡 20 格藏著 1–20 各出現一次。刮走細數會拉高剩餘出大數的機率；若大數已用光，請按「棄卡開新卡」止蝕！超難度 +6 或刮出 20 會觸發✨完美大成功。';
+      }
+      let bannerEl = modal.querySelector('#scratch-tut-banner');
+      if (!tipKey) {
+        if (bannerEl) bannerEl.hidden = true;
+        return;
+      }
+      if (!bannerEl) {
+        bannerEl = document.createElement('div');
+        bannerEl.id = 'scratch-tut-banner';
+        bannerEl.className = 'scratch-tut-banner';
+        const layoutEl = modal.querySelector('.scratch-layout');
+        if (layoutEl && layoutEl.parentElement) {
+          layoutEl.parentElement.insertBefore(bannerEl, layoutEl);
+        }
+      }
+      bannerEl.hidden = false;
+      bannerEl.innerHTML = `
+        <div class="scratch-tut-banner__body">
+          <strong>${esc(tipTitle)}</strong>
+          <span>${esc(tipText)}</span>
+        </div>
+        <button class="px-btn px-btn--tiny px-btn--gold" type="button" data-dismiss-scratch-tut="${tipKey}">知道了</button>
+      `;
+      bannerEl.querySelector('[data-dismiss-scratch-tut]')?.addEventListener('click', () => {
+        seen[tipKey] = true;
+        try {
+          localStorage.setItem('rebirth_meta_v1', JSON.stringify(meta));
+        } catch (_) {
+          // ignore
+        }
+        bannerEl.hidden = true;
+      });
+    };
+
     const paintCard = () => {
       const data = actions.getCardData();
+      renderScratchTutorialBanner(data);
       if (cardIdEl) cardIdEl.textContent = `卡 #${String(data.activeCardId).padStart(3, '0')}`;
       if (statsEl) {
         const st = data.stats;
@@ -4420,12 +4476,27 @@ export function initRoomUI({ getState, gameData, actions }) {
           paintCard(); // re-render cell as used
 
           if (resultEl) {
-            const passed = checkConfig.difficulty ? checkRes.total >= checkConfig.difficulty : checkRes.total >= 15;
-            const bonusTag = res.isCrit20 ? '【大成功 +10！】' : res.isFail1 ? '【大翻車 -10！】' : '';
+            const critFail = res.value === 1;
+            const critSuccess = res.value === 20;
+            const passed = critFail
+              ? false
+              : critSuccess
+                ? true
+                : checkConfig.difficulty
+                  ? checkRes.total >= checkConfig.difficulty
+                  : checkRes.total >= 15;
             const foilCheck = checkConfig.difficulty && !passed ? actions.canUseOracleFoil(checkRes, checkConfig.difficulty) : { eligible: false };
 
             const renderResultBox = (isFlipped = false) => {
               const finalPass = passed || isFlipped;
+              const isGreat = finalPass && (critSuccess || (checkConfig.difficulty ? checkRes.total >= checkConfig.difficulty + 6 : checkRes.total >= 24));
+              const bonusTag = res.isCrit20
+                ? '【神抽 20 · 必成大成功！】'
+                : res.isFail1
+                  ? '【刮出 1 · 必敗！】'
+                  : isGreat
+                    ? '【✨ 完美大成功！】'
+                    : '';
               resultEl.hidden = false;
               resultEl.dataset.state = finalPass ? 'success' : 'fail';
               resultEl.innerHTML = `
