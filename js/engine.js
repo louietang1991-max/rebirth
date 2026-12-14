@@ -193,6 +193,8 @@ function prepareRun(run) {
   if (!Number.isFinite(Number(run.bestExamScore))) run.bestExamScore = 0;
   if (!Number.isFinite(Number(run.examPassedCount))) run.examPassedCount = 0;
   if (!Array.isArray(run.discardedCards)) run.discardedCards = [];
+  if (!Array.isArray(run.triggeredCrossEventIds)) run.triggeredCrossEventIds = [];
+  if (!Number.isFinite(Number(run.lastCrossEventTurn))) run.lastCrossEventTurn = 0;
   if (!isObj(run.attributes)) run.attributes = {};
   if (!isObj(run.skills)) run.skills = {};
   ensureSkillMasteryState(run);
@@ -3453,6 +3455,9 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
     }
   }
 
+  // 熟人近況短訊（SMS）：本回合未進背包的已相識角色偶爾捎來一句符合年齡與關係的日常問候
+  generateNpcDailySms(run, gameData, placedNpcIds);
+
   return { rawEnergy, placedNpcIds, overloadInfo };
 }
 
@@ -3481,6 +3486,205 @@ function applyTraitProgressEffects(run, meta, rawProgress, gameData) {
       if (pts > 0) addTraitProgress(run, traitId, pts, gameData, meta);
     }
   }
+}
+
+function generateNpcDailySms(run, gameData, placedNpcIds) {
+  if (!isObj(run) || !isObj(gameData)) return null;
+  const curAge = toNum(run.age, 6);
+  if (curAge < 8 || toNum(run.turn, 1) < 2) return null;
+  const placed = placedNpcIds instanceof Set ? placedNpcIds : new Set();
+  const candidates = asArray(gameData.npcs).filter((n) => {
+    if (!n || !n.id) return false;
+    const st = run.npcState?.[n.id];
+    return Boolean(st && st.met && !st.deceased && !placed.has(n.id));
+  });
+  if (candidates.length === 0) return null;
+
+  const prevId = run.lastNpcSms?.npcId || '';
+  const pool = candidates.length > 1 ? candidates.filter((c) => c.id !== prevId) : candidates;
+  pool.sort((a, b) => toNum(run.npcState[b.id]?.affection) - toNum(run.npcState[a.id]?.affection));
+  const topSlice = pool.slice(0, Math.min(5, pool.length));
+  const npc = topSlice[Math.floor(Math.random() * topSlice.length)];
+  if (!npc) return null;
+  const st = run.npcState[npc.id] || {};
+  const isLover = st.relationship === 'lover';
+
+  let text = '';
+  if (curAge < 18) {
+    const lines = [
+      '放學後要不要去老地方喝杯東西？我今天抄了超好用的重點筆記。',
+      '這週的作業快把我壓垮了，有空一起出來透透氣吧！',
+      '剛剛經過校門口想起妳，明天見面再帶點零嘴給妳。',
+    ];
+    text = lines[Math.floor(Math.random() * lines.length)];
+  } else if (curAge < 35) {
+    text = isLover
+      ? [
+          '忙完這輪記得好好吃飯，晚上等妳通個電話再睡。',
+          '剛路過我們常去的巷口，忽然很想見妳一面。',
+          '今天在外頭遇到一點小麻煩，不過一想到有妳在身後就不累了。',
+        ][Math.floor(Math.random() * 3)]
+      : [
+          '最近這陣子節奏好快，周末如果有空檔約出來喝杯咖啡？',
+          '剛看了一篇有趣的產業評論立刻想到妳，改天飯局慢慢聊！',
+          '熬夜別熬太兇，下回合記得留半天空檔聚一聚。',
+        ][Math.floor(Math.random() * 3)];
+  } else if (curAge < 55) {
+    text = isLover
+      ? '不管外頭風浪多大，回家桌上永遠有熱湯等著妳。'
+      : '步入中年才發覺能說真心話的老友沒幾個，這季有空一起飲茶吧。';
+  } else {
+    text = isLover
+      ? '今天公園風很柔和，慢一點走也沒關係，我一直都在。'
+      : '老朋友，最近身子骨可好？得閒一起去海濱長廊散步看夕陽。';
+  }
+
+  run.lastNpcSms = {
+    npcId: npc.id,
+    npcName: npc.name,
+    text,
+    age: Math.floor(curAge),
+    turn: toNum(run.turn, 1),
+    isLover,
+    dismissed: false,
+  };
+  pushLog(run, `📩【近況短訊 · ${npc.name}】「${text}」`, 'npc');
+  return run.lastNpcSms;
+}
+
+function buildDynamicShurabaEvent(run, gameData, placedNpcIds) {
+  const cross = isObj(gameData?.crossNpcEvents) ? gameData.crossNpcEvents : {};
+  const curAge = toNum(run.age, 6);
+  if (curAge < 16) return null;
+  const candidates = asArray(gameData?.npcs).filter((n) => {
+    if (!n || !n.id || !n.is_romanceable) return false;
+    const st = run.npcState?.[n.id];
+    if (!st || !st.met || st.deceased) return false;
+    return toNum(st.affection) >= 75 || st.relationship === 'lover';
+  });
+  if (candidates.length < 2) return null;
+
+  const placed = placedNpcIds instanceof Set ? placedNpcIds : new Set();
+  const iconic = asArray(cross.iconicTrianglePairs).find((p) => {
+    if (!p || !p.npcA || !p.npcB) return false;
+    const key = `shuraba_iconic_${p.npcA}_${p.npcB}`;
+    if (run.triggeredEvents.includes(key)) return false;
+    return candidates.some((c) => c.id === p.npcA) && candidates.some((c) => c.id === p.npcB);
+  });
+
+  let npcA = null;
+  let npcB = null;
+  let eventKey = '';
+  let title = '';
+  let desc = '';
+  let cg = 'assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png';
+
+  if (iconic) {
+    npcA = findById(gameData?.npcs, iconic.npcA);
+    npcB = findById(gameData?.npcs, iconic.npcB);
+    eventKey = `shuraba_iconic_${iconic.npcA}_${iconic.npcB}`;
+    title = iconic.title;
+    desc = iconic.desc;
+  } else {
+    const sorted = candidates.slice().sort((a, b) => {
+      const aScore = (placed.has(a.id) ? 100 : 0) + toNum(run.npcState[a.id]?.affection);
+      const bScore = (placed.has(b.id) ? 100 : 0) + toNum(run.npcState[b.id]?.affection);
+      return bScore - aScore;
+    });
+    npcA = sorted[0];
+    npcB = sorted[1];
+    const templates = asArray(cross.shurabaTemplates).filter(
+      (t) => t && curAge >= toNum(t.minAge, 16) && !run.triggeredEvents.includes(`${t.id}_${npcA.id}_${npcB.id}`)
+    );
+    if (templates.length === 0) return null;
+    const tpl = templates[Math.floor(Math.random() * templates.length)];
+    eventKey = `${tpl.id}_${npcA.id}_${npcB.id}`;
+    title = tpl.title;
+    cg = tpl.cg || cg;
+    const attA = getNpcAttachmentInfo(npcA, gameData)?.styleId || 'affectionate';
+    const attReact = (tpl.tagReaction && tpl.tagReaction[attA]) || '';
+    desc = String(tpl.storyTemplate || '')
+      .replaceAll('{nameA}', npcA.name)
+      .replaceAll('{nameB}', npcB.name) + (attReact ? `\n\n${attReact}` : '');
+  }
+
+  if (!npcA || !npcB) return null;
+  run.lastCrossEventTurn = toNum(run.turn, 1);
+  return {
+    id: eventKey,
+    type: 'cross_shuraba',
+    title,
+    desc,
+    cg,
+    choices: [
+      {
+        id: 'choose_a',
+        text: `坦白牽起 ${npcA.name} 的手（「我一直只在意妳一個人。」）`,
+        requireCheck: false,
+        successText: `${npcA.name} 眼底瞬間亮起安心與驚喜的光芒；${npcB.name} 沉默數秒後只留下一句祝好，轉身退回普通距離。`,
+        successEffects: {
+          mood: 4,
+          npcAffectionMap: { [npcA.id]: 12, [npcB.id]: -18 },
+          breakupNpcIds: [npcB.id],
+        },
+      },
+      {
+        id: 'smooth_talk',
+        text: '高情商打圓場，順手替兩位老友介紹點單化解尷尬（魅力檢定）',
+        requireCheck: true,
+        checkTarget: 'charisma',
+        difficulty: 13,
+        successText: '靠著從容滴水不漏的分寸，妳驚險地把火藥味化為一桌微笑寒暄！',
+        successEffects: {
+          mood: 5,
+          npcAffectionMap: { [npcA.id]: 3, [npcB.id]: 3 },
+        },
+        failText: '圓場圓到越描越黑！兩位同時冷笑著合上菜單，妳默默在心裡替自己捏了把冷汗。',
+        failEffects: {
+          mood: -8,
+          npcAffectionMap: { [npcA.id]: -10, [npcB.id]: -10 },
+        },
+      },
+      {
+        id: 'fumble_escape',
+        text: '當場腳底抹油喊一聲「公司突然急電」落荒而逃',
+        requireCheck: false,
+        successText: '現場徹底大翻車，卻意外替多周目記憶留下了一段讓人哭笑不得的傳奇。',
+        successEffects: {
+          mood: -6,
+          npcAffectionMap: { [npcA.id]: -12, [npcB.id]: -12 },
+        },
+      },
+    ],
+  };
+}
+
+function pickCrossOrShurabaEvent(run, gameData, placedNpcIds) {
+  const curAge = toNum(run.age, 6);
+  const turn = toNum(run.turn, 1);
+  if (curAge < 13 || turn < 4) return null;
+  if (turn - toNum(run.lastCrossEventTurn, 0) < 4) return null;
+
+  // 優先偵測高好感多線重疊的修羅場，否則檢查可觸發的跨角色群像對話
+  if (Math.random() < 0.55) {
+    const shuraba = buildDynamicShurabaEvent(run, gameData, placedNpcIds);
+    if (shuraba) return shuraba;
+  }
+  const banters = asArray(gameData?.crossNpcEvents?.groupBanterEvents);
+  const eligible = banters.filter((ev) => {
+    if (!ev || !ev.id) return false;
+    if (run.triggeredEvents.includes(ev.id)) return false;
+    if (curAge < toNum(ev.minAge, 13)) return false;
+    const reqIds = asArray(ev.requireNpcIds);
+    return reqIds.length >= 2 && reqIds.every((id) => {
+      const st = run.npcState?.[id];
+      return Boolean(st && st.met && !st.deceased);
+    });
+  });
+  if (eligible.length === 0 || Math.random() > 0.45) return null;
+  const picked = eligible[Math.floor(Math.random() * eligible.length)];
+  run.lastCrossEventTurn = turn;
+  return { ...picked, type: 'cross_group' };
 }
 
 function applyShuraba(run, evaluation, gameData) {
@@ -3941,6 +4145,17 @@ export function pickPendingEvents(run, meta, gameData) {
     if (metInCohort.length < toNum(gev.minMetMembers || 2)) continue;
     pending.push(gev);
     break;
+  }
+
+  // 跨角色群像／修羅場事件（僅於無重要主線事件時穿插觸發）
+  if (pending.length === 0) {
+    const placedIds = new Set(
+      asArray(run.backpack?.placedBlocks)
+        .filter((b) => b && b.isNpcBlock && b.npcId)
+        .map((b) => b.npcId)
+    );
+    const crossEv = pickCrossOrShurabaEvent(run, gameData, placedIds);
+    if (crossEv) pending.push(crossEv);
   }
 
   const untriggered = events.filter(
@@ -4702,6 +4917,23 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
   if (eventObj.npcId && toNum(effects.affection) !== 0) {
     const stInv = prepareNpcSt(run, eventObj.npcId);
     stInv.affection = clamp(toNum(stInv.affection) + toNum(effects.affection), 0, 100);
+  }
+  if (isObj(effects.npcAffectionMap)) {
+    for (const [nId, delta] of Object.entries(effects.npcAffectionMap)) {
+      const d = toNum(delta);
+      if (d === 0) continue;
+      const stCross = prepareNpcSt(run, nId);
+      if (stCross && !stCross.deceased) {
+        const cap = stCross.moneyTrapped ? MONEY_TRAP_CAP : 100;
+        stCross.affection = clamp(toNum(stCross.affection) + d, 0, cap);
+      }
+    }
+  }
+  if (Array.isArray(effects.breakupNpcIds)) {
+    for (const bId of effects.breakupNpcIds) {
+      const stBrk = prepareNpcSt(run, bId);
+      if (stBrk && stBrk.relationship === 'lover') stBrk.relationship = 'friend';
+    }
   }
 
   // #02 超時代遺物干預 & 悖論警告

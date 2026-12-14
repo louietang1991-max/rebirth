@@ -3556,6 +3556,57 @@ body {
   flex-shrink: 0;
 }
 
+/* ==========================================================================
+   Phase 2：熟人近況短訊（SMS）溫馨紙條卡片（純 Token）
+   ========================================================================== */
+.log-panel .npc-sms-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-subtle);
+}
+
+.log-panel .npc-sms-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.log-panel .npc-sms-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--fs-micro);
+  color: var(--ink-muted);
+}
+
+.log-panel .npc-sms-card__head strong {
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+.log-panel .npc-sms-card__text {
+  margin: 3px 0 0;
+  font-size: var(--fs-micro);
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.log-panel .npc-sms-card__close {
+  padding: 1px 6px;
+  min-height: 0;
+}
+
 @media (max-width: 1120px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;

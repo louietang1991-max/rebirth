@@ -1296,6 +1296,38 @@ export function initRoomUI({ getState, gameData, actions }) {
     const logPanel = document.querySelector('.log-panel');
     if (logPanel) {
       logPanel.classList.toggle('is-collapsed', !ui.logExpanded);
+      const sms = run.lastNpcSms && !run.lastNpcSms.dismissed ? run.lastNpcSms : null;
+      let smsEl = document.getElementById('room-npc-sms');
+      if (sms) {
+        if (!smsEl) {
+          smsEl = document.createElement('div');
+          smsEl.id = 'room-npc-sms';
+          smsEl.className = 'npc-sms-card';
+          const logHead = logPanel.querySelector('.log-panel__head');
+          if (logHead) logPanel.insertBefore(smsEl, logHead);
+          else logPanel.prepend(smsEl);
+        }
+        const smsNpc = (gameData.npcs || []).find((n) => n.id === sms.npcId);
+        const smsAvatar = smsNpc ? resolveNpcPortrait(smsNpc, run.age, sms.isLover ? 'happy' : 'normal', gameData.assetsManifest) : '';
+        smsEl.hidden = false;
+        smsEl.innerHTML = `
+          ${smsAvatar ? `<img class="npc-sms-card__avatar" src="${esc(smsAvatar)}" alt="${esc(sms.npcName)}" />` : ''}
+          <div class="npc-sms-card__body">
+            <div class="npc-sms-card__head">
+              <strong>📩 ${esc(sms.npcName)}${sms.isLover ? ' 💕' : ''}</strong>
+              <span>${esc(sms.age)}歲近況短訊</span>
+            </div>
+            <p class="npc-sms-card__text">「${esc(sms.text)}」</p>
+          </div>
+          <button class="npc-sms-card__close px-btn px-btn--tiny" type="button" aria-label="收起短訊">×</button>
+        `;
+        smsEl.querySelector('.npc-sms-card__close')?.addEventListener('click', () => {
+          if (run.lastNpcSms) run.lastNpcSms.dismissed = true;
+          smsEl.hidden = true;
+        });
+      } else if (smsEl) {
+        smsEl.hidden = true;
+      }
     }
 
     const logFeed = document.getElementById('log-feed');

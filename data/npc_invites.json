@@ -21,7 +21,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_vienna_n01.jpg",
     "memoryTag": "替同窗 Vienna 撿回磨損的木調色盤並在天台寫生",
     "story": "午後陽光斜灑在教學樓走廊，Vienna 別著小雛菊髮飾緊張地摳著欄杆油漆，懷裡的畫板差點滑落。你彎腰替她拾起背面名字早已磨損的木製油畫調色盤，木紋裡還殘留著淡淡松節油氣息。她禮貌地道謝後鬆了口氣，問你要不要趁著放學後天色剛好，一起上天台練習畫傍晚的雲層。",
     "choices": [
@@ -129,7 +129,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_vienna_n03.jpg",
     "memoryTag": "在急診走廊端溫水陪她度過放棄赴英升學的風波",
     "story": "醫院走廊散發著消毒水氣味，剛滿成年的 Vienna 臉色蒼白地坐在候診椅上打點滴，左手還死死抱著一盒未乾的油畫顏料。為了自己的執念與想留下的城市，她不惜絕食放棄人人稱羨的英國藝術學院錄取書，此刻卻依然緊咬下唇不肯向家人低頭。你端來一杯溫水，她望著水氣升騰，終於對你這名摯友露出一絲藏不住的疲憊。",
     "choices": [
@@ -569,7 +569,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_vienna_l06.jpg",
     "memoryTag": "在雨夜接過戀人的畫架與行囊，一起安頓進屬於兩人的小家",
     "story": "入秋大雨敲打著窗台，Vienna 剛把過往所有妥協與沉重關係徹底打包封箱，終於帶著她的舊畫架與磨損木調色盤走進你們共同生活的小公寓。她站在玄關望著滴水的紙箱，指尖因緊張而微微發涼，輕聲問已經選擇和她並肩的你，她帶著一身半途而廢的畫具與三十歲的年紀重新開始，會不會成為你的負擔。",
     "choices": [
@@ -846,7 +846,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_j_n01.jpg",
     "memoryTag": "在公屋樓下街場陪同學 J 練投並較量球技",
     "story": "黃昏餘暉把公屋樓下水泥球場染成橘紅色，J 正抱著一顆磨舊的橙色皮質籃球反覆練習急停跳投。他連出手角度與籃板反彈落點都要在心底精算一遍，彷彿多一次失誤就會打亂全盤節奏。收操擦汗時，他依舊禮貌地笑著婉拒你送他回家，只提議明天同一時間再來切磋十球。",
     "choices": [
@@ -1006,7 +1006,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_j_n04.jpg",
     "memoryTag": "專案撤資夜在空辦公室陪戰友吃熱宵夜",
     "story": "凌晨兩點的寫字樓只剩 J 工位上的一盞檯燈還亮著，桌上堆滿被否決的策劃書與紅筆批註。他費盡心血籌備半年的首個主導專案因合作方高層變動而一夕撤資，所有完美甘特圖瞬間淪為廢紙。向來最怕計劃失控的他雙手撐在鍵盤上，下顎收緊到幾乎聽得見牙齒摩擦聲，連呼吸都變得急促而窒悶。",
     "choices": [
@@ -1385,7 +1385,7 @@
     "cost": {
       "energy": 8
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_boardroom_skyline.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_j_l06.jpg",
     "memoryTag": "在高樓會議室擁抱卸下防備的戀人並撫平他對被拋棄的恐懼",
     "story": "落地窗外維港燈火璀璨得像一片碎金，空曠的高樓會議室裡，剛剛經歷重要合作案臨門破局的 J 扯鬆領帶坐在長桌盡頭。換作以前他一定會把所有人擋在門外獨自硬扛，今晚卻破天荒撥通了作為伴侶的你的電話。見你推門而入，他起身走過來把額頭輕輕抵在你肩上，聲音沙啞地承認自己一生都在怕沒把一切握緊就會被拋下。",
     "choices": [
@@ -1655,7 +1655,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_joyce_n01.jpg",
     "memoryTag": "在自修室看同學 Joyce 晃著貓咪吊飾替你拆解考題",
     "story": "期中考前的自修室一片安靜，Joyce 書包拉鍊上那枚奶奶送的貓咪背影鑰匙圈正隨著她的動作輕輕晃動。見你對著滿頁算式皺眉，她輕輕掩嘴笑了一聲，俐落地將寫滿螢光筆標記的筆記推過桌面。短短十幾分鐘的講解條理分明，原本令你頭疼的難題瞬間迎刃而解，連空氣都變得踏實起來。",
     "choices": [
@@ -1763,7 +1763,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_vip_airport_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_joyce_n03.jpg",
     "memoryTag": "在機場接過好友斷絕家援逃回香港的舊帆布袋",
     "story": "深夜的機場抵達廳人潮散盡，十八九歲的 Joyce 身上沒有名牌行李箱，只拎著一只洗得發白的帆布袋與掛在上面的貓咪鑰匙圈。為了徹底掙脫聯姻枷鎖，她交還了所有附屬卡身無分文逃回香港，連續奔波的疲憊寫在微微泛青的眼下。見你提著熱豆漿走來接風，她依舊強撐著掩嘴輕笑，說從零開始也挺刺激。",
     "choices": [
@@ -2200,7 +2200,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_joyce_l06.jpg",
     "memoryTag": "暴雨夜替愛侶撐起傘並接過她散落的圖紙一起回家",
     "story": "辛辛苦苦跟進半年的大案在簽約前夕遭人低價截胡，商務聚餐散場時剛好遇上八號風球級別的狂風暴雨。Joyce 撐著的那把摺疊傘在十字路口被吹折傘骨，懷裡厚重的平面圖資料夾滑落進積水。她蹲下身想急忙撿起，面對趕來接她的你卻仍下意識嘴硬說「我自己打傘慣了」，眼角卻在霓虹雨幕裡悄悄紅了起來。",
     "choices": [
@@ -2474,7 +2474,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_klay_n01.jpg",
     "memoryTag": "十三歲球場樹蔭下，愛耍寶的少年看見糖醋排骨忽然安靜下來",
     "story": "正午的室外籃球場曬得發燙，Klay 剛打完半場便抱著磨得發亮的舊籃球坐到樹蔭下，語速像連珠炮般講起班上的趣事。可當你掀開餐盒、露出裡頭油亮的糖醋排骨時，他的笑話忽然像被按了暫停鍵。他低著頭安靜地扒完一整碗飯，直到最後一口嚥下才抬起眼，又恢復那副愛鬧的模樣邀你下午繼續單挑。",
     "choices": [
@@ -2577,7 +2577,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_highschool_rooftop.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_klay_n03.jpg",
     "memoryTag": "總替別人撐場面的人，在天台水塔旁獨自消化落選失落",
     "story": "推開舊樓天台鐵門時夜風微寒，角落傳來單調而沉悶的運球回聲。Klay 獨自坐在水塔陰影裡反覆拍著那顆舊籃球，指節與水泥地擦出細微白痕，臉上沒有半點平日的誇張笑容。見你走來，他勉強扯出一個笑想說自己只是出來吹風，聲音卻沙啞得連自己都騙不過。",
     "choices": [
@@ -2998,7 +2998,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_klay_l06.jpg",
     "memoryTag": "戀愛後他第一次卸下耍寶面具，拿出存摺與食譜向你許下踏實承諾",
     "story": "暖黃燭光灑在亞麻桌布上，Klay 換上少見的深色襯衫，在愛人面前坐姿端正得有些可愛地拘謹。他真的信守承諾沒有亂拋笑話，反而從西裝內袋摸出一本翻毛邊的小記帳本，一筆一劃指給你看這半年他如何戒掉衝動開銷、每天早起試寫食譜與儲蓄計畫。雖然講到一半緊張得差點碰翻水杯，但那雙望向你的眼睛卻比任何時刻都更溫柔篤定。",
     "choices": [
@@ -3263,7 +3263,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_ethan_n01.jpg",
     "memoryTag": "邏輯冷靜的少年陳醫生，在同窗面前變紙牌魔術卻頻頻掉牌",
     "story": "放學後的空教室浮動著微塵與斜陽，少年時期的陳醫生端坐課桌前，神情嚴肅得像在演算競賽幾何題般摩挲著一副邊緣磨白的舊撲克牌。他推了推鏡框，信心十足地說要替你變一個「必定讀中紅心 K」的戲法。誰知剛要單手切牌，整疊牌卻啪嗒散落一桌，令他耳尖微熱地手忙腳亂收拾。",
     "choices": [
@@ -3368,7 +3368,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_ethan_n03.jpg",
     "memoryTag": "臨床生離死別擊穿防線之夜，他決定轉入法醫科守住客觀留白",
     "story": "凌晨三點的醫院長廊冷白而刺目，陳醫生獨自坐在盡頭長椅上，鏡片後向來沉著的目光此刻顯得格外疲憊空洞。近月來臨床病房裡的生離死別與家屬無助哭喊早將他壓得喘不過氣，方才一位年輕病患搶救無效更擊穿了他強撐的防線。他顫抖著摘下聽診器放進口袋，見你趕來探班時沙啞地說，與其每日承受活人的絕望，他更想轉去法醫科替沉默證據守住最後一份體面。",
     "choices": [
@@ -3790,7 +3790,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_ethan_l06.jpg",
     "memoryTag": "褪去白袍的夜色露台，他在愛人肩頭卸下所有理性計算",
     "story": "夜風徐徐拂過露台沙發，酒杯與那副陪伴近三十年的舊撲克牌靜靜擺在矮几上。三十九歲的陳醫生鬆開襯衫領扣，露出貼著肌膚的暗紅繩豆青平安扣。當他替你倒酒又把牌分得歪七扭八時，索性把牌一推，側身靠進你懷裡低聲輕笑，說今晚不設防家也不算機率，唯一的規則就是讓他在你身邊安靜待著。",
     "choices": [
@@ -4050,7 +4050,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_rachel_n01.jpg",
     "memoryTag": "語速明快的小少女敲著桌面列點，早早立志投考警隊",
     "story": "放學鐘響過五分鐘，黃詠詩已經把課本按大小排齊在圖書館桌面左角。她說話又快又直率，一口氣交代完一二三點複習進度，遇到最刁鑽的邏輯推論題時，鞋尖便會不自覺輕點地面、食指也在桌沿敲出乾脆節拍。講到興起處，她合上練習冊，目光灼灼告訴你她早就決定長大要考進警隊伸張正義。",
     "choices": [
@@ -4206,7 +4206,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_rachel_n04.jpg",
     "memoryTag": "重案受阻的暴雨夜，好友送來的毛巾與傘撐住了她的原則",
     "story": "拳館鐵門外的夜雨劈啪砸在柏油路上，黃詠詩手腕纏著被汗水浸透的繃帶，指節因剛才狂打重沙包而微微泛紅。進重案組後接手的第一宗棘手舊案遭到上層壓力擱置，向來信奉黑白分明的她氣得幾乎咬碎牙根，卻絕不肯低頭修改報告一個字。見老友撐傘趕來送毛巾，她嗓音沙啞地冷笑，問自己是不是太天真才會在體制裡處處碰壁。",
     "choices": [
@@ -4639,7 +4639,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_rachel_l07.jpg",
     "memoryTag": "走過三十二歲生離死別的痛楚後，她終於學會把鐵打的肩膀靠在愛人懷裡",
     "requiresInviteId": "inv_rachel_l06",
     "requiresCrisisSurvived": true,
@@ -4851,7 +4851,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_nora_n01.jpg",
     "memoryTag": "在舊儲物室幫 Nora 替無人認領的社團舊物編上頁碼",
     "story": "午後斜陽照進堆滿紙箱的社團舊教室，空氣裡浮著淡淡粉筆灰與陳年紙張氣味。Nora 把米白厚帆布袋放在講台邊，拿出深藍色硬皮筆記本，用黑原子筆在右上角工整標好頁碼。她將無人認領的玻璃彈珠、褪色獎狀與壞掉的發條青蛙一一拭淨，輕聲告訴你，只要還有人記得它們的來處，這些物件就不算真正被遺棄。",
     "choices": [
@@ -5008,7 +5008,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_nora_n04.jpg",
     "memoryTag": "雨夜路過替剛入行受挫的 Nora 撐傘買熱薑茶",
     "story": "夜雨把柏油路洗得發亮，你加班路過舊街騎樓時，意外看見 Nora 獨自站在屋簷下，腳邊放著幾只封好的黑袋，懷裡卻緊緊抱著一只沒送出去的白袋。原來往生者的遠親連門都不願進，只在電話裡催促她把整屋東西全當垃圾清運。她的頭髮被雨霧打濕，苦笑著問老同學，自己堅持替陌生人守住最後體面是不是太傻。",
     "choices": [
@@ -5374,7 +5374,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_nora_l06.jpg",
     "memoryTag": "在急診長廊將受驚的戀人 Nora 護入懷中並接過第 4 頁暗號",
     "story": "醫院長廊的冷白燈光照著空蕩座椅，Nora 抱著米白厚帆布袋坐在角落，指尖微顫。她在孤獨死現場撞破原件遺囑遭撕毀調包，對方發現她記下編號後一路尾隨至此。看見你飛奔進長廊的身影，她強撐的鎮定瞬間瓦解，悄悄比出你們戀人間的約定手勢，把抄著第 4 頁暗號的紙頁塞進你掌心，輕聲說還好有你在。",
     "choices": [
@@ -5636,7 +5636,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_dave_n01.jpg",
     "memoryTag": "放學後在球場邊與 Dave 分吃柱侯牛雜並約打通宵遊戲",
     "story": "夕陽把籃球場邊的鐵絲網照得金黃，Dave 肩上搭著一條半濕的運動毛巾，手裡拎著兩碗香氣撲鼻的柱侯牛雜。他一屁股坐上水泥長凳，嘴裡不停吹噓昨晚在《GTA》搶劫關卡差點完美脫身，今天非拉你這名最佳隊友補位不可。辣醬香氣混著夏末晚風飄散開來，把整天上課的疲勞一掃而空。",
     "choices": [
@@ -5791,7 +5791,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_dave_n04.jpg",
     "memoryTag": "在深夜茶室勸醒總是因恐懼責任而逃跑的死黨 Dave",
     "story": "快打烊的轉角茶室放著緩慢老歌，Dave 雙手抓亂頭髮，面前那杯凍檸茶早已徹底化水。昨天交往兩年的對象認真問起要不要一起看房、規劃長遠未來，他心頭一慌竟脫口說出「還是維持現狀就好」，硬生生把好好一段關係推開。明明心裡難受得要命，在外人面前卻硬撐說自己想多玩幾年，只有在你這位從小長大的死黨面前才露出藏不住的迷惘。",
     "choices": [
@@ -6161,7 +6161,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_dave_l06.jpg",
     "memoryTag": "新拳館開幕前夜替戀人 Dave 纏好黑色護腕並許下不離不棄的承諾",
     "story": "重新粉刷的白牆還帶著淡淡漆味，簡易擂台正上方亮著一盞孤獨卻暖亮的吊燈。還清大半債務後，Dave 明早就要重新開館，今晚卻特意清出時間只讓你在場。平時那個總愛逃避承諾的大男孩，此刻單膝靠在擂台繩邊，把黑色拳擊護腕遞進你手心，低聲承認過去害怕擔責，但現在他只想靠這雙拳頭讓你過得安心。",
     "choices": [
@@ -6424,7 +6424,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_karen_n01.jpg",
     "memoryTag": "在校報社當許嘉琳的採訪搭檔追查校園設施真相",
     "story": "放學鐘聲剛落，空蕩蕩的社團教室裡只有許嘉琳忙著替二手相機裝上底片，手指緊緊搭在小採訪簿邊緣。她語速清脆得像一陣連珠打字機聲，三言兩語便把圖書館冷氣長年失修的疑點分析得頭頭是道。見你走進門，她眼睛一亮立刻遞過原子筆，要你當她的專屬搭檔去問清楚真相。",
     "choices": [
@@ -6579,7 +6579,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_university_quad.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_karen_n04.jpg",
     "memoryTag": "聽 Karen 暢談勞工案勝訴後記者支筆帶來的社會力量",
     "story": "午後陽光穿過行道樹枝葉灑在石磚路上，Karen 難得把沉重的單反塞回相機包，手裡只輕輕轉著那支銀色錄音筆。剛才高等法院替那位申訴十年的老工人判回賠償，老先生在庭外握著她的手道謝了整整一分鐘。她臉上的倦意全被興奮取代，迫不及待想跟認識多年的朋友分享把微弱聲音送上頭版的成就感。",
     "choices": [
@@ -6946,7 +6946,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_tech_office.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_karen_l06.jpg",
     "memoryTag": "凌晨兩點走進編輯室緊握戀人 Karen 的手陪她頂住頭條施壓",
     "story": "午夜兩點的編輯部只剩兩盞螢幕幽幽亮著，桌上擺著冷透的外帶杯與三份律師函影本。高層暗示只要改軟頭條便保住預算，若執意按原稿發佈，她副主管的位置恐怕不保。素來倔強的許嘉琳指尖懸在鍵盤上微微發抖，直到看見你拎著熱食與現沖咖啡走進門，她這才卸下盔甲靠進你懷裡，輕聲問你若這一戰輸了怎麼辦。",
     "choices": [
@@ -7208,7 +7208,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_terry_n01.jpg",
     "memoryTag": "記住少年方卓霖遞水時腕間簡約錶帶與細微嘆息",
     "story": "黃昏的籃球場被夕照染成暖橘色，方卓霖擦過額角汗水走下場邊，手腕上的簡約腕錶在餘暉裡泛著微光。他自然地將一瓶預先擰鬆瓶蓋的礦泉水遞過來，語氣溫潤地問你今天功課會不會太重。沒人留意到他趁轉身收毛巾那秒，飛快瞥了一眼手機上跳出的醫院覆診提醒，眼底閃過一絲與年齡不符的沉靜。",
     "choices": [
@@ -7375,7 +7375,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_terry_n04.jpg",
     "memoryTag": "撞見方卓霖獨處翻牌時如寒水般的眼神",
     "story": "夜深的天台酒廊早已散客，暗處桌燈下只剩方卓霖一人坐在沙發角落，指間靈巧地翻出一張又一張贏局的撲克牌。當他抬眼望向遠處霓虹時，平日那副體貼周全的笑容蕩然無存，目光靜得像不見底的寒水。察覺你站在門口那瞬間，他沒有立刻收牌，只低聲說當年為了替母親還清急債，他終究踏錯過一步無法輕易回頭的局。",
     "choices": [
@@ -7763,7 +7763,7 @@
     "cost": {
       "energy": 7
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_terry_l06.jpg",
     "memoryTag": "看見手藏深藍天鵝絨對戒盒的方卓霖在門外撫平袖口強裝鎮定",
     "story": "下午才剛帶著雷射測距儀仔細量過新居隔音與窗台尺寸，方卓霖此刻坐在溫馨咖啡館裡，大衣內袋邊角還隱約露出一抹深藍天鵝絨對戒小方盒的輪廓。可你剛才透過玻璃隔間，清清楚楚看見他在走廊掛完一通加密來電後臉色冷得像霜，停頓三秒撫平襯衫袖口，才掛上溫柔笑臉推門走近你的座位，端起咖啡杯的指節卻在微不可察地發抖。",
     "choices": [
@@ -8038,7 +8038,7 @@
     "cost": {
       "energy": 5
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_primary_classroom.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_linche_n01.jpg",
     "memoryTag": "在深秋課室靠窗位與同學林澈分食蘇打餅",
     "story": "深秋午休的課室安靜下來，窗外梧桐葉影子斜斜印在木桌面上，空氣裡還飄著淡淡粉筆灰味。林澈靠在最後一排窗邊，面前攤著那本沒編頁碼的活頁本，上頭只零星記著日期與今天飛過走廊簷角的麻雀數目。見你走近，他不急著說話，只安靜把半包蘇打餅推到課桌中線，像在喧鬧校園裡留出一個互不打擾的安靜角落。",
     "choices": [
@@ -8208,7 +8208,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_linche_n04.jpg",
     "memoryTag": "與林澈在雨簷下分飲熱檸茶並聽他談起草稿箱",
     "story": "突如其來的暴雨把老街淋得霧氣濛濛，你跑進便利店屋簷下甩掉雨傘上的水珠，看見林澈正捧著兩杯熱檸檬茶望向街口。雨聲大得幾乎蓋過車流，他靠在冰櫃外牆低聲說起自己的壞習慣：每逢工作受挫、胃痛失眠或熬不過的深夜，他都把話一字一句敲進手機草稿箱，最後卻總是按下儲存而非送出。話音落下時，他低頭盯著冒熱氣的紙杯，像害怕連朋友的傾聽也會變成負擔。",
     "choices": [
@@ -8654,7 +8654,7 @@
     "cost": {
       "energy": 6
     },
-    "sceneBg": "assets/game/backgrounds/scenes/bg_scene_hospital_corridor.png",
+    "sceneBg": "assets/game/cg/events/evt_arc_linche_l07.jpg",
     "memoryTag": "陪復診的戀人林澈走出醫院並收到他第一則送出的愛意早安",
     "story": "午後的診所走廊安靜明亮，林澈拿著剛領好的助眠處方坐在長椅上，另一隻手始終輕輕勾著你的指尖不肯放開。比起那夜暴雨中的破碎，如今他眼神雖仍偶帶疲倦，卻透出在愛意滋養下漸漸復原的安穩。等候叫號時，他用空著的那隻手敲完手機螢幕上幾行字，耳根微紅地按下「傳送」——你的手機隨即亮起他人生第一則不再鎖進草稿箱裡的早安，句末還寫著「醒來能看見你真好」。",
     "choices": [

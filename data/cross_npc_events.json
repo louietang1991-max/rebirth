@@ -1,0 +1,408 @@
+{
+  "groupBanterEvents": [
+    {
+      "id": "cross_grp_art_vs_finance",
+      "minAge": 22,
+      "requireNpcIds": ["golden_npc_vienna", "golden_npc_joyce"],
+      "title": "🎨 畫廊開幕與資本估值之夜",
+      "desc": "Vienna 的小型個展預展結束後，剛好趕來撐場的 Joyce 看著牆上幾幅非賣品，忍不住打開手機算起場地坪效與畫作複印授權收益；Vienna 則微笑把調色刀放下，遞給妳一杯單品手沖咖啡——兩位好友的眼神同時飄向妳，等著聽妳站哪一邊。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_art_gallery.png",
+      "choices": [
+        {
+          "id": "side_art",
+          "text": "替 Vienna 說話：「有些作品是用來安放靈魂，不是拿來貼價簽的。」",
+          "requireCheck": false,
+          "successText": "Vienna 眼睛微亮地笑了，Joyce 也挑眉舉杯敬你們這份骨氣，順手幫畫廊免了顧問費。",
+          "successEffects": { "mood": 5, "npcAffectionMap": { "golden_npc_vienna": 8, "golden_npc_joyce": 3 } }
+        },
+        {
+          "id": "bridge_both",
+          "text": "居中撮合：「畫作保留原作溫度，周邊限量版畫可以交給 Joyce 團隊操盤。」",
+          "requireCheck": true,
+          "checkTarget": "charisma",
+          "difficulty": 11,
+          "successText": "兩位聰明女人對看一眼竟同時拍板成交！妳靠三言兩語促成了藝術與商業的雙贏合作。",
+          "successEffects": { "money": 6000, "mood": 6, "npcAffectionMap": { "golden_npc_vienna": 6, "golden_npc_joyce": 7 } },
+          "failText": "概念聽起來很美，兩人卻在分成比例上各執一詞，只好先約下次飲茶慢慢磨。",
+          "failEffects": { "mood": -2, "npcAffectionMap": { "golden_npc_vienna": 2, "golden_npc_joyce": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_court_reunion",
+      "minAge": 14,
+      "requireNpcIds": ["golden_npc_klay", "golden_npc_dave"],
+      "title": "🏀 鐵網球場的三點半加賽",
+      "desc": "放學後的街場悶熱得像蒸籠，Klay 剛靠連續兩記三分球誇口今晚全場的凍檸茶他請客，Dave 立刻捲起袖子說只要單挑贏過他一球就免單——兩人一左一右拉住剛到場的妳當關鍵裁判兼第三名隊友。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_basketball_court.png",
+      "choices": [
+        {
+          "id": "join_play",
+          "text": "親自下場打最後一輪二對二，輸的一起請街口牛雜",
+          "requireCheck": false,
+          "successText": "汗水濕透校服卻暢快得要命，最後三人擠在塑膠凳上分食熱騰騰的牛雜，笑聲整條街都聽得見。",
+          "successEffects": { "energy": -4, "mood": 8, "skills": { "sports": 2 }, "npcAffectionMap": { "golden_npc_klay": 6, "golden_npc_dave": 6 } }
+        },
+        {
+          "id": "treat_drinks",
+          "text": "乾脆自己掏錢請兩位大男孩喝冰汽水：「別爭了，我請。」",
+          "requireCheck": false,
+          "successText": "兩個人立刻勾肩搭背對妳敬禮，還異口同聲約定下次考完試再戰。",
+          "successEffects": { "money": -180, "mood": 5, "npcAffectionMap": { "golden_npc_klay": 5, "golden_npc_dave": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_night_watch",
+      "minAge": 24,
+      "requireNpcIds": ["golden_npc_ethan", "golden_npc_rachel"],
+      "title": "🩺 急診與重案的凌晨宵夜檔",
+      "desc": "凌晨一點半的大排檔只剩兩張塑膠圓桌還亮著燈。剛下手術台的陳醫生跟剛寫完結案報告的黃詠詩不約而同挑了同一碗雲吞麵，一邊互相嫌棄對方把咖啡當水喝、不懂惜命，一邊卻默契十足地替妳先倒好熱茶。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+      "choices": [
+        {
+          "id": "scold_both",
+          "text": "嚴肅充當兩人的健康監護人：「兩位專業人士，今晚十點前誰都不准再看手機。」",
+          "requireCheck": false,
+          "successText": "向來嘴硬的一醫一警竟乖乖點頭舉杯以茶代酒，深夜的疲憊也在暖湯裡散去不少。",
+          "successEffects": { "health": 3, "mood": 6, "npcAffectionMap": { "golden_npc_ethan": 6, "golden_npc_rachel": 6 } }
+        },
+        {
+          "id": "ask_cases",
+          "text": "好奇打聽兩人最近經手最棘手又最暖心的案子",
+          "requireCheck": false,
+          "successText": "聽著他們一冷靜一犀利地交換線索與人生見聞，妳彷彿也看穿了城市另一面的脈動。",
+          "successEffects": { "mood": 4, "attributes": { "intelligence": 2, "willpower": 2 }, "npcAffectionMap": { "golden_npc_ethan": 5, "golden_npc_rachel": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_word_and_truth",
+      "minAge": 20,
+      "requireNpcIds": ["golden_npc_nora", "golden_npc_karen"],
+      "title": "🗞️ 頭版字裡行間的無名溫度",
+      "desc": "Karen 剛寫完一篇揭露孤老社區資源缺口的深度專題，卻猶豫要不要把某位逝者的真實遺物故事放進副刊；一同喝下午茶的 Nora 輕撫著筆記本邊緣，安靜地替妳分析哪些細節能保留尊嚴、哪些記憶值得被大眾看見。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_quiet_library.png",
+      "choices": [
+        {
+          "id": "anonymous_honor",
+          "text": "建議用匿名代號保留故事本身：「讓記憶留下來，但不打擾當事人的體面。」",
+          "requireCheck": false,
+          "successText": "Karen 立刻在採訪簿劃出新段落，Nora 也對妳露出了然又溫柔的笑容。",
+          "successEffects": { "mood": 6, "skills": { "art": 2, "social": 1 }, "npcAffectionMap": { "golden_npc_nora": 7, "golden_npc_karen": 6 } }
+        },
+        {
+          "id": "fund_project",
+          "text": "直接贊助專題後續的社區紀錄小冊印刷費",
+          "requireCheck": false,
+          "successText": "兩位女生激動地與妳敲定名單與排期，這份作品後來成為老街最珍貴的紙本存檔。",
+          "successEffects": { "money": -2500, "worldlyScore": 4, "mood": 7, "npcAffectionMap": { "golden_npc_nora": 8, "golden_npc_karen": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_poker_reading",
+      "minAge": 19,
+      "requireNpcIds": ["golden_npc_j", "golden_npc_terry"],
+      "title": "♟️ 露台牌桌上的雙重讀心術",
+      "desc": "難得的校友聚會露台上，向來愛用數學機率推算一切的 J，碰上永遠掛著溫潤微笑、連呼吸頻率都像算準過的方卓霖。一局看似隨意的撲克牌卻暗藏機鋒，兩人同時朝觀戰的妳問道：「換作是妳，這一手會跟還是棄牌？」",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+      "choices": [
+        {
+          "id": "see_through",
+          "text": "笑著拆穿兩個人都在詐唬：「你們兩位心思寫在耳根上了，重洗吧！」",
+          "requireCheck": true,
+          "checkTarget": "intelligence",
+          "difficulty": 12,
+          "successText": "J 忍不住失笑搖頭，Terry 也難得收起防備大笑出聲——能被同輩一眼看穿反而讓兩人都鬆了口氣。",
+          "successEffects": { "mood": 6, "attributes": { "intelligence": 2 }, "npcAffectionMap": { "golden_npc_j": 7, "golden_npc_terry": 7 } },
+          "failText": "被兩人聯手反將一軍，妳摸摸鼻子認輸，只好替兩位算計高手各買一杯特調。",
+          "failEffects": { "money": -400, "mood": 2, "npcAffectionMap": { "golden_npc_j": 4, "golden_npc_terry": 4 } }
+        },
+        {
+          "id": "warm_toast",
+          "text": "不管輸贏直接舉杯：「難得不用趕死線也沒有風聲的夜晚，敬老同學！」",
+          "requireCheck": false,
+          "successText": "兩人對視一眼收起牌面，話題終於從盤算回到久違的少年笑話。",
+          "successEffects": { "mood": 5, "npcAffectionMap": { "golden_npc_j": 5, "golden_npc_terry": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_quiet_tea_and_ink",
+      "minAge": 22,
+      "requireNpcIds": ["golden_npc_linche", "orig_su_wanyun"],
+      "title": "📖 舊書店雨夜的詩集與留白",
+      "desc": "冬雨敲打著舊書店的木格玻璃窗。蘇婉筠替林澈與妳各泡了一壺暖胃的老白茶，兩人卻因為書架上同一本絕版散文集的最後一頁該怎麼解讀聊得入神。林澈轉頭問一直安靜喝茶的妳：「如果是妳寫到這裡，會不會也留一張空白？」",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+      "choices": [
+        {
+          "id": "leave_margin",
+          "text": "「空白才留得出以後添字的地方，我們還有很多春夏秋冬可以補寫。」",
+          "requireCheck": false,
+          "successText": "林澈低頭輕聲複誦了這句話，蘇婉筠也在燈下笑著替你們記在舊書籤上。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "golden_npc_linche": 8, "orig_su_wanyun": 6 } }
+        },
+        {
+          "id": "buy_edition",
+          "text": "替兩位愛書人各帶回一本同作者的復刻書籤紀念",
+          "requireCheck": false,
+          "successText": "三人一起撐著傘在雨夜石板路上慢慢走回家，格外平靜安穩。",
+          "successEffects": { "money": -320, "mood": 6, "npcAffectionMap": { "golden_npc_linche": 6, "orig_su_wanyun": 7 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_silver_screen_duel",
+      "minAge": 28,
+      "requireNpcIds": ["apex_su_yingxue", "apex_chen_mohan"],
+      "title": "🎬 威尼斯後台的未定結局劇本",
+      "desc": "國際影展散場後的私人休息室裡，大滿貫影后蘇映雪與傳奇導演陳默寒正為了下一部合作電影的結尾爭得寸步不讓：映雪覺得角色應該昂首走出鎂光燈，默寒卻執意保留一抹在雪夜回頭的留白。見妳走近，兩人同時把劇本推到妳面前。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_vip_airport_lounge.png",
+      "choices": [
+        {
+          "id": "dual_cut",
+          "text": "提案拍成雙鏡頭戲中戲：「正片留白給觀眾，彩蛋給她親自走向新生。」",
+          "requireCheck": true,
+          "checkTarget": "charisma",
+          "difficulty": 14,
+          "successText": "陳默寒盯著劇本頓了兩秒率先鼓掌，蘇映雪也掩嘴笑著點名邀請妳出任這部名作的聯合出品人！",
+          "successEffects": { "worldlyScore": 6, "mood": 8, "npcAffectionMap": { "apex_su_yingxue": 8, "apex_chen_mohan": 8 } },
+          "failText": "兩位藝術家的堅持都不肯退半步，最後決定先用擲硬幣決定今晚香檳由誰開瓶。",
+          "failEffects": { "mood": 2, "npcAffectionMap": { "apex_su_yingxue": 3, "apex_chen_mohan": 3 } }
+        },
+        {
+          "id": "pour_champagne",
+          "text": "笑著先把香檳斟滿：「好作品明天再吵，今晚先慶祝兩位又贏了一次歲月。」",
+          "requireCheck": false,
+          "successText": "休息室裡的緊繃空氣瞬間融化，兩位殿堂巨星破天荒聊起彼此剛出道時的糗事。",
+          "successEffects": { "mood": 6, "npcAffectionMap": { "apex_su_yingxue": 5, "apex_chen_mohan": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_summit_gala",
+      "minAge": 32,
+      "requireNpcIds": ["apex_victoria_roth", "apex_pres_alexander"],
+      "title": "🥂 阿爾卑斯峰會晚宴的非正式密談",
+      "desc": "燭火搖曳的瑞士木屋私人晚宴廳，外頭剛下過一場薄雪。金融女王維多利亞與剛結束外交演說的亞歷山大正在爐火旁低聲交換未來十年的能源版圖，卻因為邀請妳作為第三方見證人而暫停了機鋒，笑看妳手裡端著熱紅酒。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_alpine_chalet.png",
+      "choices": [
+        {
+          "id": "propose_green_trust",
+          "text": "順勢拋出「綠色基建民間信託」構想，讓資本與公共承諾找到交集",
+          "requireCheck": true,
+          "checkTarget": "intelligence",
+          "difficulty": 15,
+          "successText": "亞歷山大微笑頷首，維多利亞更當場撕下一角餐巾簽下試點意向——這晚的爐邊談話寫進了新時代的註腳。",
+          "successEffects": { "money": 50000, "worldlyScore": 8, "mood": 6, "npcAffectionMap": { "apex_victoria_roth": 8, "apex_pres_alexander": 8 } },
+          "failText": "話題點到即止，兩人反而更欣賞妳不卑不亢的從容分寸。",
+          "failEffects": { "mood": 3, "npcAffectionMap": { "apex_victoria_roth": 4, "apex_pres_alexander": 4 } }
+        },
+        {
+          "id": "enjoy_hearth",
+          "text": "輕輕舉杯只談風雪與佳釀：「今晚不畫地圖，只陪兩位大人看場雪。」",
+          "requireCheck": false,
+          "successText": "走在高處太久的人最珍惜不必設防的夜晚，兩人難得真心微笑致意。",
+          "successEffects": { "mood": 7, "npcAffectionMap": { "apex_victoria_roth": 6, "apex_pres_alexander": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_design_and_atelier",
+      "minAge": 25,
+      "requireNpcIds": ["npc_mandy", "apex_isabella_vale"],
+      "title": "✨ 空間美學與高訂秀場的跨界午後",
+      "desc": "Mandy 替一座新落成的海景旗艦館畫完極簡原木動線圖，剛好遇見前來視察巴黎—亞洲聯展的高訂女王伊莎貝拉。兩位對線條與材質極度挑剔的女子竟然因為一道窗光角度吵出了火花，回過頭要聽妳的直覺。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+      "choices": [
+        {
+          "id": "warm_stage",
+          "text": "「把白天的海光留給建築呼吸，入夜再用絲絨聚光燈還給禮服。」",
+          "requireCheck": false,
+          "successText": "兩人幾乎同時亮起眼神——妳的一句話替兩個領域搭起了最剛好的舞台。",
+          "successEffects": { "money": 12000, "mood": 6, "skills": { "art": 2 }, "npcAffectionMap": { "npc_mandy": 7, "apex_isabella_vale": 7 } }
+        },
+        {
+          "id": "tea_break",
+          "text": "遞上兩塊剛出爐的可麗露：「設計師也要先補充糖分再談改圖！」",
+          "requireCheck": false,
+          "successText": "原本繃著臉爭執的兩人立刻笑了出來，氣氛瞬間輕鬆許多。",
+          "successEffects": { "mood": 5, "npcAffectionMap": { "npc_mandy": 5, "apex_isabella_vale": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_stage_and_strings",
+      "minAge": 22,
+      "requireNpcIds": ["npc_ahao", "apex_lin_xingyao"],
+      "title": "🎸 萬人場館彩排室裡的即興合奏",
+      "desc": "空蕩蕩的體育館舞台只開了一盞工作燈。剛結束個人練習的阿豪正對著木箱鼓發呆，台階邊的林星瑤卻輕輕哼起一段還沒公開的清唱旋律。見妳拿著兩杯熱蜂蜜水推門走進後台，兩人眼神一亮，邀妳幫忙聽聽這次跨界合唱的試音。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+      "choices": [
+        {
+          "id": "clap_beat",
+          "text": "坐在觀眾席第一排替他們打節拍，認真給出最真實的聽眾回饋",
+          "requireCheck": false,
+          "successText": "鼓點與天籟聲線在空曠場館共振得讓人起雞皮疙瘩，三人彷彿回到了純粹熱愛音樂的那年。",
+          "successEffects": { "mood": 8, "skills": { "art": 3 }, "npcAffectionMap": { "npc_ahao": 7, "apex_lin_xingyao": 7 } }
+        },
+        {
+          "id": "sponsor_studio",
+          "text": "順手替他們預訂兩天隔音最好的錄音室檔期作為紀念",
+          "requireCheck": false,
+          "successText": "這首臨時起意的雙人單曲後來成了排行榜上最讓人驚喜的黑馬。",
+          "successEffects": { "money": -4000, "worldlyScore": 4, "mood": 7, "npcAffectionMap": { "npc_ahao": 8, "apex_lin_xingyao": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_starlight_princess",
+      "minAge": 26,
+      "requireNpcIds": ["apex_princess_astrid", "apex_elena_von"],
+      "title": "🔭 歐洲天文台穹頂下的雙語手稿",
+      "desc": "阿斯特麗德公主帶來王室檔案館封存了百年的航海星圖孤本，與正在演算觀測模型邊界條件的艾琳娜在天文台長桌前湊頭比對。見妳端著三杯暖茶走上階梯，艾琳娜笑著招手讓妳也看看那條幾乎重疊的星軌。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_rebirth_sanctum.png",
+      "choices": [
+        {
+          "id": "decode_star_note",
+          "text": "替她們核對那行用拉丁古語寫著「莫忘歸路」的邊註",
+          "requireCheck": false,
+          "successText": "公主輕輕感嘆命運像一場漫長的航行，艾琳娜則微笑著在星光下望向妳眼底。",
+          "successEffects": { "mood": 7, "attributes": { "intelligence": 3 }, "npcAffectionMap": { "apex_princess_astrid": 7, "apex_elena_von": 7 } }
+        },
+        {
+          "id": "terrace_stargaze",
+          "text": "合起書冊，邀兩位在露台靜靜看五分鐘真實的夜空",
+          "requireCheck": false,
+          "successText": "不必背負王冠也不必計算無限重啟的這幾分鐘，成了兩人最柔軟的回憶。",
+          "successEffects": { "mood": 8, "npcAffectionMap": { "apex_princess_astrid": 6, "apex_elena_von": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "cross_grp_old_street_supper",
+      "minAge": 18,
+      "requireNpcIds": ["orig_guan_shugen", "orig_ma_meifeng"],
+      "title": "🍵 老街騎樓下的端午粽香與鎖頭",
+      "desc": "老街騎樓飄來濃濃竹葉與糯米香。根叔剛把鄰居壞掉的紅木搖椅修得穩穩當當，鳳姨已經拎著兩大串熱騰騰的鹼水粽走來催人開飯。看見從遠處走回街口的妳，兩位陪著妳長大的長輩笑得眼角全是皺紋。",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+      "choices": [
+        {
+          "id": "eat_together",
+          "text": "立刻搬張竹凳坐在騎樓下，剝開熱粽子聽根叔鳳姨細數半條街的趣聞",
+          "requireCheck": false,
+          "successText": "老街的煙火氣比任何米芝蓮餐廳都更讓人心安，整週的疲憊彷彿瞬間被撫平。",
+          "successEffects": { "health": 3, "mood": 8, "npcAffectionMap": { "orig_guan_shugen": 7, "orig_ma_meifeng": 7 } }
+        },
+        {
+          "id": "bring_gifts",
+          "text": "把特地帶回來的老字號茶餅與護膝分送給兩位長輩",
+          "requireCheck": false,
+          "successText": "鳳姨嘴上喊著破費，眼角卻笑開了花，立刻塞回給妳兩大袋剛包好的鹹肉粽。",
+          "successEffects": { "money": -500, "mood": 6, "npcAffectionMap": { "orig_guan_shugen": 6, "orig_ma_meifeng": 8 } }
+        }
+      ]
+    }
+  ],
+  "shurabaTemplates": [
+    {
+      "id": "shuraba_cafe_crossroads",
+      "minAge": 16,
+      "title": "☕ 轉角咖啡廳的狹路相逢（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+      "storyTemplate": "玻璃門上的銅鈴清脆一響。原本說好只有你們兩人的靠窗座位旁，{nameB} 剛好端著兩杯剛買好的黑糖拿鐵走過街角推門進來；桌對面的 {nameA} 瞬間放下攪拌匙，視線在妳、咖啡與 {nameB} 之間來回停住三秒——空氣安靜得彷彿聽見冰塊融化。",
+      "tagReaction": {
+        "possessive": "占有欲極強的一方眼神瞬間收緊，語氣帶著幾乎藏不住的酸意直接迎上前。",
+        "affectionate": "溫柔體貼的一方微微一愣，卻仍強撐著禮貌笑容等妳先開口解釋。",
+        "avoidant": "看似冷靜的一方不動聲色地後退半步，眼神卻明顯涼了下來。"
+      }
+    },
+    {
+      "id": "shuraba_phone_lockscreen",
+      "minAge": 18,
+      "title": "📱 同時跳出的兩則甜蜜鎖屏通知（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_rooftop_lounge.png",
+      "storyTemplate": "正與 {nameA} 並肩站在露台欄杆邊吹晚風時，妳放在矮桌上的手機螢幕突然連續亮起兩下。{nameB} 連續發來的幾張照片與「我現在就在樓下等妳」的提示在黑暗裡格外刺眼——{nameA} 偏過頭，輕聲問妳：「看來今晚還有別人比我更早約了妳？」",
+      "tagReaction": {
+        "possessive": "對方伸手把妳手機翻蓋扣回桌面，目光灼灼等妳一句明確的答覆。",
+        "affectionate": "對方指尖輕輕收進大衣口袋裡，語氣低了半度卻沒有立刻轉身。",
+        "avoidant": "對方苦笑著調侃了一句，眼底卻閃過準備默默離場的疏離。"
+      }
+    },
+    {
+      "id": "shuraba_rain_umbrella",
+      "minAge": 18,
+      "title": "☔ 暴雨夜地鐵口同時出現的兩把傘（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+      "storyTemplate": "一場突如其來的傾盆雷雨將下班人潮堵在屋簷下。才剛看見 {nameA} 氣喘吁吁拎著熱飲朝妳舉傘跑來，街口另一端卻同時走來撐著深藍長柄傘、手裡拿著乾燥外套的 {nameB}。兩個人在地鐵口亮白燈光下同時停住腳步，異口同聲望向妳：「……妳現在要搭誰的車？」",
+      "tagReaction": {
+        "possessive": "兩人誰也不肯先收起雨傘，雨點打在傘骨上敲出沉悶的壓迫感。",
+        "affectionate": "兩人同時微微怔住，目光卻都先關切地確認妳鞋子有沒有淋濕。",
+        "avoidant": "其中一方默默收低雨傘帽簷，只等妳跨出一步決定今夜的方向。"
+      }
+    },
+    {
+      "id": "shuraba_gala_champagne",
+      "minAge": 22,
+      "title": "🥂 宴會水晶燈下的雙重邀舞（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_fine_dining.png",
+      "storyTemplate": "樂隊剛換上優雅緩慢的華爾茲前奏。衣香鬢影的晚宴廳中央，{nameA} 剛向妳伸出手心邀請共舞，身後卻傳來 {nameB} 清亮卻毫無退讓意味的招呼——兩位在外各有光環的人物在全場注視下同時微笑停在妳身前，只看妳這場舞究竟願跟誰跳第一拍。",
+      "tagReaction": {
+        "possessive": "在場的氣場幾乎要將水晶吊燈照亮，雙方寸步不讓地盯緊妳的選擇。",
+        "affectionate": "雙方雖然維持體面的微笑，緊貼在背後的手卻已經暗暗攥緊。",
+        "avoidant": "其中一方輕笑著替妳退了半步留足面子，眼神卻寫滿『回頭單獨算帳』。"
+      }
+    },
+    {
+      "id": "shuraba_midnight_doorbell",
+      "minAge": 20,
+      "title": "🔑 深夜公寓門口的同時敲門聲（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_city_street_rain.png",
+      "storyTemplate": "剛把加班回來替妳煮薑茶的 {nameA} 迎進屋沒五分鐘，走廊外忽然響起清脆敲門聲——開門一看，手裡拎著夜宵盒與備用門卡的 {nameB} 正站在廊燈下。玄關裡四隻鞋子整齊並排，屋內的暖氣一瞬間降到冰點。",
+      "tagReaction": {
+        "possessive": "屋裡屋外同時靜默五秒，眼神交鋒比寒冬夜風還要銳利。",
+        "affectionate": "兩人望著對方手裡的夜宵與薑茶，難堪之外竟透出一絲真切的刺痛。",
+        "avoidant": "站在門外那位苦笑著把紙袋放在門口地墊上，眼神複雜地看著妳。"
+      }
+    },
+    {
+      "id": "shuraba_birthday_surprise",
+      "minAge": 17,
+      "title": "🎂 兩份同時送達的驚喜蛋糕（修羅場）",
+      "cg": "assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png",
+      "storyTemplate": "妳生日這天剛把蠟燭插上桌面，門口就同時現身抱著同一家老字號手作蛋糕的 {nameA} 與 {nameB}。兩人低頭望著盒子上相似的緞帶與蠟燭支數，同時抬起眼問妳：「原來妳早就約好了人？」",
+      "tagReaction": {
+        "possessive": "兩盒蛋糕擺在一起比大小，空氣裡瀰漫著濃濃的醋意與勝負欲。",
+        "affectionate": "兩人同時強顏歡笑說『多一個蛋糕正好分著吃』，可眼底卻藏不住失落。",
+        "avoidant": "雙方都默默把卡片收到手心背後，靜靜等著妳給出今天真正屬於誰的答案。"
+      }
+    }
+  ],
+  "iconicTrianglePairs": [
+    {
+      "npcA": "golden_npc_vienna",
+      "npcB": "golden_npc_joyce",
+      "title": "🎨 畫布玫瑰與資本王座的修羅場",
+      "desc": "高冷總裁 Joyce 親手替妳披上西裝外套剛扣好鈕扣，拿著花束與展覽VIP手繪邀請函推門走進來的 Vienna 正好看個正著。兩位氣場截然不同的女主角四目相接，誰也沒有立刻退讓——連門口助理都悄悄屏住了呼吸。"
+    },
+    {
+      "npcA": "golden_npc_ethan",
+      "npcB": "golden_npc_rachel",
+      "title": "🩺 白袍與警徽的深夜修羅場",
+      "desc": "剛剛結束通宵值班的陳醫生替妳把暖手寶塞進大衣口袋時，穿著風衣來樓下接人的黃詠詩剛好打開車門。向來冷靜自持的兩人同時停住動作，目光卻準得像手術刀與瞄準鏡般同時鎖定在妳臉上。"
+    },
+    {
+      "npcA": "golden_npc_j",
+      "npcB": "golden_npc_linche",
+      "title": "♟️ 算盡機率與只寫給妳的留白（修羅場）",
+      "desc": "在機場與校園天台都能從容計算千百種變量的 J，遇見總是默默把一整本未送出草稿寫滿妳名字的林澈。兩人同時在夕陽微風裡向妳伸出手時，連理智與溫柔都首次同時失去了平靜。"
+    },
+    {
+      "npcA": "apex_su_yingxue",
+      "npcB": "apex_princess_astrid",
+      "title": "👑 紅毯影后與北歐王室的矚目修羅場",
+      "desc": "私人晚宴的陽台上，摘下墨鏡的巨星蘇映雪剛替妳撥開被晚風吹亂的額髮，提著香檳款步走來的阿斯特麗德公主剛好笑著開口：「看來我挑選晚安對象的時機，永遠慢了蘇小姐半拍呢。」"
+    }
+  ]
+}
