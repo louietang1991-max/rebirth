@@ -1773,9 +1773,23 @@ export function evaluateBackpack(run, gameData) {
     });
   }
 
-  // 3. Shuraba: two different, 4-directionally adjacent romanceable NPC blocks.
+  // 3. Shuraba: 必須兩位皆為戀人／配偶／紅顏關係，且至少其中一方為「高佔有慾」性格，相鄰才會觸發修羅場。
+  const isActivePartnerNpc = (npcId) => {
+    if (!npcId) return false;
+    const st = run && run.npcState && run.npcState[npcId];
+    const isLover = Boolean(st && st.relationship === 'lover');
+    const isSpouse = Boolean(run && run.marriage && run.marriage.stage === 'married' && run.marriage.spouseId === npcId);
+    const isSecret = Boolean(run && run.marriage && Array.isArray(run.marriage.secretPartners) && run.marriage.secretPartners.some((p) => p && p.npcId === npcId));
+    return isLover || isSpouse || isSecret;
+  };
   const romanceEntries = entries.filter(function (e) {
-    return e.block.isNpcBlock && !e.block.isChildBlock && e.def && e.def.is_romanceable === true;
+    return (
+      e.block.isNpcBlock &&
+      !e.block.isChildBlock &&
+      e.def &&
+      e.def.is_romanceable === true &&
+      isActivePartnerNpc(e.def.id)
+    );
   });
   for (let i = 0; i < romanceEntries.length; i++) {
     for (let j = i + 1; j < romanceEntries.length; j++) {
@@ -1783,12 +1797,15 @@ export function evaluateBackpack(run, gameData) {
       const b = romanceEntries[j];
       if (a.def.id === b.def.id) continue;
       if (!areAdjacent(a.cells, b.cells)) continue;
+      const attA = getNpcAttachmentInfo(a.def.id, gameData)?.styleId;
+      const attB = getNpcAttachmentInfo(b.def.id, gameData)?.styleId;
+      if (attA !== 'possessive' && attB !== 'possessive') continue;
       adjacencyBonuses.push({
         type: 'shuraba',
         blockIds: [a.block.instanceId, b.block.instanceId],
         npcIds: [a.def.id, b.def.id],
         penaltyAffection: -25,
-        desc: '修羅場衝突！兩位戀愛對象排程相鄰，好感度暴跌！',
+        desc: '修羅場衝突！高佔有慾戀人與另一位戀愛對象相鄰，醋意爆發好感度暴跌！',
       });
     }
   }

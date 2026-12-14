@@ -159,6 +159,23 @@ export function syncGoldenNpcCgUnlocks(run, meta, gameData = null) {
       }
     }
   }
+  // 同步已完成的角色邀約專屬 CG（含戀人終章、摯友終章與金色轉折）
+  const completedInvIds = new Set(asArray(run.completedNpcInviteIds));
+  if (completedInvIds.size > 0 && Array.isArray(gameData?.npcInvites)) {
+    for (const inv of gameData.npcInvites) {
+      if (!inv || !completedInvIds.has(inv.id) || typeof inv.sceneBg !== 'string') continue;
+      const key = extractCgKey(inv.sceneBg);
+      if (/^(evt_|cg_)/i.test(key) && unlockCgInMeta(meta, inv.sceneBg)) {
+        const npc = asArray(gameData?.npcs).find((n) => n && n.id === inv.npcId);
+        newlyUnlocked.push({
+          npcId: inv.npcId,
+          name: npc?.name || inv.npcId,
+          phase: inv.branch || 'invite',
+          cg: inv.sceneBg,
+        });
+      }
+    }
+  }
   return newlyUnlocked;
 }
 
@@ -469,6 +486,73 @@ export function settleRunLegacyAndKarma(run, meta, gameData = null, endingObj = 
 /* 34 張結局 CG 圖鑑與 18 結局進度彙整                                   */
 /* ------------------------------------------------------------------ */
 
+const STORY_CG_LABELS = {
+  'evt_prologue_01.jpg': { title: '序章 1/5 · 病床上的最後一頁', hint: '開啟新周目序章第 1 幕自動解鎖。' },
+  'evt_prologue_02.jpg': { title: '序章 2/5 · 鏡子裡的孩子', hint: '開啟新周目序章第 2 幕自動解鎖。' },
+  'evt_prologue_03.jpg': { title: '序章 3/5 · 牆上的舊日曆', hint: '開啟新周目序章第 3 幕自動解鎖。' },
+  'evt_prologue_04.jpg': { title: '序章 4/5 · 立下今生誓願', hint: '開啟新周目序章第 4 幕自動解鎖。' },
+  'evt_prologue_05.jpg': { title: '序章 5/5 · 消散的前世碎片', hint: '開啟新周目序章第 5 幕自動解鎖。' },
+  'evt_parents_dinner.jpg': { title: '雙親時光 · 燈火晚餐', hint: '於 6–21 歲開啟「雙親羈絆」面板解鎖。' },
+  'evt_parents_proud.jpg': { title: '雙親時光 · 欣慰目光', hint: '於 22–49 歲開啟「雙親羈絆」面板解鎖。' },
+  'evt_parents_autumn.jpg': { title: '雙親時光 · 歲月靜好', hint: '於 50 歲後開啟「雙親羈絆」面板解鎖。' },
+  'evt_rescue_linche.jpg': { title: '逆命救援 · 急診室外的林澈', hint: '在 26 歲命運死劫時成功救下林澈解鎖。' },
+  'evt_rescue_rachel.jpg': { title: '逆命救援 · 雨夜手術後的詠詩', hint: '在 32 歲命運死劫時成功救下黃詠詩解鎖。' },
+  'evt_rescue_su_yingxue.jpg': { title: '逆命救援 · 晨霧露台的蘇映雪', hint: '在 38 歲命運死劫時成功救下蘇映雪解鎖。' },
+  'evt_rescue_ethan.jpg': { title: '逆命救援 · 休養小院的陳醫生', hint: '在 47 歲命運死劫時成功救下陳醫生解鎖。' },
+  'cg_proposal_night.png': { title: '人生大事 · 星夜求婚', hint: '向深愛戀人於星夜求婚成功解鎖。' },
+  'cg_proposal_sunset.png': { title: '人生大事 · 夕陽求婚', hint: '向深愛戀人於夕陽下求婚成功解鎖。' },
+  'cg_wedding_warm.png': { title: '人生大事 · 溫馨婚禮', hint: '舉行甜蜜婚禮儀式解鎖。' },
+  'cg_wedding_grand.png': { title: '人生大事 · 盛大婚典', hint: '於高階會場舉行盛大婚典解鎖。' },
+  'cg_child_birth.png': { title: '家庭時光 · 新生兒誕生', hint: '迎來第一位孩子誕生解鎖。' },
+  'cg_child_daily.png': { title: '家庭時光 · 親子日常', hint: '陪伴孩子成長觸發親子事件解鎖。' },
+  'cg_child_graduate.png': { title: '家庭時光 · 子女畢業禮', hint: '見證子女完成學業里程碑解鎖。' },
+  'cg_family_generations.png': { title: '家庭時光 · 三代同堂', hint: '步入三代同堂幸福生活解鎖。' },
+  'evt_life_backpack_travel.png': { title: '生活記憶 · 背包遠行', hint: '觸發旅行相關生活事件解鎖。' },
+  'evt_life_book_publishing.png': { title: '生活記憶 · 新書出版', hint: '達成出版／寫作里程碑事件解鎖。' },
+  'evt_life_butler_service.png': { title: '生活記憶 · 豪邸管家入駐', hint: '於家族辦公室聘請頂尖管家團隊解鎖。' },
+  'evt_life_celebrity_gala.png': { title: '生活記憶 · 名流慈善晚宴', hint: '受邀參與上流名流晚宴事件解鎖。' },
+  'evt_life_confession_sunset.png': { title: '生活記憶 · 黃昏告白', hint: '於青春或浪漫節點告白成功解鎖。' },
+  'evt_life_exam_cramming.png': { title: '生活記憶 · 考前挑燈夜戰', hint: '參與學生時期升學考試事件解鎖。' },
+  'evt_life_family_office_deal.png': { title: '生活記憶 · 家族辦公室簽約', hint: '達成高資產資本運作事件解鎖。' },
+  'evt_life_first_day_school.png': { title: '生活記憶 · 開學第一天', hint: '踏入校園生涯觸發開學事件解鎖。' },
+  'evt_life_first_salary.png': { title: '生活記憶 · 第一份薪水', hint: '踏入職場領取首份酬勞事件解鎖。' },
+  'evt_life_golden_ending_starlight.png': { title: '生活記憶 · 星光羈絆時刻', hint: '與核心人物迎來星光重逢解鎖。' },
+  'evt_life_graduation_toss.png': { title: '生活記憶 · 畢業拋帽瞬間', hint: '完成學業畢業典禮事件解鎖。' },
+  'evt_life_hospital_vigil.png': { title: '生活記憶 · 病房守夜', hint: '經歷重大健康／危機事件解鎖。' },
+  'evt_life_ipo_bell.png': { title: '生活記憶 · 敲響上市鐘聲', hint: '個人創業成功掛牌 IPO 解鎖。' },
+  'evt_life_new_home_keys.png': { title: '生活記憶 · 接過新居鑰匙', hint: '購入更高階居所或喬遷事件解鎖。' },
+  'evt_life_overtime_night.png': { title: '生活記憶 · 深夜辦公室燈火', hint: '經歷高壓加班或職場突發事件解鎖。' },
+  'evt_life_private_clinic.png': { title: '生活記憶 · 私人醫療照護', hint: '使用高階醫療或私人診所照護解鎖。' },
+  'evt_life_rebirth_memory_room.png': { title: '生活記憶 · 記憶室回響', hint: '深入探索觀測者記憶室線索解鎖。' },
+  'evt_life_sports_victory.png': { title: '生活記憶 · 賽場奪冠時刻', hint: '於體能／競技事件中奪冠解鎖。' },
+  'evt_life_startup_garage.png': { title: '生活記憶 · 車庫創業起點', hint: '成立個人創業公司解鎖。' },
+  'evt_life_wedding_bells.png': { title: '生活記憶 · 鐘聲與誓言', hint: '經歷婚戀紀念慶典事件解鎖。' },
+  'evt_expedition_peril.png': { title: '探險記憶 · 絕境逢生', hint: '展開長週期探險並遭遇險境事件解鎖。' },
+  'evt_expedition_discovery.png': { title: '探險記憶 · 失落遺物現世', hint: '於海外探險發掘傳世遺物解鎖。' },
+  'evt_world_ai_singularity.png': { title: '時代浪潮 · AI 奇點降臨', hint: '親歷 AI 時代歷史大事件解鎖。' },
+  'evt_world_art_renaissance.png': { title: '時代浪潮 · 文藝復甦年代', hint: '親歷文化藝術浪潮事件解鎖。' },
+  'evt_world_climate_typhoon.png': { title: '時代浪潮 · 極端氣候風暴', hint: '親歷全球氣候危機事件解鎖。' },
+  'evt_world_earthquake_rescue.png': { title: '時代浪潮 · 大地震馳援', hint: '親歷震災救援歷史事件解鎖。' },
+  'evt_world_energy_fusion.png': { title: '時代浪潮 · 核融合突破', hint: '親歷清潔能源革命時代事件解鎖。' },
+  'evt_world_financial_crash.png': { title: '時代浪潮 · 金融海嘯衝擊', hint: '親歷全球金融危機時代事件解鎖。' },
+  'evt_world_longevity_era.png': { title: '時代浪潮 · 長壽醫療新紀元', hint: '親歷生命科學延壽突破事件解鎖。' },
+  'evt_world_market_bailout.png': { title: '時代浪潮 · 世紀救市風雲', hint: '於金融劇變年代經歷救市波瀾解鎖。' },
+  'evt_world_mars_launch.png': { title: '時代浪潮 · 火星遠征啟航', hint: '親歷深空探索時代事件解鎖。' },
+  'evt_world_mother_ai_glitch.png': { title: '時代浪潮 · 母體程式異變', hint: '觸發深層世界線異常干預事件解鎖。' },
+  'evt_world_ocean_cleanup.png': { title: '時代浪潮 · 海洋淨化行動', hint: '親歷生態環境復育大事件解鎖。' },
+  'evt_world_panacea_breakthrough.png': { title: '時代浪潮 · 萬能新藥問世', hint: '親歷醫學奇蹟突破時代事件解鎖。' },
+  'evt_world_pandemic_lockdown.png': { title: '時代浪潮 · 全球封控歲月', hint: '親歷大流行病時代事件解鎖。' },
+  'evt_world_peace_treaty.png': { title: '時代浪潮 · 跨國和平協議', hint: '親歷國際和解歷史轉折解鎖。' },
+  'evt_world_war_outbreak.png': { title: '時代浪潮 · 動盪衝突年代', hint: '親歷地緣局勢動盪事件解鎖。' },
+  'evt_world_worldline_rewrite.png': { title: '時代浪潮 · 重寫世界線', hint: '完成世界線重大干預事件解鎖。' },
+};
+
+function normalizeCgSrc(p) {
+  if (typeof p !== 'string' || !p) return '';
+  if (p.startsWith('./') || p.startsWith('http') || p.startsWith('data:')) return p;
+  return `./${p.replace(/^\/+/, '')}`;
+}
+
 export function getEndingGallerySummary(meta, gameData = null) {
   const legacyData = getLegacyData(gameData);
   const endingsCatalog = asArray(legacyData.endingsCatalog);
@@ -493,7 +577,7 @@ export function getEndingGallerySummary(meta, gameData = null) {
     };
   });
 
-  // 統計 14 張獨立主題結局 CG + 20 張金色 NPC 轉折／終局 CG = 34 張實體 CG
+  // 統計 14 張獨立主題結局 CG + 20 張金色 NPC 轉折／終局 CG = 34 張實體結局 CG（維持既有測試相容）
   const uniqueThemeCgs = [];
   const seenTheme = new Set();
   for (const e of endingsCatalog) {
@@ -544,14 +628,141 @@ export function getEndingGallerySummary(meta, gameData = null) {
   const unlockedCgCount = allCgs.filter((c) => c.unlocked).length;
   const unlockedEndingsCount = endings.filter((e) => e.unlocked).length;
 
+  // 擴充：全遊戲 219 張 events_cg（戀人終章 ×64、摯友終章 ×64、金色轉折 ×33、序章家庭救援 ×20、人生與時代事件 ×38）
+  const npcMap = new Map(asArray(gameData?.npcs).map((n) => [n.id, n]));
+  const inviteByCgKey = new Map();
+  for (const inv of asArray(gameData?.npcInvites)) {
+    if (!inv || typeof inv.sceneBg !== 'string') continue;
+    const key = extractCgKey(inv.sceneBg);
+    if (key && !inviteByCgKey.has(key)) inviteByCgKey.set(key, inv);
+  }
+  const eventByCgKey = new Map();
+  for (const ev of asArray(gameData?.events)) {
+    if (!ev || typeof ev.cg !== 'string') continue;
+    const key = extractCgKey(ev.cg);
+    if (key && !eventByCgKey.has(key)) eventByCgKey.set(key, ev);
+  }
+
+  const manifestEvents = asArray(gameData?.assetsManifest?.events_cg);
+  const loverFinaleCgs = [];
+  const friendFinaleCgs = [];
+  const goldenArcCgs = [];
+  const prologueFamilyCgs = [];
+  const worldLifeCgs = [];
+  const seenStoryKey = new Set();
+
+  for (const rawPath of manifestEvents) {
+    const key = extractCgKey(rawPath);
+    if (!key || seenStoryKey.has(key)) continue;
+    seenStoryKey.add(key);
+    const src = normalizeCgSrc(rawPath);
+    const unlocked = unlockedCgSet.has(key);
+    const inv = inviteByCgKey.get(key);
+    const npc = inv ? npcMap.get(inv.npcId) : null;
+    const npcName = npc?.name || '';
+
+    if (key.startsWith('evt_lover_finale_')) {
+      loverFinaleCgs.push({
+        id: `cg_${key}`,
+        cgKey: key,
+        cg: src,
+        npcId: inv?.npcId || '',
+        title: npcName ? `${npcName} · 戀人終章` : (inv?.title || key),
+        desc: inv?.story || inv?.memoryTag || '',
+        hint: npcName
+          ? `與 ${npcName} 成為戀人並完成終章邀約「${inv?.title || '相守時刻'}」解鎖。`
+          : '與對應角色發展為戀人並完成終章邀約解鎖。',
+        unlocked,
+      });
+    } else if (key.startsWith('evt_friend_finale_')) {
+      friendFinaleCgs.push({
+        id: `cg_${key}`,
+        cgKey: key,
+        cg: src,
+        npcId: inv?.npcId || '',
+        title: npcName ? `${npcName} · 摯友終章` : (inv?.title || key),
+        desc: inv?.story || inv?.memoryTag || '',
+        hint: npcName
+          ? `與 ${npcName} 維持摯友羈絆並完成終章邀約「${inv?.title || '歲月同行'}」解鎖。`
+          : '與對應角色成為一生摯友並完成終章邀約解鎖。',
+        unlocked,
+      });
+    } else if (key.startsWith('evt_arc_')) {
+      goldenArcCgs.push({
+        id: `cg_${key}`,
+        cgKey: key,
+        cg: src,
+        npcId: inv?.npcId || '',
+        title: npcName && inv?.title ? `${npcName} · ${inv.title}` : (inv?.title || key),
+        desc: inv?.story || inv?.memoryTag || '',
+        hint: npcName && inv
+          ? `於 ${inv.minAge || 13}–${inv.maxAge || 65} 歲觸發 ${npcName} 的轉折邀約「${inv.title}」解鎖。`
+          : '推進金色核心人物的階段轉折邀約解鎖。',
+        unlocked,
+      });
+    } else if (
+      key.startsWith('evt_prologue_') ||
+      key.startsWith('evt_parents_') ||
+      key.startsWith('evt_rescue_') ||
+      key.startsWith('cg_')
+    ) {
+      const metaInfo = STORY_CG_LABELS[key] || {};
+      prologueFamilyCgs.push({
+        id: `cg_${key}`,
+        cgKey: key,
+        cg: src,
+        title: metaInfo.title || key,
+        desc: metaInfo.desc || metaInfo.hint || '',
+        hint: metaInfo.hint || '體驗序章、雙親陪伴、婚戀家庭或核心救援劇情解鎖。',
+        unlocked,
+      });
+    } else {
+      const metaInfo = STORY_CG_LABELS[key] || {};
+      const matchedEv = eventByCgKey.get(key);
+      worldLifeCgs.push({
+        id: `cg_${key}`,
+        cgKey: key,
+        cg: src,
+        title: metaInfo.title || matchedEv?.title || key,
+        desc: matchedEv?.description || metaInfo.hint || '',
+        hint: metaInfo.hint || (matchedEv ? `觸發事件「${matchedEv.title}」解鎖。` : '於人生旅程或世界浪潮中觸發對應事件解鎖。'),
+        unlocked,
+      });
+    }
+  }
+
+  const allMemoryCgs = [];
+  const seenAll = new Set();
+  for (const item of [
+    ...allCgs,
+    ...prologueFamilyCgs,
+    ...goldenArcCgs,
+    ...loverFinaleCgs,
+    ...friendFinaleCgs,
+    ...worldLifeCgs,
+  ]) {
+    if (!item || !item.cgKey || seenAll.has(item.cgKey)) continue;
+    seenAll.add(item.cgKey);
+    allMemoryCgs.push(item);
+  }
+  const unlockedAllCgCount = allMemoryCgs.filter((c) => c.unlocked).length;
+
   return {
     totalEndings: endings.length,
     unlockedEndingsCount,
-    totalCgs: allCgs.length, // 14 + 20 = 34
+    totalCgs: allCgs.length, // 14 + 20 = 34（維持既有契約）
     unlockedCgCount,
+    totalAllCgs: allMemoryCgs.length,
+    unlockedAllCgCount,
     endings,
     themeCgs: uniqueThemeCgs,
     goldenCgs,
+    loverFinaleCgs,
+    friendFinaleCgs,
+    goldenArcCgs,
+    prologueFamilyCgs,
+    worldLifeCgs,
+    allMemoryCgs,
     chronicleHall: asArray(meta?.chronicleHall),
   };
 }

@@ -274,19 +274,105 @@ class AudioManager {
     this._emit();
   }
 
+  _ensureAudioCtx() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx && !this.audioCtx) {
+        this.audioCtx = new Ctx();
+      }
+      if (this.audioCtx && this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume().catch(() => {});
+      }
+      return this.audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  playSynthSfx(name, volumeScale = 1) {
+    if (this.prefs.muted || this.prefs.volume <= 0.001) return;
+    const ctx = this._ensureAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const masterGain = Math.max(0.02, Math.min(0.45, this.prefs.volume * 0.28 * volumeScale));
+
+    const playTone = (freqStart, freqEnd, duration, type = 'sine', startOffset = 0, gainRatio = 1) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      const t0 = now + startOffset;
+      osc.frequency.setValueAtTime(freqStart, t0);
+      if (freqEnd !== freqStart) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(masterGain * gainRatio, t0 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.02);
+    };
+
+    try {
+      if (name === 'block_place') {
+        playTone(185, 88, 0.085, 'triangle', 0, 1.0);
+        playTone(540, 320, 0.03, 'sine', 0, 0.35);
+      } else if (name === 'block_rotate') {
+        playTone(520, 760, 0.045, 'sine', 0, 0.55);
+      } else if (name === 'page_flip') {
+        const bufLen = Math.max(1, Math.floor(ctx.sampleRate * 0.075));
+        const buffer = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          const env = Math.sin((i / bufLen) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.55;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1750, now);
+        filter.Q.setValueAtTime(1.1, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(masterGain * 0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      } else if (name === 'sms_ding') {
+        playTone(880, 880, 0.14, 'sine', 0, 0.55);
+        playTone(1174.66, 1174.66, 0.22, 'triangle', 0.09, 0.5);
+      } else if (name === 'cg_unlock' || name === 'gold' || name === 'good') {
+        const notes = [523.25, 659.25, 783.99, 987.77];
+        notes.forEach((hz, idx) => {
+          playTone(hz, hz, 0.36, 'sine', idx * 0.055, 0.42);
+        });
+      }
+    } catch (_) {
+      // ignore synth error on constrained audio hardware
+    }
+  }
+
   playSfx(name, volumeScale = 1) {
     if (this.prefs.muted || this.prefs.volume <= 0.001) return;
-    const src = SFX_CLIPS[name];
-    if (!src) return;
     if (!this.unlocked) {
       this.unlock();
     }
+    const aliasClip = name === 'crisis' ? 'crisis_alert' : (name === 'event' ? 'event_pop' : name);
+    const src = SFX_CLIPS[aliasClip];
+    if (!src) {
+      this.playSynthSfx(name, volumeScale);
+      return;
+    }
     try {
-      let base = this.sfxCache.get(name);
+      let base = this.sfxCache.get(aliasClip);
       if (!base) {
         base = new Audio(src);
         base.preload = 'auto';
-        this.sfxCache.set(name, base);
+        this.sfxCache.set(aliasClip, base);
       }
       const inst = base.cloneNode(true);
       inst.volume = Math.max(0, Math.min(1, this.prefs.volume * 0.9 * volumeScale));

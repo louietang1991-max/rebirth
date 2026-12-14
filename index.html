@@ -2,9 +2,16 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="重生人生模擬《人生》：時間背包、刮刮卡、跨周目記憶的像素風多周目人生遊戲。">
+  <meta name="theme-color" content="#b87e28">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="重生人生">
   <title>重生人生｜人生模擬</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/game/badges/badge_fate_completion.png">
+  <link rel="apple-touch-icon" href="./assets/game/badges/badge_fate_completion.png">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/theme_journal.css">
@@ -873,6 +880,21 @@
   <aside id="tutorial-guide-float" class="tutorial-guide-float pixel-frame" aria-label="首周目互動導覽" hidden></aside>
 
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- 手機直屏推薦橫放提示（模式 A：一鍵橫放體驗最佳，亦可點選繼續直屏） -->
+  <div id="mobile-landscape-prompt" class="mobile-landscape-prompt" role="dialog" aria-modal="false" aria-label="建議橫向遊玩提示">
+    <div class="mobile-landscape-prompt__card">
+      <div class="mobile-landscape-prompt__icon" aria-hidden="true">📱↻</div>
+      <h2 class="mobile-landscape-prompt__title">建議將手機橫放遊玩</h2>
+      <p class="mobile-landscape-prompt__desc">
+        本遊戲的 16:9 房間互動與 7×7 時間背包三欄排版為橫向畫面設計。橫放後無需頻繁捲動即可一覽所有活動方塊與親友連攜！
+      </p>
+      <p class="mobile-landscape-prompt__tip">
+        💡 手機端亦支援「點選方塊 → 點棋盤空格即放」，無需硬拖跨頁。
+      </p>
+      <button id="btn-dismiss-landscape-prompt" class="px-btn px-btn--small" type="button">仍以直屏繼續</button>
+    </div>
+  </div>
 
   <script type="module" src="./js/main.js"></script>
 </body>

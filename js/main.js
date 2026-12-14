@@ -143,6 +143,8 @@ import {
   computeNetWorth,
 } from './venture.js';
 import {
+  extractCgKey,
+  unlockCgInMeta,
   getEndingGallerySummary,
   getOriginAndChallengeSummary,
   unlockOriginWithKarma,
@@ -1039,6 +1041,14 @@ function buildActions(ctx) {
 
     completeTurnRoll(evaluation, checkResult) {
       const result = applyTurnPerformanceRoll(ctx.run, ctx.meta, gameData, evaluation, checkResult);
+      if (Array.isArray(result?.pendingEvents)) {
+        for (const ev of result.pendingEvents) {
+          const cgKey = extractCgKey(ev?.cg || '');
+          if (cgKey && /^(evt_|cg_)/i.test(cgKey)) {
+            unlockCgInMeta(ctx.meta, cgKey);
+          }
+        }
+      }
       persist(['meta', 'run']);
       return result;
     },
@@ -1229,6 +1239,13 @@ function buildActions(ctx) {
     },
     getEndingGallerySummary() {
       return getEndingGallerySummary(ctx.meta, gameData);
+    },
+    unlockCg(cgPathOrKey) {
+      const key = extractCgKey(cgPathOrKey);
+      if (!key || !/^(evt_|cg_)/i.test(key)) return false;
+      const added = unlockCgInMeta(ctx.meta, key);
+      if (added) persist(['meta']);
+      return added;
     },
     getOriginAndChallengeSummary() {
       return getOriginAndChallengeSummary(ctx.meta, gameData);

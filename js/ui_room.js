@@ -642,6 +642,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     confirmDivorce: false,
     selectedDrawerCardId: 1,
     logExpanded: false,
+    lastAnnouncedSmsKey: null,
     turnSession: null, // active turn/event/scratchcard flow state
     lesionCellKey: null, // 需求五：目前開啟治療面板的病變灰格
     selectedPlacedInstance: null, // 補強 A：觸控裝置選中的已放置方塊
@@ -693,6 +694,22 @@ export function initRoomUI({ getState, gameData, actions }) {
     const el = document.getElementById(`modal-${name}`);
     if (!el) return;
     el.hidden = false;
+    if (
+      name === 'backpack' ||
+      name === 'phone' ||
+      name === 'bookshelf' ||
+      name === 'drawer' ||
+      name === 'mirror' ||
+      name === 'parents' ||
+      name === 'family' ||
+      name === 'pets' ||
+      name === 'wealth' ||
+      name === 'observer' ||
+      name === 'decor' ||
+      name === 'expedition'
+    ) {
+      playSfx('page_flip');
+    }
     if (name === 'backpack') {
       // 開啟背包時先清掉殘留 toast，避免與頂部精簡教學橫條重疊
       document.getElementById('toast-stack')?.replaceChildren();
@@ -1104,6 +1121,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       : curAge >= 22
         ? { cg: './assets/game/cg/events/evt_parents_proud.jpg', caption: '💐 欣慰目光 · 父母永遠是替你鼓掌的後盾' }
         : { cg: './assets/game/cg/events/evt_parents_dinner.jpg', caption: '🍲 燈火晚餐 · 餐桌上永遠為你留一碗熱湯' };
+    actions.unlockCg?.(parentStageScene.cg);
 
     body.innerHTML = `
       <div class="parents-cg-banner">
@@ -1309,6 +1327,13 @@ export function initRoomUI({ getState, gameData, actions }) {
         }
         const smsNpc = (gameData.npcs || []).find((n) => n.id === sms.npcId);
         const smsAvatar = smsNpc ? resolveNpcPortrait(smsNpc, run.age, sms.isLover ? 'happy' : 'normal', gameData.assetsManifest) : '';
+        const smsKey = `${run.turn || 1}:${sms.npcId || ''}:${sms.age || 0}`;
+        if (ui.lastAnnouncedSmsKey !== smsKey) {
+          if (ui.lastAnnouncedSmsKey !== null || (run.turn || 1) > 1) {
+            playSfx('sms_ding');
+          }
+          ui.lastAnnouncedSmsKey = smsKey;
+        }
         smsEl.hidden = false;
         smsEl.innerHTML = `
           ${smsAvatar ? `<img class="npc-sms-card__avatar" src="${esc(smsAvatar)}" alt="${esc(sms.npcName)}" />` : ''}
@@ -1998,6 +2023,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     renderBrushInfo();
     updateHoverPreview();
     renderBackpackGrid();
+    playSfx('block_rotate');
   }
 
   function renderPaletteSelection() {
@@ -2627,7 +2653,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       syncPaletteCardVisual(kind, id);
       const brush = buildBrushFromPaletteBtn(cardBtn);
       if (brush) selectBrush(brush);
-      playSfx('click');
+      playSfx('block_rotate');
     };
 
     for (const btn of palette.querySelectorAll('.palette-item')) {
@@ -2964,7 +2990,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       syncPaletteCardVisual(kind, id);
       const brush = buildBrushFromPaletteBtn(cardBtn);
       if (brush) selectBrush(brush);
-      playSfx('click');
+      playSfx('block_rotate');
     };
 
     for (const btn of listEl.querySelectorAll('.palette-item')) {
@@ -3384,6 +3410,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       toast(res.reason || '無法放置方塊', 'error');
       return;
     }
+    playSfx('block_place');
     if (res.overdraftCells && res.overdraftCells.length > 0) {
       toast(`已透支 ${res.overdraftCells.length} 格灰格（下回合隨機鎖死 ${res.overdraftCells.length * 3} 格）`, 'warn');
       if (onboardingUI && typeof onboardingUI.showContextTip === 'function') {
@@ -3807,6 +3834,7 @@ export function initRoomUI({ getState, gameData, actions }) {
           toast(res.reason || '原地空間不足以旋轉，請先拖移到空曠處再旋轉！', 'warn');
           return;
         }
+        playSfx('block_rotate');
         renderBackpackModal();
         if (curBlock.isMandatory && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
           onboardingUI.notifyTutorialAction('move_mandatory');
@@ -3850,7 +3878,8 @@ export function initRoomUI({ getState, gameData, actions }) {
         ui.selectedPlacedInstance = null;
       }
     } else if (ui.brush) {
-      parts.push(`<span class="bp-float-bar__label">已選：${esc(ui.brush.name)}</span>`);
+      const tapHint = isCoarsePointer() ? '（點棋盤空格即放）' : '';
+      parts.push(`<span class="bp-float-bar__label">已選：${esc(ui.brush.name)}${tapHint}</span>`);
       if (ui.brush.rotatable !== false) {
         parts.push(`<button class="px-btn px-btn--small px-btn--accent" type="button" data-float="rotate-brush">↻ 旋轉（${ui.brush.rotation * 90}°）</button>`);
       }
@@ -3887,6 +3916,7 @@ export function initRoomUI({ getState, gameData, actions }) {
           toast(res.reason || '原地空間不足以旋轉，請先拖移到空曠處再旋轉！', 'warn');
           return;
         }
+        playSfx('block_rotate');
         renderBackpackModal();
         if (block.isMandatory && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
           onboardingUI.notifyTutorialAction('move_mandatory');
@@ -4758,6 +4788,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     if (tagEl) tagEl.textContent = `${typeMap[ev.type] || '事件'}${trackLabel}`;
     if (visualEl) {
       const { cg, portrait, npcName } = resolveEventVisuals(ev, run, gameData);
+      if (cg) actions.unlockCg?.(cg);
       if (cg || portrait) {
         visualEl.hidden = false;
         visualEl.innerHTML = `
@@ -5928,6 +5959,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       btn.addEventListener('click', () => {
         const inv = (gameData.npcInvites || []).find((x) => x && x.id === btn.dataset.openTimelineCg);
         if (!inv || !inv.sceneBg) return;
+        actions.unlockCg?.(inv.sceneBg);
         const npc = (gameData.npcs || []).find((n) => n.id === inv.npcId);
         openCgLightbox({
           cg: inv.sceneBg,
@@ -8004,6 +8036,9 @@ export function initRoomUI({ getState, gameData, actions }) {
   }
   document.getElementById('btn-advance-turn')?.addEventListener('click', startTurnFlow);
   document.getElementById('btn-room-advance')?.addEventListener('click', startTurnFlow);
+  document.getElementById('btn-dismiss-landscape-prompt')?.addEventListener('click', () => {
+    document.body.classList.add('mobile-portrait-allowed');
+  });
   document.getElementById('btn-room-activeskill')?.addEventListener('click', () => openModal('activeskills'));
   document.getElementById('btn-activeskills-open-mastery')?.addEventListener('click', () => {
     closeModal('activeskills');
@@ -8243,6 +8278,9 @@ export function initRoomUI({ getState, gameData, actions }) {
         return;
       }
       const changed = prevR !== r || prevC !== c || prevRot !== rotation;
+      if (changed) {
+        playSfx(prevRot !== rotation && prevR === r && prevC === c ? 'block_rotate' : 'block_place');
+      }
       if (isMand && changed && onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
         onboardingUI.notifyTutorialAction('move_mandatory');
       }

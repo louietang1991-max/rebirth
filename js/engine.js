@@ -19,6 +19,7 @@ import {
   ensureLesionState,
   generateTurnLesions,
   checkLesionHospitalization,
+  getNpcAttachmentInfo,
 } from './backpack.js';
 import {
   applyWealthTurnPassive,
@@ -3333,7 +3334,7 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
     toNum(rt.patentPassiveTotal) +
     toNum(rt.workPassiveTotal) +
     toNum(rt.artPassiveTotal);
-  if (passiveSkillCash > 0) {
+  if (passiveSkillCash > 0 && toNum(run.age) >= 22) {
     const midlifeCashScale = toNum(run.age) >= 35 && toNum(run.age) < 55 ? 0.5 : 1;
     run.money = Math.min(9.99e13, toNum(run.money) + Math.round(passiveSkillCash * midlifeCashScale));
   }
@@ -3557,19 +3558,28 @@ function buildDynamicShurabaEvent(run, gameData, placedNpcIds) {
   const cross = isObj(gameData?.crossNpcEvents) ? gameData.crossNpcEvents : {};
   const curAge = toNum(run.age, 6);
   if (curAge < 16) return null;
-  const candidates = asArray(gameData?.npcs).filter((n) => {
-    if (!n || !n.id || !n.is_romanceable) return false;
-    const st = run.npcState?.[n.id];
+  const isPartnerNpc = (nid) => {
+    const st = run.npcState?.[nid];
     if (!st || !st.met || st.deceased) return false;
-    return toNum(st.affection) >= 75 || st.relationship === 'lover';
-  });
+    return (
+      st.relationship === 'lover' ||
+      (run.marriage?.stage === 'married' && run.marriage?.spouseId === nid) ||
+      asArray(run.marriage?.secretPartners).some((p) => p && p.npcId === nid)
+    );
+  };
+  const candidates = asArray(gameData?.npcs).filter((n) => n && n.id && n.is_romanceable && isPartnerNpc(n.id));
   if (candidates.length < 2) return null;
+  const hasAnyPossessivePartner = candidates.some((c) => getNpcAttachmentInfo(c.id, gameData)?.styleId === 'possessive');
+  if (!hasAnyPossessivePartner) return null;
 
   const placed = placedNpcIds instanceof Set ? placedNpcIds : new Set();
   const iconic = asArray(cross.iconicTrianglePairs).find((p) => {
     if (!p || !p.npcA || !p.npcB) return false;
     const key = `shuraba_iconic_${p.npcA}_${p.npcB}`;
     if (run.triggeredEvents.includes(key)) return false;
+    const styleA = getNpcAttachmentInfo(p.npcA, gameData)?.styleId;
+    const styleB = getNpcAttachmentInfo(p.npcB, gameData)?.styleId;
+    if (styleA !== 'possessive' && styleB !== 'possessive') return false;
     return candidates.some((c) => c.id === p.npcA) && candidates.some((c) => c.id === p.npcB);
   });
 
@@ -3588,12 +3598,17 @@ function buildDynamicShurabaEvent(run, gameData, placedNpcIds) {
     desc = iconic.desc;
   } else {
     const sorted = candidates.slice().sort((a, b) => {
-      const aScore = (placed.has(a.id) ? 100 : 0) + toNum(run.npcState[a.id]?.affection);
-      const bScore = (placed.has(b.id) ? 100 : 0) + toNum(run.npcState[b.id]?.affection);
+      const aPos = getNpcAttachmentInfo(a.id, gameData)?.styleId === 'possessive' ? 200 : 0;
+      const bPos = getNpcAttachmentInfo(b.id, gameData)?.styleId === 'possessive' ? 200 : 0;
+      const aScore = aPos + (placed.has(a.id) ? 100 : 0) + toNum(run.npcState[a.id]?.affection);
+      const bScore = bPos + (placed.has(b.id) ? 100 : 0) + toNum(run.npcState[b.id]?.affection);
       return bScore - aScore;
     });
     npcA = sorted[0];
     npcB = sorted[1];
+    const attA = getNpcAttachmentInfo(npcA.id, gameData)?.styleId || 'affectionate';
+    const attB = getNpcAttachmentInfo(npcB.id, gameData)?.styleId || 'affectionate';
+    if (attA !== 'possessive' && attB !== 'possessive') return null;
     const templates = asArray(cross.shurabaTemplates).filter(
       (t) => t && curAge >= toNum(t.minAge, 16) && !run.triggeredEvents.includes(`${t.id}_${npcA.id}_${npcB.id}`)
     );
@@ -3602,7 +3617,6 @@ function buildDynamicShurabaEvent(run, gameData, placedNpcIds) {
     eventKey = `${tpl.id}_${npcA.id}_${npcB.id}`;
     title = tpl.title;
     cg = tpl.cg || cg;
-    const attA = getNpcAttachmentInfo(npcA, gameData)?.styleId || 'affectionate';
     const attReact = (tpl.tagReaction && tpl.tagReaction[attA]) || '';
     desc = String(tpl.storyTemplate || '')
       .replaceAll('{nameA}', npcA.name)

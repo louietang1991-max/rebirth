@@ -4,6 +4,8 @@
  * 獨立 ES6 模組，避免膨脹 ui_room.js。
  */
 
+import { playSfx } from './audio.js';
+
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -80,6 +82,7 @@ export function openCgLightbox({ cg, title, desc, hint, unlocked }) {
       `;
   }
   box.hidden = false;
+  if (unlocked) playSfx('cg_unlock');
 }
 
 export function downloadChroniclePng(svgText, filename = 'life-chronicle.png') {
@@ -126,17 +129,53 @@ export function renderEndingGalleryInObserver({ container, heroHtml, actions, op
     ? actions.getOriginAndChallengeSummary()
     : { karmaPoints: 0 };
 
+  const allTotal = Number(gallery.totalAllCgs) || gallery.totalCgs;
+  const allUnlocked = Number(gallery.unlockedAllCgCount) || gallery.unlockedCgCount;
+  const allPct = allTotal > 0 ? Math.min(100, Math.round((allUnlocked / allTotal) * 100)) : 0;
+  const loverCgs = Array.isArray(gallery.loverFinaleCgs) ? gallery.loverFinaleCgs : [];
+  const friendCgs = Array.isArray(gallery.friendFinaleCgs) ? gallery.friendFinaleCgs : [];
+  const goldenArcCgs = Array.isArray(gallery.goldenArcCgs) ? gallery.goldenArcCgs : [];
+  const storyLifeCgs = [
+    ...(Array.isArray(gallery.prologueFamilyCgs) ? gallery.prologueFamilyCgs : []),
+    ...(Array.isArray(gallery.worldLifeCgs) ? gallery.worldLifeCgs : []),
+  ];
+  const everyCgList = Array.isArray(gallery.allMemoryCgs) && gallery.allMemoryCgs.length > 0
+    ? gallery.allMemoryCgs
+    : [...gallery.themeCgs, ...gallery.goldenCgs];
+
+  const getFilteredItems = () => {
+    if (galleryFilter === 'theme') return gallery.themeCgs;
+    if (galleryFilter === 'golden') return gallery.goldenCgs;
+    if (galleryFilter === 'lover') return loverCgs;
+    if (galleryFilter === 'friend') return friendCgs;
+    if (galleryFilter === 'golden_arc') return goldenArcCgs;
+    if (galleryFilter === 'story_life') return storyLifeCgs;
+    if (galleryFilter === 'every_cg') return everyCgList;
+    return [...gallery.themeCgs, ...gallery.goldenCgs];
+  };
+
   const filterBar = `
     <div class="gallery-toolbar">
       <div class="gallery-toolbar__stats">
-        <span>🖼️ 結局 CG 收集：<strong>${gallery.unlockedCgCount} / ${gallery.totalCgs}</strong></span>
+        <span>🖼️ 全回憶 CG 收集：<strong>${allUnlocked} / ${allTotal}</strong> (${allPct}%)</span>
+        <span>🎬 結局 CG：<strong>${gallery.unlockedCgCount} / ${gallery.totalCgs}</strong></span>
         <span>🏆 結局解鎖：<strong>${gallery.unlockedEndingsCount} / ${gallery.totalEndings}</strong></span>
         <span class="px-tag px-tag--gold">✨ 輪迴記憶點：${originSummary.karmaPoints}</span>
       </div>
+      <div class="gallery-progress-wrap" role="progressbar" aria-valuenow="${allPct}" aria-valuemin="0" aria-valuemax="100" aria-label="全回憶 CG 收集進度">
+        <div class="gallery-progress-track">
+          <div class="gallery-progress-fill" style="width:${allPct}%;"></div>
+        </div>
+      </div>
       <div class="gallery-filter-row">
-        <button class="px-btn px-btn--tiny ${galleryFilter === 'all' ? 'is-active' : ''}" type="button" data-gal-filter="all">全部 (${gallery.totalCgs})</button>
+        <button class="px-btn px-btn--tiny ${galleryFilter === 'all' ? 'is-active' : ''}" type="button" data-gal-filter="all">全部結局 (${gallery.totalCgs})</button>
         <button class="px-btn px-btn--tiny ${galleryFilter === 'theme' ? 'is-active' : ''}" type="button" data-gal-filter="theme">主題結局 (${gallery.themeCgs.length})</button>
         <button class="px-btn px-btn--tiny ${galleryFilter === 'golden' ? 'is-active' : ''}" type="button" data-gal-filter="golden">金色 NPC 羈絆 (${gallery.goldenCgs.length})</button>
+        ${loverCgs.length > 0 ? `<button class="px-btn px-btn--tiny ${galleryFilter === 'lover' ? 'is-active' : ''}" type="button" data-gal-filter="lover">💘 戀人終章 (${loverCgs.length})</button>` : ''}
+        ${friendCgs.length > 0 ? `<button class="px-btn px-btn--tiny ${galleryFilter === 'friend' ? 'is-active' : ''}" type="button" data-gal-filter="friend">🤝 摯友終章 (${friendCgs.length})</button>` : ''}
+        ${goldenArcCgs.length > 0 ? `<button class="px-btn px-btn--tiny ${galleryFilter === 'golden_arc' ? 'is-active' : ''}" type="button" data-gal-filter="golden_arc">✨ 金色轉折 (${goldenArcCgs.length})</button>` : ''}
+        ${storyLifeCgs.length > 0 ? `<button class="px-btn px-btn--tiny ${galleryFilter === 'story_life' ? 'is-active' : ''}" type="button" data-gal-filter="story_life">🏡 序章與日常 (${storyLifeCgs.length})</button>` : ''}
+        ${everyCgList.length > gallery.totalCgs ? `<button class="px-btn px-btn--tiny ${galleryFilter === 'every_cg' ? 'is-active' : ''}" type="button" data-gal-filter="every_cg">🌟 全圖鑑總覽 (${everyCgList.length})</button>` : ''}
         <button class="px-btn px-btn--tiny ${galleryFilter === 'hall' ? 'is-active' : ''}" type="button" data-gal-filter="hall">歷世編年史 (${gallery.chronicleHall.length})</button>
         <button id="btn-gal-open-origin" class="px-btn px-btn--tiny px-btn--accent" type="button">🌀 輪迴起點與契約</button>
       </div>
@@ -164,11 +203,7 @@ export function renderEndingGalleryInObserver({ container, heroHtml, actions, op
       `).join('')}</div>`;
     }
   } else {
-    const items = galleryFilter === 'theme'
-      ? gallery.themeCgs
-      : galleryFilter === 'golden'
-        ? gallery.goldenCgs
-        : [...gallery.themeCgs, ...gallery.goldenCgs];
+    const items = getFilteredItems();
 
     bodyHtml = `<div class="cg-gallery-grid">${items.map((item, idx) => `
       <button type="button" class="cg-card ${item.unlocked ? 'is-unlocked' : 'is-locked'}" data-cg-idx="${idx}">
@@ -199,11 +234,7 @@ export function renderEndingGalleryInObserver({ container, heroHtml, actions, op
   });
 
   if (galleryFilter !== 'hall') {
-    const items = galleryFilter === 'theme'
-      ? gallery.themeCgs
-      : galleryFilter === 'golden'
-        ? gallery.goldenCgs
-        : [...gallery.themeCgs, ...gallery.goldenCgs];
+    const items = getFilteredItems();
     for (const card of container.querySelectorAll('[data-cg-idx]')) {
       card.addEventListener('click', () => {
         const item = items[Number(card.dataset.cgIdx)];

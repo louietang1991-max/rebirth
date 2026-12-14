@@ -1,0 +1,20 @@
+{
+  "name": "《人生》Rebirth Life",
+  "short_name": "人生",
+  "description": "多周目時間背包人生模擬：時間背包、刮刮卡、64 位 NPC 雙線情誼與跨周目記憶。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#f2eadc",
+  "theme_color": "#b87e28",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./assets/game/badges/badge_fate_completion.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

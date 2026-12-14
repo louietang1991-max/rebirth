@@ -18,7 +18,7 @@
   "npcActiveTurnBonusPerMentor": 0.25,
   "maxNpcActiveTurnBonus": 0.5,
   "skillRawScale": {
-    "study": 1.08,
+    "study": 0.35,
     "work": 1.56,
     "invest": 0.56,
     "social": 1.02,
@@ -546,7 +546,7 @@
       {
         "level": 40,
         "name": "專利論文發表",
-        "desc": "解鎖主動技【前沿突破·專利發表會】，每回合專利授權費 +$35萬。",
+        "desc": "解鎖主動技【前沿突破·專利發表會】，每回合專利授權費 +$10萬（22 歲成年後生效）。",
         "effects": {
           "turnPassiveMoney": 100000,
           "unlockActiveSkill": true

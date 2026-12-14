@@ -357,6 +357,8 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
 
   function renderRebirthPrologue(body, ctx) {
     const { curGender, curName, curNarrative, curLove, curDislike, hasBothPrefs } = ctx;
+    const prologueCg = `./assets/game/cg/events/evt_prologue_0${Math.min(5, Math.max(1, prologueStep + 1))}.jpg`;
+    actions?.unlockCg?.(prologueCg);
     const stepLabels = ['病床彌留', '鏡中醒來', '重返童年', '今生誓願', '前世殘影'];
     const dotsHtml = stepLabels
       .map(
