@@ -124,8 +124,19 @@ const CONTEXT_TIPS = {
     text: '不同人生路線會遇見不同夥伴！展開電話簿下方的「未結識剪影與邂逅線索」，即可查看走哪條技能或活動路線能邂逅還沒認識的關鍵人物。',
   },
   ports_unlock_13: {
-    title: '🔌 13 歲解鎖：四色插頭與不同人物喜好',
-    text: '長大後每個人都有自己的興趣與步調（藍學習／紫藝文／黃社交／綠理財）！現在起需把人物與活動的「同色插頭」或白色萬用插頭轉向對齊，才會亮起連攜光橋（也可用「✨ 幫我排程」一鍵對齊）。',
+    badge: '🎨 進階機制解鎖',
+    title: '13 歲解鎖：親友偏好色系相鄰連攜',
+    text: '長大後每個人都有自己的興趣與喜好（🟣藝文／🔵學工／🟡社交／🟢投家／⚪萬用）！現在起只要讓親友方塊與對應喜歡的色系活動相鄰，就會亮起光橋獲得雙倍成長（拿取方塊時棋盤更會亮金框提示！）。',
+  },
+  scratch_first: {
+    badge: '🪙 檢定小教室',
+    title: '刮刮卡算牌與止蝕秘訣',
+    text: '每張卡 20 格藏著 1–20 各出現一次，按住滑鼠或手指即可真正刮開銀箔！刮走細數會拉高剩餘出大數的機率；若大數已用光，請按「棄卡開新卡」止蝕！總分高於難度 +6 或刮出 20 會觸發✨完美大成功。',
+  },
+  scratch_memory: {
+    badge: '🔮 前世記憶透視',
+    title: '前世記憶格已顯現！',
+    text: '同編號刮刮卡的 1–20 排列跨周目永遠固定！銀箔上透出淡淡數字的格子，是你上輩子已刮開過的位置——直接刮開高分格，把大數留給關鍵考試或死劫！',
   },
 };
 
@@ -198,7 +209,12 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     if (layer) layer.hidden = true;
   }
 
-  /** U5：按需一次性語境小貼士（全周目每種只彈一次、不鎖操作、點「我知道了」即收起） */
+  /** U5：按需一次性語境小貼士（統一以中央資訊板呈現，每種全周目只彈一次） */
+  function hideContextTip() {
+    const tipEl = document.getElementById('context-tip-float');
+    if (tipEl) tipEl.hidden = true;
+  }
+
   function showContextTip(tipKey) {
     const def = CONTEXT_TIPS[tipKey];
     if (!def) return;
@@ -220,21 +236,29 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     if (!tipEl) {
       tipEl = document.createElement('aside');
       tipEl.id = 'context-tip-float';
-      tipEl.className = 'context-tip-float';
+      tipEl.className = 'context-tip-float is-info-board';
       tipEl.setAttribute('aria-live', 'polite');
       document.body.appendChild(tipEl);
+    } else {
+      tipEl.className = 'context-tip-float is-info-board';
     }
     tipEl.innerHTML = `
-      <div class="context-tip-float__head">
-        <strong>${esc(def.title)}</strong>
-        <button class="px-btn px-btn--tiny px-btn--gold" type="button" id="btn-context-tip-ok">我知道了</button>
+      <div class="tut-board__head">
+        <strong>${esc(def.badge || '💡 機制說明')}</strong>
+        <button class="px-btn px-btn--tiny" type="button" id="btn-context-tip-close">收起</button>
       </div>
-      <p class="context-tip-float__text">${esc(def.text)}</p>
+      <h3 class="tut-board__title">${esc(def.title)}</h3>
+      <p class="tut-card__text">${esc(def.text)}</p>
+      <div class="tut-board__foot">
+        <span class="tut-board__pager">單頁指南</span>
+        <div class="tut-card__nav">
+          <button class="px-btn px-btn--small px-btn--gold" type="button" id="btn-context-tip-ok">✓ 我知道了</button>
+        </div>
+      </div>
     `;
     tipEl.hidden = false;
-    tipEl.querySelector('#btn-context-tip-ok')?.addEventListener('click', () => {
-      tipEl.hidden = true;
-    });
+    tipEl.querySelector('#btn-context-tip-ok')?.addEventListener('click', hideContextTip);
+    tipEl.querySelector('#btn-context-tip-close')?.addEventListener('click', hideContextTip);
   }
 
   function resolvePortraitPath(gender, stageKey, mood = 'happy') {
@@ -919,12 +943,15 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     el.hidden = false;
     const bpOpen = Boolean(document.getElementById('modal-backpack') && !document.getElementById('modal-backpack').hidden);
     el.classList.toggle('is-backpack-bar', bpOpen);
-    el.classList.toggle('is-backpack-board', bpOpen);
+    el.classList.toggle('is-backpack-board', true);
 
     clearSpotlight();
 
     const isGated = Boolean(step.requireAction);
     const prevMinIdx = bpOpen && steps[0]?.id === 'open_desk' ? 1 : 0;
+    const pagerText = bpOpen
+      ? `第 ${tutorialPhase === 'turn1' ? idx : idx + 1} / ${tutorialPhase === 'turn1' ? steps.length - 1 : steps.length} 頁`
+      : '房間指引';
     const navBtnsHtml = `
       ${idx > prevMinIdx ? '<button class="px-btn px-btn--small" type="button" id="btn-tut-prev">← 上一步</button>' : ''}
       ${
@@ -936,8 +963,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       }
     `;
 
-    el.innerHTML = bpOpen
-      ? `
+    el.innerHTML = `
       <div class="tut-board__head">
         <strong>${esc(headTitle)}</strong>
         <button class="px-btn px-btn--tiny" type="button" id="btn-tut-skip">略過教學</button>
@@ -945,27 +971,17 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       <h3 class="tut-board__title">${esc(step.title)}</h3>
       <p class="tut-card__text">${esc(step.text)}</p>
       ${step.visual ? `<div class="tut-board__visual">${esc(step.visual)}</div>` : ''}
-      <div class="tut-board__foot">
-        <span class="tut-board__pager">第 ${bpOpen && tutorialPhase === 'turn1' ? idx : idx + 1} / ${bpOpen && tutorialPhase === 'turn1' ? steps.length - 1 : steps.length} 頁</span>
-        <div class="tut-card__nav">
-          ${navBtnsHtml}
-        </div>
-      </div>
-      `
-      : `
-      <div class="tut-card__head">
-        <strong>${esc(headTitle)}</strong>
-        <button class="px-btn px-btn--tiny" type="button" id="btn-tut-skip">略過</button>
-      </div>
-      <div class="tut-card__title">${esc(step.title)}</div>
-      <p class="tut-card__text">${esc(step.text)}</p>
       ${
-        step.ctaLabel
+        !bpOpen && step.ctaLabel
           ? `<div class="tut-card__cta-row"><button class="px-btn px-btn--small px-btn--gold" type="button" id="btn-tut-cta">${esc(step.ctaLabel)}</button></div>`
           : ''
       }
-      <div class="tut-card__actions">
-        <button class="px-btn px-btn--tiny" type="button" id="btn-tut-identity">🎨 主角設定</button>
+      <div class="tut-board__foot">
+        ${
+          !bpOpen && tutorialPhase === 'turn1'
+            ? '<button class="px-btn px-btn--tiny" type="button" id="btn-tut-identity">🎨 主角設定</button>'
+            : `<span class="tut-board__pager">${esc(pagerText)}</span>`
+        }
         <div class="tut-card__nav">
           ${navBtnsHtml}
         </div>
@@ -1059,5 +1075,6 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     notifyTutorialAction,
     startCompanionTutorial,
     showContextTip,
+    hideContextTip,
   };
 }

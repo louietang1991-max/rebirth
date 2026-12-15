@@ -1891,22 +1891,25 @@ export function initRoomUI({ getState, gameData, actions }) {
   const CELL_PITCH_PX = CELL_SIZE_PX + CELL_GAP_PX;
 
   function formatPortTagsHtml(rotatedPorts, maxCompanions = null, isNpc = false) {
+    const age = num(state().run?.age, 6);
     const portTypes = typeof actions.getPortTypes === 'function' ? actions.getPortTypes() : {};
     const parts = [];
-    const dirs = ['N', 'E', 'S', 'W'];
-    const isAllOmni = dirs.every((d) => rotatedPorts && rotatedPorts[d] === 'omni');
-    if (isAllOmni) {
-      parts.push('<span class="port-tag port-tag--omni">⚪百搭萬用</span>');
-    } else {
-      const seenTypes = new Set();
-      for (const d of dirs) {
-        const pType = rotatedPorts && rotatedPorts[d];
-        if (!pType || seenTypes.has(pType)) continue;
-        seenTypes.add(pType);
-        const meta = portTypes[pType] || {};
-        const icon = meta.icon || '✨';
-        const lbl = meta.shortLabel || pType;
-        parts.push(`<span class="port-tag port-tag--${esc(pType)}">${isNpc ? '喜歡' : ''}${icon}${esc(lbl)}</span>`);
+    if (age >= 13) {
+      const dirs = ['N', 'E', 'S', 'W'];
+      const isAllOmni = dirs.every((d) => rotatedPorts && rotatedPorts[d] === 'omni');
+      if (isAllOmni) {
+        parts.push('<span class="port-tag port-tag--omni">⚪百搭萬用</span>');
+      } else {
+        const seenTypes = new Set();
+        for (const d of dirs) {
+          const pType = rotatedPorts && rotatedPorts[d];
+          if (!pType || seenTypes.has(pType)) continue;
+          seenTypes.add(pType);
+          const meta = portTypes[pType] || {};
+          const icon = meta.icon || '✨';
+          const lbl = meta.shortLabel || pType;
+          parts.push(`<span class="port-tag port-tag--${esc(pType)}">${isNpc ? '喜歡' : ''}${icon}${esc(lbl)}</span>`);
+        }
       }
     }
     if (!isNpc && maxCompanions !== null && maxCompanions !== undefined) {
@@ -4447,7 +4450,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     };
 
     if (titleEl) titleEl.textContent = `🎰 ${checkConfig.title || '刮刮卡檢定'}`;
-    if (descEl) descEl.textContent = checkConfig.desc || '選擇一格刮開（已知前世記憶格可直接點選）。';
+    if (descEl) descEl.textContent = checkConfig.desc || '按住拖曳塗層真正刮開銀箔（或輕點快速刮開｜已知前世記憶格會透出數字）。';
     renderFormulaAndMeta();
 
     if (resultEl) {
@@ -4458,56 +4461,162 @@ export function initRoomUI({ getState, gameData, actions }) {
     if (btnAuto) btnAuto.hidden = checkConfig.allowQuickAuto !== true;
 
     const renderScratchTutorialBanner = (cardDataNow) => {
-      const { meta } = state();
-      if (!meta.uiPrefs || typeof meta.uiPrefs !== 'object') meta.uiPrefs = {};
-      if (!meta.uiPrefs.seenContextTips || typeof meta.uiPrefs.seenContextTips !== 'object') {
-        meta.uiPrefs.seenContextTips = {};
-      }
-      const seen = meta.uiPrefs.seenContextTips;
+      const oldBanner = modal.querySelector('#scratch-tut-banner');
+      if (oldBanner) oldBanner.hidden = true;
       const hasRevealed = (cardDataNow?.cells || []).some((c) => c.state === 'revealed');
-      let tipKey = null;
-      let tipTitle = '';
-      let tipText = '';
-      if (hasRevealed && !seen.scratch_memory) {
-        tipKey = 'scratch_memory';
-        tipTitle = '🔮 刮刮卡進階：前世記憶透視格';
-        tipText = '同編號刮刮卡的 1–20 排列跨周目永遠固定！亮起數字的格子是你上輩子已刮開過的位置——直接點選高分格，把大數留給關鍵考試或死劫！';
-      } else if (!seen.scratch_first) {
-        tipKey = 'scratch_first';
-        tipTitle = '💡 刮刮卡小教室：算牌與止蝕';
-        tipText = '每張卡 20 格藏著 1–20 各出現一次。刮走細數會拉高剩餘出大數的機率；若大數已用光，請按「棄卡開新卡」止蝕！超難度 +6 或刮出 20 會觸發✨完美大成功。';
+      if (onboardingUI && typeof onboardingUI.showContextTip === 'function') {
+        onboardingUI.showContextTip(hasRevealed ? 'scratch_memory' : 'scratch_first');
       }
-      let bannerEl = modal.querySelector('#scratch-tut-banner');
-      if (!tipKey) {
-        if (bannerEl) bannerEl.hidden = true;
+    };
+
+    const drawFoilCanvas = (canvas, cell) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.globalCompositeOperation = 'source-over';
+      if (cell.state === 'glitched') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#271436');
+        g.addColorStop(0.5, '#4c1b44');
+        g.addColorStop(1, '#173545');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(125, 249, 255, 0.22)';
+        for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 2);
+        ctx.fillStyle = '#7df9ff';
+        ctx.font = 'bold 26px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', w / 2, h / 2 - 6);
+        ctx.fillStyle = '#ff9ab8';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('ARK干擾', w / 2, h - 13);
         return;
       }
-      if (!bannerEl) {
-        bannerEl = document.createElement('div');
-        bannerEl.id = 'scratch-tut-banner';
-        bannerEl.className = 'scratch-tut-banner';
-        const layoutEl = modal.querySelector('.scratch-layout');
-        if (layoutEl && layoutEl.parentElement) {
-          layoutEl.parentElement.insertBefore(bannerEl, layoutEl);
-        }
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      if (cell.state === 'revealed') {
+        g.addColorStop(0, '#ead8a6');
+        g.addColorStop(0.5, '#d5bc7e');
+        g.addColorStop(1, '#c3a463');
+      } else {
+        g.addColorStop(0, '#d8dde4');
+        g.addColorStop(0.5, '#bfc6cf');
+        g.addColorStop(1, '#a9b1bc');
       }
-      bannerEl.hidden = false;
-      bannerEl.innerHTML = `
-        <div class="scratch-tut-banner__body">
-          <strong>${esc(tipTitle)}</strong>
-          <span>${esc(tipText)}</span>
-        </div>
-        <button class="px-btn px-btn--tiny px-btn--gold" type="button" data-dismiss-scratch-tut="${tipKey}">知道了</button>
-      `;
-      bannerEl.querySelector('[data-dismiss-scratch-tut]')?.addEventListener('click', () => {
-        seen[tipKey] = true;
-        try {
-          localStorage.setItem('rebirth_meta_v1', JSON.stringify(meta));
-        } catch (_) {
-          // ignore
-        }
-        bannerEl.hidden = true;
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // 斜紋金屬拉絲反光
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 4;
+      for (let d = -h; d < w + h; d += 14) {
+        ctx.beginPath();
+        ctx.moveTo(d, 0);
+        ctx.lineTo(d + h, h);
+        ctx.stroke();
+      }
+      if (cell.state === 'revealed') {
+        ctx.strokeStyle = 'rgba(184, 126, 40, 0.85)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2, 2, w - 4, h - 4);
+        ctx.fillStyle = 'rgba(92, 62, 20, 0.72)';
+        ctx.font = 'bold 28px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(cell.value ?? '?'), w / 2, h / 2 - 6);
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('前世記憶', w / 2, h - 13);
+      } else {
+        ctx.fillStyle = 'rgba(72, 78, 88, 0.75)';
+        ctx.font = 'bold 28px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', w / 2, h / 2 - 4);
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillStyle = 'rgba(72, 78, 88, 0.6)';
+        ctx.fillText('刮開', w / 2, h - 12);
+      }
+    };
+
+    const showScratchOutcome = (res) => {
+      const checkRes = actions.calculateCheckResult({
+        skillValue: checkConfig.skillValue,
+        attrValue: checkConfig.attrValue,
+        luckValue: checkConfig.luckValue,
+        scratchedNumber: res.value,
+        bonusFlat: checkConfig.bonusFlat || 0,
+        scarBonus,
+        insightBonus: activeInsightBonus,
       });
+      checkRes.usedPriorMemory = Boolean(res.usedPriorMemory);
+      checkRes.wasGlitched = Boolean(res.wasGlitched);
+
+      if (resultEl) {
+        const critFail = res.value === 1;
+        const critSuccess = res.value === 20;
+        const passed = critFail
+          ? false
+          : critSuccess
+            ? true
+            : checkConfig.difficulty
+              ? checkRes.total >= checkConfig.difficulty
+              : checkRes.total >= 15;
+        const foilCheck = checkConfig.difficulty && !passed ? actions.canUseOracleFoil(checkRes, checkConfig.difficulty) : { eligible: false };
+
+        const renderResultBox = (isFlipped = false) => {
+          const finalPass = passed || isFlipped;
+          const isGreat = finalPass && (critSuccess || (checkConfig.difficulty ? checkRes.total >= checkConfig.difficulty + 6 : checkRes.total >= 24));
+          const bonusTag = res.isCrit20
+            ? '【神抽 20 · 必成大成功！】'
+            : res.isFail1
+              ? '【刮出 1 · 必敗！】'
+              : isGreat
+                ? '【✨ 完美大成功！】'
+                : '';
+          resultEl.hidden = false;
+          resultEl.dataset.state = finalPass ? 'success' : 'fail';
+          resultEl.innerHTML = `
+            <div class="scratch-result__roll">刮出 ${res.value} ${bonusTag}${isFlipped ? ' ✨ 先知金箔翻盤！' : ''}</div>
+            <div class="scratch-result__title">最終判定總分：${checkRes.total}（基礎 ${checkRes.base} + 刮出 ${checkRes.roll}${checkRes.bonus ? ` ${checkRes.bonus > 0 ? `+${checkRes.bonus}` : checkRes.bonus}` : ''}）${checkConfig.difficulty ? ` vs 難度 ${checkConfig.difficulty}` : ''}</div>
+            ${
+              !isFlipped && foilCheck.eligible
+                ? `<div class="foil-flip-box">
+                    <div>⚠ 僅差 <strong>${foilCheck.gap}</strong> 點邊緣險敗！可消耗 1 張「先知金箔券」直接翻盤成功（餘 ${foilCheck.tickets} 張｜代價：精力 -10、心態 -6）。</div>
+                    <button id="btn-oracle-foil-flip" class="px-btn px-btn--foil" type="button">✨ 動用先知金箔券翻盤！</button>
+                  </div>`
+                : ''
+            }
+            <button id="btn-scratch-continue" class="px-btn px-btn--primary" type="button">繼續</button>
+          `;
+          document.getElementById('btn-oracle-foil-flip')?.addEventListener('click', () => {
+            const fRes = actions.consumeOracleFoilTicket();
+            if (!fRes.ok) {
+              toast(fRes.reason || '無法動用先知金箔券', 'error');
+              return;
+            }
+            checkRes.oracleFoilFlipped = true;
+            playSfx('gold_foil');
+            if (fRes.unlockedAchievement) playSfx('achievement');
+            toast('✨ 先知金箔翻盤成功！', 'gold');
+            refreshMainView();
+            renderResultBox(true);
+          });
+          document.getElementById('btn-scratch-continue')?.addEventListener('click', () => {
+            if (onboardingUI && typeof onboardingUI.hideContextTip === 'function') {
+              onboardingUI.hideContextTip();
+            }
+            closeModal('scratchcard', true);
+            onResolved(checkRes);
+          });
+        };
+        renderResultBox(false);
+      } else {
+        if (onboardingUI && typeof onboardingUI.hideContextTip === 'function') {
+          onboardingUI.hideContextTip();
+        }
+        closeModal('scratchcard', true);
+        onResolved(checkRes);
+      }
     };
 
     const paintCard = () => {
@@ -4542,101 +4651,182 @@ export function initRoomUI({ getState, gameData, actions }) {
       gridEl.innerHTML = data.cells
         .map((cell) => {
           const label = cell.state === 'unknown' || cell.state === 'glitched' ? '?' : String(cell.value);
-          const disabled = hasScratched || cell.state === 'used' ? 'disabled' : '';
+          const isUsed = cell.state === 'used';
+          const disabled = hasScratched || isUsed ? 'disabled' : '';
           const titleAttr =
             cell.state === 'glitched'
               ? ' title="ARK-OS 動態反制：此格已被局部重排，前世記憶暫時失效！"'
               : '';
-          return `<button class="scratch-cell" type="button" data-index="${cell.index}" data-state="${cell.state}"${titleAttr} ${disabled}>${label}</button>`;
+          const foilHtml = !isUsed
+            ? '<canvas class="scratch-cell__foil" width="96" height="96" aria-hidden="true"></canvas>'
+            : '';
+          return `<button class="scratch-cell" type="button" data-index="${cell.index}" data-state="${cell.state}"${titleAttr} ${disabled}><span class="scratch-cell__under">${label}</span>${foilHtml}</button>`;
         })
         .join('');
+
+      for (const cellBtn of gridEl.querySelectorAll('.scratch-cell')) {
+        const idx = Number(cellBtn.dataset.index);
+        const cellObj = (data.cells || [])[idx];
+        const canvas = cellBtn.querySelector('.scratch-cell__foil');
+        if (canvas && cellObj && cellObj.state !== 'used') {
+          drawFoilCanvas(canvas, cellObj);
+        }
+      }
 
       if (hasScratched) return;
       for (const cellBtn of gridEl.querySelectorAll('.scratch-cell')) {
         if (cellBtn.disabled) continue;
-        cellBtn.addEventListener('click', () => {
-          if (hasScratched) return;
+        let pointerStarted = false;
+        const lockOtherCells = () => {
           hasScratched = true;
+          if (onboardingUI && typeof onboardingUI.hideContextTip === 'function') {
+            onboardingUI.hideContextTip();
+          }
+          if (btnDiscard) btnDiscard.disabled = true;
+          if (btnAuto) btnAuto.disabled = true;
+          for (const b of gridEl.querySelectorAll('.scratch-cell')) {
+            if (b !== cellBtn) {
+              b.disabled = true;
+              b.classList.add('is-locked');
+            }
+          }
+        };
+
+        cellBtn.addEventListener('pointerdown', (e) => {
+          if (hasScratched || e.button > 0) return;
+          const canvas = cellBtn.querySelector('.scratch-cell__foil');
+          const ctx = canvas?.getContext('2d');
+          if (!canvas || !ctx) return;
+          pointerStarted = true;
+          e.preventDefault();
           const idx = Number(cellBtn.dataset.index);
+          lockOtherCells();
+          cellBtn.classList.add('is-scratching');
+          playSfx('scratch');
+
+          const res = actions.scratchActiveCard(idx);
+          const underEl = cellBtn.querySelector('.scratch-cell__under');
+          if (underEl) underEl.textContent = String(res.value);
+
+          const toCanvasPos = (ev) => {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+            const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+            return {
+              x: (ev.clientX - rect.left) * scaleX,
+              y: (ev.clientY - rect.top) * scaleY,
+            };
+          };
+
+          let lastPos = toCanvasPos(e);
+          let completed = false;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 26;
+          ctx.beginPath();
+          ctx.arc(lastPos.x, lastPos.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          const calcClearedRatio = () => {
+            try {
+              const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              let cleared = 0;
+              let total = 0;
+              for (let i = 3; i < px.length; i += 16) {
+                total += 1;
+                if (px[i] < 48) cleared += 1;
+              }
+              return total > 0 ? cleared / total : 1;
+            } catch (_) {
+              return 1;
+            }
+          };
+
+          const finishScratch = () => {
+            if (completed) return;
+            completed = true;
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            cellBtn.classList.remove('is-scratching');
+            paintCard();
+            showScratchOutcome(res);
+          };
+
+          const runAutoWipe = () => {
+            const steps = [
+              [12, 16, 84, 24],
+              [84, 24, 12, 52],
+              [12, 52, 86, 62],
+              [86, 62, 14, 84],
+              [14, 84, 88, 86],
+            ];
+            let stepIdx = 0;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = 30;
+            const tick = () => {
+              if (completed) return;
+              if (stepIdx >= steps.length) {
+                finishScratch();
+                return;
+              }
+              const [x1, y1, x2, y2] = steps[stepIdx++];
+              ctx.beginPath();
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(x2, y2);
+              ctx.stroke();
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          };
+
+          const onMove = (ev) => {
+            if (completed) return;
+            const pos = toCanvasPos(ev);
+            ctx.beginPath();
+            ctx.moveTo(lastPos.x, lastPos.y);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            lastPos = pos;
+            if (calcClearedRatio() >= 0.36) {
+              finishScratch();
+            }
+          };
+
+          const onUp = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            if (completed) return;
+            if (calcClearedRatio() >= 0.36) {
+              finishScratch();
+            } else {
+              runAutoWipe();
+            }
+          };
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+
+        cellBtn.addEventListener('click', (e) => {
+          if (pointerStarted) {
+            pointerStarted = false;
+            return;
+          }
+          if (hasScratched) return;
+          // 鍵盤操作或程式觸發（E2E）直接結算
+          e.preventDefault();
+          const idx = Number(cellBtn.dataset.index);
+          lockOtherCells();
+          cellBtn.disabled = true;
           playSfx('scratch');
           const res = actions.scratchActiveCard(idx);
-          const checkRes = actions.calculateCheckResult({
-            skillValue: checkConfig.skillValue,
-            attrValue: checkConfig.attrValue,
-            luckValue: checkConfig.luckValue,
-            scratchedNumber: res.value,
-            bonusFlat: checkConfig.bonusFlat || 0,
-            scarBonus,
-            insightBonus: activeInsightBonus,
-          });
-          checkRes.usedPriorMemory = Boolean(res.usedPriorMemory);
-          checkRes.wasGlitched = Boolean(res.wasGlitched);
-
-          // Disable further clicks on this roll
-          for (const b of gridEl.querySelectorAll('.scratch-cell')) b.disabled = true;
-          if (btnDiscard) btnDiscard.disabled = true;
-          paintCard(); // re-render cell as used
-
-          if (resultEl) {
-            const critFail = res.value === 1;
-            const critSuccess = res.value === 20;
-            const passed = critFail
-              ? false
-              : critSuccess
-                ? true
-                : checkConfig.difficulty
-                  ? checkRes.total >= checkConfig.difficulty
-                  : checkRes.total >= 15;
-            const foilCheck = checkConfig.difficulty && !passed ? actions.canUseOracleFoil(checkRes, checkConfig.difficulty) : { eligible: false };
-
-            const renderResultBox = (isFlipped = false) => {
-              const finalPass = passed || isFlipped;
-              const isGreat = finalPass && (critSuccess || (checkConfig.difficulty ? checkRes.total >= checkConfig.difficulty + 6 : checkRes.total >= 24));
-              const bonusTag = res.isCrit20
-                ? '【神抽 20 · 必成大成功！】'
-                : res.isFail1
-                  ? '【刮出 1 · 必敗！】'
-                  : isGreat
-                    ? '【✨ 完美大成功！】'
-                    : '';
-              resultEl.hidden = false;
-              resultEl.dataset.state = finalPass ? 'success' : 'fail';
-              resultEl.innerHTML = `
-                <div class="scratch-result__roll">刮出 ${res.value} ${bonusTag}${isFlipped ? ' ✨ 先知金箔翻盤！' : ''}</div>
-                <div class="scratch-result__title">最終判定總分：${checkRes.total}（基礎 ${checkRes.base} + 刮出 ${checkRes.roll}${checkRes.bonus ? ` ${checkRes.bonus > 0 ? `+${checkRes.bonus}` : checkRes.bonus}` : ''}）${checkConfig.difficulty ? ` vs 難度 ${checkConfig.difficulty}` : ''}</div>
-                ${
-                  !isFlipped && foilCheck.eligible
-                    ? `<div class="foil-flip-box">
-                        <div>⚠ 僅差 <strong>${foilCheck.gap}</strong> 點邊緣險敗！可消耗 1 張「先知金箔券」直接翻盤成功（餘 ${foilCheck.tickets} 張｜代價：精力 -10、心態 -6）。</div>
-                        <button id="btn-oracle-foil-flip" class="px-btn px-btn--foil" type="button">✨ 動用先知金箔券翻盤！</button>
-                      </div>`
-                    : ''
-                }
-                <button id="btn-scratch-continue" class="px-btn px-btn--primary" type="button">繼續</button>
-              `;
-              document.getElementById('btn-oracle-foil-flip')?.addEventListener('click', () => {
-                const fRes = actions.consumeOracleFoilTicket();
-                if (!fRes.ok) {
-                  toast(fRes.reason || '無法動用先知金箔券', 'error');
-                  return;
-                }
-                checkRes.oracleFoilFlipped = true;
-                playSfx('gold_foil');
-                if (fRes.unlockedAchievement) playSfx('achievement');
-                toast('✨ 先知金箔翻盤成功！', 'gold');
-                refreshMainView();
-                renderResultBox(true);
-              });
-              document.getElementById('btn-scratch-continue')?.addEventListener('click', () => {
-                closeModal('scratchcard', true);
-                onResolved(checkRes);
-              });
-            };
-            renderResultBox(false);
-          } else {
-            closeModal('scratchcard', true);
-            onResolved(checkRes);
-          }
+          paintCard();
+          showScratchOutcome(res);
         });
       }
     };
@@ -4655,6 +4845,9 @@ export function initRoomUI({ getState, gameData, actions }) {
       btnAuto.onclick = () => {
         if (hasScratched) return;
         hasScratched = true;
+        if (onboardingUI && typeof onboardingUI.hideContextTip === 'function') {
+          onboardingUI.hideContextTip();
+        }
         if (btnDiscard) btnDiscard.disabled = true;
         btnAuto.disabled = true;
         let data = actions.getCardData();

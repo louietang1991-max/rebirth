@@ -1123,10 +1123,12 @@ body {
   color: var(--ink-primary);
 }
 
-/* 中央資訊板教學：打開時間背包後於正中央清晰呈現 6 步指南（零錯位，支援手機與電腦） */
+/* 中央資訊板教學：全部新手教學、親友教學與語境提示統一使用中央資訊板（零錯位，支援手機與電腦） */
 #modal-backpack:not([hidden]) ~ #tutorial-guide-float,
 .tutorial-guide-float.is-backpack-bar,
-.tutorial-guide-float.is-backpack-board {
+.tutorial-guide-float.is-backpack-board,
+.context-tip-float.is-info-board {
+  position: fixed;
   top: 50%;
   bottom: auto;
   left: 50%;
@@ -1140,10 +1142,16 @@ body {
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   box-shadow: var(--shadow-modal);
+  color: var(--ink-primary);
   z-index: 2500;
 }
 
-.tutorial-guide-float.is-backpack-board .tut-board__head {
+.context-tip-float.is-info-board {
+  z-index: 2550;
+}
+
+.tutorial-guide-float.is-backpack-board .tut-board__head,
+.context-tip-float.is-info-board .tut-board__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1153,21 +1161,24 @@ body {
   color: var(--accent-strong);
 }
 
-.tutorial-guide-float.is-backpack-board .tut-board__title {
+.tutorial-guide-float.is-backpack-board .tut-board__title,
+.context-tip-float.is-info-board .tut-board__title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-size: var(--fs-title);
   color: var(--ink-primary);
 }
 
-.tutorial-guide-float.is-backpack-board .tut-card__text {
+.tutorial-guide-float.is-backpack-board .tut-card__text,
+.context-tip-float.is-info-board .tut-card__text {
   margin: 0 0 12px;
   font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--ink-secondary);
 }
 
-.tutorial-guide-float.is-backpack-board .tut-board__visual {
+.tutorial-guide-float.is-backpack-board .tut-board__visual,
+.context-tip-float.is-info-board .tut-board__visual {
   padding: 8px 10px;
   margin-bottom: 12px;
   border-radius: var(--radius-sm);
@@ -1177,7 +1188,12 @@ body {
   font-weight: 700;
 }
 
-.tutorial-guide-float.is-backpack-board .tut-board__foot {
+.tutorial-guide-float.is-backpack-board .tut-card__cta-row {
+  margin-bottom: 12px;
+}
+
+.tutorial-guide-float.is-backpack-board .tut-board__foot,
+.context-tip-float.is-info-board .tut-board__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1186,13 +1202,16 @@ body {
   border-top: 1px solid var(--border-line);
 }
 
-.tutorial-guide-float.is-backpack-board .tut-board__pager {
+.tutorial-guide-float.is-backpack-board .tut-board__pager,
+.context-tip-float.is-info-board .tut-board__pager {
   font-size: var(--fs-caption);
   color: var(--ink-secondary);
   font-weight: 700;
 }
 
-.tutorial-guide-float.is-backpack-bar .tut-card__nav {
+.tutorial-guide-float.is-backpack-bar .tut-card__nav,
+.tutorial-guide-float.is-backpack-board .tut-card__nav,
+.context-tip-float.is-info-board .tut-card__nav {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -4047,6 +4066,63 @@ body {
 #modal-observer .observer-clue-box__list strong {
   color: var(--obs-ink);
 }
+
+/* 刮刮卡真實塗層刮開特效（表層暖羊皮手帳底數 ＋ Canvas 銀箔層） */
+#modal-scratchcard .scratch-cell {
+  touch-action: none;
+  user-select: none;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-scratchcard .scratch-cell[data-state="used"] {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-line);
+  color: var(--ink-secondary);
+}
+
+#modal-scratchcard .scratch-cell__under {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+#modal-scratchcard .scratch-cell[data-state="used"] .scratch-cell__under {
+  color: var(--ink-secondary);
+}
+
+#modal-scratchcard .scratch-cell__foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+#modal-scratchcard .scratch-cell.is-scratching {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+  transform: scale(0.98);
+}
+
+#modal-scratchcard .scratch-cell.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
 
 
 

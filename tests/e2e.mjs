@@ -3195,7 +3195,7 @@ async function runTests() {
           metCount,
           hasPlayerLayer: Boolean(playerLayer) && !playerLayer.querySelector('.room-player-actor'),
           hasGoalNote: Boolean(goalNote && !goalNote.hidden),
-          hasTut: Boolean(tut && !tut.hidden),
+          hasTut: Boolean(tut && !tut.hidden && tut.classList.contains('is-backpack-board')),
         };
       `);
       assert.equal(afterNewGame.titleHidden, true, '踏入新人生後應關閉首頁');
@@ -3224,6 +3224,7 @@ async function runTests() {
         const gainPillCount = document.querySelectorAll('#backpack-summary .bp-gain-pill').length;
         const catBtns = document.querySelectorAll('#palette-cat-tabs [data-bp-cat]').length;
         const effectsCount = document.querySelectorAll('#block-palette .palette-item__effect').length;
+        const colorTagsCount = document.querySelectorAll('#modal-backpack .port-tag--art, #modal-backpack .port-tag--study_work, #modal-backpack .port-tag--social, #modal-backpack .port-tag--invest_home, #modal-backpack .port-tag--omni').length;
         return {
           floatVisible: Boolean(floatEl && !floatEl.hidden),
           isBackpackBoard: Boolean(floatEl?.classList.contains('is-backpack-board')),
@@ -3239,8 +3240,10 @@ async function runTests() {
           gainPillCount,
           catBtns,
           effectsCount,
+          colorTagsCount,
         };
       `);
+      assert.equal(bpUpgradeCheck.colorTagsCount, 0, `6 歲（未滿 13 歲）不應顯示偏好色系標籤（實際 ${bpUpgradeCheck.colorTagsCount}）`);
       assert.equal(
         bpUpgradeCheck.floatVisible && bpUpgradeCheck.isBackpackBoard && bpUpgradeCheck.floatText.includes('1. 甚麼是「時間背包」？'),
         true,
@@ -3380,15 +3383,31 @@ async function runTests() {
       `);
       await cdp.click('#btn-confirm-backpack');
       await sleep(260);
-      // 刮開第一張刮刮卡（點擊第一個未刮開的格子或自動刮卡鈕）
+      // 刮開第一張刮刮卡（驗證銀箔塗層渲染、手指/滑鼠來回刮開特效與單格鎖定防連點）
       const scratched = await cdp.eval(`
+        const tipEl = document.getElementById('context-tip-float');
+        const hasInfoTip = Boolean(tipEl && !tipEl.hidden && tipEl.classList.contains('is-info-board'));
+        const foils = document.querySelectorAll('#scratch-grid .scratch-cell__foil').length;
+        const cell = document.querySelector('#scratch-grid .scratch-cell:not([disabled])');
+        if (cell && foils > 0) {
+          const r = cell.getBoundingClientRect();
+          cell.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: r.left + 8, clientY: r.top + 8 }));
+          const lockedAfterDown = document.querySelectorAll('#scratch-grid .scratch-cell.is-locked:disabled').length;
+          for (let y = 0.2; y <= 0.85; y += 0.2) {
+            window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width * 0.2, clientY: r.top + r.height * y }));
+            window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width * 0.85, clientY: r.top + r.height * y }));
+          }
+          window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: r.left + r.width * 0.85, clientY: r.top + r.height * 0.85 }));
+          return { mode: 'foil', foils, lockedAfterDown, hasInfoTip };
+        }
         const autoBtn = document.getElementById('btn-auto-scratch');
-        if (autoBtn && !autoBtn.disabled) { autoBtn.click(); return 'auto'; }
-        const cell = document.querySelector('#scratch-grid .scratch-cell:not(.is-scratched)');
-        if (cell) { cell.click(); return 'cell'; }
-        return 'none';
+        if (autoBtn && !autoBtn.disabled) { autoBtn.click(); return { mode: 'auto', foils, lockedAfterDown: 0, hasInfoTip }; }
+        return { mode: 'none', foils: 0, lockedAfterDown: 0, hasInfoTip: false };
       `);
-      assert.notEqual(scratched, 'none', '執行本回合後應開啟刮刮卡並可刮開');
+      assert.equal(scratched.mode, 'foil', `刮刮卡應渲染銀箔塗層並支援拖曳刮開，實際：${JSON.stringify(scratched)}`);
+      assert.ok(scratched.foils >= 18, `未使用格位應渲染塗層 Canvas（實際 ${scratched.foils}）`);
+      assert.equal(scratched.lockedAfterDown, 19, `開刮首格後其餘 19 格應立即鎖定防多點（實際 ${scratched.lockedAfterDown}）`);
+      assert.equal(scratched.hasInfoTip, true, '刮刮卡首次教學亦應以中央資訊板呈現');
       // 等待刮卡結算自動進入「逐個方塊結算動畫」彈窗（最多等 2.5s）
       let settleVisible = false;
       for (let i = 0; i < 20; i++) {
@@ -3463,9 +3482,9 @@ async function runTests() {
       const tut2Check = await cdp.eval(`
         const tut = document.getElementById('tutorial-guide-float');
         const txt = tut?.textContent || '';
-        return { visible: Boolean(tut && !tut.hidden), isCompanion: txt.includes('親友教學') };
+        return { visible: Boolean(tut && !tut.hidden && tut.classList.contains('is-backpack-board')), isCompanion: txt.includes('親友教學') };
       `);
-      assert.equal(tut2Check.visible && tut2Check.isCompanion, true, '確認同班同學初遇後應自動啟動第 2 回合親友連攜教學');
+      assert.equal(tut2Check.visible && tut2Check.isCompanion, true, '確認同班同學初遇後應以中央資訊板啟動第 2 回合親友連攜教學');
 
       await cdp.click('#btn-tut-cta');
       await sleep(240);
