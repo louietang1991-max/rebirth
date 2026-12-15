@@ -785,6 +785,14 @@ function scaleAttributeDelta(curVal, rawDelta) {
   return Math.min(ATTR_SOFT_CAP - cur, d * factor);
 }
 
+function scaleAffectionGain(curAff, rawDelta, baseScale = 0.55) {
+  const d = toNum(rawDelta);
+  if (d <= 0) return d;
+  const cur = Math.max(0, toNum(curAff));
+  const tierFactor = cur >= 75 ? 0.7 : 1;
+  return Math.max(1, Math.round(d * baseScale * tierFactor));
+}
+
 function applyScaled(acc, group, key, raw, scale) {
   if (!isObj(acc)) return;
   if (!isObj(acc[group])) acc[group] = {};
@@ -3351,17 +3359,17 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
           run.marriage?.spouseId === block.npcId ||
           asArray(run.marriage?.secretPartners).some((p) => p && p.npcId === block.npcId);
         const romanceMult = isRomanceTarget ? (toNum(sysFxAff.romanceAffectionMult) || 1) : 1;
-        const gain = Math.round(
+        const rawAffGain =
           toNum(effects.affection) *
-            (toNum(block.affectionMult) || 1) *
-            multiplier *
-            affPerkMult *
-            spouseAffMult *
-            romanceMult *
-            effectiveAffectionMult *
-            (toNum(borrowedEffects.npcAffectionMult) || 1) *
-            (toNum(getEquippedRelicEffects(run, gameData).npcAffectionMult) || 1)
-        );
+          (toNum(block.affectionMult) || 1) *
+          multiplier *
+          affPerkMult *
+          spouseAffMult *
+          romanceMult *
+          effectiveAffectionMult *
+          (toNum(borrowedEffects.npcAffectionMult) || 1) *
+          (toNum(getEquippedRelicEffects(run, gameData).npcAffectionMult) || 1);
+        const gain = scaleAffectionGain(st.affection, rawAffGain, 0.5);
         let affCap = 100;
         if ((block.npcId === 'golden_npc_vienna' || block.npcId === 'npc_vienna') && !st.questCompleted && Number.isFinite(Number(traitEffects.viennaAffectionCap))) {
           affCap = Math.min(affCap, toNum(traitEffects.viennaAffectionCap));
@@ -4259,12 +4267,14 @@ export function pickPendingEvents(run, meta, gameData) {
     pending.push(ev);
   }
 
-  for (const ev of events) {
-    if (ev.type !== 'windfall') continue;
-    if (!(run.age >= toNum(ev.triggerAge))) continue;
-    if (run.triggeredEvents.includes(ev.id)) continue;
-    if (!meetsWindfallRequirements(run, ev)) continue;
-    pending.push(ev);
+  if (toNum(meta?.runCount, 1) >= 2) {
+    for (const ev of events) {
+      if (ev.type !== 'windfall') continue;
+      if (!(run.age >= toNum(ev.triggerAge))) continue;
+      if (run.triggeredEvents.includes(ev.id)) continue;
+      if (!meetsWindfallRequirements(run, ev)) continue;
+      pending.push(ev);
+    }
   }
 
   for (const ev of events) {
@@ -4815,8 +4825,9 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
 
   const hasMaBankers = asArray(run.wealth?.staffIds).includes('staff_ma_bankers');
   const maBankerMult = hasMaBankers ? 1.35 : 1;
-  const rebirthWindfallMult = isObj(meta) && toNum(meta.runCount) >= 2 ? 1.35 : 1;
-  const firstRunWindfall = Boolean(opts && opts.firstRunWindfall);
+  const isFirstRun = toNum(meta?.runCount, 1) < 2;
+  const rebirthWindfallMult = !isFirstRun ? 1.35 : 1;
+  const isHistoryEvent = Boolean(opts && opts.isHistoryEvent);
 
   const isNarrativeChoice = Boolean(run.narrativeMode || run.originConfig?.narrativeMode);
   for (const key of STAT_KEYS) {
@@ -4824,13 +4835,9 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
     let delta = toNum(effects[key]);
     if (delta > 0 && key === 'money') {
       delta = Math.round(delta * rewardMultiplier * maBankerMult * rebirthWindfallMult);
-      if (firstRunWindfall) {
-        delta = Math.max(1, Math.round(delta * 0.1));
-        pushLog(
-          run,
-          `【初世試水】第 1 周目缺乏前世先知把握，你保守小額試水落袋 +$${delta.toLocaleString('en-US')}（第 2 周目起憑前世記憶重倉可獲 10 倍全額紅利）。`,
-          'system'
-        );
+      if (isFirstRun) {
+        if (isHistoryEvent) delta = Math.min(150000, Math.max(1, Math.round(delta * 0.35)));
+        else delta = Math.min(200000, delta);
       }
     } else if (rewardMultiplier > 1 && delta > 0 && key === 'worldlyScore') {
       delta = Math.round(delta * rewardMultiplier);
@@ -4842,10 +4849,14 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
   if (effects.moneyMult !== undefined && effects.moneyMult !== null) {
     const mult = toNum(effects.moneyMult);
     if (mult > 1 && toNum(run.money) > 0) {
-      const liquiditySmooth = 1 / (1 + toNum(run.money) / 8e11);
-      const wfScale = firstRunWindfall ? 0.1 : 1;
-      const effectiveMult = 1 + (mult - 1) * rewardMultiplier * maBankerMult * rebirthWindfallMult * liquiditySmooth * wfScale;
-      run.money = Math.min(9.99e13, Math.round(toNum(run.money) * effectiveMult));
+      if (isFirstRun) {
+        const cappedGain = Math.min(120000, Math.round(toNum(run.money) * Math.min(0.18, mult - 1)));
+        run.money = Math.min(9.99e13, toNum(run.money) + cappedGain);
+      } else {
+        const liquiditySmooth = 1 / (1 + toNum(run.money) / 8e11);
+        const effectiveMult = 1 + (mult - 1) * rewardMultiplier * maBankerMult * rebirthWindfallMult * liquiditySmooth;
+        run.money = Math.min(9.99e13, Math.round(toNum(run.money) * effectiveMult));
+      }
     } else if (mult > 0 && mult < 1 && toNum(run.money) > 0) {
       run.money = Math.max(0, Math.round(toNum(run.money) * mult));
     }
@@ -4915,9 +4926,10 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
         st.relationship === 'lover' ||
         run.marriage?.spouseId === npcId ||
         asArray(run.marriage?.secretPartners).some((p) => p && p.npcId === npcId);
-      const effDelta = rawNum > 0 && isRomanceTarget
+      const rawEffDelta = rawNum > 0 && isRomanceTarget
         ? Math.round(rawNum * (toNum(sysFxChoice.romanceAffectionMult) || 1))
         : rawNum;
+      const effDelta = scaleAffectionGain(st.affection, rawEffDelta, 0.6);
       let affCap = 100;
       if ((npcId === 'golden_npc_vienna' || npcId === 'npc_vienna') && !st.questCompleted && Number.isFinite(Number(traitEffects?.viennaAffectionCap))) {
         affCap = Math.min(affCap, toNum(traitEffects.viennaAffectionCap));
@@ -4951,7 +4963,8 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
       for (const npcId of asArray(cohort.memberIds)) {
         const st = prepareNpcSt(run, npcId);
         if (!st.met) continue;
-        st.affection = Math.min(100, Math.max(0, st.affection + delta));
+        const scaledGroupDelta = scaleAffectionGain(st.affection, delta, 0.6);
+        st.affection = Math.min(100, Math.max(0, st.affection + scaledGroupDelta));
         if (st.moneyTrapped) st.affection = Math.min(st.affection, MONEY_TRAP_CAP);
         if (isObj(meta)) {
           if (!isObj(meta.npcFamiliarity)) meta.npcFamiliarity = {};
@@ -5186,11 +5199,12 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
     !passed && toNum(rawEffects.money) < 0 && toNum(rtChoice.activeBuffs.investShieldTurns) > 0
       ? { ...rawEffects, money: Math.round(toNum(rawEffects.money) * 0.5) }
       : rawEffects;
-  const firstRunWindfall = String(eventObj.id || '').startsWith('windfall_') && toNum(meta?.runCount, 1) < 2;
-  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier, { firstRunWindfall });
+  const isHistoryEvent = eventObj.type === 'history';
+  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier, { isHistoryEvent });
   if (eventObj.npcId && toNum(effects.affection) !== 0) {
     const stInv = prepareNpcSt(run, eventObj.npcId);
-    stInv.affection = clamp(toNum(stInv.affection) + toNum(effects.affection), 0, 100);
+    const invAffDelta = scaleAffectionGain(stInv.affection, effects.affection, 0.6);
+    stInv.affection = clamp(toNum(stInv.affection) + invAffDelta, 0, 100);
   }
   if (isObj(effects.npcAffectionMap)) {
     for (const [nId, delta] of Object.entries(effects.npcAffectionMap)) {
@@ -5199,7 +5213,8 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
       const stCross = prepareNpcSt(run, nId);
       if (stCross && !stCross.deceased) {
         const cap = stCross.moneyTrapped ? MONEY_TRAP_CAP : 100;
-        stCross.affection = clamp(toNum(stCross.affection) + d, 0, cap);
+        const crossDelta = scaleAffectionGain(stCross.affection, d, 0.6);
+        stCross.affection = clamp(toNum(stCross.affection) + crossDelta, 0, cap);
       }
     }
   }
