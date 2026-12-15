@@ -236,6 +236,8 @@ function prepareRun(run) {
   if (typeof run.arkTruthVerified !== 'boolean') run.arkTruthVerified = false;
   if (!Array.isArray(run.survivedCrisesThisRun)) run.survivedCrisesThisRun = [];
   if (!Number.isFinite(Number(run.usedOracleFoilThisRun))) run.usedOracleFoilThisRun = 0;
+  if (!isObj(run.npcStoryFlags)) run.npcStoryFlags = {};
+  if (!isObj(run.npcFates)) run.npcFates = {};
   ensureParentsState(run);
   ensureWindfallTrackState(run);
   ensureFamilyState(run);
@@ -1059,7 +1061,25 @@ export function getEventEffectiveContext(ev, run, meta, gameData) {
     lowEnergyDiffPenalty;
 
   const ageTierDiffBump = toNum(run.age, 6) >= 35 ? 6 : toNum(run.age, 6) >= 22 ? 3 : 0;
-  const baseChoices = asArray(ev.choices).map((ch) => {
+  const runCountCtx = toNum(meta?.runCount, 1);
+  const npcFlagsSet = new Set(ev.npcId && Array.isArray(run.npcStoryFlags?.[ev.npcId]) ? run.npcStoryFlags[ev.npcId] : []);
+  const rawChoiceList = asArray(ev.choices);
+  const filteredRawChoices = rawChoiceList.filter((ch) => {
+    if (!ch) return false;
+    if (ch.minRunCount !== undefined && runCountCtx < toNum(ch.minRunCount)) return false;
+    if (ch.minMoney !== undefined && toNum(run.money) < toNum(ch.minMoney)) return false;
+    if (ch.requireFlag) {
+      const reqs = Array.isArray(ch.requireFlag) ? ch.requireFlag : [ch.requireFlag];
+      if (!reqs.every((f) => npcFlagsSet.has(f))) return false;
+    }
+    if (ch.forbidFlag) {
+      const bans = Array.isArray(ch.forbidFlag) ? ch.forbidFlag : [ch.forbidFlag];
+      if (bans.some((f) => npcFlagsSet.has(f))) return false;
+    }
+    return true;
+  });
+  const effectiveRawChoices = filteredRawChoices.length > 0 ? filteredRawChoices : rawChoiceList.slice(0, 1);
+  const baseChoices = effectiveRawChoices.map((ch) => {
     const scar = getScratchScarInfo(meta, ev.id, ch.id);
     const origDiff = ch.difficulty !== undefined ? toNum(ch.difficulty) : 12;
     const scaledDiff = ch.requireCheck ? origDiff + ageTierDiffBump : origDiff;
@@ -1073,8 +1093,13 @@ export function getEventEffectiveContext(ev, run, meta, gameData) {
     }
     const totalDifficultyReduction = baseGlobalDifficultyReduction + skillSpecificReduction;
     const effectiveDifficulty = ch.requireCheck ? Math.max(6, scaledDiff - totalDifficultyReduction) : origDiff;
+    let _choiceTag = '';
+    if (ch.minRunCount !== undefined && toNum(ch.minRunCount) >= 2) _choiceTag = '🔮 前世先知';
+    else if (ch.minMoney !== undefined && toNum(ch.minMoney) > 0) _choiceTag = '💎 財力破局';
+    else if (ch.requireFlag) _choiceTag = '📖 延續選擇';
     return {
       ...ch,
+      _choiceTag,
       _baseDifficulty: scaledDiff,
       difficulty: effectiveDifficulty,
       _difficultyReduction: totalDifficultyReduction,
@@ -2847,12 +2872,13 @@ function consumePlacedNpcInviteBlocks(run, gameData) {
       desc: def.story || def.teaser || '',
       cg: def.sceneBg || 'assets/game/backgrounds/scenes/bg_scene_cozy_cafe.png',
       choices: asArray(def.choices).map((ch, idx) => ({
+        ...ch,
         id: ch.id || `opt_${idx}`,
         text: ch.text || `回應 ${idx + 1}`,
-        requireCheck: false,
-        successText: ch.outcome || '',
-        successEffects: isObj(ch.effects) ? ch.effects : { affection: 8, mood: 5 },
-        failEffects: {},
+        requireCheck: Boolean(ch.requireCheck),
+        successText: ch.outcome || ch.successText || '',
+        successEffects: isObj(ch.effects) ? ch.effects : (isObj(ch.successEffects) ? ch.successEffects : { affection: 8, mood: 5 }),
+        failEffects: isObj(ch.failEffects) ? ch.failEffects : {},
       })),
     });
   }
@@ -4978,6 +5004,29 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
     }
   }
   applyTraitProgressEffects(run, meta, effects.traitProgress, gameData);
+  const targetStoryNpcId = effects.npcId || opts?.npcId || null;
+  if (effects.setFlag && targetStoryNpcId) {
+    if (!isObj(run.npcStoryFlags)) run.npcStoryFlags = {};
+    if (!Array.isArray(run.npcStoryFlags[targetStoryNpcId])) run.npcStoryFlags[targetStoryNpcId] = [];
+    const flagsToAdd = Array.isArray(effects.setFlag) ? effects.setFlag : [effects.setFlag];
+    for (const flg of flagsToAdd) {
+      if (typeof flg === 'string' && flg && !run.npcStoryFlags[targetStoryNpcId].includes(flg)) {
+        run.npcStoryFlags[targetStoryNpcId].push(flg);
+      }
+    }
+  }
+  if (isObj(effects.setNpcFate) && (effects.setNpcFate.npcId || targetStoryNpcId)) {
+    const fateNpcId = effects.setNpcFate.npcId || targetStoryNpcId;
+    if (!isObj(run.npcFates)) run.npcFates = {};
+    run.npcFates[fateNpcId] = {
+      id: effects.setNpcFate.id || 'fate_custom',
+      title: effects.setNpcFate.title || '命運轉折',
+      desc: effects.setNpcFate.desc || '',
+      age: Math.floor(toNum(run.age, 6)),
+    };
+    const fateNpcName = findById(gameData?.npcs, fateNpcId)?.name || fateNpcId;
+    pushLog(run, `【命運定格 · ${fateNpcName}】${run.npcFates[fateNpcId].title} — ${run.npcFates[fateNpcId].desc}`, 'golden');
+  }
   const extraTraits = Array.isArray(effects.addTrait)
     ? effects.addTrait
     : effects.addTrait
@@ -5200,7 +5249,7 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
       ? { ...rawEffects, money: Math.round(toNum(rawEffects.money) * 0.5) }
       : rawEffects;
   const isHistoryEvent = eventObj.type === 'history';
-  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier, { isHistoryEvent });
+  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier, { isHistoryEvent, npcId: eventObj.npcId || null });
   if (eventObj.npcId && toNum(effects.affection) !== 0) {
     const stInv = prepareNpcSt(run, eventObj.npcId);
     const invAffDelta = scaleAffectionGain(stInv.affection, effects.affection, 0.6);
@@ -5965,6 +6014,16 @@ export function computeEnding(run, meta, gameData) {
   const famEndingNote = buildFamilyEndingNote(run, data);
   if (famEndingNote) {
     ending.endingDesc += famEndingNote;
+  }
+
+  // 金色 NPC 命運去向定格總結
+  const fateEntries = isObj(run.npcFates) ? Object.entries(run.npcFates).filter(([, f]) => isObj(f) && f.title) : [];
+  if (fateEntries.length > 0) {
+    const fateLines = fateEntries.map(([nid, f]) => {
+      const nm = findById(data.npcs, nid)?.name || nid;
+      return `${nm}【${f.title}】`;
+    });
+    ending.endingDesc += `（同行者命運去向：${fateLines.join('、')}。）`;
   }
 
   run.endingId = ending.endingId;

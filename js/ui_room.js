@@ -5665,14 +5665,15 @@ export function initRoomUI({ getState, gameData, actions }) {
                 ? '（🖥️ 6 段日誌齊備 · 真相校驗）'
                 : '';
           const scarHtml = c._scarStacks > 0 ? `<span class="scar-badge">✨ 前世刮痕 ×${c._scarStacks} (+${c._scarBonus})</span>` : '';
+          const tagHtml = c._choiceTag ? `<span class="event-choice-tag">${esc(c._choiceTag)}</span> ` : '';
           const extraCls = c._isArkTruthBranch
             ? ' event-choice--ark-truth'
-            : (c._isSecretRelicChoice || c.isScepterMediation || c._scepterMediation)
+            : (c._isSecretRelicChoice || c.isScepterMediation || c._scepterMediation || c._choiceTag)
               ? ' event-choice--relic'
               : c._scarStacks > 0
                 ? ' event-choice--scar'
                 : '';
-          return `<button class="event-choice${extraCls}" type="button" data-choice-idx="${idx}"${c.disabled ? ' disabled' : ''}><span>${esc(c.text)}${checkTag}${scarHtml}</span></button>`;
+          return `<button class="event-choice${extraCls}" type="button" data-choice-idx="${idx}"${c.disabled ? ' disabled' : ''}><span>${tagHtml}${esc(c.text)}${checkTag}${scarHtml}</span></button>`;
         })
         .join('');
 
@@ -6356,6 +6357,10 @@ export function initRoomUI({ getState, gameData, actions }) {
                   </div>
                 </details>`
               : '';
+            const fateObj = run.npcFates && run.npcFates[npc.id];
+            const fateBadgeHtml = fateObj && fateObj.title
+              ? `<div class="npc-fate-badge"><strong>✨ 命運去向：${esc(fateObj.title)}</strong><span>${esc(fateObj.desc || '')}</span></div>`
+              : '';
             const borrowBlock = (() => {
               const tiers = Array.isArray(npc.borrowTraits) && npc.borrowTraits.length > 0 ? npc.borrowTraits : null;
               if (!tiers && !npc.borrowTrait) return '';
@@ -6520,6 +6525,7 @@ export function initRoomUI({ getState, gameData, actions }) {
                     }
                     <div class="kv-row"><span>陪伴次數 / 期限</span><span>${st.companionCount} 次（≤ ${npc.deadlineAge || '∞'} 歲）</span></div>
                     ${confessHtml}
+                    ${fateBadgeHtml}
                     ${layers}
                     ${uqHtml}
                     ${dlgHtml}

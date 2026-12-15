@@ -935,6 +935,8 @@ export function normalizeRun(raw) {
     if (!Array.isArray(raw.legacyBlueprints.active)) raw.legacyBlueprints.active = [];
     if (!Array.isArray(raw.legacyBlueprints.completed)) raw.legacyBlueprints.completed = [];
   }
+  if (!isPlainObject(raw.npcStoryFlags)) raw.npcStoryFlags = {};
+  if (!isPlainObject(raw.npcFates)) raw.npcFates = {};
   return raw;
 }
 
@@ -1186,6 +1188,8 @@ export function createInitialRun(meta, gameData, originConfig = null) {
       lesionSpawnTurn: 0
     },
     npcState: createNpcState(gameData),
+    npcStoryFlags: {},
+    npcFates: {},
     triggeredEvents: [],
     // 新增單局元敘事狀態
     worldlineDrift: 0,

@@ -4520,3 +4520,44 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   金色 NPC 連續記憶分支選項標籤與命運去向卡片
+   ========================================================================== */
+
+.event-choice-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-strong);
+  color: var(--accent-strong);
+  font-size: var(--fs-caption);
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.npc-fate-badge {
+  margin: 6px 0;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-caption);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-subtle);
+}
+
+.npc-fate-badge strong {
+  color: var(--accent-strong);
+  font-size: var(--fs-body);
+}
+
+.npc-fate-badge span {
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}

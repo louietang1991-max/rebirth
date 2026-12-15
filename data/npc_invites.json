@@ -88,7 +88,8 @@
           "energy": -3,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "vienna_shield"
         }
       },
       {
@@ -101,7 +102,25 @@
           "skills": {
             "art": 2,
             "social": 1
-          }
+          },
+          "setFlag": "vienna_honest"
+        }
+      },
+      {
+        "id": "vienna_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早已知道她這批畫會在三年後被私人藏館看中，輕聲說出她的畫真正打動人的原因",
+        "outcome": "Vienna 驚訝得忘了抹淚——你竟精準說中她連自己都還沒理清的創作核心。她深深記住了你這份不可思議的懂她。",
+        "effects": {
+          "affection": 14,
+          "mood": 8,
+          "skills": {
+            "art": 3
+          },
+          "setFlag": [
+            "prophet_vienna",
+            "vienna_honest"
+          ]
         }
       }
     ]
@@ -319,6 +338,18 @@
             "social": 2
           }
         }
+      },
+      {
+        "id": "vienna_wealth_s6_f06",
+        "minMoney": 5000000,
+        "text": "提出直接出資盤下老街轉角整間畫室咖啡角，替她扛下全部租金風險",
+        "outcome": "向來自尊極強的 Vienna 沉默片刻，卻還是微笑搖了搖頭：「多謝你替我兜底，但租約我想用自己的名字簽。」不過她反過來邀請你當永遠的首席試飲顧問。",
+        "effects": {
+          "affection": 10,
+          "mood": 8,
+          "worldlyScore": 20,
+          "setFlag": "vienna_backed_independent"
+        }
       }
     ]
   },
@@ -371,6 +402,20 @@
           "skills": {
             "art": 3
           }
+        }
+      },
+      {
+        "id": "vienna_recall_s7_f07",
+        "requireFlag": "vienna_honest",
+        "text": "提起當年雨夜聯展被退件那天——你說過她的筆觸總有一天會自己長出光",
+        "outcome": "Vienna 停下手沖壺，眼底浮起深長的暖意：「那句話我寫在畫架背面直到現在。」她把剛裱好的開業小畫悄悄加上了你的名字縮寫。",
+        "effects": {
+          "affection": 12,
+          "mood": 10,
+          "skills": {
+            "art": 3
+          },
+          "setFlag": "vienna_light_promise"
         }
       }
     ]
@@ -527,6 +572,11 @@
           },
           "attributes": {
             "charisma": 3
+          },
+          "setNpcFate": {
+            "id": "vienna_master",
+            "title": "獨立畫廊與咖啡主理人",
+            "desc": "憑自身手藝站穩藝壇與老街，與你成為一生最懂彼此的藝術知己。"
           }
         }
       },
@@ -541,6 +591,11 @@
           "attributes": {
             "luck": 2,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "vienna_gallery",
+            "title": "跨城巡展策展畫家",
+            "desc": "你的長年切磋伴她走出過往陰影，作品登上國際雙年展與巡迴展覽。"
           }
         }
       }
@@ -597,6 +652,18 @@
             "willpower": 2
           }
         }
+      },
+      {
+        "id": "vienna_wealth_s6_l06",
+        "minMoney": 5000000,
+        "text": "提出直接出資盤下老街轉角整間畫室咖啡角，替她扛下全部租金風險",
+        "outcome": "向來自尊極強的 Vienna 沉默片刻，卻還是微笑搖了搖頭：「多謝你替我兜底，但租約我想用自己的名字簽。」不過她反過來邀請你當永遠的首席試飲顧問。",
+        "effects": {
+          "affection": 10,
+          "mood": 8,
+          "worldlyScore": 20,
+          "setFlag": "vienna_backed_independent"
+        }
       }
     ]
   },
@@ -649,6 +716,20 @@
           "skills": {
             "art": 3
           }
+        }
+      },
+      {
+        "id": "vienna_recall_s7_l07",
+        "requireFlag": "vienna_honest",
+        "text": "提起當年雨夜聯展被退件那天——你說過她的筆觸總有一天會自己長出光",
+        "outcome": "Vienna 停下手沖壺，眼底浮起深長的暖意：「那句話我寫在畫架背面直到現在。」她把剛裱好的開業小畫悄悄加上了你的名字縮寫。",
+        "effects": {
+          "affection": 12,
+          "mood": 10,
+          "skills": {
+            "art": 3
+          },
+          "setFlag": "vienna_light_promise"
         }
       }
     ]
@@ -805,6 +886,11 @@
           },
           "attributes": {
             "charisma": 3
+          },
+          "setNpcFate": {
+            "id": "vienna_hearth",
+            "title": "松節油與手沖晨昏",
+            "desc": "徹底告別過往妥協，與你在畫室咖啡角攜手白頭、每幅畫作落款都有彼此。"
           }
         }
       },
@@ -819,6 +905,11 @@
           "attributes": {
             "luck": 2,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "vienna_studio",
+            "title": "雙人藝廊共創伴侶",
+            "desc": "以真名立業並與你共築藝術之家，將半生溫柔都留給同一扇採光窗。"
           }
         }
       }
@@ -912,7 +1003,8 @@
           "mood": 5,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "j_silent"
         }
       },
       {
@@ -925,7 +1017,25 @@
           "energy": 3,
           "attributes": {
             "charisma": 1
-          }
+          },
+          "setFlag": "j_warmth"
+        }
+      },
+      {
+        "id": "j_prophet_s2",
+        "minRunCount": 2,
+        "text": "提前看穿他最怕活成父親的影子，拍拍他的肩：「你的人生從來不必替別人還債。」",
+        "outcome": "J 的瞳孔微微收縮，彷彿心底最隱密的恐懼被一眼看穿。那天後，你在他心裡成了唯一不必設防的對象。",
+        "effects": {
+          "affection": 14,
+          "mood": 7,
+          "attributes": {
+            "charisma": 2
+          },
+          "setFlag": [
+            "prophet_j",
+            "j_warmth"
+          ]
         }
       }
     ]
@@ -1143,6 +1253,21 @@
             "work": 2
           }
         }
+      },
+      {
+        "id": "j_wealth_s6_f06",
+        "minMoney": 8000000,
+        "text": "直接調動資金替他接盤被對手卡死的關鍵項目，把主導權重新搶回他手裡",
+        "outcome": "J 看著瞬間扭轉戰局的資方確認函，緊繃多年的肩膀終於沉沉落下。「換作別人我不會欠這個人情，但如果是你，下個季度我們聯手雙倍賺回來。」",
+        "effects": {
+          "affection": 14,
+          "money": 150000,
+          "worldlyScore": 45,
+          "skills": {
+            "work": 2
+          },
+          "setFlag": "j_business_ally"
+        }
       }
     ]
   },
@@ -1196,6 +1321,17 @@
             "willpower": 2,
             "body": 1
           }
+        }
+      },
+      {
+        "id": "j_recall_s7_f07",
+        "requireFlag": "j_warmth",
+        "text": "提起少年時那隻菠蘿包與洗手間水聲：「你早就證明自己跟那個人完全不一樣了。」",
+        "outcome": "J 端起茶杯的指節定格了兩秒，隨後露出十年來最真誠鬆快的大笑，徹底把舊籃球靠回椅腳、與過去和解。",
+        "effects": {
+          "affection": 13,
+          "mood": 12,
+          "setFlag": "j_unburdened"
         }
       }
     ]
@@ -1344,6 +1480,11 @@
           "attributes": {
             "body": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "j_partner",
+            "title": "商界黃金雙人拍檔",
+            "desc": "放下單打獨鬥的掌控欲，與你成為彼此最信任的戰略夥伴與球場老友。"
           }
         }
       },
@@ -1357,6 +1498,11 @@
           "skills": {
             "work": 3,
             "social": 2
+          },
+          "setNpcFate": {
+            "id": "j_free",
+            "title": "卸甲歸來街場老友",
+            "desc": "走過職場豪賭後主動減負，重拾籃球與自由步調，每逢週末約你一對一。"
           }
         }
       }
@@ -1414,6 +1560,21 @@
             "work": 2
           }
         }
+      },
+      {
+        "id": "j_wealth_s6_l06",
+        "minMoney": 8000000,
+        "text": "直接調動資金替他接盤被對手卡死的關鍵項目，把主導權重新搶回他手裡",
+        "outcome": "J 看著瞬間扭轉戰局的資方確認函，緊繃多年的肩膀終於沉沉落下。「換作別人我不會欠這個人情，但如果是你，下個季度我們聯手雙倍賺回來。」",
+        "effects": {
+          "affection": 14,
+          "money": 150000,
+          "worldlyScore": 45,
+          "skills": {
+            "work": 2
+          },
+          "setFlag": "j_business_ally"
+        }
       }
     ]
   },
@@ -1467,6 +1628,17 @@
             "willpower": 2,
             "body": 1
           }
+        }
+      },
+      {
+        "id": "j_recall_s7_l07",
+        "requireFlag": "j_warmth",
+        "text": "提起少年時那隻菠蘿包與洗手間水聲：「你早就證明自己跟那個人完全不一樣了。」",
+        "outcome": "J 端起茶杯的指節定格了兩秒，隨後露出十年來最真誠鬆快的大笑，徹底把舊籃球靠回椅腳、與過去和解。",
+        "effects": {
+          "affection": 13,
+          "mood": 12,
+          "setFlag": "j_unburdened"
         }
       }
     ]
@@ -1615,6 +1787,11 @@
           "attributes": {
             "body": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "j_home",
+            "title": "球場餘暉歸家伴侶",
+            "desc": "從維港夜景走到暮年球場，終於把所有防衛與精算換成牽著你散步回家。"
           }
         }
       },
@@ -1628,6 +1805,11 @@
           "skills": {
             "work": 3,
             "social": 2
+          },
+          "setNpcFate": {
+            "id": "j_empire",
+            "title": "並肩御風家族合夥人",
+            "desc": "在商業與人生裡與你齊頭並進，不再獨自硬撐半邊天。"
           }
         }
       }
@@ -1722,7 +1904,8 @@
           "attributes": {
             "willpower": 2,
             "intelligence": 1
-          }
+          },
+          "setFlag": "joyce_docs"
         }
       },
       {
@@ -1735,7 +1918,25 @@
           "energy": -3,
           "attributes": {
             "charisma": 2
-          }
+          },
+          "setFlag": "joyce_shield"
+        }
+      },
+      {
+        "id": "joyce_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早就記得家族施壓的暗門，悄悄遞給她一套真正能保住獨立戶籍與學業資助的方案",
+        "outcome": "Joyce 翻開你預備好的條文細節，震驚得久久說不出話——這份前瞻精準得不可思議，讓她第一次對外人卸下全副武裝。",
+        "effects": {
+          "affection": 14,
+          "mood": 8,
+          "skills": {
+            "invest": 2
+          },
+          "setFlag": [
+            "prophet_joyce",
+            "joyce_docs"
+          ]
         }
       }
     ]
@@ -1953,6 +2154,21 @@
             "willpower": 2
           }
         }
+      },
+      {
+        "id": "joyce_wealth_s6_f06",
+        "minMoney": 8000000,
+        "text": "大雨中直接替她連絡自家資金兜底競標項目，讓對手低價截胡當場作廢",
+        "outcome": "Joyce 擦掉臉上的雨水，眼裡瞬間燃起戰意：「好啊！別人想看我出局，我就偏要跟最有眼光的人一起贏到底！」",
+        "effects": {
+          "affection": 13,
+          "money": 220000,
+          "worldlyScore": 50,
+          "skills": {
+            "invest": 3
+          },
+          "setFlag": "joyce_co_investor"
+        }
       }
     ]
   },
@@ -2007,6 +2223,17 @@
           "attributes": {
             "willpower": 2
           }
+        }
+      },
+      {
+        "id": "joyce_recall_s7_f07",
+        "requireFlag": "joyce_docs",
+        "text": "握住她發冷的手提醒她：「當年家宴外你一個人簽下逃離同意書，現在背後已經有我了。」",
+        "outcome": "在凌晨醫院長椅上，一向精明果斷的 Joyce 終於把額頭輕輕抵在你肩上，低聲承認這一次真的多虧有你在。",
+        "effects": {
+          "affection": 13,
+          "mood": 10,
+          "setFlag": "joyce_safe_harbor"
         }
       }
     ]
@@ -2159,6 +2386,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "joyce_broker",
+            "title": "港九獨立地產女強人",
+            "desc": "成功擺脫聯姻擺佈自立門戶，成為行內敬重、與你互為最佳智囊的戰友。"
           }
         }
       },
@@ -2172,6 +2404,11 @@
           "skills": {
             "invest": 3,
             "social": 2
+          },
+          "setNpcFate": {
+            "id": "joyce_ally",
+            "title": "跨區資本聯手拍檔",
+            "desc": "與你聯手改寫多個地產與商業版圖，晚霞海風裡終於換上真正屬於自己的微笑。"
           }
         }
       }
@@ -2228,6 +2465,21 @@
             "willpower": 2
           }
         }
+      },
+      {
+        "id": "joyce_wealth_s6_l06",
+        "minMoney": 8000000,
+        "text": "大雨中直接替她連絡自家資金兜底競標項目，讓對手低價截胡當場作廢",
+        "outcome": "Joyce 擦掉臉上的雨水，眼裡瞬間燃起戰意：「好啊！別人想看我出局，我就偏要跟最有眼光的人一起贏到底！」",
+        "effects": {
+          "affection": 13,
+          "money": 220000,
+          "worldlyScore": 50,
+          "skills": {
+            "invest": 3
+          },
+          "setFlag": "joyce_co_investor"
+        }
       }
     ]
   },
@@ -2282,6 +2534,17 @@
           "attributes": {
             "willpower": 2
           }
+        }
+      },
+      {
+        "id": "joyce_recall_s7_l07",
+        "requireFlag": "joyce_docs",
+        "text": "握住她發冷的手提醒她：「當年家宴外你一個人簽下逃離同意書，現在背後已經有我了。」",
+        "outcome": "在凌晨醫院長椅上，一向精明果斷的 Joyce 終於把額頭輕輕抵在你肩上，低聲承認這一次真的多虧有你在。",
+        "effects": {
+          "affection": 13,
+          "mood": 10,
+          "setFlag": "joyce_safe_harbor"
         }
       }
     ]
@@ -2434,6 +2697,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "joyce_harbor",
+            "title": "海風並肩歸宿戀人",
+            "desc": "從帆布袋出走到共築暖居，終於不必再用連軸加班來武裝安全感。"
           }
         }
       },
@@ -2447,6 +2715,11 @@
           "skills": {
             "invest": 3,
             "social": 2
+          },
+          "setNpcFate": {
+            "id": "joyce_queen",
+            "title": "雙強並立人生伴侶",
+            "desc": "事業與愛情都不再妥協，與你在港灣霓虹間寫下勢均力敵的半生。"
           }
         }
       }
@@ -2538,7 +2811,8 @@
           "mood": 9,
           "skills": {
             "social": 2
-          }
+          },
+          "setFlag": "klay_steady"
         }
       },
       {
@@ -2550,7 +2824,25 @@
           "mood": 10,
           "attributes": {
             "luck": 2
-          }
+          },
+          "setFlag": "klay_joke"
+        }
+      },
+      {
+        "id": "klay_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早就記得報紙背後藏著他父親下崗的難處，默默先幫他把球場費結清再留一碗熱雲吞",
+        "outcome": "Klay 看著提前結清的單據愣了半晌，收起平時那副嘻皮笑臉的保護殼，第一次認真問你是不是偷偷讀懂了他全部的心事。",
+        "effects": {
+          "affection": 14,
+          "mood": 9,
+          "attributes": {
+            "willpower": 2
+          },
+          "setFlag": [
+            "prophet_klay",
+            "klay_steady"
+          ]
         }
       }
     ]
@@ -2762,6 +3054,18 @@
             "charisma": 2
           }
         }
+      },
+      {
+        "id": "klay_wealth_s6_f06",
+        "minMoney": 5000000,
+        "text": "直接提出以純粹天使股東身分投資他的品牌首店，絕不干涉他的配方與節奏",
+        "outcome": "Klay 先是連忙推辭怕連累朋友，聽到你強調「我看中的是你十年不變的厚道和真手藝」，終於眼眶發熱地雙手接過合作合約。",
+        "effects": {
+          "affection": 14,
+          "money": 80000,
+          "worldlyScore": 30,
+          "setFlag": "klay_angel_backed"
+        }
       }
     ]
   },
@@ -2813,6 +3117,17 @@
           "affection": 14,
           "mood": 9,
           "health": 5
+        }
+      },
+      {
+        "id": "klay_recall_s7_f07",
+        "requireFlag": "klay_steady",
+        "text": "遞給他乾毛巾：「從天台那張舊報紙開始，你每次跌倒都能站起來，這次欠的債我陪你算。」",
+        "outcome": "暴雨騎樓下，原本蹲在角落死撐笑臉的 Klay 終於不再強顏歡笑，深吸一口氣重新站起，下定決心絕不讓信任他的人失望。",
+        "effects": {
+          "affection": 13,
+          "mood": 11,
+          "setFlag": "klay_reborn"
         }
       }
     ]
@@ -2957,6 +3272,11 @@
           "mood": 14,
           "skills": {
             "social": 3
+          },
+          "setNpcFate": {
+            "id": "klay_chef",
+            "title": "巷弄暖心家宴主理人",
+            "desc": "從破產低谷東山再起，把糖醋排骨的煙火氣留給最值得的死黨與街坊。"
           }
         }
       },
@@ -2970,6 +3290,11 @@
           "health": 5,
           "attributes": {
             "luck": 3
+          },
+          "setNpcFate": {
+            "id": "klay_chain",
+            "title": "口碑餐飲聯合創辦人",
+            "desc": "憑藉真誠手藝與你的及時支持穩步擴張，仍堅持每逢假日親自下廚款待故友。"
           }
         }
       }
@@ -3025,6 +3350,18 @@
             "invest": 2
           }
         }
+      },
+      {
+        "id": "klay_wealth_s6_l06",
+        "minMoney": 5000000,
+        "text": "直接提出以純粹天使股東身分投資他的品牌首店，絕不干涉他的配方與節奏",
+        "outcome": "Klay 先是連忙推辭怕連累朋友，聽到你強調「我看中的是你十年不變的厚道和真手藝」，終於眼眶發熱地雙手接過合作合約。",
+        "effects": {
+          "affection": 14,
+          "money": 80000,
+          "worldlyScore": 30,
+          "setFlag": "klay_angel_backed"
+        }
       }
     ]
   },
@@ -3079,6 +3416,17 @@
           "skills": {
             "work": 2
           }
+        }
+      },
+      {
+        "id": "klay_recall_s7_l07",
+        "requireFlag": "klay_steady",
+        "text": "遞給他乾毛巾：「從天台那張舊報紙開始，你每次跌倒都能站起來，這次欠的債我陪你算。」",
+        "outcome": "暴雨騎樓下，原本蹲在角落死撐笑臉的 Klay 終於不再強顏歡笑，深吸一口氣重新站起，下定決心絕不讓信任他的人失望。",
+        "effects": {
+          "affection": 13,
+          "mood": 11,
+          "setFlag": "klay_reborn"
         }
       }
     ]
@@ -3224,6 +3572,11 @@
           "health": 5,
           "attributes": {
             "luck": 3
+          },
+          "setNpcFate": {
+            "id": "klay_hearth",
+            "title": "山屋爐火糖醋餘生",
+            "desc": "收起插科打諢的保護色，把一輩子最踏實的溫柔與廚房煙火都交給你。"
           }
         }
       },
@@ -3236,6 +3589,11 @@
           "mood": 14,
           "attributes": {
             "charisma": 3
+          },
+          "setNpcFate": {
+            "id": "klay_husband",
+            "title": "不離不棄守家伴侶",
+            "desc": "歷經大起大落仍始終將你擺在第一位，成為最讓人安心的人生依靠。"
           }
         }
       }
@@ -3329,7 +3687,8 @@
           "mood": 8,
           "skills": {
             "study": 3
-          }
+          },
+          "setFlag": "ethan_care"
         }
       },
       {
@@ -3341,7 +3700,25 @@
           "mood": 9,
           "attributes": {
             "intelligence": 2
-          }
+          },
+          "setFlag": "ethan_logic"
+        }
+      },
+      {
+        "id": "ethan_prophet_s2",
+        "minRunCount": 2,
+        "text": "提前指出他這套防家筆記將來會被他用來守護重要的人，替他在留白頁添上一條「保護自己」的備忘",
+        "outcome": "年少的陳醫生盯著你筆跡久久未語，領口下的平安扣輕輕晃動——他第一次覺得，世界上的理性之外原來也能多留一個人的名字。",
+        "effects": {
+          "affection": 14,
+          "mood": 7,
+          "skills": {
+            "study": 2
+          },
+          "setFlag": [
+            "prophet_ethan",
+            "ethan_care"
+          ]
         }
       }
     ]
@@ -3549,6 +3926,20 @@
           "mood": 10,
           "health": 3
         }
+      },
+      {
+        "id": "ethan_wealth_s6_f06",
+        "minMoney": 10000000,
+        "text": "宣佈以你個人名義捐資成立獨立病理研究與醫療支援基金，替他擋掉行政與經費掣肘",
+        "outcome": "陳醫生指尖停在撲克牌面半秒，神色漸漸化成極深的敬重：「你比任何院方主管都清楚研究員真正需要的是空間——這份情，我記在診室每一份報告裡。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 60,
+          "skills": {
+            "study": 3
+          },
+          "setFlag": "ethan_research_patron"
+        }
       }
     ]
   },
@@ -3604,6 +3995,18 @@
           "attributes": {
             "willpower": 2
           }
+        }
+      },
+      {
+        "id": "ethan_recall_s7_f07",
+        "requireFlag": "ethan_care",
+        "text": "按住他捂著胸口的手：「記得當年筆記右邊的留白嗎？今晚把命交給醫療檢查，不許拿專業逞強。」",
+        "outcome": "向來連生死都用條理分析的陳醫生難得乖乖點頭，放下高危樣本並當場預約精密心臟檢查，徹底改寫了原本會在 47 歲重演的危象。",
+        "effects": {
+          "affection": 14,
+          "health": 6,
+          "mood": 10,
+          "setFlag": "ethan_crisis_healed"
         }
       }
     ]
@@ -3750,7 +4153,12 @@
         "effects": {
           "affection": 16,
           "mood": 14,
-          "health": 5
+          "health": 5,
+          "setNpcFate": {
+            "id": "ethan_laureate",
+            "title": "醫界終身表揚法醫專家",
+            "desc": "度過致命危象後繼續守護無數真相，在推掉慶功宴的私席裡只留位給懂他的你。"
+          }
         }
       },
       {
@@ -3762,6 +4170,11 @@
           "mood": 14,
           "attributes": {
             "charisma": 3
+          },
+          "setNpcFate": {
+            "id": "ethan_institute",
+            "title": "獨立病理實驗室首席主持",
+            "desc": "在你的長遠支持下開創領先研究，將半生冷靜化作無數家庭的生機。"
           }
         }
       }
@@ -3815,6 +4228,20 @@
             "charisma": 2
           }
         }
+      },
+      {
+        "id": "ethan_wealth_s6_l06",
+        "minMoney": 10000000,
+        "text": "宣佈以你個人名義捐資成立獨立病理研究與醫療支援基金，替他擋掉行政與經費掣肘",
+        "outcome": "陳醫生指尖停在撲克牌面半秒，神色漸漸化成極深的敬重：「你比任何院方主管都清楚研究員真正需要的是空間——這份情，我記在診室每一份報告裡。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 60,
+          "skills": {
+            "study": 3
+          },
+          "setFlag": "ethan_research_patron"
+        }
       }
     ]
   },
@@ -3867,6 +4294,18 @@
           "attributes": {
             "willpower": 2
           }
+        }
+      },
+      {
+        "id": "ethan_recall_s7_l07",
+        "requireFlag": "ethan_care",
+        "text": "按住他捂著胸口的手：「記得當年筆記右邊的留白嗎？今晚把命交給醫療檢查，不許拿專業逞強。」",
+        "outcome": "向來連生死都用條理分析的陳醫生難得乖乖點頭，放下高危樣本並當場預約精密心臟檢查，徹底改寫了原本會在 47 歲重演的危象。",
+        "effects": {
+          "affection": 14,
+          "health": 6,
+          "mood": 10,
+          "setFlag": "ethan_crisis_healed"
         }
       }
     ]
@@ -4011,7 +4450,12 @@
         "effects": {
           "affection": 16,
           "mood": 15,
-          "health": 5
+          "health": 5,
+          "setNpcFate": {
+            "id": "ethan_blank",
+            "title": "填滿留白處的半生伴侶",
+            "desc": "胸口平安扣旁從此刻上你的名字，從精密實驗室牽手走入安穩白頭的日常。"
+          }
         }
       },
       {
@@ -4023,6 +4467,11 @@
           "mood": 14,
           "attributes": {
             "charisma": 3
+          },
+          "setNpcFate": {
+            "id": "ethan_lifelong",
+            "title": "醫研同行雙守一生",
+            "desc": "既贏得醫界最高敬意，也學會為愛人留出餘生所有餘暇與溫柔。"
           }
         }
       }
@@ -4116,7 +4565,8 @@
           "mood": 9,
           "attributes": {
             "body": 3
-          }
+          },
+          "setFlag": "rachel_grit"
         }
       },
       {
@@ -4126,7 +4576,25 @@
         "effects": {
           "affection": 10,
           "mood": 9,
-          "health": 4
+          "health": 4,
+          "setFlag": "rachel_pace"
+        }
+      },
+      {
+        "id": "rachel_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早已知道她未來的長官會是內鬼，邊跑邊提醒她：「永遠別把身後的命完全交給不經檢驗的承諾。」",
+        "outcome": "黃詠詩按停秒錶，銳利地望進你眼裡：「話說得很重，但我記住了。」那顆懷疑與警覺的種子，靜靜種進了她日後自保的直覺裡。",
+        "effects": {
+          "affection": 13,
+          "attributes": {
+            "body": 2,
+            "willpower": 2
+          },
+          "setFlag": [
+            "prophet_rachel",
+            "rachel_grit"
+          ]
         }
       }
     ]
@@ -4341,6 +4809,20 @@
           "mood": 10,
           "health": 4
         }
+      },
+      {
+        "id": "rachel_wealth_s6_f06",
+        "minMoney": 8000000,
+        "text": "主動聯繫退役高層與獨立律師團替她徹底重查洩密鏈，並提供匿名安全屋與資源支援",
+        "outcome": "剛歷劫重生的黃詠詩握著仍有裂痕的腕錶，挺直背脊向你點頭：「謝了——但在法庭與現場親手把內鬼釘死的人，必須是我自己。」",
+        "effects": {
+          "affection": 12,
+          "worldlyScore": 45,
+          "attributes": {
+            "willpower": 2
+          },
+          "setFlag": "rachel_justice_backed"
+        }
       }
     ]
   },
@@ -4393,6 +4875,18 @@
           "skills": {
             "work": 3
           }
+        }
+      },
+      {
+        "id": "rachel_recall_s7_f07",
+        "requireFlag": "rachel_pace",
+        "text": "把熱湯遞進戰情室：「當年秒錶旁邊我就說過，撐不住時交給隊友和你信得過的人，不用一個人熬。」",
+        "outcome": "許久沒能好好吃頓熱飯的黃詠詩接過湯碗，肩線第一次軟下來三分，將熬夜值班表往後推延、學會分配重量給團隊與你。",
+        "effects": {
+          "affection": 13,
+          "health": 4,
+          "mood": 10,
+          "setFlag": "rachel_shared_burden"
         }
       }
     ]
@@ -4543,7 +5037,12 @@
         "effects": {
           "affection": 16,
           "mood": 14,
-          "health": 5
+          "health": 5,
+          "setNpcFate": {
+            "id": "rachel_legend",
+            "title": "鐵腕破案警界傳奇督察",
+            "desc": "從 32 歲背叛與槍火中逆轉生還，將內鬼繩之以法並帶領新世代守住法治底線。"
+          }
         }
       },
       {
@@ -4558,6 +5057,11 @@
           },
           "skills": {
             "social": 2
+          },
+          "setNpcFate": {
+            "id": "rachel_mentor",
+            "title": "休假學會散步的警隊導師",
+            "desc": "不再用連軸過勞麻痺自己，清單上多出「定期海風散步與見老友」。"
           }
         }
       }
@@ -4613,6 +5117,20 @@
             "willpower": 2
           }
         }
+      },
+      {
+        "id": "rachel_wealth_s6_l06",
+        "minMoney": 8000000,
+        "text": "主動聯繫退役高層與獨立律師團替她徹底重查洩密鏈，並提供匿名安全屋與資源支援",
+        "outcome": "剛歷劫重生的黃詠詩握著仍有裂痕的腕錶，挺直背脊向你點頭：「謝了——但在法庭與現場親手把內鬼釘死的人，必須是我自己。」",
+        "effects": {
+          "affection": 12,
+          "worldlyScore": 45,
+          "attributes": {
+            "willpower": 2
+          },
+          "setFlag": "rachel_justice_backed"
+        }
       }
     ]
   },
@@ -4665,6 +5183,18 @@
           "skills": {
             "work": 2
           }
+        }
+      },
+      {
+        "id": "rachel_recall_s7_l07",
+        "requireFlag": "rachel_pace",
+        "text": "把熱湯遞進戰情室：「當年秒錶旁邊我就說過，撐不住時交給隊友和你信得過的人，不用一個人熬。」",
+        "outcome": "許久沒能好好吃頓熱飯的黃詠詩接過湯碗，肩線第一次軟下來三分，將熬夜值班表往後推延、學會分配重量給團隊與你。",
+        "effects": {
+          "affection": 13,
+          "health": 4,
+          "mood": 10,
+          "setFlag": "rachel_shared_burden"
         }
       }
     ]
@@ -4812,7 +5342,12 @@
         "effects": {
           "affection": 16,
           "mood": 15,
-          "health": 5
+          "health": 5,
+          "setNpcFate": {
+            "id": "rachel_walk",
+            "title": "海風清單裡的一生戀人",
+            "desc": "摘下全天候戒備的裝甲，把生命裡所有休假與老去後的晨昏全部寫進與你的約會表。"
+          }
         }
       },
       {
@@ -4824,6 +5359,11 @@
           "mood": 14,
           "attributes": {
             "luck": 3
+          },
+          "setNpcFate": {
+            "id": "rachel_guardian",
+            "title": "生死與共戰友伴侶",
+            "desc": "經歷過血火背叛依然選擇相信光與你，成為彼此最堅不可摧的後盾。"
           }
         }
       }
@@ -4916,7 +5456,8 @@
           "mood": 8,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "nora_note"
         }
       },
       {
@@ -4928,7 +5469,25 @@
           "mood": 9,
           "attributes": {
             "charisma": 2
-          }
+          },
+          "setFlag": "nora_quiet"
+        }
+      },
+      {
+        "id": "nora_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早就記得她第 4 頁的求救暗號規律，在筆記本角落安靜寫下一句「遇事別一個人扛進現場」",
+        "outcome": "Nora 指尖停在紙面微頓，驚訝地看向你：「連我自己都還沒告訴任何人這套記號……」那天起，她把你視作唯一能讀懂沉默的人。",
+        "effects": {
+          "affection": 14,
+          "mood": 8,
+          "attributes": {
+            "intelligence": 2
+          },
+          "setFlag": [
+            "prophet_nora",
+            "nora_note"
+          ]
         }
       }
     ]
@@ -5139,6 +5698,17 @@
             "social": 3
           }
         }
+      },
+      {
+        "id": "nora_wealth_s6_f06",
+        "minMoney": 6000000,
+        "text": "出動專業法務團隊與保全公司全面護送原件遺囑公證，斷絕不肖親戚與黑手的所有反撲退路",
+        "outcome": "抱著米白帆布袋的 Nora 雖然習慣靠細心安靜處事，見到公證護航徹底壓制惡意仍深深吐出一口氣：「謝謝你替孤單離開的人守住最後尊嚴。」",
+        "effects": {
+          "affection": 13,
+          "worldlyScore": 40,
+          "setFlag": "nora_will_protected"
+        }
       }
     ]
   },
@@ -5188,6 +5758,17 @@
           "attributes": {
             "willpower": 2
           }
+        }
+      },
+      {
+        "id": "nora_recall_s7_f07",
+        "requireFlag": "nora_note",
+        "text": "指著她記下第 4 頁暗號的筆記本輕笑：「當時約過有狀況會第一時間出現在門口，我沒失約。」",
+        "outcome": "深夜雨絲裡，一直習慣替別人整理身後遺物卻很少被人接住的 Nora，終於安心把帆布袋放進你手裡。",
+        "effects": {
+          "affection": 13,
+          "mood": 11,
+          "setFlag": "nora_rescued_heart"
         }
       }
     ]
@@ -5336,6 +5917,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "nora_keeper",
+            "title": "尊嚴守望遺物整理師",
+            "desc": "繼續用安靜與細心替每個生命收拾最後一程，同時在山間擁有一座只邀摯友的暖木茶室。"
           }
         }
       },
@@ -5346,7 +5932,12 @@
         "effects": {
           "affection": 17,
           "mood": 15,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "nora_truth",
+            "title": "合法公證推手兼記憶整理人",
+            "desc": "因守住多宗遺產真相而改行推動長者預立保障，仍保留那隻不設防的陶杯。"
+          }
         }
       }
     ]
@@ -5401,6 +5992,17 @@
             "social": 3
           }
         }
+      },
+      {
+        "id": "nora_wealth_s6_l06",
+        "minMoney": 6000000,
+        "text": "出動專業法務團隊與保全公司全面護送原件遺囑公證，斷絕不肖親戚與黑手的所有反撲退路",
+        "outcome": "抱著米白帆布袋的 Nora 雖然習慣靠細心安靜處事，見到公證護航徹底壓制惡意仍深深吐出一口氣：「謝謝你替孤單離開的人守住最後尊嚴。」",
+        "effects": {
+          "affection": 13,
+          "worldlyScore": 40,
+          "setFlag": "nora_will_protected"
+        }
       }
     ]
   },
@@ -5451,6 +6053,17 @@
           "affection": 16,
           "mood": 11,
           "health": 5
+        }
+      },
+      {
+        "id": "nora_recall_s7_l07",
+        "requireFlag": "nora_note",
+        "text": "指著她記下第 4 頁暗號的筆記本輕笑：「當時約過有狀況會第一時間出現在門口，我沒失約。」",
+        "outcome": "深夜雨絲裡，一直習慣替別人整理身後遺物卻很少被人接住的 Nora，終於安心把帆布袋放進你手裡。",
+        "effects": {
+          "affection": 13,
+          "mood": 11,
+          "setFlag": "nora_rescued_heart"
         }
       }
     ]
@@ -5599,6 +6212,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "nora_tea",
+            "title": "杯耳一致的山居晨茶伴侶",
+            "desc": "從死別陰影走出，與你在雪松木香和早餐紅茶裡過著不用再寫求救暗號的後半生。"
           }
         }
       },
@@ -5609,7 +6227,12 @@
         "effects": {
           "affection": 17,
           "mood": 15,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "nora_home",
+            "title": "寫下第 5 頁暖心的守候人",
+            "desc": "原本總記著離別的筆記本，後半冊全寫滿與你同住山居的柴米日常。"
+          }
         }
       }
     ]
@@ -5701,7 +6324,8 @@
           "mood": 8,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "dave_ring"
         }
       },
       {
@@ -5713,7 +6337,25 @@
           "mood": 9,
           "skills": {
             "social": 2
-          }
+          },
+          "setFlag": "dave_health"
+        }
+      },
+      {
+        "id": "dave_prophet_s2",
+        "minRunCount": 2,
+        "text": "你提前點醒他：「拳館能救回你的尊嚴，但未來一定記得找物理治療師護住膝蓋跟肩袖。」",
+        "outcome": "Dave 眨眨眼把毛巾搭在脖子上，咧嘴笑得格外真心：「靠，你怎知我老愛自己扛傷？行，以後館裡的規矩第一條就寫這個！」",
+        "effects": {
+          "affection": 14,
+          "attributes": {
+            "body": 2,
+            "willpower": 2
+          },
+          "setFlag": [
+            "prophet_dave",
+            "dave_health"
+          ]
         }
       }
     ]
@@ -5924,6 +6566,18 @@
             "social": 3
           }
         }
+      },
+      {
+        "id": "dave_wealth_s6_f06",
+        "minMoney": 5000000,
+        "text": "直接包下他拳館鄰街的整層通風新址並簽訂超低長租，讓徒弟們從此不必擠地下室",
+        "outcome": "Dave 看著寬敞明亮的新場地，雙拳激動得在護腕裡用力一握：「媽的，這種人情這輩子不用講兩次——以後整個拳館都是你的後盾！」",
+        "effects": {
+          "affection": 14,
+          "health": 4,
+          "worldlyScore": 30,
+          "setFlag": "dave_sponsored_gym"
+        }
       }
     ]
   },
@@ -5974,6 +6628,18 @@
             "willpower": 2,
             "luck": 2
           }
+        }
+      },
+      {
+        "id": "dave_recall_s7_f07",
+        "requireFlag": "dave_health",
+        "text": "點點他的檢查報告：「天台那晚我就講過肩袖跟膝蓋要惜著用，交給徒弟上台，你在場邊當定海神針。」",
+        "outcome": "平時嘴硬說自己還打得動的 Dave 乖乖收起護腕嘆口氣笑出來：「真被你盯了一輩子……好啦，聽你的，改當正經總教練。」",
+        "effects": {
+          "affection": 13,
+          "health": 8,
+          "mood": 8,
+          "setFlag": "dave_coach_transition"
         }
       }
     ]
@@ -6123,6 +6789,11 @@
           "attributes": {
             "luck": 3,
             "body": 2
+          },
+          "setNpcFate": {
+            "id": "dave_sifu",
+            "title": "桃李滿門金牌拳館總教頭",
+            "desc": "及時轉型退居技術指導，培育多位職業與業餘冠軍，收工必約你吃熱牛雜。"
           }
         }
       },
@@ -6133,7 +6804,12 @@
         "effects": {
           "affection": 17,
           "mood": 14,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "dave_community",
+            "title": "街坊守護武館創辦人",
+            "desc": "在明亮寬敞的新館裡免費教導基層少年拳擊與自律，保住了尊嚴也護住了雙膝。"
+          }
         }
       }
     ]
@@ -6188,6 +6864,18 @@
             "social": 3
           }
         }
+      },
+      {
+        "id": "dave_wealth_s6_l06",
+        "minMoney": 5000000,
+        "text": "直接包下他拳館鄰街的整層通風新址並簽訂超低長租，讓徒弟們從此不必擠地下室",
+        "outcome": "Dave 看著寬敞明亮的新場地，雙拳激動得在護腕裡用力一握：「媽的，這種人情這輩子不用講兩次——以後整個拳館都是你的後盾！」",
+        "effects": {
+          "affection": 14,
+          "health": 4,
+          "worldlyScore": 30,
+          "setFlag": "dave_sponsored_gym"
+        }
       }
     ]
   },
@@ -6238,6 +6926,18 @@
             "willpower": 2,
             "luck": 2
           }
+        }
+      },
+      {
+        "id": "dave_recall_s7_l07",
+        "requireFlag": "dave_health",
+        "text": "點點他的檢查報告：「天台那晚我就講過肩袖跟膝蓋要惜著用，交給徒弟上台，你在場邊當定海神針。」",
+        "outcome": "平時嘴硬說自己還打得動的 Dave 乖乖收起護腕嘆口氣笑出來：「真被你盯了一輩子……好啦，聽你的，改當正經總教練。」",
+        "effects": {
+          "affection": 13,
+          "health": 8,
+          "mood": 8,
+          "setFlag": "dave_coach_transition"
         }
       }
     ]
@@ -6387,6 +7087,11 @@
           "attributes": {
             "luck": 3,
             "body": 2
+          },
+          "setNpcFate": {
+            "id": "dave_sofa",
+            "title": "鐵漢柔情打烊宵夜伴侶",
+            "desc": "把拳館交給大徒弟後準時收工回家，半生護腕換成替你煮茶、陪看球賽的沙發夜晚。"
           }
         }
       },
@@ -6397,7 +7102,12 @@
         "effects": {
           "affection": 17,
           "mood": 15,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "dave_home",
+            "title": "護你一世安穩的拳館館主",
+            "desc": "學會不再無底線消耗自己，只為了健康陪你走到真正變老的那天。"
+          }
         }
       }
     ]
@@ -6489,7 +7199,8 @@
           "mood": 8,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "karen_truth"
         }
       },
       {
@@ -6501,7 +7212,25 @@
           "mood": 9,
           "skills": {
             "study": 2
-          }
+          },
+          "setFlag": "karen_craft"
+        }
+      },
+      {
+        "id": "karen_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早已知道多年後高層還是會拿預算施壓，先替她把當年原稿和採訪證據做好雙重異地備份",
+        "outcome": "許嘉琳錯愕地看著完整歸檔的原始證物，隨即綻開銳利又信任的微笑：「你這份危機意識簡直比跑了十年突發的老記還狠。」",
+        "effects": {
+          "affection": 14,
+          "skills": {
+            "social": 2,
+            "study": 1
+          },
+          "setFlag": [
+            "prophet_karen",
+            "karen_truth"
+          ]
         }
       }
     ]
@@ -6710,6 +7439,20 @@
             "willpower": 3
           }
         }
+      },
+      {
+        "id": "karen_wealth_s6_f06",
+        "minMoney": 10000000,
+        "text": "直接提出由你出資創立獨立調查媒體基金，不設任何編審干涉、讓她想刊哪篇就刊哪篇",
+        "outcome": "許嘉琳盯著基金承諾書足足十秒，語氣罕見地放柔卻依舊有骨氣：「謝謝你的傘——但我會讓這間編輯室三年內靠訂閱自負盈虧，絕不讓好新聞變成靠關係生存。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 55,
+          "skills": {
+            "social": 3
+          },
+          "setFlag": "karen_indie_press"
+        }
       }
     ]
   },
@@ -6759,6 +7502,17 @@
           "attributes": {
             "charisma": 2
           }
+        }
+      },
+      {
+        "id": "karen_recall_s7_f07",
+        "requireFlag": "karen_truth",
+        "text": "幫她把關進靜音的手機放回背包：「從高中那篇被抽掉的校服專題到現在，妳從來沒在真相前退過半步，今晚允許自己好好看一次海。」",
+        "outcome": "海風拂過許嘉琳髮梢，向來像停不下來的引擎般衝在前線的她，第一次安靜停在原地笑著挽住你：「嗯，這班記者今天準時下班。」",
+        "effects": {
+          "affection": 13,
+          "mood": 12,
+          "setFlag": "karen_slow_down"
         }
       }
     ]
@@ -6908,6 +7662,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "karen_editor",
+            "title": "獨立新聞總編與世代導師",
+            "desc": "頂住律師函與資本壓力把話筒交給下一代記者，只在雨天老茶座卸下盔甲陪老友喝鴛鴦。"
           }
         }
       },
@@ -6918,7 +7677,12 @@
         "effects": {
           "affection": 17,
           "mood": 15,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "karen_legend",
+            "title": "風雨無阻調查新聞先鋒",
+            "desc": "從無預算獨立專題寫到時代深度報導，始終把真相與良知放在第一位。"
+          }
         }
       }
     ]
@@ -6973,6 +7737,20 @@
             "work": 4
           }
         }
+      },
+      {
+        "id": "karen_wealth_s6_l06",
+        "minMoney": 10000000,
+        "text": "直接提出由你出資創立獨立調查媒體基金，不設任何編審干涉、讓她想刊哪篇就刊哪篇",
+        "outcome": "許嘉琳盯著基金承諾書足足十秒，語氣罕見地放柔卻依舊有骨氣：「謝謝你的傘——但我會讓這間編輯室三年內靠訂閱自負盈虧，絕不讓好新聞變成靠關係生存。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 55,
+          "skills": {
+            "social": 3
+          },
+          "setFlag": "karen_indie_press"
+        }
       }
     ]
   },
@@ -7022,6 +7800,17 @@
           "attributes": {
             "charisma": 2
           }
+        }
+      },
+      {
+        "id": "karen_recall_s7_l07",
+        "requireFlag": "karen_truth",
+        "text": "幫她把關進靜音的手機放回背包：「從高中那篇被抽掉的校服專題到現在，妳從來沒在真相前退過半步，今晚允許自己好好看一次海。」",
+        "outcome": "海風拂過許嘉琳髮梢，向來像停不下來的引擎般衝在前線的她，第一次安靜停在原地笑著挽住你：「嗯，這班記者今天準時下班。」",
+        "effects": {
+          "affection": 13,
+          "mood": 12,
+          "setFlag": "karen_slow_down"
         }
       }
     ]
@@ -7171,6 +7960,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 2
+          },
+          "setNpcFate": {
+            "id": "karen_umbrella",
+            "title": "雙人長柄傘下的回家伴侶",
+            "desc": "不再赤手衝進暴雨搶拍頭條，學會把手伸回傘下緊緊握住你走到人生終站。"
           }
         }
       },
@@ -7181,7 +7975,12 @@
         "effects": {
           "affection": 18,
           "mood": 15,
-          "health": 6
+          "health": 6,
+          "setNpcFate": {
+            "id": "karen_equal",
+            "title": "平等並肩一世同行者",
+            "desc": "將編輯室裡的銳氣化成生活裡的坦率與守望，與你在歲月裡一起做對的事。"
+          }
         }
       }
     ]
@@ -7276,7 +8075,8 @@
           "mood": 6,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "terry_support"
         }
       },
       {
@@ -7291,7 +8091,25 @@
           },
           "attributes": {
             "intelligence": 1
-          }
+          },
+          "setFlag": "terry_boundary"
+        }
+      },
+      {
+        "id": "terry_prophet_s2",
+        "minRunCount": 2,
+        "text": "提前看透他正被沉重醫藥費逼進危險的灰區邊緣，不問緣由悄悄替他備好合法急難預支渠道",
+        "outcome": "方卓霖看著能救母命又乾乾淨淨的條款，握著繳費單的手指猛地收緊，低聲說：「如果當年有人早一步拉住我……原來還真有人看穿了我的狼狽。」",
+        "effects": {
+          "affection": 15,
+          "mood": 8,
+          "attributes": {
+            "willpower": 2
+          },
+          "setFlag": [
+            "prophet_terry",
+            "terry_support"
+          ]
         }
       }
     ]
@@ -7517,6 +8335,17 @@
             "charisma": 2
           }
         }
+      },
+      {
+        "id": "terry_wealth_s6_f06",
+        "minMoney": 10000000,
+        "text": "親自出面動用頂級法律與證人保護資源，替他佈下切斷黑線並保全家人安危的安全退路",
+        "outcome": "方卓霖看著不再必死的破局名單，撫平袖口的動作終於停下來——這一次他沒有戴上面具，只沙啞回了一句：「你把一個雙面人硬生生從泥沼裡拽回陽光下了。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 45,
+          "setFlag": "terry_clean_rescue"
+        }
       }
     ]
   },
@@ -7569,6 +8398,17 @@
           "skills": {
             "social": 2
           }
+        }
+      },
+      {
+        "id": "terry_recall_s7_f07",
+        "requireFlag": "terry_support",
+        "text": "提醒他醫院長廊那疊繳費單：「從一開始我就知道你不是壞人，只是被逼到牆角——今天我們把假面全部掀開。」",
+        "outcome": "燭光與紅酒映著方卓霖久違鬆弛的眉眼，他舉杯敬你與重見天日的自己：「以後這個房間裡，再也沒有第二張假臉了。」",
+        "effects": {
+          "affection": 14,
+          "mood": 11,
+          "setFlag": "terry_unmasked"
         }
       }
     ]
@@ -7721,6 +8561,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 3
+          },
+          "setNpcFate": {
+            "id": "terry_library",
+            "title": "卸甲重生的社區圖書室主理人",
+            "desc": "親手把罪證搬上陽光並卸下警徽，在山間茶霧與書香裡過完乾乾淨淨的後半生。"
           }
         }
       },
@@ -7735,6 +8580,11 @@
           "attributes": {
             "willpower": 3,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "terry_counsel",
+            "title": "迷途少年法治與心理顧問",
+            "desc": "以自身跌倒又回頭的經歷守住更多被生活逼到邊緣的年輕人。"
           }
         }
       }
@@ -7793,6 +8643,17 @@
             "charisma": 2
           }
         }
+      },
+      {
+        "id": "terry_wealth_s6_l06",
+        "minMoney": 10000000,
+        "text": "親自出面動用頂級法律與證人保護資源，替他佈下切斷黑線並保全家人安危的安全退路",
+        "outcome": "方卓霖看著不再必死的破局名單，撫平袖口的動作終於停下來——這一次他沒有戴上面具，只沙啞回了一句：「你把一個雙面人硬生生從泥沼裡拽回陽光下了。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 45,
+          "setFlag": "terry_clean_rescue"
+        }
       }
     ]
   },
@@ -7845,6 +8706,17 @@
           "skills": {
             "social": 2
           }
+        }
+      },
+      {
+        "id": "terry_recall_s7_l07",
+        "requireFlag": "terry_support",
+        "text": "提醒他醫院長廊那疊繳費單：「從一開始我就知道你不是壞人，只是被逼到牆角——今天我們把假面全部掀開。」",
+        "outcome": "燭光與紅酒映著方卓霖久違鬆弛的眉眼，他舉杯敬你與重見天日的自己：「以後這個房間裡，再也沒有第二張假臉了。」",
+        "effects": {
+          "affection": 14,
+          "mood": 11,
+          "setFlag": "terry_unmasked"
         }
       }
     ]
@@ -7997,6 +8869,11 @@
           "attributes": {
             "charisma": 3,
             "luck": 3
+          },
+          "setNpcFate": {
+            "id": "terry_cabin",
+            "title": "山間木屋裡卸下面具的愛人",
+            "desc": "深藍天鵝絨對戒終於坦坦蕩蕩戴在無名指上，從此只為眼前的你而活。"
           }
         }
       },
@@ -8011,6 +8888,11 @@
           "attributes": {
             "willpower": 3,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "terry_dawn",
+            "title": "從暴雨暗巷走進晨光的伴侶",
+            "desc": "不再需要計算每個呼吸與安全距離，把餘生所有信任交付給你。"
           }
         }
       }
@@ -8110,7 +8992,8 @@
           "mood": 7,
           "attributes": {
             "willpower": 2
-          }
+          },
+          "setFlag": "linche_listen"
         }
       },
       {
@@ -8125,7 +9008,25 @@
           },
           "attributes": {
             "intelligence": 1
-          }
+          },
+          "setFlag": "linche_inspire"
+        }
+      },
+      {
+        "id": "linche_prophet_s2",
+        "minRunCount": 2,
+        "text": "你早已記得二十六歲那天他差點走到天台盡頭，輕輕對他說：「寫不出來的時候別一個人熬著，你隨時可以找我。」",
+        "outcome": "林澈的鋼筆在活頁紙上點出一小圈墨暈，抬頭望著你良久，輕輕「嗯」了一聲，把這句話工整抄進了書頁折角。",
+        "effects": {
+          "affection": 15,
+          "mood": 9,
+          "attributes": {
+            "willpower": 2
+          },
+          "setFlag": [
+            "prophet_linche",
+            "linche_listen"
+          ]
         }
       }
     ]
@@ -8346,6 +9247,20 @@
             "luck": 2
           }
         }
+      },
+      {
+        "id": "linche_wealth_s6_f06",
+        "minMoney": 5000000,
+        "text": "替他包下老城區那間安靜通風的小書室長約，讓他從此不必為了生計去寫耗損心神的應酬文字",
+        "outcome": "劫後重生的林澈握著熱檸茶愣住許久，這次他沒有再自我退讓，反而輕笑起來：「好，但書室的鑰匙得一人一把——你的書架我也替你留著。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 30,
+          "skills": {
+            "art": 2
+          },
+          "setFlag": "linche_bookroom_patron"
+        }
       }
     ]
   },
@@ -8401,6 +9316,17 @@
             "art": 2,
             "work": 1
           }
+        }
+      },
+      {
+        "id": "linche_recall_s7_f07",
+        "requireFlag": "linche_listen",
+        "text": "撫過他新活頁本的折角：「記得當年圖書館空白那一頁嗎？現在不必再填滿別人的期待，只寫給真正在乎的人。」",
+        "outcome": "診所長廊的暖光落在兩人肩上，林澈按下傳送鍵送出人生第一封不再留進草稿箱的早安訊息，徹底走出了長年自我封閉。",
+        "effects": {
+          "affection": 14,
+          "mood": 12,
+          "setFlag": "linche_voice_found"
         }
       }
     ]
@@ -8555,6 +9481,11 @@
             "intelligence": 2,
             "luck": 3,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "linche_writer",
+            "title": "小書室守候者與療癒作家",
+            "desc": "從二十六歲暴雨天台劫後重生，出版散文與舊信集替同樣孤獨的人點燈，終生視你為命定恩友。"
           }
         }
       },
@@ -8568,6 +9499,11 @@
           "health": 3,
           "skills": {
             "art": 3
+          },
+          "setNpcFate": {
+            "id": "linche_archivist",
+            "title": "跨城舊信收集人與自由撰稿者",
+            "desc": "用溫柔克制的文字記錄時代微光，每本新書扉頁都印著寫給你的謝辭。"
           }
         }
       }
@@ -8627,6 +9563,20 @@
             "luck": 2
           }
         }
+      },
+      {
+        "id": "linche_wealth_s6_l06",
+        "minMoney": 5000000,
+        "text": "替他包下老城區那間安靜通風的小書室長約，讓他從此不必為了生計去寫耗損心神的應酬文字",
+        "outcome": "劫後重生的林澈握著熱檸茶愣住許久，這次他沒有再自我退讓，反而輕笑起來：「好，但書室的鑰匙得一人一把——你的書架我也替你留著。」",
+        "effects": {
+          "affection": 14,
+          "worldlyScore": 30,
+          "skills": {
+            "art": 2
+          },
+          "setFlag": "linche_bookroom_patron"
+        }
       }
     ]
   },
@@ -8682,6 +9632,17 @@
             "art": 2,
             "work": 1
           }
+        }
+      },
+      {
+        "id": "linche_recall_s7_l07",
+        "requireFlag": "linche_listen",
+        "text": "撫過他新活頁本的折角：「記得當年圖書館空白那一頁嗎？現在不必再填滿別人的期待，只寫給真正在乎的人。」",
+        "outcome": "診所長廊的暖光落在兩人肩上，林澈按下傳送鍵送出人生第一封不再留進草稿箱的早安訊息，徹底走出了長年自我封閉。",
+        "effects": {
+          "affection": 14,
+          "mood": 12,
+          "setFlag": "linche_voice_found"
         }
       }
     ]
@@ -8836,6 +9797,11 @@
             "intelligence": 2,
             "luck": 3,
             "charisma": 2
+          },
+          "setNpcFate": {
+            "id": "linche_pages",
+            "title": "不再留白的兩人終頁伴侶",
+            "desc": "從草稿箱走到餘生同居書室，你的名字寫進了他生命從此每一頁的開頭與結尾。"
           }
         }
       },
@@ -8849,6 +9815,11 @@
           "health": 3,
           "skills": {
             "art": 3
+          },
+          "setNpcFate": {
+            "id": "linche_shelter",
+            "title": "天晴後牽手共度餘生的愛人",
+            "desc": "把二十六歲的險境化作往後數十年的並肩暖意，再也不會獨自一人站在天台吹風。"
           }
         }
       }
