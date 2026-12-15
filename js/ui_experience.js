@@ -141,6 +141,18 @@ export function createExperienceUI({ getState, gameData, actions, helpers }) {
       const karma = num(meta?.karmaPoints, 0);
       metaEl.textContent = `跨周目檔案：已達結局 ${endings}/18 · 已收集 CG ${cgs}/34 · 曾結識人物 ${npcs}/64 · 輪迴記憶點 ${karma}`;
     }
+    const videoEl = screen.querySelector('.title-screen__video');
+    const sourceEl = videoEl?.querySelector('source');
+    if (videoEl && sourceEl) {
+      const useSeaview = num(run?.houseTier, 1) >= 2 || num(meta?.runCount, 1) >= 2;
+      const wantSrc = useSeaview ? './assets/game/video/seaview_study_loop.mp4' : './assets/game/video/title_bg_loop.mp4';
+      const wantPoster = useSeaview ? './assets/game/backgrounds/rooms/bg_room_tier2_apartment.jpg' : './assets/game/cg/events/evt_life_rebirth_memory_room.png';
+      if (sourceEl.getAttribute('src') !== wantSrc) {
+        sourceEl.setAttribute('src', wantSrc);
+        videoEl.setAttribute('poster', wantPoster);
+        videoEl.load();
+      }
+    }
   }
 
   function openTitleScreen() {

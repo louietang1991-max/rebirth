@@ -11,6 +11,11 @@
     "relics": 6,
     "portraits_apex": 10
   },
+  "videos": [
+    "./assets/game/video/title_bg_loop.mp4",
+    "./assets/game/video/seaview_study_loop.mp4",
+    "./assets/game/video/zero_worldline_loop.mp4"
+  ],
   "rooms": [
     "./assets/game/backgrounds/rooms/bg_room_tier1_studio.jpg",
     "./assets/game/backgrounds/rooms/bg_room_tier2_apartment.jpg",
@@ -262,7 +267,21 @@
     "assets/game/cg/events/evt_friend_finale_apex_victoria_roth.jpg",
     "assets/game/cg/events/evt_friend_finale_apex_princess_astrid.jpg",
     "assets/game/cg/events/evt_friend_finale_apex_pres_alexander.jpg",
-    "assets/game/cg/events/evt_friend_finale_apex_elena_von.jpg"
+    "assets/game/cg/events/evt_friend_finale_apex_elena_von.jpg",
+    "./assets/game/cg/events/cg_wedding_estate.jpg",
+    "./assets/game/cg/events/cg_wedding_island.jpg",
+    "./assets/game/cg/events/cg_blueprint_academy.jpg",
+    "./assets/game/cg/events/cg_blueprint_greentech_park.jpg",
+    "./assets/game/cg/events/cg_blueprint_med_foundation.jpg",
+    "./assets/game/cg/events/cg_blueprint_museum.jpg",
+    "./assets/game/cg/events/cg_era_dotcom_boom.jpg",
+    "./assets/game/cg/events/cg_era_2008_crisis.jpg",
+    "./assets/game/cg/events/cg_era_ai_dawn.jpg",
+    "./assets/game/cg/events/cg_era_family_office_summit.jpg",
+    "./assets/game/cg/events/cg_expedition_astrolabe.jpg",
+    "./assets/game/cg/events/cg_expedition_persian_scepter.jpg",
+    "./assets/game/cg/events/cg_expedition_polar_compass.jpg",
+    "./assets/game/cg/events/cg_expedition_golden_library.jpg"
   ],
   "endings_cg": [
     "./assets/game/cg/endings/cg_dave_ending.png",

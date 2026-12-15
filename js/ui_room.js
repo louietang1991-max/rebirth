@@ -7310,7 +7310,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     playSfx('ark_glitch');
     const cgUrl = findManifestFile(gameData.assetsManifest?.events_cg, te.cg || 'evt_life_golden_ending_starlight.png');
     if (visEl && cgUrl) {
-      visEl.innerHTML = `<img class="ending-visual__img" src="${esc(cgUrl)}" alt="零號世界線">`;
+      visEl.innerHTML = `<img class="ending-visual__img" src="${esc(cgUrl)}" alt="零號世界線"><video class="ending-visual__video" autoplay muted loop playsinline preload="metadata" poster="${esc(cgUrl)}"><source src="./assets/game/video/zero_worldline_loop.mp4" type="video/mp4"></video>`;
     }
     if (bodyEl) {
       const branchesHtml = (te.branches || [])

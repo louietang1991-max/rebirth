@@ -526,7 +526,7 @@ export function resolveExpeditionPerilChoice(run, meta, choiceKey, gameData, for
         relicId: relic.id,
         routeId: route.id,
         routeName: route.name,
-        cg: data.config.discoveryCg,
+        cg: route?.discoveryCg || data.config.discoveryCg,
       };
       if (isObj(meta) && !meta.discoveredRelics.includes(relic.id)) {
         meta.discoveredRelics.push(relic.id);

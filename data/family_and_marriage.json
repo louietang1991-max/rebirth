@@ -314,7 +314,7 @@
         "lux_grand_estate"
       ],
       "discountMultiplier": 0.5,
-      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "cg": "./assets/game/cg/events/cg_wedding_estate.jpg",
       "effects": {
         "mood": 50,
         "worldly": 18000,
@@ -333,7 +333,7 @@
         "lux_superyacht"
       ],
       "discountMultiplier": 0.4,
-      "cg": "./assets/game/cg/events/cg_wedding_grand.png",
+      "cg": "./assets/game/cg/events/cg_wedding_island.jpg",
       "effects": {
         "mood": 60,
         "worldly": 45000,

@@ -46,6 +46,7 @@
       "lockCells": 6,
       "terrain": "desert",
       "relicId": "relic_loulan_astrolabe",
+      "discoveryCg": "assets/game/cg/events/cg_expedition_astrolabe.jpg",
       "mitigationLuxuries": [
         {
           "id": "lux_jet",
@@ -81,6 +82,7 @@
       "lockCells": 8,
       "terrain": "glacier",
       "relicId": "relic_kunlun_jade",
+      "discoveryCg": "assets/game/cg/events/cg_expedition_polar_compass.jpg",
       "mitigationLuxuries": [
         {
           "id": "lux_wellness_med_jet",
@@ -151,6 +153,7 @@
       "lockCells": 7,
       "terrain": "tomb",
       "relicId": "relic_persian_scepter",
+      "discoveryCg": "assets/game/cg/events/cg_expedition_persian_scepter.jpg",
       "mitigationLuxuries": [
         {
           "id": "lux_jet",
@@ -181,6 +184,7 @@
       "lockCells": 7,
       "terrain": "pyramid",
       "relicId": "relic_pharaoh_scarab",
+      "discoveryCg": "assets/game/cg/events/cg_expedition_golden_library.jpg",
       "mitigationLuxuries": [
         {
           "id": "lux_wellness_hyperbaric",

@@ -5,6 +5,7 @@
     "color": "gold",
     "triggerAge": 18,
     "title": "網際網路與科技浪潮",
+    "cg": "cg_era_dotcom_boom.jpg",
     "oracleHint": "下一回合，網際網路與科技浪潮將改變世界。",
     "choices": [
       {
@@ -98,6 +99,7 @@
     "color": "gold",
     "triggerAge": 25,
     "title": "全球樓市與次貸風暴",
+    "cg": "cg_era_2008_crisis.jpg",
     "oracleHint": "下一回合，全球樓市與次貸風暴將席捲市場。",
     "choices": [
       {
@@ -167,6 +169,7 @@
     "color": "gold",
     "triggerAge": 32,
     "title": "AI 算力狂潮與泡沫",
+    "cg": "cg_era_ai_dawn.jpg",
     "oracleHint": "下一回合，AI 算力狂潮與泡沫即將出現。",
     "choices": [
       {
@@ -8656,7 +8659,7 @@
     "maxAge": 47,
     "title": "家族辦公室憲章與合夥席位啟幕",
     "description": "踏入四十不惑，你的資產版圖與人脈已不再是一人能獨力承擔的規模。律師與顧問遞來《家族憲章》草案，建議正式設立投資長、健康長與文化策略長三個合夥席位，邀請最信任的伴侶或摯友共同掌舵。",
-    "cg": "evt_life_family_office_deal.png",
+    "cg": "cg_era_family_office_summit.jpg",
     "choices": [
       {
         "id": "charter_co_govern",

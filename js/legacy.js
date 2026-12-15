@@ -503,6 +503,20 @@ const STORY_CG_LABELS = {
   'cg_proposal_sunset.png': { title: '人生大事 · 夕陽求婚', hint: '向深愛戀人於夕陽下求婚成功解鎖。' },
   'cg_wedding_warm.png': { title: '人生大事 · 溫馨婚禮', hint: '舉行甜蜜婚禮儀式解鎖。' },
   'cg_wedding_grand.png': { title: '人生大事 · 盛大婚典', hint: '於高階會場舉行盛大婚典解鎖。' },
+  'cg_wedding_estate.jpg': { title: '人生大事 · 古堡莊園婚禮', hint: '舉辦「私人古堡莊園世紀婚禮」解鎖。' },
+  'cg_wedding_island.jpg': { title: '人生大事 · 海島日落婚禮', hint: '舉辦「私人海島包機夢幻婚禮」解鎖。' },
+  'cg_blueprint_academy.jpg': { title: '傳世藍圖 · 百年家族書院', hint: '於 50 歲後建成「百年思想全集與前沿研究院」解鎖。' },
+  'cg_blueprint_greentech_park.jpg': { title: '傳世藍圖 · 零碳未來園區', hint: '於 50 歲後建成「跨世代產業聯盟憲章」解鎖。' },
+  'cg_blueprint_med_foundation.jpg': { title: '傳世藍圖 · 全球醫研基金會', hint: '於 50 歲後建成「百年永續慈善母基金」解鎖。' },
+  'cg_blueprint_museum.jpg': { title: '傳世藍圖 · 跨世紀藝術館', hint: '於 50 歲後建成「全球人文共榮常設峰會／傳世美術館」解鎖。' },
+  'cg_era_dotcom_boom.jpg': { title: '時代浪潮 · 科網股狂潮', hint: '親歷「網際網路與科技浪潮」時代事件解鎖。' },
+  'cg_era_2008_crisis.jpg': { title: '時代浪潮 · 維港金融風暴夜', hint: '親歷「全球樓市與次貸風暴」時代事件解鎖。' },
+  'cg_era_ai_dawn.jpg': { title: '時代浪潮 · AI 紀元覺醒', hint: '親歷「AI 算力狂潮與泡沫」時代事件解鎖。' },
+  'cg_era_family_office_summit.jpg': { title: '時代浪潮 · 家族辦公室峰會', hint: '觸發「家族辦公室憲章與合夥席位啟幕」解鎖。' },
+  'cg_expedition_astrolabe.jpg': { title: '探險奇觀 · 古道青銅星盤', hint: '完成「絲路樓蘭古道」探險尋獲遺物解鎖。' },
+  'cg_expedition_persian_scepter.jpg': { title: '探險奇觀 · 絲路波斯權杖', hint: '完成「波斯失落王陵」探險尋獲遺物解鎖。' },
+  'cg_expedition_polar_compass.jpg': { title: '探險奇觀 · 極地古羅盤', hint: '完成「崑崙冰川秘境」探險尋獲遺物解鎖。' },
+  'cg_expedition_golden_library.jpg': { title: '探險奇觀 · 失落黃金書庫', hint: '完成「尼羅河隱秘金字塔」探險尋獲遺物解鎖。' },
   'cg_child_birth.png': { title: '家庭時光 · 新生兒誕生', hint: '迎來第一位孩子誕生解鎖。' },
   'cg_child_daily.png': { title: '家庭時光 · 親子日常', hint: '陪伴孩子成長觸發親子事件解鎖。' },
   'cg_child_graduate.png': { title: '家庭時光 · 子女畢業禮', hint: '見證子女完成學業里程碑解鎖。' },
@@ -970,6 +984,7 @@ export const LEGACY_BLUEPRINT_DEFS = [
     ports: { N: 'study_work', E: 'art', S: 'social', W: 'invest_home' },
     maxCompanions: 3,
     energyCost: 10,
+    cg: './assets/game/cg/events/cg_blueprint_academy.jpg',
     rewardWorldly: 8000,
     rewardMood: 15,
     rewardCharity: 2,
@@ -992,6 +1007,7 @@ export const LEGACY_BLUEPRINT_DEFS = [
     ports: { N: 'study_work', E: 'invest_home', S: 'social', W: 'study_work' },
     maxCompanions: 3,
     energyCost: 10,
+    cg: './assets/game/cg/events/cg_blueprint_greentech_park.jpg',
     rewardWorldly: 9000,
     rewardMood: 12,
     rewardCharity: 0,
@@ -1013,6 +1029,7 @@ export const LEGACY_BLUEPRINT_DEFS = [
     ports: { N: 'invest_home', E: 'social', S: 'invest_home', W: 'study_work' },
     maxCompanions: 3,
     energyCost: 10,
+    cg: './assets/game/cg/events/cg_blueprint_med_foundation.jpg',
     rewardWorldly: 8000,
     rewardMood: 16,
     rewardCharity: 10,
@@ -1035,6 +1052,7 @@ export const LEGACY_BLUEPRINT_DEFS = [
     ports: { N: 'social', E: 'art', S: 'study_work', W: 'invest_home' },
     maxCompanions: 3,
     energyCost: 10,
+    cg: './assets/game/cg/events/cg_blueprint_museum.jpg',
     rewardWorldly: 8500,
     rewardMood: 18,
     rewardCharity: 4,
@@ -1057,6 +1075,7 @@ export const LEGACY_BLUEPRINT_DEFS = [
     ports: { N: 'art', E: 'social', S: 'art', W: 'study_work' },
     maxCompanions: 3,
     energyCost: 10,
+    cg: './assets/game/cg/events/cg_blueprint_museum.jpg',
     rewardWorldly: 8500,
     rewardMood: 20,
     rewardCharity: 2,
@@ -1254,6 +1273,7 @@ export function advanceLegacyBlueprintsTurn(run, meta, evaluation = null) {
       if (isObj(meta)) {
         if (!Array.isArray(meta.completedLegacyBlueprints)) meta.completedLegacyBlueprints = [];
         if (!meta.completedLegacyBlueprints.includes(def.id)) meta.completedLegacyBlueprints.push(def.id);
+        if (def.cg) unlockCgInMeta(meta, def.cg);
       }
       run.worldlyScore = Math.round(toNum(run.worldlyScore) + def.rewardWorldly);
       run.mood = Math.min(150, Math.round(toNum(run.mood) + def.rewardMood));

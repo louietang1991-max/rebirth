@@ -617,9 +617,20 @@ body {
 
 #modal-zero-worldline .ending-visual,
 #modal-ark-glitch .event-visual {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--obs-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-subtle);
+}
+
+#modal-zero-worldline .ending-visual__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 /* ==========================================================================
