@@ -8,6 +8,7 @@ import { saveMeta, saveRun, createDefaultMarriageState, createDefaultFamilyArchi
 import { getNpcAttachmentInfo, getDynamicNpcBlockDef, getChildCompanionBlockDefs, canPlaceBlock, rotateShape } from './backpack.js';
 import { formatMoneyShort, getWealthTierInfo, getWeddingTierPricing, getAssignableEstatesForPartners } from './wealth.js';
 import { getCombinedSystemTraitBonuses } from './vitals.js';
+import { unlockCgInMeta } from './legacy.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const toNum = (v) => {
@@ -578,9 +579,21 @@ export function holdWedding(run, meta, npcId, tierId, gameData) {
     gameData
   );
 
+  const spouseSlug = String(npc.id || '').startsWith('golden_npc_')
+    ? String(npc.id).replace('golden_npc_', '')
+    : String(npc.id || '');
+  const spouseWeddingCg = spouseSlug ? `./assets/game/cg/events/evt_wedding_${spouseSlug}.jpg` : null;
+  if (event && spouseWeddingCg) {
+    event.cg = spouseWeddingCg;
+  }
+  if (isObj(meta)) {
+    if (spouseWeddingCg) unlockCgInMeta(meta, spouseWeddingCg);
+    if (pricing?.tier?.cg) unlockCgInMeta(meta, pricing.tier.cg);
+  }
+
   saveRun(run);
   if (isObj(meta)) saveMeta(meta);
-  return { ok: true, pricing, parentsBlessed, spouseBuff, event };
+  return { ok: true, pricing, parentsBlessed, spouseBuff, weddingCg: spouseWeddingCg || pricing?.tier?.cg || null, event };
 }
 
 export function divorceSpouse(run, meta, gameData) {
