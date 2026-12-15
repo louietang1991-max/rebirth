@@ -54,7 +54,7 @@
       "max": 75,
       "label": "專家",
       "badge": "Lv.4 專家",
-      "efficiency": 0.056,
+      "efficiency": 0.072,
       "color": "#d97706"
     },
     {
@@ -62,7 +62,7 @@
       "max": 90,
       "label": "大師",
       "badge": "Lv.5 大師",
-      "efficiency": 0.033,
+      "efficiency": 0.048,
       "color": "#7c3aed"
     },
     {
@@ -70,7 +70,7 @@
       "max": 100,
       "label": "宗師",
       "badge": "Lv.6 宗師",
-      "efficiency": 0.02,
+      "efficiency": 0.032,
       "color": "#dc2626"
     }
   ],

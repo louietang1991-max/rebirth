@@ -7,9 +7,9 @@
   },
   "hardCap": 240,
   "turnEnergyRestore": {
-    "student": 30,
-    "prime": 22,
-    "elder": 18
+    "student": 32,
+    "prime": 26,
+    "elder": 22
   },
   "overloadTax": {
     "minAge": 22,
@@ -79,7 +79,7 @@
     "stabilizeHealthTo": 38
   },
   "ageHealthDecay": [
-    { "minAge": 70, "drain": 6 },
+    { "minAge": 70, "drain": 8 },
     { "minAge": 60, "drain": 4 },
     { "minAge": 45, "drain": 2 }
   ],

@@ -771,6 +771,20 @@ function applyWhole(current, accrued, delta) {
   return { value, acc };
 }
 
+const ATTR_SOFT_CAP = 200;
+
+function scaleAttributeDelta(curVal, rawDelta) {
+  const d = toNum(rawDelta);
+  if (d <= 0) return d;
+  const cur = Math.max(1, toNum(curVal));
+  if (cur >= ATTR_SOFT_CAP) return 0;
+  let factor = 1;
+  if (cur >= 170) factor = 0.1;
+  else if (cur >= 140) factor = 0.25;
+  else if (cur >= 100) factor = 0.5;
+  return Math.min(ATTR_SOFT_CAP - cur, d * factor);
+}
+
 function applyScaled(acc, group, key, raw, scale) {
   if (!isObj(acc)) return;
   if (!isObj(acc[group])) acc[group] = {};
@@ -3388,10 +3402,11 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
     const rebirthMult = peakVal > 0 && curVal < peakVal * (toNum(masteryCfg.rebirthCatchupRatio) || 0.6)
       ? (toNum(masteryCfg.rebirthCatchupMult) || 1.15)
       : 1;
+    const ageStepMomentum = toNum(run.age) >= 55 ? 1.25 : toNum(run.age) >= 35 ? 1.12 : 1;
     const totalMult = Math.min(
       toNum(masteryCfg.maxTotalBoostMult) || 2.6,
       traitMult * borrowMult * artOutputSkillMult * (1 + expertBonus + npcMentor.totalBonus) * rebirthMult
-    ) * effectiveSkillXpMult;
+    ) * effectiveSkillXpMult * ageStepMomentum;
     applySkillGainWithCurve(run, sk, rawPts, totalMult, gameData, meta);
   }
 
@@ -3405,15 +3420,16 @@ function applyTurnCostsAndEffects(run, meta, evaluation, multiplier, traitEffect
     pushLog(run, `【樓蘭星盤・夢中學習】未放學習格仍在夢境中領悟星軌：學習經驗 +${dreamPts}、智力 +${dreamInt}！`, 'rare');
   }
 
-  // 5 維核心屬性結算（已移除廢棄的 4 項性格屬性）
+  // 5 維核心屬性結算（高值 80+ 漸進衰減，封頂 200 防過度膨脹）
   for (const key of Object.keys(acc.attributes)) {
     if (!Number.isFinite(Number(run.attributes[key]))) {
       run.attributes[key] = 10;
     }
     const prev = run.turnRemainders && run.turnRemainders.attributes ? run.turnRemainders.attributes[key] : 0;
-    const done = applyWhole(toNum(run.attributes[key]), prev, acc.attributes[key]);
-    run.attributes[key] = clamp(done.value, 1, 999);
-    if (Math.abs(done.acc) > 0.999) {
+    const scaledDelta = scaleAttributeDelta(run.attributes[key], acc.attributes[key]);
+    const done = applyWhole(toNum(run.attributes[key]), prev, scaledDelta);
+    run.attributes[key] = clamp(done.value, 1, ATTR_SOFT_CAP);
+    if (Math.abs(done.acc) > 0.999 && run.attributes[key] < ATTR_SOFT_CAP) {
       if (!isObj(run.turnRemainders)) run.turnRemainders = {};
       if (!isObj(run.turnRemainders.attributes)) run.turnRemainders.attributes = {};
       run.turnRemainders.attributes[key] = done.acc;
@@ -4792,7 +4808,7 @@ export function checkDeathCrisisAutoSurvival(run, eventObj, meta = null, gameDat
 /* 事件選項結算                                                        */
 /* ------------------------------------------------------------------ */
 
-function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMultiplier = 1) {
+function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMultiplier = 1, opts = {}) {
   if (!isObj(effects)) return;
   const choiceCaps = getStatCaps(run, gameData, traitEffects);
   const maxHealth = choiceCaps.health;
@@ -4800,6 +4816,7 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
   const hasMaBankers = asArray(run.wealth?.staffIds).includes('staff_ma_bankers');
   const maBankerMult = hasMaBankers ? 1.35 : 1;
   const rebirthWindfallMult = isObj(meta) && toNum(meta.runCount) >= 2 ? 1.35 : 1;
+  const firstRunWindfall = Boolean(opts && opts.firstRunWindfall);
 
   const isNarrativeChoice = Boolean(run.narrativeMode || run.originConfig?.narrativeMode);
   for (const key of STAT_KEYS) {
@@ -4807,6 +4824,14 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
     let delta = toNum(effects[key]);
     if (delta > 0 && key === 'money') {
       delta = Math.round(delta * rewardMultiplier * maBankerMult * rebirthWindfallMult);
+      if (firstRunWindfall) {
+        delta = Math.max(1, Math.round(delta * 0.1));
+        pushLog(
+          run,
+          `【初世試水】第 1 周目缺乏前世先知把握，你保守小額試水落袋 +$${delta.toLocaleString('en-US')}（第 2 周目起憑前世記憶重倉可獲 10 倍全額紅利）。`,
+          'system'
+        );
+      }
     } else if (rewardMultiplier > 1 && delta > 0 && key === 'worldlyScore') {
       delta = Math.round(delta * rewardMultiplier);
     } else if (delta > 0 && key === 'mood') {
@@ -4818,7 +4843,8 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
     const mult = toNum(effects.moneyMult);
     if (mult > 1 && toNum(run.money) > 0) {
       const liquiditySmooth = 1 / (1 + toNum(run.money) / 8e11);
-      const effectiveMult = 1 + (mult - 1) * rewardMultiplier * maBankerMult * rebirthWindfallMult * liquiditySmooth;
+      const wfScale = firstRunWindfall ? 0.1 : 1;
+      const effectiveMult = 1 + (mult - 1) * rewardMultiplier * maBankerMult * rebirthWindfallMult * liquiditySmooth * wfScale;
       run.money = Math.min(9.99e13, Math.round(toNum(run.money) * effectiveMult));
     } else if (mult > 0 && mult < 1 && toNum(run.money) > 0) {
       run.money = Math.max(0, Math.round(toNum(run.money) * mult));
@@ -4866,7 +4892,9 @@ function applyChoiceEffects(run, meta, gameData, effects, traitEffects, rewardMu
     for (const rawKey of Object.keys(effects.attributes)) {
       const ak = normalizeAttributeKey(rawKey);
       if (!ak) continue;
-      run.attributes[ak] = clamp(toNum(run.attributes[ak]) + toNum(effects.attributes[rawKey]), 1, 999);
+      const curAttr = toNum(run.attributes[ak]);
+      const adj = scaleAttributeDelta(curAttr, effects.attributes[rawKey]);
+      run.attributes[ak] = clamp(Math.round(curAttr + adj), 1, ATTR_SOFT_CAP);
     }
   }
   if (isObj(effects.skills)) {
@@ -5158,7 +5186,8 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
     !passed && toNum(rawEffects.money) < 0 && toNum(rtChoice.activeBuffs.investShieldTurns) > 0
       ? { ...rawEffects, money: Math.round(toNum(rawEffects.money) * 0.5) }
       : rawEffects;
-  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier);
+  const firstRunWindfall = String(eventObj.id || '').startsWith('windfall_') && toNum(meta?.runCount, 1) < 2;
+  applyChoiceEffects(run, meta, data, effects, traitEffects, rewardMultiplier, { firstRunWindfall });
   if (eventObj.npcId && toNum(effects.affection) !== 0) {
     const stInv = prepareNpcSt(run, eventObj.npcId);
     stInv.affection = clamp(toNum(stInv.affection) + toNum(effects.affection), 0, 100);
@@ -5225,7 +5254,19 @@ export function resolveEventChoice(run, meta, gameData, eventObj, choiceObj, scr
 
   let died = false;
   let generatedLetter = null;
-  if (effects.death === true) {
+  const isNarrativeDeathShield = Boolean(run.narrativeMode || run.originConfig?.narrativeMode);
+  if (effects.death === true && isNarrativeDeathShield) {
+    run.health = Math.max(25, Math.min(toNum(run.health), 35));
+    run.energy = Math.min(toNum(run.energy), 15);
+    if (isObj(run.backpack)) {
+      run.backpack.pendingPenaltyLocks = toNum(run.backpack.pendingPenaltyLocks) + 4;
+    }
+    pushLog(
+      run,
+      `【漫遊敘事庇護 · 奇蹟生還】雖遭遇「${effects.deathReason || eventObj.title || '致命危機'}」，你在漫遊模式庇護下重傷撿回一命（健康調整為 ${run.health}、下回合鎖定 4 格休養）。`,
+      'warning'
+    );
+  } else if (effects.death === true) {
     run.alive = false;
     run.deathReason = effects.deathReason || '突發危機未能生還。';
     died = true;
@@ -5871,10 +5912,17 @@ export function computeEnding(run, meta, gameData) {
     ending = { ...ENDINGS.ending_ordinary, cg: './assets/game/cg/endings/cg_end_quiet_sunset_bench.png' };
   }
 
-  // 若玩家同時達成真結局與家庭和諧，附上溫馨家庭和諧註記並解鎖結局紀錄
+  // 若玩家在達成主／專精結局時也守護了家庭和諧，附上溫馨註記並補收錄該結局紀錄
+  const harmonyResonanceEndings = new Set([
+    'ending_true_ark_navigator',
+    'ending_worldly_emperor',
+    'ending_earth_saved',
+    'ending_philanthropist_dawn',
+    'ending_time_loop_cards',
+  ]);
   if (
     run.alive &&
-    (ending.endingId === 'ending_true_ark_navigator' || String(ending.endingId || '').startsWith('ending_gm_')) &&
+    (harmonyResonanceEndings.has(ending.endingId) || String(ending.endingId || '').startsWith('ending_gm_')) &&
     run.parents &&
     run.parents.reconciled &&
     !run.parents.diedByNeglect &&

@@ -362,7 +362,7 @@ export function canUseOracleFoil(checkResult, difficulty, meta) {
 /* ------------------------------------------------------------------ */
 
 /**
- * 最終判定值 = min(12, floor(sqrt(技能×0.14 + 能力×0.22 + 運氣×0.1) × 2.2)) + bonusFlat + scarBonus + insightBonus + 刮出數字 + (出1減10 / 出20加10)
+ * 最終判定值 = min(12, floor(sqrt(技能×0.14 + 能力×0.22 + 運氣×0.2) × 2.2)) + luckTierBonus + bonusFlat + scarBonus + insightBonus + 刮出數字 + (出1減10 / 出20加10)
  */
 export function calculateCheckResult({
   skillValue = 0,
@@ -373,13 +373,16 @@ export function calculateCheckResult({
   scarBonus = 0,
   insightBonus = 0
 } = {}) {
+  const effLuck = Math.max(0, Number(luckValue) || 0);
   const rawStat =
     Math.max(0, Number(skillValue) || 0) * 0.14 +
     Math.max(0, Number(attrValue) || 0) * 0.22 +
-    Math.max(0, Number(luckValue) || 0) * 0.1;
+    effLuck * 0.2;
   const statBase = Math.min(12, Math.floor(Math.sqrt(rawStat) * 2.2));
+  const luckTierBonus = effLuck >= 60 ? 2 : effLuck >= 35 ? 1 : 0;
   const base =
     statBase +
+    luckTierBonus +
     (Number(bonusFlat) || 0) +
     (Number(scarBonus) || 0) +
     (Number(insightBonus) || 0);

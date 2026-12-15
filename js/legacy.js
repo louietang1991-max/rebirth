@@ -230,7 +230,15 @@ export function selectEndingIdBatchD(run, meta, gameData = null, { allGoldenDone
   if (run?.company?.ipoCompleted && netWorth >= 10000000000) {
     return 'ending_worldly_emperor';
   }
-  // 6. 萬家燈火：父母和解或三代同堂家族圓滿
+  // 6. 大愛慈善家（需 5 次實質慈善行動）
+  if (charityCount >= 5) {
+    return 'ending_philanthropist_dawn';
+  }
+  // 7. 算牌先知：第 3 周目以上裝備超時代遺物且世界線偏移 ≥ 6
+  if (toNum(meta?.runCount, 1) >= 3 && asArray(meta?.equippedEraRelics).length >= 1 && toNum(run?.worldlineDrift, 0) >= 6) {
+    return 'ending_time_loop_cards';
+  }
+  // 8. 萬家燈火：父母和解或三代同堂家族圓滿
   const parentsOk = Boolean(
     !run?.parents?.disabled &&
     run?.parents?.reconciled &&
@@ -240,17 +248,9 @@ export function selectEndingIdBatchD(run, meta, gameData = null, { allGoldenDone
   if (parentsOk) {
     return 'ending_family_harmony';
   }
-  // 7. 大愛慈善家（需 5 次實質慈善行動；順位低於具體成就型結局，避免蓋掉創業／家庭線）
-  if (charityCount >= 5) {
-    return 'ending_philanthropist_dawn';
-  }
-  // 8. 驟雨長街：千金散盡（現金與總資產極低）
+  // 9. 驟雨長街：千金散盡（現金與總資產極低）
   if (netWorth < 1000) {
     return 'ending_bankrupt_rain';
-  }
-  // 9. 算牌先知：第 3 周目以上裝備超時代遺物且世界線偏移 ≥ 6
-  if (toNum(meta?.runCount, 1) >= 3 && asArray(meta?.equippedEraRelics).length >= 1 && toNum(run?.worldlineDrift, 0) >= 6) {
-    return 'ending_time_loop_cards';
   }
   // 10. 松風歸隱：低世俗慾望、高心態、簡樸資產
   if (worldly < WORLDLY_ASCETIC_MAX && mood >= 75 && netWorth < NETWORTH_ASCETIC_MAX) {

@@ -1292,7 +1292,15 @@ body {
   padding: 10px 14px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) and (min-width: 901px) {
+  #modal-backpack .backpack-layout {
+    grid-template-columns: 248px minmax(0, 1fr) 224px;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 900px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3796,7 +3804,7 @@ body {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 900px) {
   #modal-backpack .backpack-layout {
     grid-template-columns: 1fr;
   }
@@ -3805,7 +3813,7 @@ body {
   }
   #modal-backpack .backpack-palette,
   #modal-backpack .backpack-npc-panel {
-    max-height: 44vh;
+    max-height: 54vh;
   }
   #modal-onboarding .prologue-mirror-grid,
   #modal-onboarding .prologue-room-grid,
@@ -3930,6 +3938,17 @@ body {
   #modal-backpack .backpack-palette,
   #modal-backpack .backpack-npc-panel {
     max-height: calc(100dvh - 88px);
+  }
+
+  #modal-backpack .backpack-palette {
+    padding: 5px 7px;
+    gap: 3px;
+  }
+
+  #modal-backpack .palette-tabs .tab-btn,
+  #modal-backpack .palette-cat-btn,
+  #modal-backpack #btn-open-full-tree {
+    padding: 2px 5px;
   }
 }
 

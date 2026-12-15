@@ -235,7 +235,10 @@
       "skills": {
         "study": 3
       },
-      "worldlyScore": 8
+      "worldlyScore": 8,
+      "attributes": {
+        "willpower": 1
+      }
     },
     "desc": "單格填縫自習；相鄰「上課」或「寫功課」學習經驗 +20%。",
     "maxCompanions": 1,
@@ -476,7 +479,8 @@
         "study": 10
       },
       "attributes": {
-        "intelligence": 3
+        "intelligence": 3,
+        "willpower": 1
       },
       "worldlyScore": 85
     },
@@ -518,7 +522,8 @@
       "health": 5,
       "mood": 4,
       "attributes": {
-        "body": 1
+        "body": 1,
+        "willpower": 1
       }
     },
     "desc": "最樸實的免費有氧運動，穩定維持健康與體魄。",
@@ -570,7 +575,8 @@
       "health": 9,
       "mood": 5,
       "attributes": {
-        "body": 2
+        "body": 2,
+        "willpower": 1
       }
     },
     "desc": "三格長條體能訓練；與朋友方塊相鄰等於一起游，好感與成效雙加成！",
@@ -701,7 +707,8 @@
       "mood": 6,
       "attributes": {
         "body": 3,
-        "charisma": 2
+        "charisma": 2,
+        "willpower": 1
       }
     },
     "desc": "高效塑造體魄，體魄 ≥ 18 可擴容至 8×8 時間背包；支援雙人朋友共練。",
@@ -1438,7 +1445,8 @@
         "social": 2
       },
       "attributes": {
-        "charisma": 1
+        "charisma": 1,
+        "luck": 1
       }
     },
     "desc": "2×2 歡樂聚會活動，相鄰朋友方塊好感度 +30%、成效 +20%。",
@@ -1694,7 +1702,8 @@
         "social": 5
       },
       "attributes": {
-        "charisma": 1
+        "charisma": 1,
+        "luck": 1
       },
       "worldlyScore": 8
     },
@@ -1862,7 +1871,8 @@
       "health": 4,
       "mood": 8,
       "attributes": {
-        "body": 1
+        "body": 1,
+        "luck": 1
       }
     },
     "desc": "親近自然的免費起步（行山 → 露營 → 國內短旅 → 海外自由行），可與朋友結伴。",
@@ -1976,7 +1986,8 @@
     "effects": {
       "mood": 20,
       "attributes": {
-        "charisma": 2
+        "charisma": 2,
+        "luck": 1
       }
     },
     "desc": "2×2 跨城放鬆之旅，與朋友同行會成為難忘的人生回憶。",
@@ -2038,7 +2049,8 @@
       "mood": 28,
       "attributes": {
         "charisma": 3,
-        "intelligence": 2
+        "intelligence": 2,
+        "luck": 2
       }
     },
     "desc": "T 形深度環遊體驗！放棄賺錢也要帶重視的人去看看世界。",
@@ -2243,7 +2255,8 @@
       },
       "attributes": {
         "charisma": 2,
-        "willpower": 1
+        "willpower": 1,
+        "luck": 1
       },
       "charityCount": 1
     },
@@ -3144,7 +3157,10 @@
         "social": 4
       },
       "worldlyScore": 30,
-      "charityCount": 1
+      "charityCount": 1,
+      "attributes": {
+        "luck": 1
+      }
     },
     "checkSkill": "social",
     "checkAttr": "charisma",
