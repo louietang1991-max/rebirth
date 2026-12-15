@@ -3512,6 +3512,60 @@ async function runTests() {
         true,
         '右側親友卡應有頭像、陪伴方塊縮圖、詞條資訊且依好感由高至低排序'
       );
+
+      // 24g. 輕鬆行程表模式切換、點擊加入活動與親友搭檔、切回經典背包
+      await cdp.click('#palette-cat-tabs [data-bp-cat="all"]');
+      await sleep(120);
+      await cdp.click('#bp-mode-toggle [data-schedule-mode="list"]');
+      await sleep(180);
+      const listSwitchCheck = await cdp.eval(`
+        const modal = document.getElementById('modal-backpack');
+        const listView = document.getElementById('backpack-list-view');
+        const gridWrap = modal?.querySelector('.grid-wrap');
+        return {
+          hasClass: Boolean(modal?.classList.contains('is-list-mode')),
+          listVisible: Boolean(listView && !listView.hidden),
+          gridHidden: Boolean(gridWrap && gridWrap.hidden),
+          cardsCount: listView?.querySelectorAll('.bp-list-card').length || 0,
+        };
+      `);
+      assert.equal(listSwitchCheck.hasClass && listSwitchCheck.listVisible && listSwitchCheck.gridHidden, true, `應切換至輕鬆行程表模式並隱藏網格：${JSON.stringify(listSwitchCheck)}`);
+
+      const targetActSel = await cdp.eval(`
+        const preferred = document.querySelector('#block-palette .palette-item[data-kind="activity"][data-id="vanilla_act_cafe"]')
+          || document.querySelector('#block-palette .palette-item[data-kind="activity"][data-id="vanilla_act_self_study"]')
+          || document.querySelector('#block-palette .palette-item[data-kind="activity"]');
+        return preferred ? preferred.dataset.id : null;
+      `);
+      assert.ok(targetActSel, '左欄應有可用活動方塊供輕鬆行程表點擊加入');
+      await cdp.click(`#block-palette .palette-item[data-kind="activity"][data-id="${targetActSel}"]`);
+      await sleep(180);
+      await cdp.click('#backpack-npc-list .bp-npc-card[data-kind="npc"]');
+      await sleep(180);
+
+      const listScheduleCheck = await cdp.eval(`
+        const ev = window.RebirthLife.actions.evaluateBackpack();
+        const cap = window.RebirthLife.actions.getListModeCapacity();
+        const chips = document.querySelectorAll('#backpack-list-view .bp-list-comp-chip').length;
+        const capTxt = document.querySelector('#backpack-list-view .bp-list-cap__nums')?.textContent || '';
+        return { activeLinks: (ev.activeLinks || []).length, usedCells: cap.usedCells, chips, capTxt };
+      `);
+      assert.ok(listScheduleCheck.usedCells > 0 && listScheduleCheck.activeLinks >= 1 && listScheduleCheck.chips >= 1, `輕鬆行程表點擊活動與親友應正確計格並搭檔連攜：${JSON.stringify(listScheduleCheck)}`);
+
+      await cdp.click('#bp-mode-toggle [data-schedule-mode="backpack"]');
+      await sleep(180);
+      const backToGridCheck = await cdp.eval(`
+        const modal = document.getElementById('modal-backpack');
+        const listView = document.getElementById('backpack-list-view');
+        const gridWrap = modal?.querySelector('.grid-wrap');
+        return {
+          hasClass: Boolean(modal?.classList.contains('is-list-mode')),
+          listHidden: Boolean(listView && listView.hidden),
+          gridVisible: Boolean(gridWrap && !gridWrap.hidden),
+        };
+      `);
+      assert.equal(!backToGridCheck.hasClass && backToGridCheck.listHidden && backToGridCheck.gridVisible, true, `應可切回經典時間背包模式：${JSON.stringify(backToGridCheck)}`);
+
       await cdp.click('[data-close="backpack"]');
       await sleep(160);
 

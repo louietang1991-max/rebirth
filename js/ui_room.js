@@ -651,7 +651,12 @@ export function initRoomUI({ getState, gameData, actions }) {
     npcPortFilter: 'all', // 補強 B：插頭顏色篩選
     npcEventFilter: false, // 補強 B：僅顯示當前可觸發事件
     npcRenderLimit: 24, // 補強 B：聯絡簿分批渲染上限
+    openCompanionPickerActId: null, // 輕鬆行程表模式：目前展開邀親友選單的活動 instanceId
   };
+
+  function isListScheduleMode() {
+    return typeof actions.getScheduleMode === 'function' && actions.getScheduleMode() === 'list';
+  }
 
   function getLiveNpcBlockDef(npc) {
     if (!npc) return null;
@@ -2696,10 +2701,14 @@ export function initRoomUI({ getState, gameData, actions }) {
       }
       btn.addEventListener('click', (e) => {
         if (e.target && e.target.closest && e.target.closest('[data-rot-btn]')) return;
+        if (isListScheduleMode()) {
+          handleListModePaletteClick(btn);
+          return;
+        }
         if (bpPointerDnd && bpPointerDnd.shouldSuppressClick()) return;
         selectBrush(buildBrushFromPaletteBtn(btn));
       });
-      if (bpPointerDnd) {
+      if (bpPointerDnd && !isListScheduleMode()) {
         bpPointerDnd.bindPaletteItem(btn);
       }
     }
@@ -3046,10 +3055,14 @@ export function initRoomUI({ getState, gameData, actions }) {
       }
       btn.addEventListener('click', (e) => {
         if (e.target && e.target.closest && (e.target.closest('[data-rot-btn]') || e.target.closest('[data-bp-borrow-npc]'))) return;
+        if (isListScheduleMode()) {
+          handleListModePaletteClick(btn);
+          return;
+        }
         if (bpPointerDnd && bpPointerDnd.shouldSuppressClick()) return;
         selectBrush(buildBrushFromPaletteBtn(btn));
       });
-      if (bpPointerDnd) {
+      if (bpPointerDnd && !isListScheduleMode()) {
         bpPointerDnd.bindPaletteItem(btn);
       }
     }
@@ -4333,11 +4346,364 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
   }
 
+  function arePortsCompatibleForList(actKind, actId, npcKind, npcId, runAge) {
+    if (num(runAge, 6) < 13) return true;
+    if (typeof actions.getBlockPortInfo !== 'function') return true;
+    const actPorts = actions.getBlockPortInfo(actKind, actId, 0)?.rotatedPorts || {};
+    const npcPorts = actions.getBlockPortInfo(npcKind, npcId, 0)?.rotatedPorts || {};
+    const actTypes = ['N', 'E', 'S', 'W'].map((d) => actPorts[d]).filter(Boolean);
+    const npcTypes = ['N', 'E', 'S', 'W'].map((d) => npcPorts[d]).filter(Boolean);
+    return actTypes.some((a) => npcTypes.some((b) => a === b || a === 'omni' || b === 'omni'));
+  }
+
+  function autoPickCompatibleActForList(npcKind, npcId) {
+    const { run } = state();
+    const placed = Array.isArray(run?.backpack?.placedBlocks) ? run.backpack.placedBlocks : [];
+    const acts = placed.filter((b) => b && !b.isNpcBlock);
+    const orderedActs = [];
+    if (ui.openCompanionPickerActId) {
+      const picked = acts.find((a) => a.instanceId === ui.openCompanionPickerActId);
+      if (picked) orderedActs.push(picked);
+    }
+    for (const a of acts) {
+      if (!orderedActs.includes(a) && !a.isMandatory) orderedActs.push(a);
+    }
+    for (const a of acts) {
+      if (!orderedActs.includes(a)) orderedActs.push(a);
+    }
+    for (const act of orderedActs) {
+      const actPortInfo = typeof actions.getBlockPortInfo === 'function'
+        ? actions.getBlockPortInfo('activity', act.activityId, 0)
+        : { maxCompanions: 1 };
+      const maxComp = num(actPortInfo.maxCompanions, 1);
+      if (maxComp <= 0) continue;
+      const curPaired = placed.filter((b) => b && b.isNpcBlock && b.pairedActivityInstanceId === act.instanceId).length;
+      if (curPaired >= maxComp) continue;
+      if (arePortsCompatibleForList('activity', act.activityId, npcKind, npcId, run?.age)) {
+        return act;
+      }
+    }
+    return null;
+  }
+
+  function handleListModePaletteClick(btn) {
+    if (typeof actions.addBlockListMode !== 'function') return;
+    const kind = btn.dataset.kind;
+    const id = btn.dataset.id;
+    if (!kind || !id) return;
+    let spec = null;
+    let autoAct = null;
+    if (kind === 'child') {
+      autoAct = autoPickCompatibleActForList('child', id);
+      spec = { isNpcBlock: true, isChildBlock: true, childId: id, pairedActivityInstanceId: autoAct ? autoAct.instanceId : null };
+    } else if (kind === 'npc') {
+      autoAct = autoPickCompatibleActForList('npc', id);
+      spec = { isNpcBlock: true, npcId: id, pairedActivityInstanceId: autoAct ? autoAct.instanceId : null };
+    } else {
+      spec = { activityId: id };
+    }
+    const res = actions.addBlockListMode(spec);
+    if (!res || !res.ok) {
+      toast(res?.reason || '無法加入行程', 'warn');
+      return;
+    }
+    playSfx('block_place');
+    const info = buildBrushFromPlacedBlock(res.block.instanceId);
+    const cells = (res.block.shape || [[1]]).flat().filter((v) => v === 1).length || 1;
+    if (autoAct && res.pairedActivityInstanceId) {
+      const actInfo = buildBrushFromPlacedBlock(autoAct.instanceId);
+      toast(`✨ 已將「${info?.name || id}」加入並搭檔「${actInfo?.name || '活動'}」（＋${cells} 格）`, 'gold');
+    } else {
+      toast(`已加入「${info?.name || id}」（佔 ${cells} 格）`, 'info');
+    }
+    renderBackpackModal();
+  }
+
+  function renderBackpackListView() {
+    const view = document.getElementById('backpack-list-view');
+    if (!view) return;
+    const { run } = state();
+    const cap = typeof actions.getListModeCapacity === 'function'
+      ? actions.getListModeCapacity()
+      : { gridSize: '7x7', totalCells: 49, lockedCount: 0, availableCells: 49, usedCells: 0, remainingCells: 49 };
+    const ev = actions.evaluateBackpack();
+    const activeLinks = ev.activeLinks || [];
+    const placed = Array.isArray(run?.backpack?.placedBlocks) ? run.backpack.placedBlocks.filter(Boolean) : [];
+    const activities = placed.filter((b) => !b.isNpcBlock);
+    const npcs = placed.filter((b) => b.isNpcBlock);
+
+    const headMeta = document.getElementById('backpack-head-meta');
+    if (headMeta) {
+      const st = STAGE_META[run.stage] || STAGE_META.student;
+      headMeta.textContent = `${st.label} · 輕鬆行程表 · 已用 ${cap.usedCells}/${cap.availableCells} 格 · 連攜 ${activeLinks.length} 條 · 盤纏 $${num(run.money)}`;
+    }
+    const hint = document.getElementById('backpack-brush-hint');
+    if (hint) {
+      hint.textContent = '📋 輕鬆行程表模式：點擊左側活動或右側親友即可加入，免去拼格與旋轉';
+    }
+    const statusEl = document.getElementById('backpack-status');
+    if (statusEl) {
+      statusEl.textContent = `剩餘 ${cap.remainingCells} 格可用`;
+    }
+
+    const countShapeCells = (shape) => (Array.isArray(shape) ? shape.flat().filter((v) => v === 1).length || 1 : 1);
+    const pct = Math.min(100, Math.round((cap.usedCells / Math.max(1, cap.availableCells)) * 100));
+    const isFull = cap.remainingCells === 0;
+    const ageNow = num(run?.age, 6);
+
+    const metNpcs = (gameData.npcs || []).filter((n) => {
+      const st = run.npcState && run.npcState[n.id];
+      return st && st.met && !st.deceased && (n.deadlineAge === undefined || ageNow <= num(n.deadlineAge));
+    });
+    const childBlocks = typeof actions.getChildCompanionBlockDefs === 'function'
+      ? actions.getChildCompanionBlockDefs()
+      : [];
+    const placedNpcIds = new Set(npcs.filter((b) => !b.isChildBlock && b.npcId).map((b) => b.npcId));
+    const placedChildIds = new Set(npcs.filter((b) => b.isChildBlock && b.childId).map((b) => b.childId));
+
+    const actIdSet = new Set(activities.map((a) => a.instanceId));
+    const soloNpcs = npcs.filter((n) => !n.pairedActivityInstanceId || !actIdSet.has(n.pairedActivityInstanceId));
+
+    const actCardsHtml = activities.map((act) => {
+      const info = buildBrushFromPlacedBlock(act.instanceId) || { name: act.activityId, cost: {}, shape: act.shape };
+      const actCells = countShapeCells(act.shape || info.shape);
+      const actDef = (gameData.activities || []).find((a) => a.id === act.activityId) || null;
+      const effCost = act.isMandatory && actDef && typeof actions.outsourceMandatory === 'function'
+        ? (num(run.skills?.work) >= 60 ? 0 : num(actDef.outsourceCost))
+        : 0;
+      const canOutsource = Boolean(act.isMandatory && actDef && actDef.canOutsource !== false);
+      const portInfo = typeof actions.getBlockPortInfo === 'function'
+        ? actions.getBlockPortInfo('activity', act.activityId, 0)
+        : { rotatedPorts: {}, maxCompanions: 1 };
+      const maxComp = num(portInfo.maxCompanions, 1);
+      const pTags = formatPortTagsHtml(portInfo.rotatedPorts, maxComp, false);
+      const pairedHere = npcs.filter((n) => n.pairedActivityInstanceId === act.instanceId);
+      const pickerOpen = ui.openCompanionPickerActId === act.instanceId;
+
+      const rightAction = act.isMandatory
+        ? (canOutsource
+            ? `<button class="px-btn px-btn--tiny px-btn--accent" type="button" data-list-outsource="${esc(act.activityId)}">外判 ($${effCost})</button>`
+            : '<span class="px-tag">固定責任</span>')
+        : `<button class="px-btn px-btn--tiny" type="button" data-list-remove="${esc(act.instanceId)}">移除</button>`;
+
+      const pairedChipsHtml = pairedHere.map((nBlock) => {
+        const nInfo = buildBrushFromPlacedBlock(nBlock.instanceId) || { name: nBlock.npcId || nBlock.childId };
+        const nCells = countShapeCells(nBlock.shape);
+        return `
+          <span class="bp-list-comp-chip">
+            <span>🤝 ${esc(nInfo.name)} (${nCells}格)</span>
+            <button class="bp-list-comp-chip__unpair" type="button" data-list-unpair="${esc(nBlock.instanceId)}" title="取消搭檔（保留單獨陪伴）" aria-label="取消搭檔">×</button>
+          </span>
+        `;
+      }).join('');
+
+      let pickerHtml = '';
+      if (pickerOpen && maxComp > 0 && pairedHere.length < maxComp) {
+        const opts = [];
+        for (const sn of soloNpcs) {
+          const snInfo = buildBrushFromPlacedBlock(sn.instanceId) || { name: sn.npcId };
+          const nKind = sn.isChildBlock ? 'child' : 'npc';
+          const nId = sn.isChildBlock ? sn.childId : sn.npcId;
+          const compat = arePortsCompatibleForList('activity', act.activityId, nKind, nId, ageNow);
+          opts.push(`
+            <button class="bp-list-picker__opt" type="button" data-list-pair-existing="${esc(sn.instanceId)}" data-target-act="${esc(act.instanceId)}" ${compat ? '' : 'disabled title="13 歲後興趣色系不合"'}>
+              <span>🔗 ${esc(snInfo.name)}（場上指派）</span>
+            </button>
+          `);
+        }
+        for (const npc of metNpcs) {
+          if (placedNpcIds.has(npc.id)) continue;
+          const def = getLiveNpcBlockDef(npc);
+          const nCells = countShapeCells(def?.shape);
+          const compat = arePortsCompatibleForList('activity', act.activityId, 'npc', npc.id, ageNow);
+          const hasSpace = nCells <= cap.remainingCells;
+          const reason = !compat ? '色系不合' : (!hasSpace ? '剩餘格數不足' : '');
+          opts.push(`
+            <button class="bp-list-picker__opt" type="button" data-list-add-pair-kind="npc" data-list-add-pair-id="${esc(npc.id)}" data-target-act="${esc(act.instanceId)}" ${compat && hasSpace ? '' : `disabled title="${esc(reason)}"`}>
+              <span>＋ ${esc(npc.name)} (${nCells}格)${reason ? ` · ${reason}` : ''}</span>
+            </button>
+          `);
+        }
+        for (const cDef of childBlocks) {
+          if (placedChildIds.has(cDef.childId)) continue;
+          const cCells = countShapeCells(cDef.shape);
+          const hasSpace = cCells <= cap.remainingCells;
+          opts.push(`
+            <button class="bp-list-picker__opt" type="button" data-list-add-pair-kind="child" data-list-add-pair-id="${esc(cDef.childId)}" data-target-act="${esc(act.instanceId)}" ${hasSpace ? '' : 'disabled title="剩餘格數不足"'}>
+              <span>＋ ${esc(cDef.name)} (${cCells}格)${hasSpace ? '' : ' · 格數不足'}</span>
+            </button>
+          `);
+        }
+        pickerHtml = `
+          <div class="bp-list-picker">
+            ${opts.length > 0 ? opts.join('') : '<span class="bp-list-comp-lbl">目前無可邀請的同色或已結識親友（先認識更多人物吧！）</span>'}
+          </div>
+        `;
+      }
+
+      const companionsHtml = maxComp <= 0
+        ? '<div class="bp-list-card__companions"><span class="bp-list-comp-lbl">🧘 獨處活動（不可搭檔）</span></div>'
+        : `
+          <div class="bp-list-card__companions">
+            <span class="bp-list-comp-lbl">👥 搭檔 ${pairedHere.length}/${maxComp}：</span>
+            ${pairedChipsHtml}
+            ${pairedHere.length < maxComp ? `<button class="px-btn px-btn--tiny px-btn--gold" type="button" data-list-toggle-picker="${esc(act.instanceId)}">${pickerOpen ? '收起名單' : '＋ 邀親友搭檔'}</button>` : ''}
+          </div>
+          ${pickerHtml}
+        `;
+
+      return `
+        <article class="bp-list-card${act.isMandatory ? ' is-mandatory' : ''}">
+          <div class="bp-list-card__head">
+            <div class="bp-list-card__title-wrap">
+              <span class="bp-list-card__name">${act.isMandatory ? '🔒 ' : ''}${esc(info.name)}</span>
+              <span class="bp-list-card__cells">佔 ${actCells} 格</span>
+              ${pTags ? `<span class="port-tag-row">${pTags}</span>` : ''}
+            </div>
+            ${rightAction}
+          </div>
+          <div class="bp-list-card__meta">
+            <span>消耗：${esc(formatCostText(info.cost))}</span>
+          </div>
+          ${companionsHtml}
+        </article>
+      `;
+    }).join('');
+
+    const soloHtml = soloNpcs.length > 0
+      ? `
+        <section class="bp-list-solo">
+          <div class="bp-list-solo__head">🙋 單獨陪伴親友（尚未指定活動搭檔，結算時只計基礎陪伴）</div>
+          ${soloNpcs.map((sn) => {
+            const snInfo = buildBrushFromPlacedBlock(sn.instanceId) || { name: sn.npcId || sn.childId };
+            const nCells = countShapeCells(sn.shape);
+            const nKind = sn.isChildBlock ? 'child' : 'npc';
+            const nId = sn.isChildBlock ? sn.childId : sn.npcId;
+            const availAct = activities.find((a) => {
+              const pInfo = typeof actions.getBlockPortInfo === 'function' ? actions.getBlockPortInfo('activity', a.activityId, 0) : { maxCompanions: 1 };
+              const mx = num(pInfo.maxCompanions, 1);
+              const cur = npcs.filter((x) => x.pairedActivityInstanceId === a.instanceId).length;
+              return mx > 0 && cur < mx && arePortsCompatibleForList('activity', a.activityId, nKind, nId, ageNow);
+            });
+            const availInfo = availAct ? buildBrushFromPlacedBlock(availAct.instanceId) : null;
+            return `
+              <div class="bp-list-solo__row">
+                <span>${esc(snInfo.name)}（佔 ${nCells} 格）</span>
+                <div class="foot-actions">
+                  ${availAct ? `<button class="px-btn px-btn--tiny px-btn--gold" type="button" data-list-pair-existing="${esc(sn.instanceId)}" data-target-act="${esc(availAct.instanceId)}">🔗 搭檔「${esc(availInfo?.name || '活動')}」</button>` : ''}
+                  <button class="px-btn px-btn--tiny" type="button" data-list-remove="${esc(sn.instanceId)}">移除</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+      `
+      : '';
+
+    view.innerHTML = `
+      <div class="bp-list-cap">
+        <div class="bp-list-cap__top">
+          <strong>📅 本回時間格數預算（${esc(cap.gridSize)} 規模）</strong>
+          <span class="bp-list-cap__nums">${cap.usedCells} / ${cap.availableCells} 格（剩餘 ${cap.remainingCells} 格）</span>
+        </div>
+        <div class="bp-list-cap__bar"><div class="bp-list-cap__fill${isFull ? ' is-full' : ''}" style="width:${pct}%"></div></div>
+        <div class="bp-list-cap__sub">
+          ${cap.lockedCount > 0 ? `已扣除老化／遠征／病變鎖格 ${cap.lockedCount} 格 · ` : ''}${ageNow < 13 ? '🌱 童年期（6–12 歲）：搭檔不限色系皆可連攜！' : '🎨 13 歲起：須與親友喜好色相符（或休閒百搭）才能發動雙倍連攜。'}
+        </div>
+      </div>
+      ${activities.length > 0 ? `<div class="bp-list-cards">${actCardsHtml}</div>` : '<div class="bp-list-empty">尚未安排活動，點擊左側「可用方塊」即可直接加入行程表！</div>'}
+      ${soloHtml}
+    `;
+
+    for (const btn of view.querySelectorAll('[data-list-remove]')) {
+      btn.addEventListener('click', () => {
+        const res = actions.removeBlock(btn.dataset.listRemove);
+        if (!res?.ok) toast(res?.reason || '無法移除', 'warn');
+        else playSfx('click');
+        renderBackpackModal();
+      });
+    }
+    for (const btn of view.querySelectorAll('[data-list-outsource]')) {
+      btn.addEventListener('click', () => {
+        const res = actions.outsourceMandatory(btn.dataset.listOutsource);
+        if (!res?.ok) toast(res?.reason || '外判失敗', 'error');
+        else toast(`已花費 $${res.cost} 外判強制活動！`, 'success');
+        refreshMainView();
+        renderBackpackModal();
+      });
+    }
+    for (const btn of view.querySelectorAll('[data-list-unpair]')) {
+      btn.addEventListener('click', () => {
+        const res = typeof actions.setNpcPairedActivity === 'function'
+          ? actions.setNpcPairedActivity(btn.dataset.listUnpair, null)
+          : { ok: false };
+        if (res?.ok) playSfx('click');
+        renderBackpackModal();
+      });
+    }
+    for (const btn of view.querySelectorAll('[data-list-toggle-picker]')) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.listTogglePicker;
+        ui.openCompanionPickerActId = ui.openCompanionPickerActId === id ? null : id;
+        renderBackpackListView();
+      });
+    }
+    for (const btn of view.querySelectorAll('[data-list-pair-existing]')) {
+      btn.addEventListener('click', () => {
+        const npcInstId = btn.dataset.listPairExisting;
+        const targetActId = btn.dataset.targetAct;
+        const res = typeof actions.setNpcPairedActivity === 'function'
+          ? actions.setNpcPairedActivity(npcInstId, targetActId)
+          : { ok: false };
+        if (!res?.ok) toast(res?.reason || '無法搭檔', 'warn');
+        else playSfx('block_place');
+        ui.openCompanionPickerActId = null;
+        renderBackpackModal();
+      });
+    }
+    for (const btn of view.querySelectorAll('[data-list-add-pair-kind]')) {
+      btn.addEventListener('click', () => {
+        if (typeof actions.addBlockListMode !== 'function') return;
+        const k = btn.dataset.listAddPairKind;
+        const id = btn.dataset.listAddPairId;
+        const targetActId = btn.dataset.targetAct;
+        const spec = k === 'child'
+          ? { isNpcBlock: true, isChildBlock: true, childId: id, pairedActivityInstanceId: targetActId }
+          : { isNpcBlock: true, npcId: id, pairedActivityInstanceId: targetActId };
+        const res = actions.addBlockListMode(spec);
+        if (!res?.ok) {
+          toast(res?.reason || '無法加入搭檔', 'warn');
+          return;
+        }
+        playSfx('block_place');
+        ui.openCompanionPickerActId = null;
+        renderBackpackModal();
+      });
+    }
+  }
+
   function renderBackpackModal() {
+    const listMode = isListScheduleMode();
+    const modal = document.getElementById('modal-backpack');
+    if (modal) modal.classList.toggle('is-list-mode', listMode);
+    for (const btn of document.querySelectorAll('#bp-mode-toggle [data-schedule-mode]')) {
+      const active = (btn.dataset.scheduleMode === 'list') === listMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    const gridWrap = document.querySelector('#modal-backpack .grid-wrap');
+    const listView = document.getElementById('backpack-list-view');
+    if (gridWrap) gridWrap.hidden = listMode;
+    if (listView) listView.hidden = !listMode;
+
     renderBackpackPalette();
     renderBackpackNpcPanel();
     renderBrushInfo();
-    renderBackpackGrid();
+    if (listMode) {
+      renderBackpackListView();
+    } else {
+      renderBackpackGrid();
+    }
     renderBackpackSummary();
     renderPortLegendMode();
     if (bpPresetsUI) bpPresetsUI.renderPresetBar();
@@ -8440,6 +8806,27 @@ export function initRoomUI({ getState, gameData, actions }) {
   });
 
   // 背包按鈕
+  for (const modeBtn of document.querySelectorAll('#bp-mode-toggle [data-schedule-mode]')) {
+    modeBtn.addEventListener('click', () => {
+      if (typeof actions.setScheduleMode !== 'function') return;
+      const targetMode = modeBtn.dataset.scheduleMode === 'list' ? 'list' : 'backpack';
+      const curMode = isListScheduleMode() ? 'list' : 'backpack';
+      if (targetMode === curMode) return;
+      const res = actions.setScheduleMode(targetMode);
+      ui.openCompanionPickerActId = null;
+      ui.brush = null;
+      ui.selectedPlacedInstance = null;
+      playSfx('click');
+      renderBackpackModal();
+      if (targetMode === 'list') {
+        toast('已切換為「📋 輕鬆行程表」：點選活動與親友即可加入（免拼格）', 'info');
+      } else if (res && res.droppedCount > 0) {
+        toast(`已切回「🧩 經典背包」；有 ${res.droppedCount} 個方塊因形狀拼不進空格已退回（${res.droppedNames.join('、')}）`, 'warn');
+      } else {
+        toast('已切回「🧩 經典時間背包」拼圖模式！', 'info');
+      }
+    });
+  }
   document.getElementById('btn-rotate')?.addEventListener('click', rotateCurrentBrush);
   document.getElementById('btn-apply-last')?.addEventListener('click', () => {
     const res = actions.applyLastLayout();
@@ -8653,7 +9040,7 @@ export function initRoomUI({ getState, gameData, actions }) {
         } else if (act === 'open_backpack_npc') {
           if (experienceUI) experienceUI.walkPlayerToObject('desk');
           ui.paletteTab = 'available';
-          ui.paletteCat = 'npc';
+          ui.paletteCat = 'all';
           openModal('backpack');
           if (onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
             onboardingUI.notifyTutorialAction('open_npc_cat');
@@ -8664,7 +9051,7 @@ export function initRoomUI({ getState, gameData, actions }) {
           renderBackpackPalette();
         } else if (act === 'switch_cat_npc') {
           ui.paletteTab = 'available';
-          ui.paletteCat = 'npc';
+          ui.paletteCat = 'all';
           renderBackpackPalette();
           if (onboardingUI && typeof onboardingUI.notifyTutorialAction === 'function') {
             onboardingUI.notifyTutorialAction('open_npc_cat');

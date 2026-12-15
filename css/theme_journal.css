@@ -4138,3 +4138,366 @@ body {
 
 
 
+
+/* ==========================================================================
+   輕鬆行程表模式（🧩 經典背包 ⇄ 📋 輕鬆行程表）
+   ========================================================================== */
+
+.bp-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.bp-mode-toggle__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.bp-mode-toggle__btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+}
+
+.bp-mode-toggle__btn.is-active {
+  background: var(--accent);
+  color: var(--ink-inverse);
+  border-color: var(--accent-strong);
+  box-shadow: var(--shadow-subtle);
+}
+
+#modal-backpack.is-list-mode .grid-wrap,
+#modal-backpack.is-list-mode #port-legend-bar,
+#modal-backpack.is-list-mode #bp-float-bar,
+#modal-backpack.is-list-mode .palette-item__rot {
+  display: none;
+}
+
+.bp-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-surface-muted);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  min-height: 280px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.bp-list-view[hidden] {
+  display: none;
+}
+
+.bp-list-cap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-list-cap__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+.bp-list-cap__nums {
+  font-weight: 800;
+  font-size: var(--fs-caption);
+  color: var(--accent-strong);
+}
+
+.bp-list-cap__bar {
+  width: 100%;
+  height: 9px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bp-list-cap__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.bp-list-cap__fill.is-full {
+  background: var(--state-good);
+}
+
+.bp-list-cap__sub {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.bp-list-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-list-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 9px 11px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bp-list-card.is-mandatory {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.bp-list-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bp-list-card__title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bp-list-card__name {
+  font-weight: 800;
+  font-size: var(--fs-body);
+  color: var(--ink-primary);
+}
+
+.bp-list-card__cells {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  color: var(--ink-secondary);
+}
+
+.bp-list-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+.bp-list-card__companions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-line);
+}
+
+.bp-list-comp-lbl {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.bp-list-comp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.bp-list-comp-chip__unpair {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: var(--fs-caption);
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.bp-list-comp-chip__unpair:hover {
+  color: var(--state-bad);
+}
+
+.bp-list-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+.bp-list-picker__opt {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bp-list-picker__opt:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.bp-list-picker__opt:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.bp-list-solo {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-list-solo__head {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.bp-list-solo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+}
+
+.bp-list-empty {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: var(--fs-body);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-line);
+  border-radius: var(--radius-md);
+}
+
+/* 開局設定：排程方式二選一 */
+.prologue-schedule-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+}
+
+.prologue-schedule-box__head {
+  font-size: var(--fs-caption);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.prologue-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prologue-schedule-card {
+  appearance: none;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prologue-schedule-card strong {
+  font-size: var(--fs-body);
+}
+
+.prologue-schedule-card span {
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.prologue-schedule-card.is-selected {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-subtle);
+}
+
+@media (max-width: 780px) {
+  .bp-mode-toggle {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .prologue-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+}

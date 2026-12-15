@@ -310,6 +310,21 @@ export function getActivityMaxCompanions(actOrDef, gameData = null) {
   return 1;
 }
 
+/** 計算兩個插頭表是否有色系接通（童年 simpleAdjacency=true 時不限色直接連攜） */
+export function matchPortTypes(actPorts, npcPorts, simpleAdjacency = false) {
+  if (simpleAdjacency) return 'omni';
+  const actTypes = [...new Set(DIRS.map((d) => actPorts && actPorts[d]).filter(Boolean))];
+  const npcTypes = [...new Set(DIRS.map((d) => npcPorts && npcPorts[d]).filter(Boolean))];
+  for (const a of actTypes) {
+    for (const b of npcTypes) {
+      if (isPortCompatible(a, b)) {
+        return a === 'omni' ? b : a;
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * 3. 檢查活動方塊 A 與 NPC 方塊 B 的貼合邊是否成功對接
  *    支援傳入 { cells: [[r,c], ...] } 或標準 placedBlock ({ shape, r, c })。
@@ -337,21 +352,7 @@ export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts, opts 
     return { connected: false, edge: null, edges: [], sharedEdgeCount: 0, distinctSidesCount: 0, matchedPort: null };
   }
 
-  let matchedPort = null;
-  if (simpleAdjacency) {
-    matchedPort = 'omni';
-  } else {
-    const actTypes = [...new Set(DIRS.map((d) => actPorts && actPorts[d]).filter(Boolean))];
-    const npcTypes = [...new Set(DIRS.map((d) => npcPorts && npcPorts[d]).filter(Boolean))];
-    outer: for (const a of actTypes) {
-      for (const b of npcTypes) {
-        if (isPortCompatible(a, b)) {
-          matchedPort = a === 'omni' ? b : a;
-          break outer;
-        }
-      }
-    }
-  }
+  const matchedPort = matchPortTypes(actPorts, npcPorts, simpleAdjacency);
 
   if (!matchedPort) {
     return { connected: false, edge: null, edges: [], sharedEdgeCount: 0, distinctSidesCount: 0, matchedPort: null };
@@ -424,21 +425,37 @@ export function resolveCompanionLinks(placedBlocks, gameData = null, run = null)
     const candidates = [];
 
     for (const npc of npcs) {
-      const res = findPortConnection(
-        { cells: act.coords },
-        { cells: npc.coords },
-        act.rotatedPorts,
-        npc.rotatedPorts,
-        { simpleAdjacency: isChildhoodSimplePorts(run) }
-      );
-      if (res.connected) {
-        const embraceMap = (npc.def && npc.def.embraceEdgeBonuses) || {};
-        let embraceBonusPct = 0;
-        if (res.distinctSidesCount >= 3 && Number(embraceMap['3']) > 0) {
-          embraceBonusPct = Number(embraceMap['3']);
-        } else if (res.distinctSidesCount >= 2 && Number(embraceMap['2']) > 0) {
-          embraceBonusPct = Number(embraceMap['2']);
+      const explicitPairId = npc.block.pairedActivityInstanceId || null;
+      let res;
+      let embraceBonusPct = 0;
+      let isListPair = false;
+
+      if (explicitPairId) {
+        if (explicitPairId !== act.block.instanceId) continue;
+        const matchedPort = matchPortTypes(act.rotatedPorts, npc.rotatedPorts, isChildhoodSimplePorts(run));
+        if (!matchedPort) continue;
+        isListPair = true;
+        res = { connected: true, edge: null, edges: [], sharedEdgeCount: 0, distinctSidesCount: 1, matchedPort };
+      } else {
+        if (act.block.isListModeBlock || npc.block.isListModeBlock) continue;
+        res = findPortConnection(
+          { cells: act.coords },
+          { cells: npc.coords },
+          act.rotatedPorts,
+          npc.rotatedPorts,
+          { simpleAdjacency: isChildhoodSimplePorts(run) }
+        );
+        if (res.connected) {
+          const embraceMap = (npc.def && npc.def.embraceEdgeBonuses) || {};
+          if (res.distinctSidesCount >= 3 && Number(embraceMap['3']) > 0) {
+            embraceBonusPct = Number(embraceMap['3']);
+          } else if (res.distinctSidesCount >= 2 && Number(embraceMap['2']) > 0) {
+            embraceBonusPct = Number(embraceMap['2']);
+          }
         }
+      }
+
+      if (res.connected) {
         candidates.push({
           actInstanceId: act.block.instanceId,
           activityId: act.block.activityId,
@@ -455,6 +472,7 @@ export function resolveCompanionLinks(placedBlocks, gameData = null, run = null)
           sharedEdgeCount: res.sharedEdgeCount,
           distinctSidesCount: res.distinctSidesCount,
           embraceBonusPct,
+          isListPair,
           synergyBonusMult: Number(npc.def && npc.def.synergyBonusMult) || 1,
           attachmentStyle: (npc.def && npc.def.attachmentStyle) || null,
           relationTag: (npc.def && npc.def.relationTag) || 'friend',
@@ -1361,9 +1379,21 @@ export function outsourceMandatoryBlock(run, activity) {
   if (!Array.isArray(bp.outsourcedMandatoryIds)) bp.outsourcedMandatoryIds = [];
   if (!bp.outsourcedMandatoryIds.includes(activity.id)) bp.outsourcedMandatoryIds.push(activity.id);
   if (Array.isArray(bp.placedBlocks)) {
+    const removedIds = new Set(
+      bp.placedBlocks
+        .filter((block) => block && block.isMandatory && block.activityId === activity.id)
+        .map((block) => block.instanceId)
+    );
     bp.placedBlocks = bp.placedBlocks.filter(
       (block) => !(block && block.isMandatory && block.activityId === activity.id)
     );
+    if (removedIds.size > 0) {
+      for (const b of bp.placedBlocks) {
+        if (b && b.pairedActivityInstanceId && removedIds.has(b.pairedActivityInstanceId)) {
+          b.pairedActivityInstanceId = null;
+        }
+      }
+    }
   }
   return { ok: true, cost, freeByWorkPerk };
 }
@@ -1670,7 +1700,9 @@ export function evaluateBackpack(run, gameData) {
     totalCosts.health += cost.health;
     totalCosts.money += cost.money;
     totalCosts.mood += cost.mood;
-    const lockedCount = cells.reduce((sum, key) => sum + (locked.has(key) ? 1 : 0), 0);
+    const lockedCount = block.isListModeBlock
+      ? 0
+      : cells.reduce((sum, key) => sum + (locked.has(key) ? 1 : 0), 0);
     return {
       block,
       def,
@@ -1704,7 +1736,9 @@ export function evaluateBackpack(run, gameData) {
 
   // 1. Academic study/tutoring adjacent to 上課 / 寫功課 → 1.2x exp.
   for (const extra of academicExtras) {
-    const target = classTargets.find((e) => e !== extra && areAdjacent(extra.cells, e.cells));
+    const target = classTargets.find(
+      (e) => e !== extra && !extra.block.isListModeBlock && !e.block.isListModeBlock && areAdjacent(extra.cells, e.cells)
+    );
     if (!target) continue;
     extra.expMult = Math.max(extra.expMult, 1.2);
     target.expMult = Math.max(target.expMult, 1.2);
@@ -1819,7 +1853,12 @@ export function evaluateBackpack(run, gameData) {
       const a = romanceEntries[i];
       const b = romanceEntries[j];
       if (a.def.id === b.def.id) continue;
-      if (!areAdjacent(a.cells, b.cells)) continue;
+      const isSpatialAdj = !a.block.isListModeBlock && !b.block.isListModeBlock && areAdjacent(a.cells, b.cells);
+      const isListSameAct =
+        (a.block.isListModeBlock || b.block.isListModeBlock) &&
+        Boolean(a.block.pairedActivityInstanceId) &&
+        a.block.pairedActivityInstanceId === b.block.pairedActivityInstanceId;
+      if (!isSpatialAdj && !isListSameAct) continue;
       const attA = getNpcAttachmentInfo(a.def.id, gameData)?.styleId;
       const attB = getNpcAttachmentInfo(b.def.id, gameData)?.styleId;
       if (attA !== 'possessive' && attB !== 'possessive') continue;
@@ -1904,6 +1943,8 @@ export function applyLastTurnLayout(run, gameData) {
   let appliedCount = 0;
   let skippedCount = 0;
   let nextOrder = Math.max(1, Number(bp.nextPlacedOrder) || 1);
+  const restoredByOldId = new Map();
+  const restoredByActId = new Map();
 
   for (let i = 0; i < layout.length; i++) {
     const item = layout[i];
@@ -1939,9 +1980,16 @@ export function applyLastTurnLayout(run, gameData) {
       continue;
     }
 
-    const rotation = def.rotatable === false ? 0 : ((Math.trunc(Number(item.rotation)) || 0) % 4 + 4) % 4;
+    const isListItem = item.isListModeBlock === true;
+    const rotation = isListItem || def.rotatable === false ? 0 : ((Math.trunc(Number(item.rotation)) || 0) % 4 + 4) % 4;
     const shape = rotateShape(def.shape, rotation);
-    if (!canPlaceBlock(bp, shape, item.r, item.c).valid) {
+    if (isListItem) {
+      const cap = getListModeCapacity(run, data);
+      if (getBlockCellCount({ shape }) > cap.remainingCells) {
+        skippedCount++;
+        continue;
+      }
+    } else if (!canPlaceBlock(bp, shape, item.r, item.c).valid) {
       skippedCount++;
       continue;
     }
@@ -1955,17 +2003,34 @@ export function applyLastTurnLayout(run, gameData) {
       ? Number(item.placedOrder)
       : nextOrder;
     nextOrder = Math.max(nextOrder, assignedOrder) + 1;
+    const newInstId = `restore_${def.id}_${run.turn}_${i}`;
+
+    let resolvedPairId = null;
+    if (isListItem && isNpcBlock) {
+      if (item.pairedOldInstanceId && restoredByOldId.has(item.pairedOldInstanceId)) {
+        resolvedPairId = restoredByOldId.get(item.pairedOldInstanceId);
+      } else if (item.pairedActivityId) {
+        if (item.pairedIsMandatory) {
+          const mandMatch = bp.placedBlocks.find((b) => b && b.isMandatory && b.activityId === item.pairedActivityId);
+          if (mandMatch) resolvedPairId = mandMatch.instanceId;
+        } else if (restoredByActId.has(item.pairedActivityId)) {
+          resolvedPairId = restoredByActId.get(item.pairedActivityId);
+        }
+      }
+    }
 
     bp.placedBlocks.push({
-      instanceId: `restore_${def.id}_${run.turn}_${i}`,
+      instanceId: newInstId,
       activityId: isNpcBlock ? null : def.id,
       npcId: isNpcBlock && !isChildBlock ? def.id : undefined,
       childId: isChildBlock ? def.childId : undefined,
-      r: item.r,
-      c: item.c,
+      r: isListItem ? 0 : item.r,
+      c: isListItem ? 0 : item.c,
       rotation,
       shape,
       isMandatory: false,
+      isListModeBlock: isListItem || undefined,
+      pairedActivityInstanceId: isListItem && isNpcBlock ? resolvedPairId : undefined,
       isNpcBlock,
       isChildBlock,
       isCompanyBlock,
@@ -1973,6 +2038,8 @@ export function applyLastTurnLayout(run, gameData) {
       isLegacyBlueprintBlock,
       placedOrder: assignedOrder,
     });
+    if (item.instanceId) restoredByOldId.set(item.instanceId, newInstId);
+    if (!isNpcBlock && def.id && !restoredByActId.has(def.id)) restoredByActId.set(def.id, newInstId);
     appliedCount++;
   }
 
@@ -2414,6 +2481,338 @@ export function autoArrangeBackpack(run, meta, gameData, mode = 'social', helper
     mode,
     placedCount,
     linkCount: (evalRes.activeLinks || []).length,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 輕鬆行程表模式（免拼格・只計格數上限與親友搭檔配對）                   */
+/* ------------------------------------------------------------------ */
+
+export function getBlockCellCount(blockOrDef) {
+  const shape = blockOrDef && Array.isArray(blockOrDef.shape) ? blockOrDef.shape : null;
+  if (!shape || shape.length === 0) return 1;
+  let count = 0;
+  for (const row of shape) {
+    if (!Array.isArray(row)) continue;
+    for (const v of row) {
+      if (v) count += 1;
+    }
+  }
+  return Math.max(1, count);
+}
+
+export function getListModeCapacity(run, _gameData = null) {
+  const bp = run && typeof run.backpack === 'object' && run.backpack ? run.backpack : {};
+  const rows = Math.max(1, Math.trunc(Number(bp.rows)) || 7);
+  const cols = Math.max(1, Math.trunc(Number(bp.cols)) || 7);
+  const gridSize = `${rows}x${cols}`;
+  const totalCells = rows * cols;
+  const lockedSet = new Set([
+    ...toSet(bp.lockedCells),
+    ...normalizeLesionKeys(bp.lesionCells),
+    ...normalizeLesionKeys(bp.lesionCoexistCells),
+  ]);
+  const lockedCount = lockedSet.size;
+  const availableCells = Math.max(0, totalCells - lockedCount);
+  const placed = Array.isArray(bp.placedBlocks) ? bp.placedBlocks.filter(Boolean) : [];
+  const usedCells = placed.reduce((sum, b) => sum + getBlockCellCount(b), 0);
+  const remainingCells = Math.max(0, availableCells - usedCells);
+  return { gridSize, rows, cols, totalCells, lockedCount, availableCells, usedCells, remainingCells };
+}
+
+function getEffectiveMaxCompanionsForAct(actBlock, gameData, run) {
+  const { def } = resolveBlockDef(actBlock, gameData, run);
+  const rawMax = getActivityMaxCompanions(def || actBlock, gameData);
+  const hasPersianScepter = Array.isArray(run?.expedition?.equippedRelics) &&
+    run.expedition.equippedRelics.includes('relic_persian_scepter');
+  return rawMax > 0 && hasPersianScepter ? rawMax + 1 : rawMax;
+}
+
+function checkListModePairing(run, bp, actBlock, npcBlock, gameData) {
+  if (!actBlock || actBlock.isNpcBlock) {
+    return { ok: false, reason: '只能將親友搭檔到活動方塊。' };
+  }
+  const maxCompanions = getEffectiveMaxCompanionsForAct(actBlock, gameData, run);
+  if (maxCompanions <= 0) {
+    return { ok: false, reason: '此活動為獨處類型，無法邀請親友同行。' };
+  }
+  const currentCount = (Array.isArray(bp.placedBlocks) ? bp.placedBlocks : []).filter(
+    (b) => b && b.isNpcBlock && b.instanceId !== npcBlock.instanceId && b.pairedActivityInstanceId === actBlock.instanceId
+  ).length;
+  if (currentCount >= maxCompanions) {
+    return { ok: false, reason: `此活動搭檔人數已達上限（${maxCompanions} 人）。` };
+  }
+  const { def: actDef } = resolveBlockDef(actBlock, gameData, run);
+  const { def: npcDef } = resolveBlockDef(npcBlock, gameData, run);
+  const actPorts = getRotatedPorts(getBasePorts(actDef || actBlock, gameData, false), actBlock.rotation || 0);
+  const npcPorts = getRotatedPorts(getBasePorts(npcDef || npcBlock, gameData, true), npcBlock.rotation || 0);
+  const matchedPort = matchPortTypes(actPorts, npcPorts, isChildhoodSimplePorts(run));
+  if (!matchedPort) {
+    return { ok: false, reason: '色系興趣不符合，13 歲後僅能與喜好同色（或休閒百搭）活動連攜。' };
+  }
+  return { ok: true, matchedPort };
+}
+
+export function setNpcPairedActivity(run, npcInstanceId, actInstanceId, gameData = null) {
+  if (!run || !run.backpack || !Array.isArray(run.backpack.placedBlocks)) {
+    return { ok: false, reason: '背包尚未初始化。' };
+  }
+  const bp = run.backpack;
+  const npcBlock = bp.placedBlocks.find((b) => b && b.instanceId === npcInstanceId);
+  if (!npcBlock || !npcBlock.isNpcBlock) {
+    return { ok: false, reason: '找不到該親友陪伴方塊。' };
+  }
+  if (!actInstanceId) {
+    npcBlock.pairedActivityInstanceId = null;
+    return { ok: true, pairedActivityInstanceId: null };
+  }
+  const actBlock = bp.placedBlocks.find((b) => b && b.instanceId === actInstanceId);
+  if (!actBlock || actBlock.isNpcBlock) {
+    return { ok: false, reason: '找不到目標活動方塊。' };
+  }
+  const chk = checkListModePairing(run, bp, actBlock, npcBlock, gameData);
+  if (!chk.ok) return chk;
+  npcBlock.pairedActivityInstanceId = actBlock.instanceId;
+  return { ok: true, pairedActivityInstanceId: actBlock.instanceId, matchedPort: chk.matchedPort };
+}
+
+export function addBlockListMode(run, spec = {}, gameData = null, helpers = {}) {
+  if (!run || !run.backpack) return { ok: false, reason: '背包尚未初始化。' };
+  if (run.alive === false) return { ok: false, reason: '本局人生已結束。' };
+  const bp = run.backpack;
+  if (!Array.isArray(bp.placedBlocks)) bp.placedBlocks = [];
+  const data = gameData && typeof gameData === 'object' ? gameData : {};
+
+  const { activityId, npcId, childId, isNpcBlock, isChildBlock, pairedActivityInstanceId } = spec || {};
+  const childMode = isChildBlock === true || (!activityId && !!childId);
+  const npcMode = childMode || isNpcBlock === true || (!activityId && !!npcId);
+  const companyMode = activityId === 'company_block_hq';
+  const wealthGovMode = activityId === 'wealth_gov_block';
+  const legacyBpMode = typeof activityId === 'string' && activityId.startsWith('legacy_bp_');
+  const inviteMode = typeof activityId === 'string' && activityId.startsWith('npc_inv_');
+
+  let def = null;
+  if (childMode) {
+    const childDefs = getChildCompanionBlockDefs(run, data);
+    def = childDefs.find((d) => d.childId === childId || d.id === npcId) || null;
+    if (!def) return { ok: false, reason: '此子女目前不在 0–12 歲親子陪伴期，無法加入行程。' };
+    if (bp.placedBlocks.some((b) => b && (b.childId === def.childId || b.npcId === def.id))) {
+      return { ok: false, reason: '此子女本回合已安排於行程中。' };
+    }
+  } else if (inviteMode) {
+    const invDefs = typeof helpers.getNpcInviteBlockDefs === 'function'
+      ? helpers.getNpcInviteBlockDefs(run, data)
+      : [];
+    def = invDefs.find((d) => d.id === activityId) || null;
+    if (!def) return { ok: false, reason: '此限時邀約已過期或已完成。' };
+    if (!def.companionPlaced) {
+      return { ok: false, reason: `請先將「${def.npcName}」加入行程，才會解鎖此限時事件！` };
+    }
+    if (bp.placedBlocks.some((b) => b && b.isNpcInviteBlock && b.inviteId === def.inviteId)) {
+      return { ok: false, reason: '本回合已排入此限時事件，結算時將自動觸發。' };
+    }
+  } else if (companyMode) {
+    def = getCompanyBackpackBlockDef(run, data);
+    if (!def) return { ok: false, reason: '目前沒有需要排入的個人企業項目。' };
+    if (bp.placedBlocks.some((b) => b && (b.isCompanyBlock || b.activityId === 'company_block_hq'))) {
+      return { ok: false, reason: '本回合已安排「經營企業」，無需重複加入。' };
+    }
+  } else if (wealthGovMode) {
+    def = getWealthGovernanceBlockDef(run, data);
+    if (!def) return { ok: false, reason: '資產達 $1 億以上才會解鎖「財富治理」。' };
+    if (bp.placedBlocks.some((b) => b && (b.isWealthGovBlock || b.activityId === 'wealth_gov_block'))) {
+      return { ok: false, reason: '本回合已安排「財富治理」，無需重複加入。' };
+    }
+  } else if (legacyBpMode) {
+    const bpDefs = getLegacyBlueprintBlockDefs(run);
+    def = bpDefs.find((d) => d.id === activityId) || null;
+    if (!def) return { ok: false, reason: '此傳世藍圖尚未立項或已完工。' };
+    if (bp.placedBlocks.some((b) => b && b.activityId === activityId)) {
+      return { ok: false, reason: '本回合已排入此傳世藍圖工程，無需重複加入。' };
+    }
+  } else if (npcMode) {
+    const npc = findById(data.npcs, npcId);
+    if (!npc) return { ok: false, reason: '找不到該人物資料。' };
+    if (isNpcDeceased(run, npcId)) return { ok: false, reason: `${npc.name} 已離世，無法邀請同行。` };
+    const st = run.npcState && run.npcState[npcId];
+    if (!st || !st.met) return { ok: false, reason: '尚未認識這位人物。' };
+    if (npc.deadlineAge !== undefined && Number(run.age) > Number(npc.deadlineAge)) {
+      return { ok: false, reason: `已錯過與 ${npc.name} 的緣分期限。` };
+    }
+    if (bp.placedBlocks.some((b) => b && b.isNpcBlock && !b.isChildBlock && b.npcId === npcId)) {
+      return { ok: false, reason: `${npc.name} 本回合已在行程中，請改為切換他的搭檔活動。` };
+    }
+    def = getDynamicNpcBlockDef(npc, run, data);
+  } else {
+    def = findById(data.activities, activityId);
+    if (!def) return { ok: false, reason: '找不到該活動資料。' };
+    if (!isActivityAvailableForRun(def, run)) {
+      return { ok: false, reason: '此活動不符合目前年齡或人生階段。' };
+    }
+    if (typeof helpers.getActivityUnlockStatus === 'function') {
+      const unlockStatus = helpers.getActivityUnlockStatus(run, def, data, helpers.meta);
+      if (unlockStatus && !unlockStatus.unlocked) {
+        return { ok: false, reason: `尚未解鎖「${def.name}」：${(unlockStatus.unmetReasons || []).join('、')}` };
+      }
+    }
+    if (toSet(bp.outsourcedMandatoryIds).has(activityId)) {
+      return { ok: false, reason: '此強制活動已外判，不需再排入。' };
+    }
+  }
+
+  const shape = cloneShape(def.shape || [[1]]);
+  const neededCells = getBlockCellCount({ shape });
+  const cap = getListModeCapacity(run, data);
+  if (neededCells > cap.remainingCells) {
+    return {
+      ok: false,
+      reason: `剩餘時間格數不足（需要 ${neededCells} 格，僅剩 ${cap.remainingCells} 格）。`,
+    };
+  }
+
+  const nextOrder = Math.max(1, Number(bp.nextPlacedOrder) || bp.placedBlocks.length + 1);
+  bp.nextPlacedOrder = nextOrder + 1;
+  const prefix = childMode ? 'child' : npcMode ? 'npc' : 'act';
+  const instanceId = `list_${prefix}_${run.turn || 1}_${nextOrder}`;
+  const block = {
+    instanceId,
+    activityId: npcMode ? null : activityId,
+    npcId: childMode ? def.id : npcMode ? npcId : undefined,
+    childId: childMode ? def.childId : undefined,
+    r: 0,
+    c: 0,
+    rotation: 0,
+    shape,
+    isMandatory: false,
+    isListModeBlock: true,
+    isNpcBlock: npcMode,
+    isChildBlock: childMode,
+    isCompanyBlock: companyMode,
+    isWealthGovBlock: wealthGovMode,
+    isLegacyBlueprintBlock: legacyBpMode,
+    isNpcInviteBlock: inviteMode,
+    inviteId: inviteMode ? def.inviteId : undefined,
+    inviteNpcId: inviteMode ? def.npcId : undefined,
+    placedOrder: nextOrder,
+    pairedActivityInstanceId: null,
+  };
+
+  bp.placedBlocks.push(block);
+  if (npcMode && pairedActivityInstanceId) {
+    const pairRes = setNpcPairedActivity(run, instanceId, pairedActivityInstanceId, data);
+    if (!pairRes.ok) {
+      block.pairedActivityInstanceId = null;
+    }
+  }
+  return { ok: true, block, pairedActivityInstanceId: block.pairedActivityInstanceId || null };
+}
+
+export function convertScheduleMode(run, targetMode, gameData = null) {
+  if (!run || !run.backpack) {
+    return { ok: false, reason: '背包尚未初始化', droppedCount: 0, droppedNames: [] };
+  }
+  const bp = run.backpack;
+  if (!Array.isArray(bp.placedBlocks)) bp.placedBlocks = [];
+  const data = gameData && typeof gameData === 'object' ? gameData : {};
+
+  if (targetMode === 'list') {
+    const evalBefore = evaluateBackpack(run, data);
+    const linkByNpc = new Map();
+    for (const lk of evalBefore.activeLinks || []) {
+      if (lk && lk.npcInstanceId && lk.actInstanceId && !linkByNpc.has(lk.npcInstanceId)) {
+        linkByNpc.set(lk.npcInstanceId, lk.actInstanceId);
+      }
+    }
+    for (const block of bp.placedBlocks) {
+      if (!block || block.isMandatory) continue;
+      const { def } = resolveBlockDef(block, data, run);
+      block.isListModeBlock = true;
+      block.r = 0;
+      block.c = 0;
+      block.rotation = 0;
+      if (def && Array.isArray(def.shape)) {
+        block.shape = cloneShape(def.shape);
+      }
+      if (block.isNpcBlock && !block.pairedActivityInstanceId) {
+        block.pairedActivityInstanceId = linkByNpc.get(block.instanceId) || null;
+      }
+    }
+    return { ok: true, mode: 'list', droppedCount: 0, droppedNames: [] };
+  }
+
+  // targetMode === 'backpack'：保留固定方塊，其餘依活動→親友順序重新空間塞入棋盤
+  const mandatory = bp.placedBlocks.filter((b) => b && b.isMandatory);
+  const nonMandatory = bp.placedBlocks
+    .filter((b) => b && !b.isMandatory)
+    .sort((a, b) => {
+      const npcDiff = (a.isNpcBlock ? 1 : 0) - (b.isNpcBlock ? 1 : 0);
+      if (npcDiff !== 0) return npcDiff;
+      return (Number(a.placedOrder) || 0) - (Number(b.placedOrder) || 0);
+    });
+
+  bp.placedBlocks = mandatory.slice();
+  const droppedNames = [];
+
+  for (const block of nonMandatory) {
+    const { def } = resolveBlockDef(block, data, run);
+    const targetPairId = block.isNpcBlock ? (block.pairedActivityInstanceId || null) : null;
+    const baseShape = (def && Array.isArray(def.shape) ? def.shape : block.shape) || [[1]];
+    const canRot = !def || def.rotatable !== false;
+    const rots = canRot ? [0, 1, 2, 3] : [0];
+
+    let best = null;
+    for (const rot of rots) {
+      const shape = rotateShape(baseShape, rot);
+      for (let r = 0; r < (bp.rows || 7); r++) {
+        for (let c = 0; c < (bp.cols || 7); c++) {
+          const chk = canPlaceBlock(bp, shape, r, c);
+          if (!chk.valid || (chk.overdraftCells && chk.overdraftCells.length > 0)) continue;
+          let score = 0;
+          if (block.isNpcBlock) {
+            const prev = previewBlockConnections(
+              bp,
+              { ...block, r, c, rotation: rot, shape },
+              data,
+              run
+            );
+            const links = prev.activeLinks || [];
+            score = links.length;
+            if (targetPairId && links.some((l) => l.actInstanceId === targetPairId)) {
+              score += 100;
+            }
+          }
+          if (!best || score > best.score) {
+            best = { r, c, rot, shape, score };
+            if (!block.isNpcBlock || score >= 101) break;
+          }
+        }
+        if (best && (!block.isNpcBlock || best.score >= 101)) break;
+      }
+      if (best && (!block.isNpcBlock || best.score >= 101)) break;
+    }
+
+    if (!best) {
+      const label = (def && def.name) || block.npcId || block.activityId || '未命名方塊';
+      droppedNames.push(label);
+      continue;
+    }
+
+    bp.placedBlocks.push({
+      ...block,
+      r: best.r,
+      c: best.c,
+      rotation: best.rot,
+      shape: best.shape,
+      isListModeBlock: false,
+      pairedActivityInstanceId: null,
+    });
+  }
+
+  return {
+    ok: true,
+    mode: 'backpack',
+    droppedCount: droppedNames.length,
+    droppedNames,
   };
 }
 import { isNpcDeceased } from './npc_crises.js';

@@ -203,6 +203,10 @@
     <div class="modal__panel modal__panel--wide pixel-frame">
       <header class="modal__head">
         <h2 id="modal-backpack-title" class="modal__title">🧳 時間背包排程編輯器</h2>
+        <div id="bp-mode-toggle" class="bp-mode-toggle" role="tablist" aria-label="排程模式切換">
+          <button class="bp-mode-toggle__btn is-active" type="button" role="tab" aria-selected="true" data-schedule-mode="backpack">🧩 經典背包</button>
+          <button class="bp-mode-toggle__btn" type="button" role="tab" aria-selected="false" data-schedule-mode="list">📋 輕鬆行程表</button>
+        </div>
         <div class="modal__head-meta" id="backpack-head-meta"></div>
         <button class="px-btn px-btn--icon" type="button" data-close="backpack" aria-label="關閉時間背包">×</button>
       </header>
@@ -246,6 +250,7 @@
             <div id="block-layer" class="block-layer" aria-hidden="true"></div>
             <div id="link-layer" class="link-layer" aria-hidden="true"></div>
           </div>
+          <div id="backpack-list-view" class="bp-list-view" hidden></div>
           <div id="bp-float-bar" class="bp-float-bar" hidden></div>
           <div id="port-legend-bar" class="port-legend-bar" aria-label="插頭配對圖例">
             <span class="port-legend-item"><i class="port-dot port-dot--art"></i>藝術(活動左↔人右)</span>

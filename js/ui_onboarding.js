@@ -148,6 +148,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
   let draftNarrativeMode = null;
   let draftLove = null;
   let draftDislike = null;
+  let draftScheduleMode = null;
   let newGameMode = false;
   let prefTouched = false;
   let prologueStep = 0; // 0..4 五幕重生開場劇情
@@ -287,6 +288,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     draftNarrativeMode = newGameMode ? false : Boolean(run?.narrativeMode || run?.originConfig?.narrativeMode);
     draftLove = newGameMode ? '' : (run?.preferences?.love || '');
     draftDislike = newGameMode ? '' : (run?.preferences?.dislike || '');
+    draftScheduleMode = actions?.getScheduleMode ? actions.getScheduleMode() : 'backpack';
     const titleEl = document.getElementById('onboarding-title');
     if (titleEl) {
       titleEl.textContent = newGameMode
@@ -316,6 +318,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       newGameMode = false;
       prologueStep = 0;
       prologueSkipped = false;
+      if (typeof actions?.setScheduleMode === 'function' && (draftScheduleMode === 'list' || draftScheduleMode === 'backpack')) {
+        actions.setScheduleMode(draftScheduleMode);
+      }
       if (typeof closeTitleScreen === 'function') closeTitleScreen();
       closeModal('onboarding');
       actions.markTutorialDone(false);
@@ -341,6 +346,9 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       showToast(res?.reason || '儲存失敗', 'error');
       return;
     }
+    if (typeof actions?.setScheduleMode === 'function' && (draftScheduleMode === 'list' || draftScheduleMode === 'backpack')) {
+      actions.setScheduleMode(draftScheduleMode);
+    }
     showToast(
       res.narrativeMode
         ? `已更新主角設定：${res.playerName}（漫遊敘事模式已開啟）`
@@ -351,8 +359,26 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     renderAll();
   }
 
+  function renderScheduleModeSelectorHtml(curScheduleMode) {
+    return `
+      <div class="prologue-schedule-box">
+        <div class="prologue-schedule-box__head">🗓️ 排程操作方式（隨時可在背包右上角自由切換）</div>
+        <div class="prologue-schedule-grid">
+          <button class="prologue-schedule-card${curScheduleMode !== 'list' ? ' is-selected' : ''}" type="button" data-schedule-pref="backpack">
+            <strong>🧩 經典時間背包（預設）</strong>
+            <span>拖曳與旋轉拼圖塊擺進棋盤，體驗多邊環抱連攜的策略爽感。</span>
+          </button>
+          <button class="prologue-schedule-card${curScheduleMode === 'list' ? ' is-selected' : ''}" type="button" data-schedule-pref="list">
+            <strong>📋 輕鬆行程表（免拼格）</strong>
+            <span>免拖放旋轉，點選活動與親友搭檔即可排程（照常計算格數上限）。</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderRebirthPrologue(body, ctx) {
-    const { curGender, curName, curNarrative, curLove, curDislike, hasBothPrefs } = ctx;
+    const { curGender, curName, curNarrative, curLove, curDislike, hasBothPrefs, curScheduleMode } = ctx;
     const prologueCg = `./assets/game/cg/events/evt_prologue_0${Math.min(5, Math.max(1, prologueStep + 1))}.jpg`;
     actions?.unlockCg?.(prologueCg);
     const stepLabels = ['病床彌留', '鏡中醒來', '重返童年', '今生誓願', '前世殘影'];
@@ -556,6 +582,8 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
             <input type="checkbox" id="chk-onboard-narrative-mode" ${curNarrative ? 'checked' : ''}>
           </label>
 
+          ${renderScheduleModeSelectorHtml(curScheduleMode)}
+
           <div class="prologue-fragments" aria-label="前世致富記憶碎片">
             <div class="prologue-fragments__head">✦ 腦海一閃而過的模糊財富記憶（字句正在消散……）</div>
             <div class="prologue-fragments__chips">
@@ -650,9 +678,21 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         renderOnboardingModal();
       });
     });
+    body.querySelectorAll('[data-schedule-pref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftScheduleMode = btn.dataset.schedulePref === 'list' ? 'list' : 'backpack';
+        renderOnboardingModal();
+      });
+    });
     body.querySelector('#chk-onboard-narrative-mode')?.addEventListener('change', (e) => {
       draftNarrativeMode = Boolean(e.target.checked);
       renderOnboardingModal();
+    });
+    body.querySelectorAll('[data-schedule-pref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftScheduleMode = btn.dataset.schedulePref === 'list' ? 'list' : 'backpack';
+        renderOnboardingModal();
+      });
     });
     body.querySelector('#btn-onboard-save')?.addEventListener('click', () => {
       commitNewOrUpdatedIdentity({
@@ -676,6 +716,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     const curNarrative = draftNarrativeMode !== null ? Boolean(draftNarrativeMode) : Boolean(run?.narrativeMode);
     const curLove = draftLove !== null ? draftLove : (run?.preferences?.love || '');
     const curDislike = draftDislike !== null ? draftDislike : (run?.preferences?.dislike || '');
+    const curScheduleMode = draftScheduleMode || (actions?.getScheduleMode ? actions.getScheduleMode() : 'backpack');
 
     const hasBothPrefs = Boolean(curLove && curDislike && curLove !== curDislike);
     const hasPartialPref = Boolean((curLove && !curDislike) || (!curLove && curDislike));
@@ -690,6 +731,7 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         curLove,
         curDislike,
         hasBothPrefs,
+        curScheduleMode,
       });
       return;
     }
@@ -809,6 +851,8 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
         </div>
       </label>
 
+      ${renderScheduleModeSelectorHtml(curScheduleMode)}
+
       <div class="onboard-footer-actions">
         ${
           !newGameMode
@@ -868,6 +912,12 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     body.querySelector('#chk-onboard-narrative-mode')?.addEventListener('change', (e) => {
       draftNarrativeMode = Boolean(e.target.checked);
       renderOnboardingModal();
+    });
+    body.querySelectorAll('[data-schedule-pref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftScheduleMode = btn.dataset.schedulePref === 'list' ? 'list' : 'backpack';
+        renderOnboardingModal();
+      });
     });
     body.querySelector('#btn-onboard-save')?.addEventListener('click', () => {
       commitNewOrUpdatedIdentity({

@@ -52,6 +52,11 @@ import {
   resolveLesionTreatment,
   setLesionCoexist,
   getEffectiveMandatoryDef,
+  getBlockCellCount,
+  getListModeCapacity,
+  addBlockListMode,
+  setNpcPairedActivity,
+  convertScheduleMode,
 } from './backpack.js';
 import {
   getBackpackDimsForAge,
@@ -673,6 +678,11 @@ function buildActions(ctx) {
         }
         return true;
       });
+      for (const b of bp.placedBlocks) {
+        if (b && b.pairedActivityInstanceId === instanceId) {
+          b.pairedActivityInstanceId = null;
+        }
+      }
       persist();
       return { ok: true, removedInvites };
     },
@@ -740,8 +750,49 @@ function buildActions(ctx) {
     applyLastLayout() {
       const run = ctx.run;
       const result = applyLastTurnLayout(run, gameData);
+      if (ctx.meta?.uiPrefs?.scheduleMode === 'list') {
+        convertScheduleMode(run, 'list', gameData);
+      }
       persist();
       return result;
+    },
+
+    getScheduleMode() {
+      return ctx.meta?.uiPrefs?.scheduleMode === 'list' ? 'list' : 'backpack';
+    },
+
+    setScheduleMode(mode) {
+      const target = mode === 'list' ? 'list' : 'backpack';
+      if (!ctx.meta.uiPrefs || typeof ctx.meta.uiPrefs !== 'object') {
+        ctx.meta.uiPrefs = { particlesEnabled: true, onboardingShown: false };
+      }
+      ctx.meta.uiPrefs.scheduleMode = target;
+      let conv = { ok: true, mode: target, droppedCount: 0, droppedNames: [] };
+      if (ctx.run && ctx.run.backpack) {
+        conv = convertScheduleMode(ctx.run, target, gameData);
+      }
+      persist(['meta', 'run']);
+      return conv;
+    },
+
+    getListModeCapacity() {
+      return getListModeCapacity(ctx.run, gameData);
+    },
+
+    addBlockListMode(spec = {}) {
+      const res = addBlockListMode(ctx.run, spec, gameData, {
+        getActivityUnlockStatus,
+        getNpcInviteBlockDefs,
+        meta: ctx.meta,
+      });
+      if (res && res.ok) persist(['run']);
+      return res;
+    },
+
+    setNpcPairedActivity(npcInstanceId, actInstanceId) {
+      const res = setNpcPairedActivity(ctx.run, npcInstanceId, actInstanceId, gameData);
+      if (res && res.ok) persist(['run']);
+      return res;
     },
 
     clearNonMandatory() {
@@ -1718,6 +1769,9 @@ function buildActions(ctx) {
     },
     applyRecommendedPresetTemplate(templateId) {
       const res = bpApplyTemplate(ctx.run, templateId, gameData);
+      if (res && res.ok && ctx.meta?.uiPrefs?.scheduleMode === 'list') {
+        convertScheduleMode(ctx.run, 'list', gameData);
+      }
       if (res && res.ok) persist(['run']);
       return res;
     },
@@ -1728,6 +1782,9 @@ function buildActions(ctx) {
         getCompanyBackpackBlockDef,
         getWealthGovernanceBlockDef,
       });
+      if (res && res.ok && ctx.meta?.uiPrefs?.scheduleMode === 'list') {
+        convertScheduleMode(ctx.run, 'list', gameData);
+      }
       if (res && res.ok) persist(['run']);
       return res;
     },

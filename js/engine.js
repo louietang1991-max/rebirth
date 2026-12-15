@@ -3020,22 +3020,35 @@ export function prepareTurnResolution(run, meta, gameData) {
     };
   }
 
+  const placedByInstId = new Map(
+    bp.placedBlocks.filter((b) => b && b.instanceId).map((b) => [b.instanceId, b])
+  );
   bp.lastTurnLayout = bp.placedBlocks
     .filter((block) => block && block.isMandatory !== true)
-    .map((block, idx) => ({
-      activityId: block.activityId,
-      npcId: block.npcId,
-      childId: block.childId,
-      r: block.r,
-      c: block.c,
-      rotation: block.rotation || 0,
-      isNpcBlock: block.isNpcBlock === true,
-      isChildBlock: block.isChildBlock === true,
-      isCompanyBlock: block.isCompanyBlock === true,
-      isWealthGovBlock: block.isWealthGovBlock === true,
-      isLegacyBlueprintBlock: block.isLegacyBlueprintBlock === true,
-      placedOrder: Number.isFinite(Number(block.placedOrder)) ? Number(block.placedOrder) : idx + 1,
-    }));
+    .map((block, idx) => {
+      const pairedTarget = block.pairedActivityInstanceId
+        ? placedByInstId.get(block.pairedActivityInstanceId) || null
+        : null;
+      return {
+        instanceId: block.instanceId,
+        activityId: block.activityId,
+        npcId: block.npcId,
+        childId: block.childId,
+        r: block.r,
+        c: block.c,
+        rotation: block.rotation || 0,
+        isListModeBlock: block.isListModeBlock === true,
+        pairedOldInstanceId: block.pairedActivityInstanceId || null,
+        pairedActivityId: pairedTarget ? pairedTarget.activityId || null : null,
+        pairedIsMandatory: Boolean(pairedTarget && pairedTarget.isMandatory),
+        isNpcBlock: block.isNpcBlock === true,
+        isChildBlock: block.isChildBlock === true,
+        isCompanyBlock: block.isCompanyBlock === true,
+        isWealthGovBlock: block.isWealthGovBlock === true,
+        isLegacyBlueprintBlock: block.isLegacyBlueprintBlock === true,
+        placedOrder: Number.isFinite(Number(block.placedOrder)) ? Number(block.placedOrder) : idx + 1,
+      };
+    });
 
   let skillKey = null;
   let attrKey = null;
