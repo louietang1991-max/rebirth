@@ -98,12 +98,13 @@ test('3. getRotatedPorts 順時針 90° 旋轉與 isPortCompatible 規則', () =
   assert.equal(isPortCompatible(null, 'omni'), false);
 });
 
-test('4. 四色插頭對接：錯邊／錯色拒接，順時針旋轉對齊後立即亮線接通', () => {
-  const actDef = gameData.activities.find((a) => a.id === 'act_music_piano'); // shape 2x2, W: art
-  const npcDef = gameData.npcs.find((n) => n.id === 'golden_npc_vienna');     // E: art, S: study_work
-  assert.equal(npcDef.rotatable, true, '金色 NPC 應已解鎖可旋轉（解法 A）');
+test('4. 人物喜好色相鄰即連攜：不限方向接通喜好色，色系不合則不觸發連攜', () => {
+  const pianoAct = gameData.activities.find((a) => a.id === 'act_music_piano'); // art
+  const klayDef = gameData.npcs.find((n) => n.id === 'golden_npc_klay');       // social / study_work
+  const viennaDef = gameData.npcs.find((n) => n.id === 'golden_npc_vienna');   // art / study_work
+  assert.equal(viennaDef.rotatable, true, '金色 NPC 應可旋轉調整形狀');
 
-  // 情境 A：鋼琴 (W: art) 放右側 (0,2)，Vienna (E: art) 放左側 (0,0)，兩者水平相鄰於 col 1↔2
+  // 情境 A：鋼琴 (art) 放右側 (0,2)，Vienna (喜好 art) 放左側 (0,0) → 立即相鄰連攜！
   const runMatch = {
     age: 24,
     backpack: {
@@ -111,8 +112,8 @@ test('4. 四色插頭對接：錯邊／錯色拒接，順時針旋轉對齊後�
       cols: 7,
       lockedCells: [],
       placedBlocks: [
-        { instanceId: 'a1', activityId: actDef.id, r: 0, c: 2, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: false, placedOrder: 1 },
-        { instanceId: 'n1', npcId: npcDef.id, r: 0, c: 0, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: true, placedOrder: 2 },
+        { instanceId: 'a1', activityId: pianoAct.id, r: 0, c: 2, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: false, placedOrder: 1 },
+        { instanceId: 'n1', npcId: viennaDef.id, r: 0, c: 0, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: true, placedOrder: 2 },
       ],
     },
   };
@@ -121,27 +122,35 @@ test('4. 四色插頭對接：錯邊／錯色拒接，順時針旋轉對齊後�
   assert.equal(evMatch.activeLinks[0].matchedPort, 'art');
   assert.equal(evMatch.perBlockSummary.find((b) => b.instanceId === 'n1').affectionMult, 1.3);
 
-  // 情境 B：鋼琴改放左側 (0,0)，Vienna 放右側 (0,2)（預設 rot=0 時 Vienna 左側 W 為空、鋼琴右側 E 為空 → 拒接！）
-  const runMiss = {
+  // 情境 B：鋼琴放左側 (0,0)，Vienna 放右側 (0,2) → 無論擺哪一邊，只要喜好色相符就立即接通！
+  const runAnySide = {
     age: 24,
     backpack: {
       rows: 7,
       cols: 7,
       lockedCells: [],
       placedBlocks: [
-        { instanceId: 'a1', activityId: actDef.id, r: 0, c: 0, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: false, placedOrder: 1 },
-        { instanceId: 'n1', npcId: npcDef.id, r: 0, c: 2, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: true, placedOrder: 2 },
+        { instanceId: 'a1', activityId: pianoAct.id, r: 0, c: 0, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: false, placedOrder: 1 },
+        { instanceId: 'n1', npcId: viennaDef.id, r: 0, c: 2, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: true, placedOrder: 2 },
       ],
     },
   };
-  assert.equal(evaluateBackpack(runMiss, gameData).activeLinks.length, 0);
+  assert.equal(evaluateBackpack(runAnySide, gameData).activeLinks.length, 1);
 
-  // 情境 C：雙方各轉 180° (rot=2) → 鋼琴 E=art、Vienna W=art → 立即接通！
-  runMiss.backpack.placedBlocks[0].rotation = 2;
-  runMiss.backpack.placedBlocks[1].rotation = 2;
-  const evRot = evaluateBackpack(runMiss, gameData);
-  assert.equal(evRot.activeLinks.length, 1);
-  assert.equal(evRot.activeLinks[0].matchedPort, 'art');
+  // 情境 C：喜好色不合（Klay 喜歡 social，鄰近 art 鋼琴）→ 不會觸發連攜！
+  const runMismatch = {
+    age: 24,
+    backpack: {
+      rows: 7,
+      cols: 7,
+      lockedCells: [],
+      placedBlocks: [
+        { instanceId: 'a1', activityId: pianoAct.id, r: 0, c: 0, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: false, placedOrder: 1 },
+        { instanceId: 'n1', npcId: klayDef.id, r: 0, c: 2, rotation: 0, shape: [[1, 1], [1, 1]], isNpcBlock: true, placedOrder: 2 },
+      ],
+    },
+  };
+  assert.equal(evaluateBackpack(runMismatch, gameData).activeLinks.length, 0);
 });
 
 test('5. 單一 NPC 雙插頭同時接通兩項活動 → 多邊神級共鳴（好感 ×1.45）', () => {

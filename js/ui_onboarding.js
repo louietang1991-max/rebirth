@@ -28,73 +28,73 @@ const PREF_OPTIONS = [
 const TURN1_TUTORIAL_STEPS = [
   {
     id: 'open_desk',
-    target: '[data-object="desk"]',
-    targets: ['[data-object="desk"]'],
     requireAction: 'open_backpack',
-    gateHint: '👆 請點擊框內的「書檯」打開時間背包',
-    title: '第 1 步：時間有限，人生就是取捨',
-    text: '你的人生被濃縮成一張張時間畫布——每一格都是這半年的真實光陰，填滿就不能再塞；成長、休息與陪伴永遠需要取捨。先點「書檯」打開時間背包吧！',
+    gateHint: '👆 請點擊「書檯」打開時間背包',
+    title: '啟程指引：點書檯打開「時間背包」',
+    text: '你的人生被濃縮成一張張時間畫布——每一格都是這半年的真實光陰。先點擊房間裡的「書檯」（或下方按鈕），讓我們展開時間背包教學！',
     ctaLabel: '👉 立即打開書檯',
     ctaAction: 'open_backpack',
   },
   {
-    id: 'move_mandatory',
-    target: '#backpack-grid',
-    targets: ['#backpack-grid', '#bp-float-bar'],
-    requireAction: 'move_mandatory',
-    gateHint: '🔄 請拖移或點選強制方塊並轉一轉（按 R／旋轉鈕）',
-    title: '第 2 步：人生逃避不了的「強制方塊」',
-    text: '在每一個時段，都會有一些責任是不能逃避的——6 歲時，你一定要上課，也一定要跟家庭互動（家務與通勤），逃避不了。試著拖移或點選棋盤裡的強制方塊並轉一轉，把插頭轉向好接通的方向！',
-    ctaLabel: null,
-    ctaAction: null,
+    id: 'what_is_bp',
+    badge: '📖 時間背包指南 · 1/6',
+    title: '1. 甚麼是「時間背包」？',
+    text: '這張棋盤代表你在這個人生階段能夠自由支配的時間（童年 5×5 → 少年 6×6 → 成年 7×7）。每一格都珍貴有限，填滿就不能再塞——成長、賺錢、休息與陪人，永遠需要取捨。',
+    visual: '🧳 格子有限 → 無法全部都要，學會把時間花在最重要的事！',
   },
   {
-    id: 'place_block',
-    target: '#block-palette',
-    targets: ['#block-palette', '#backpack-grid'],
-    requireAction: 'place_block',
-    gateHint: '🧩 請從左側拖 1 個活動方塊放進中間棋盤空格',
-    title: '第 3 步：大塊高回報，點 ↻ 旋轉再拖入',
-    text: '越大的活動方塊回報越高也越佔空間。從左側拖 1 個活動方塊進中間空格，點卡片右上角「↻」（或按 R）可先旋轉方向再拖出！',
-    ctaLabel: null,
-    ctaAction: null,
+    id: 'mandatory_blocks',
+    badge: '📌 時間背包指南 · 2/6',
+    title: '2. 甚麼是「固定責任方塊」？',
+    text: '棋盤裡標記鎖頭的方塊，是你在這個年紀無法逃避的人生責任——例如 6 歲必須「上課」與做「家務」。它們不能直接移除，但你可以按住拖移換位置，長大有錢後也可花錢外判！',
+    visual: '🔒 固定責任雖不可刪，但能「拖移讓路」或「旋轉調整形狀」。',
   },
   {
-    id: 'finish_turn',
-    target: '#backpack-vitals-bar',
-    targets: ['#backpack-vitals-bar', '#backpack-summary'],
-    requireAction: null,
-    gateHint: null,
-    title: '第 4 步：讀懂上下即時結算，記得留空位休息',
-    text: '看棋盤上方 4 維狀態（精力不夠會過勞鎖格、心態影響效率、健康是壽命底線、金錢支撐花費）與下方預期收穫；點「✓ 我懂了」即可自由補 1 個休養方塊並確認排程！',
-    ctaLabel: null,
-    ctaAction: null,
+    id: 'move_rotate',
+    badge: '🔄 時間背包指南 · 3/6',
+    title: '3. 如何移動、放入與旋轉方塊？',
+    text: '從左欄拖出活動方塊放入空格（手機可直接點選方塊再點空格放入）。想轉方向拼進空位，點卡片右上角「↻」、右鍵點擊方塊或按鍵盤 R 都可以；懶得拼也可以用左下角「✨ 幫我排程」一鍵排好！',
+    visual: '🖱️ 拖放 / 點放 · ↻ 或 R 旋轉拼圖 · ✨ 一鍵幫我排程',
+  },
+  {
+    id: 'activity_vitals',
+    badge: '📊 時間背包指南 · 4/6',
+    title: '4. 選擇活動與上方 4 維即時變化',
+    text: '左側「可用方塊」列出本階段能做的事（大塊通常回報更高！）。放入棋盤後，請隨時瞄一眼上方 4 維狀態條（精力、金錢、健康、心態）與預計＋／－淨變化，下方則會統計預期技能與屬性收穫。',
+    visual: '⚡ 留意上方「目前 → 預計（±淨值）」避免透支！',
+  },
+  {
+    id: 'low_vitals',
+    badge: '⚠️ 時間背包指南 · 5/6',
+    title: '5. 精力、心態、健康過低的後果',
+    text: '別把角色逼到極限！精力過低會讓技能成長 -30%、檢定變難；心態過低會令親友好感與現金流大打折扣；健康過低不但縮短壽命，跌破警戒更會強制住院並鎖死下回合背包格！',
+    visual: '🏥 過勞硬塞 ＝ 下回合鎖格 ＋ 效率暴跌 ＋ 可能強制住院',
+  },
+  {
+    id: 'rest_important',
+    badge: '🌿 時間背包指南 · 6/6',
+    title: '6. 休息與娛樂活動的重要性',
+    text: '每回合至少留空位放入 1 格「休息／咖啡／運動」，既能徹底消除過勞懲罰，又能穩住精力、健康與心態三維。準備好了就按下「✓ 開始排程」，安排你 6 歲的第 1 個半年吧！',
+    visual: '☕ 勞逸結合 ＋ 留一點空間 ＝ 走得更遠的關鍵秘訣',
   },
 ];
 
 const TURN2_COMPANION_STEPS = [
   {
     id: 'open_npc_tab',
-    target: '#backpack-npc-panel',
-    targets: ['[data-object="desk"]'],
-    bpTargets: ['#backpack-npc-panel'],
     requireAction: 'open_backpack',
-    gateHint: '👥 請點擊「書檯」打開時間背包查看右側親友',
-    title: '親友教學 1/2：獨行快，同行遠',
-    text: '你在小學結識了同班同學！打開時間背包，看右側「👥 親友方塊」專區——那裡直接列出每位夥伴的關係、好感與可借詞條。',
-    ctaLabel: '👥 打開書檯看右側親友方塊',
+    gateHint: '👥 請點擊「書檯」打開時間背包認識親友連攜',
+    title: '親友教學：你在小學認識了新同學！',
+    text: '獨行快，同行遠。打開時間背包後，右側「👥 親友方塊」已出現剛剛認識的同班同學，點擊打開書檯看看怎麼讓親友一起陪伴成長！',
+    ctaLabel: '👥 打開書檯了解親友連攜',
     ctaAction: 'open_backpack_npc',
   },
   {
     id: 'link_ports',
-    target: '#backpack-grid',
-    targets: ['#backpack-grid', '#backpack-npc-panel'],
-    requireAction: 'place_npc',
-    gateHint: '🤝 請從右側拖 1 位親友方塊進棋盤，貼齊同色插頭',
-    title: '親友教學 2/2：對齊同色插頭，接通連攜光橋！',
-    text: '從右側把同班同學方塊拖到活動（含強制方塊）旁邊，讓邊緣的「同色插頭」或白色萬用插頭相鄰緊貼；點卡片「↻」或按 R 可旋轉方向。亮起光橋即可雙倍成長並培養情誼！',
-    ctaLabel: null,
-    ctaAction: null,
+    badge: '🤝 親友連攜指南 · 1/1',
+    title: '把親友擺在「喜歡的活動」旁邊即連攜！',
+    text: '每個親友方塊都標示了喜歡的色系（例如藍色學工、紫色藝文、黃色社交、綠色投家）。把親友拖到對應顏色活動（或休閒百搭）旁邊相鄰，就會亮起光橋獲得雙倍成長＋培養好感！童年（6–12 歲）不限顏色相鄰即連攜，拿取方塊時棋盤更會亮金框提示！',
+    visual: '🌟 貼近喜好色活動相鄰 ＝ 光橋連攜（拿取方塊會亮金框提示對象）',
   },
 ];
 
@@ -183,42 +183,10 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
     return layer;
   }
 
-  function positionSpotlightMask(selectors) {
-    const layer = ensureSpotlightLayer();
-    const list = Array.isArray(selectors) ? selectors : selectors ? [selectors] : [];
-    const rects = [];
-    for (const sel of list) {
-      const el = document.querySelector(sel);
-      if (!el || el.hidden) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) rects.push(r);
-    }
-    if (rects.length === 0) {
-      layer.hidden = true;
-      return;
-    }
-    const pad = 8;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const left = Math.max(0, Math.floor(Math.min(...rects.map((r) => r.left)) - pad));
-    const top = Math.max(0, Math.floor(Math.min(...rects.map((r) => r.top)) - pad));
-    const right = Math.min(vw, Math.ceil(Math.max(...rects.map((r) => r.right)) + pad));
-    const bottom = Math.min(vh, Math.ceil(Math.max(...rects.map((r) => r.bottom)) + pad));
-    const width = Math.max(0, right - left);
-    const height = Math.max(0, bottom - top);
-
-    const sTop = layer.querySelector('[data-scrim="top"]');
-    const sBot = layer.querySelector('[data-scrim="bottom"]');
-    const sLeft = layer.querySelector('[data-scrim="left"]');
-    const sRight = layer.querySelector('[data-scrim="right"]');
-    const frame = layer.querySelector('.tut-spotlight-frame');
-
-    sTop.style.cssText = `top:0;left:0;width:100vw;height:${top}px;`;
-    sBot.style.cssText = `top:${bottom}px;left:0;width:100vw;height:${Math.max(0, vh - bottom)}px;`;
-    sLeft.style.cssText = `top:${top}px;left:0;width:${left}px;height:${height}px;`;
-    sRight.style.cssText = `top:${top}px;left:${right}px;width:${Math.max(0, vw - right)}px;height:${height}px;`;
-    frame.style.cssText = `top:${top}px;left:${left}px;width:${width}px;height:${height}px;`;
-    layer.hidden = false;
+  function positionSpotlightMask(_selectors) {
+    // 改用中央資訊板教學：一律保持高亮遮罩隱藏，避免不同解析度下對位偏差
+    const layer = document.getElementById('tutorial-spotlight-layer');
+    if (layer) layer.hidden = true;
   }
 
   function clearSpotlight() {
@@ -945,55 +913,48 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
 
     const headTitle =
       tutorialPhase === 'turn2_companion'
-        ? `👥 親友與插頭教學（${idx + 1} / ${steps.length}）`
-        : `🧭 新手導引（${idx + 1} / ${steps.length}）`;
+        ? '👥 親友連攜小教室'
+        : step.badge || `🧭 新手導引（${idx + 1} / ${steps.length}）`;
 
     el.hidden = false;
     const bpOpen = Boolean(document.getElementById('modal-backpack') && !document.getElementById('modal-backpack').hidden);
     el.classList.toggle('is-backpack-bar', bpOpen);
+    el.classList.toggle('is-backpack-board', bpOpen);
 
-    const targetEl = step.target ? document.querySelector(step.target) : null;
-    if (targetEl) targetEl.classList.add('tutorial-spotlight-ring');
-
-    const activeTargets = bpOpen && Array.isArray(step.bpTargets)
-      ? step.bpTargets
-      : Array.isArray(step.targets)
-        ? step.targets
-        : step.target
-          ? [step.target]
-          : [];
-    spotlightSelectors = activeTargets;
-    positionSpotlightMask(activeTargets);
-    window.requestAnimationFrame(() => {
-      if (spotlightSelectors === activeTargets) positionSpotlightMask(activeTargets);
-    });
+    clearSpotlight();
 
     const isGated = Boolean(step.requireAction);
+    const prevMinIdx = bpOpen && steps[0]?.id === 'open_desk' ? 1 : 0;
     const navBtnsHtml = `
-      ${idx > 0 ? '<button class="px-btn px-btn--tiny" type="button" id="btn-tut-prev">上一步</button>' : ''}
+      ${idx > prevMinIdx ? '<button class="px-btn px-btn--small" type="button" id="btn-tut-prev">← 上一步</button>' : ''}
       ${
         isGated
-          ? `<span class="tut-card__gate-hint">${esc(step.gateHint || '請完成框內操作繼續')}</span>`
+          ? `<span class="tut-card__gate-hint">${esc(step.gateHint || '請依提示操作繼續')}</span>`
           : idx < steps.length - 1
-            ? '<button class="px-btn px-btn--tiny px-btn--gold" type="button" id="btn-tut-next">下一步 →</button>'
-            : '<button class="px-btn px-btn--tiny px-btn--primary" type="button" id="btn-tut-finish">✓ 我懂了</button>'
+            ? '<button class="px-btn px-btn--small px-btn--gold" type="button" id="btn-tut-next">下一步 →</button>'
+            : `<button class="px-btn px-btn--small px-btn--primary" type="button" id="btn-tut-finish">${bpOpen && tutorialPhase === 'turn1' ? '✓ 開始排程' : '✓ 我懂了'}</button>`
       }
     `;
 
     el.innerHTML = bpOpen
       ? `
-      <div class="tut-card__head">
-        <strong>${headTitle} · ${esc(step.title)}</strong>
+      <div class="tut-board__head">
+        <strong>${esc(headTitle)}</strong>
+        <button class="px-btn px-btn--tiny" type="button" id="btn-tut-skip">略過教學</button>
+      </div>
+      <h3 class="tut-board__title">${esc(step.title)}</h3>
+      <p class="tut-card__text">${esc(step.text)}</p>
+      ${step.visual ? `<div class="tut-board__visual">${esc(step.visual)}</div>` : ''}
+      <div class="tut-board__foot">
+        <span class="tut-board__pager">第 ${bpOpen && tutorialPhase === 'turn1' ? idx : idx + 1} / ${bpOpen && tutorialPhase === 'turn1' ? steps.length - 1 : steps.length} 頁</span>
         <div class="tut-card__nav">
           ${navBtnsHtml}
-          <button class="px-btn px-btn--tiny" type="button" id="btn-tut-skip">略過</button>
         </div>
       </div>
-      <p class="tut-card__text">${esc(step.text)}</p>
       `
       : `
       <div class="tut-card__head">
-        <strong>${headTitle}</strong>
+        <strong>${esc(headTitle)}</strong>
         <button class="px-btn px-btn--tiny" type="button" id="btn-tut-skip">略過</button>
       </div>
       <div class="tut-card__title">${esc(step.title)}</div>
@@ -1067,18 +1028,10 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
 
     if (tutorialPhase === 'turn1') {
       if (actionName === 'open_backpack' && curId === 'open_desk') {
-        tutorialStepIdx = idxOf('move_mandatory');
+        tutorialStepIdx = idxOf('what_is_bp');
         renderTutorialFloat();
-      } else if (actionName === 'move_mandatory' && curId === 'move_mandatory') {
-        tutorialStepIdx = idxOf('place_block');
-        renderTutorialFloat();
-      } else if (actionName === 'place_block' || actionName === 'place_npc') {
-        if (curId === 'place_block') {
-          tutorialStepIdx = idxOf('finish_turn');
-          renderTutorialFloat();
-        }
       } else if (actionName === 'finish_turn') {
-        // 第 1 回合結束後先收起，保留未完成狀態等待第 2 回合（6.5 歲）認識同班同學後銜接親友與插頭教學
+        // 第 1 回合結束後先收起，保留未完成狀態等待第 2 回合（6.5 歲）認識同班同學後銜接親友教學
         tutorialActive = false;
         clearSpotlight();
         const el = document.getElementById('tutorial-guide-float');
@@ -1086,15 +1039,15 @@ export function createOnboardingUI({ getState, gameData, actions, helpers }) {
       }
     } else if (tutorialPhase === 'turn2_companion') {
       if ((actionName === 'open_npc_cat' || actionName === 'open_backpack') && tutorialStepIdx === 0) {
-        tutorialStepIdx = 1;
+        tutorialStepIdx = idxOf('link_ports');
         renderTutorialFloat();
-      } else if (actionName === 'place_npc' || actionName === 'finish_turn') {
+      } else if (actionName === 'finish_turn') {
         tutorialActive = false;
         actions.markTutorialDone(true);
         clearSpotlight();
         const el = document.getElementById('tutorial-guide-float');
         if (el) el.hidden = true;
-        showToast('🎉 學會親友方塊與插頭連攜了！全部新手教學圓滿完成。', 'gold');
+        showToast('🎉 學會親友喜好色相鄰連攜了！全部新手教學圓滿完成。', 'gold');
       }
     }
   }

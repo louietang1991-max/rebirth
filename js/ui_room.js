@@ -1896,15 +1896,17 @@ export function initRoomUI({ getState, gameData, actions }) {
     const dirs = ['N', 'E', 'S', 'W'];
     const isAllOmni = dirs.every((d) => rotatedPorts && rotatedPorts[d] === 'omni');
     if (isAllOmni) {
-      parts.push('<span class="port-tag port-tag--omni">⚪四邊萬用</span>');
+      parts.push('<span class="port-tag port-tag--omni">⚪百搭萬用</span>');
     } else {
+      const seenTypes = new Set();
       for (const d of dirs) {
         const pType = rotatedPorts && rotatedPorts[d];
-        if (!pType) continue;
+        if (!pType || seenTypes.has(pType)) continue;
+        seenTypes.add(pType);
         const meta = portTypes[pType] || {};
-        const icon = meta.icon || '🔌';
+        const icon = meta.icon || '✨';
         const lbl = meta.shortLabel || pType;
-        parts.push(`<span class="port-tag port-tag--${esc(pType)}">${icon}${esc(lbl)}·${PORT_DIR_LABEL[d]}</span>`);
+        parts.push(`<span class="port-tag port-tag--${esc(pType)}">${isNpc ? '喜歡' : ''}${icon}${esc(lbl)}</span>`);
       }
     }
     if (!isNpc && maxCompanions !== null && maxCompanions !== undefined) {
@@ -1917,33 +1919,18 @@ export function initRoomUI({ getState, gameData, actions }) {
     return parts.join('');
   }
 
-  function miniShapeHtml(shape, color, cls = 'mini-shape', rotatedPorts = null) {
+  function miniShapeHtml(shape, color, cls = 'mini-shape', _rotatedPorts = null) {
     const rows = shape.length;
     const cols = Math.max(1, ...shape.map((r) => r.length));
     const cellCls = cls === 'palette-item__shape' ? 'palette-cell' : '';
-    const hasPorts = rotatedPorts && ['N', 'E', 'S', 'W'].some((d) => rotatedPorts[d]);
     const cells = [];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const on = shape[r] && shape[r][c] === 1;
-        let pipHtml = '';
-        if (on && hasPorts) {
-          for (const dir of ['N', 'E', 'S', 'W']) {
-            const pType = rotatedPorts[dir];
-            if (!pType) continue;
-            const [dr, dc] = PORT_DIR_DELTA[dir];
-            const nr = r + dr;
-            const nc = c + dc;
-            const innerNeighbor = nr >= 0 && nr < rows && nc >= 0 && nc < cols && shape[nr] && shape[nr][nc] === 1;
-            if (!innerNeighbor) {
-              pipHtml += `<i class="mini-pip mini-pip--${dir} mini-pip--${esc(pType)}"></i>`;
-            }
-          }
-        }
         if (cellCls) {
-          cells.push(`<span class="${cellCls}${on ? ' is-on' : ''}" style="${on ? `--block-color:${esc(color)}` : ''}">${pipHtml}</span>`);
+          cells.push(`<span class="${cellCls}${on ? ' is-on' : ''}" style="${on ? `--block-color:${esc(color)}` : ''}"></span>`);
         } else {
-          cells.push(`<span class="${on ? 'is-on' : ''}" style="${on ? `--block-color:${esc(color)}` : ''}">${pipHtml}</span>`);
+          cells.push(`<span class="${on ? 'is-on' : ''}" style="${on ? `--block-color:${esc(color)}` : ''}"></span>`);
         }
       }
     }
@@ -3767,6 +3754,29 @@ export function initRoomUI({ getState, gameData, actions }) {
       }
     }
 
+    const linkPartnersByInst = new Map();
+    for (const l of activeLinks) {
+      if (!l) continue;
+      if (!linkPartnersByInst.has(l.actInstanceId)) linkPartnersByInst.set(l.actInstanceId, []);
+      if (!linkPartnersByInst.has(l.npcInstanceId)) linkPartnersByInst.set(l.npcInstanceId, []);
+      linkPartnersByInst.get(l.actInstanceId).push(l.npcName);
+      linkPartnersByInst.get(l.npcInstanceId).push(l.actName);
+    }
+
+    // Contextual Highlighting：拿著方塊時，把棋盤上可相鄰連攜的對象亮出金框
+    const brushPortTypes = [];
+    let brushIsNpcLike = false;
+    if (ui.brush && typeof actions.getBlockPortInfo === 'function') {
+      brushIsNpcLike = ui.brush.kind === 'npc' || ui.brush.kind === 'child';
+      const bpInf = actions.getBlockPortInfo(ui.brush.kind, ui.brush.id, ui.brush.rotation);
+      for (const d of ['N', 'E', 'S', 'W']) {
+        const pt = bpInf?.rotatedPorts?.[d];
+        if (pt && !brushPortTypes.includes(pt)) brushPortTypes.push(pt);
+      }
+    }
+    const isSimpleAge = num(run?.age, 6) < 13;
+    const isTypeCompatible = (a, b) => a === b || a === 'omni' || b === 'omni';
+
     const piecesHtml = [];
     const childDefsMap = new Map(
       (typeof actions.getChildCompanionBlockDefs === 'function' ? actions.getChildCompanionBlockDefs() : []).map((d) => [d.childId, d])
@@ -3819,23 +3829,6 @@ export function initRoomUI({ getState, gameData, actions }) {
       cells.forEach((pt, idx) => {
         const isFirst = idx === 0;
         const isLast = idx === cells.length - 1;
-        const plugs = [];
-        for (const dir of ['N', 'E', 'S', 'W']) {
-          const pType = rotPorts[dir];
-          if (!pType) continue;
-          const [dr, dc] = PORT_DIR_DELTA[dir];
-          if (localCellSet.has(`${pt.rr + dr},${pt.cc + dc}`)) continue; // 僅在外側暴露邊顯示插頭
-          const eKey = `${pt.rr},${pt.cc},${dir}`;
-          const stateCls = activeEdgeKeys.has(eKey)
-            ? ' is-linked'
-            : overflowEdgeKeys.has(eKey)
-              ? ' is-overflow'
-              : '';
-          const pm = portTypes[pType] || {};
-          plugs.push(
-            `<span class="port-plug port-plug--${dir} port-plug--${esc(pType)}${stateCls}" data-port-dir="${dir}" data-port-type="${esc(pType)}" style="--plug-color:${esc(pm.color || '#fff')};--plug-glow:${esc(pm.glow || 'rgba(255,255,255,0.8)')};" title="${esc(pm.label || pType)}插頭（${PORT_DIR_LABEL[dir]}側）"></span>`
-          );
-        }
         const badgeIdx = cells.length > 1 ? 1 : 0;
         const isBadgeCell = idx === badgeIdx;
         const capBadge =
@@ -3849,9 +3842,20 @@ export function initRoomUI({ getState, gameData, actions }) {
         const prefInfo = !block.isNpcBlock ? formatPrefBadgeInfo(run, block, act) : { gridTagHtml: '', tooltip: '' };
         const isLegacyBp = Boolean(legacyBpDef || block.isLegacyBlueprintBlock || String(block.activityId || '').startsWith('legacy_bp_'));
         const npcAvatarUrl = isFirst && npc ? resolveNpcPortrait(npc, run.age, 'normal', gameData.assetsManifest) : '';
+        const blockPortTypes = ['N', 'E', 'S', 'W'].map((d) => rotPorts[d]).filter(Boolean);
+        let isCompatTarget = false;
+        if (ui.brush && brushPortTypes.length > 0) {
+          if (brushIsNpcLike && !block.isNpcBlock && pInfo.maxCompanions > 0) {
+            isCompatTarget = isSimpleAge || blockPortTypes.some((bt) => brushPortTypes.some((qt) => isTypeCompatible(bt, qt)));
+          } else if (!brushIsNpcLike && block.isNpcBlock && !block.isChildBlock) {
+            isCompatTarget = isSimpleAge || blockPortTypes.some((bt) => brushPortTypes.some((qt) => isTypeCompatible(bt, qt)));
+          }
+        }
+        const linkedNames = linkPartnersByInst.get(block.instanceId) || [];
+        const dynamicLinkTip = linkedNames.length > 0 ? `（✨ 正與 ${linkedNames.join('、')} 相鄰連攜中！）` : '';
         piecesHtml.push(`
           <div class="block-piece" style="grid-column:${pt.cc + 1};grid-row:${pt.rr + 1};" data-mandatory="${!!block.isMandatory}" data-overlock="${hasOverlock}" data-linked="${hasActiveLink}" data-legacy-blueprint="${isLegacyBp}" data-is-npc="${!!block.isNpcBlock}">
-            <div class="block-piece__inner${ui.selectedPlacedInstance === block.instanceId ? ' is-selected' : ''}" style="--block-color:${esc(color)}" data-instance="${esc(block.instanceId)}" data-mandatory="${!!block.isMandatory}" data-activity="${esc(block.activityId || '')}" data-npc="${esc(block.npcId || '')}" title="${esc(name)}${block.isMandatory ? '（強制塊：可按住拖移換位，不可移除或旋轉，需花錢外判才能免除）' : '（按住拖移換位／拖出收回 · 左鍵移除 · 右鍵旋轉90°）'}${esc(prefInfo.tooltip)}">
+            <div class="block-piece__inner${ui.selectedPlacedInstance === block.instanceId ? ' is-selected' : ''}${isCompatTarget ? ' is-compat-target' : ''}" style="--block-color:${esc(color)}" data-instance="${esc(block.instanceId)}" data-mandatory="${!!block.isMandatory}" data-activity="${esc(block.activityId || '')}" data-npc="${esc(block.npcId || '')}" title="${esc(name)}${dynamicLinkTip}${block.isMandatory ? '（固定責任塊：可按住拖移換位，不可移除，需外判才可免除）' : '（按住拖移換位／拖出收回 · 左鍵移除 · 右鍵旋轉90°）'}${esc(prefInfo.tooltip)}">
               ${npcAvatarUrl ? `<img class="block-piece__avatar" src="${esc(npcAvatarUrl)}" alt="" draggable="false">` : ''}
               ${isFirst ? `<span class="block-piece__name">${esc(name)}</span>` : ''}
               ${isFirst && npc && npc.is_golden ? '<span class="block-piece__badge">★</span>' : ''}
@@ -3859,7 +3863,6 @@ export function initRoomUI({ getState, gameData, actions }) {
               ${capBadge}
               ${orderBadge}
               ${isLast && block.isMandatory && act && act.canOutsource !== false && act.outsourceCost ? `<button class="block-piece__outsource" type="button" data-outsource="${esc(act.id)}">外判 $${act.outsourceCost}</button>` : ''}
-              ${plugs.join('')}
             </div>
           </div>
         `);
@@ -4314,15 +4317,15 @@ export function initRoomUI({ getState, gameData, actions }) {
     if (!bar) return;
     const { run } = state();
     if (num(run?.age, 6) < 13) {
-      bar.innerHTML = `<span class="port-legend-tip">🌱 童年期（6–12 歲）：親友擺在活動旁邊（上下左右相鄰）即直接連攜；13 歲起解鎖四色插頭與不同人物喜好！</span>`;
+      bar.innerHTML = `<span class="port-legend-tip">🌱 童年期（6–12 歲）：親友擺在活動旁邊（上下左右相鄰）即直接連攜；13 歲起啟用人物喜好色配對！</span>`;
     } else {
       bar.innerHTML = `
-        <span class="port-legend-item"><i class="port-dot port-dot--art"></i>藝術(活動左↔人右)</span>
-        <span class="port-legend-item"><i class="port-dot port-dot--study_work"></i>學工(活動上↔人下)</span>
-        <span class="port-legend-item"><i class="port-dot port-dot--social"></i>社交(活動下↔人上)</span>
-        <span class="port-legend-item"><i class="port-dot port-dot--invest_home"></i>投家(活動右↔人左)</span>
-        <span class="port-legend-item"><i class="port-dot port-dot--omni"></i>休閒萬用(四邊)</span>
-        <span class="port-legend-tip">放置時自動對齊插頭 · 按 R／↻ 可手動微調</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--art"></i>🎨 藝文</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--study_work"></i>📘 學工</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--social"></i>💬 社交</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--invest_home"></i>💰 投家</span>
+        <span class="port-legend-item"><i class="port-dot port-dot--omni"></i>⚪ 休閒百搭</span>
+        <span class="port-legend-tip">把親友貼近其喜好色活動即連攜（不再限插頭方向，旋轉純用來拼形狀）</span>
       `;
     }
   }
@@ -4394,6 +4397,7 @@ export function initRoomUI({ getState, gameData, actions }) {
     const scarBonus = num(checkConfig.scarBonus);
     let activeInsightBonus = 0;
     let usedInsightNow = false;
+    let hasScratched = false;
 
     const renderFormulaAndMeta = () => {
       const { meta, run } = state();
@@ -4538,7 +4542,7 @@ export function initRoomUI({ getState, gameData, actions }) {
       gridEl.innerHTML = data.cells
         .map((cell) => {
           const label = cell.state === 'unknown' || cell.state === 'glitched' ? '?' : String(cell.value);
-          const disabled = cell.state === 'used' ? 'disabled' : '';
+          const disabled = hasScratched || cell.state === 'used' ? 'disabled' : '';
           const titleAttr =
             cell.state === 'glitched'
               ? ' title="ARK-OS 動態反制：此格已被局部重排，前世記憶暫時失效！"'
@@ -4547,9 +4551,12 @@ export function initRoomUI({ getState, gameData, actions }) {
         })
         .join('');
 
+      if (hasScratched) return;
       for (const cellBtn of gridEl.querySelectorAll('.scratch-cell')) {
         if (cellBtn.disabled) continue;
         cellBtn.addEventListener('click', () => {
+          if (hasScratched) return;
+          hasScratched = true;
           const idx = Number(cellBtn.dataset.index);
           playSfx('scratch');
           const res = actions.scratchActiveCard(idx);
@@ -4636,6 +4643,7 @@ export function initRoomUI({ getState, gameData, actions }) {
 
     if (btnDiscard) {
       btnDiscard.onclick = () => {
+        if (hasScratched) return;
         const next = actions.discardCard();
         toast(`已廢棄舊卡，切換至卡 #${String(next.activeCardId).padStart(3, '0')}`, 'info');
         paintCard();
@@ -4643,7 +4651,12 @@ export function initRoomUI({ getState, gameData, actions }) {
     }
 
     if (btnAuto) {
+      btnAuto.disabled = false;
       btnAuto.onclick = () => {
+        if (hasScratched) return;
+        hasScratched = true;
+        if (btnDiscard) btnDiscard.disabled = true;
+        btnAuto.disabled = true;
         let data = actions.getCardData();
         let pool = data.cells.filter((c) => c.state === 'unknown');
         if (pool.length === 0) pool = data.cells.filter((c) => c.state !== 'used');

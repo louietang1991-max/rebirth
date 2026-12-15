@@ -319,9 +319,8 @@ export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts, opts 
   const npcCoords = Array.isArray(npcBlock && npcBlock.cells) ? npcBlock.cells : blockCellCoords(npcBlock);
   const npcCellSet = new Set(npcCoords.map(([r, c]) => cellKey(r, c)));
   const simpleAdjacency = Boolean(opts && opts.simpleAdjacency);
-  const edges = [];
+  const physicalEdges = [];
   const physicalSides = new Set();
-  let physicalSharedCount = 0;
 
   for (const [r, c] of actCoords) {
     for (const dir of DIRS) {
@@ -330,31 +329,42 @@ export function findPortConnection(actBlock, npcBlock, actPorts, npcPorts, opts 
       const nc = c + dc;
       if (!npcCellSet.has(cellKey(nr, nc))) continue;
       physicalSides.add(dir);
-      physicalSharedCount += 1;
+      physicalEdges.push({ r, c, dir, nr, nc });
+    }
+  }
 
-      if (simpleAdjacency) {
-        edges.push({ r, c, dir, nr, nc, matchedPort: 'omni' });
-      } else {
-        const portA = actPorts ? actPorts[dir] : null;
-        const portB = npcPorts ? npcPorts[OPPOSITE[dir]] : null;
-        if (isPortCompatible(portA, portB)) {
-          const matchedPort = portA === 'omni' ? portB : portA;
-          edges.push({ r, c, dir, nr, nc, matchedPort });
+  if (physicalEdges.length === 0) {
+    return { connected: false, edge: null, edges: [], sharedEdgeCount: 0, distinctSidesCount: 0, matchedPort: null };
+  }
+
+  let matchedPort = null;
+  if (simpleAdjacency) {
+    matchedPort = 'omni';
+  } else {
+    const actTypes = [...new Set(DIRS.map((d) => actPorts && actPorts[d]).filter(Boolean))];
+    const npcTypes = [...new Set(DIRS.map((d) => npcPorts && npcPorts[d]).filter(Boolean))];
+    outer: for (const a of actTypes) {
+      for (const b of npcTypes) {
+        if (isPortCompatible(a, b)) {
+          matchedPort = a === 'omni' ? b : a;
+          break outer;
         }
       }
     }
   }
 
-  if (edges.length === 0) {
+  if (!matchedPort) {
     return { connected: false, edge: null, edges: [], sharedEdgeCount: 0, distinctSidesCount: 0, matchedPort: null };
   }
+
+  const edges = physicalEdges.map((e) => ({ ...e, matchedPort }));
   return {
     connected: true,
     edge: edges[0],
     edges,
-    sharedEdgeCount: physicalSharedCount,
+    sharedEdgeCount: physicalEdges.length,
     distinctSidesCount: physicalSides.size,
-    matchedPort: edges[0].matchedPort,
+    matchedPort,
   };
 }
 

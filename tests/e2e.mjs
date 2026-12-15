@@ -1580,25 +1580,27 @@ async function runTests() {
       assert.ok(gridInfo.headMeta.includes('7 × 7 = 49 格'), `頂部標記應顯示 7 × 7 = 49 格，實際：${gridInfo.headMeta}`);
       assert.equal(gridInfo.legendCount, 5, '插頭圖例列應呈現 5 種插頭說明（四色 + 休閒萬用）');
 
-      // 13b. 點選金色 NPC Vienna 並點擊旋轉鈕，驗證金色 NPC 可旋轉且插頭方向即時順時針跟轉
+      // 13b. 點選金色 NPC Vienna 並點擊旋轉鈕，驗證金色 NPC 可旋轉且顯示無方向性偏好色系標籤
       await cdp.click('#backpack-npc-list .palette-item[data-kind="npc"][data-id="golden_npc_vienna"]');
       await sleep(140);
       const brushRot0 = await cdp.eval(`
         const txt = document.getElementById('brush-info')?.textContent || '';
         const rotDisabled = Boolean(document.getElementById('btn-rotate')?.disabled);
-        const pips = document.querySelectorAll('#brush-info .mini-pip').length;
-        return { txt, rotDisabled, pips };
+        return { txt, rotDisabled };
       `);
       assert.equal(brushRot0.rotDisabled, false, '解法 A 下金色 NPC 應可自由旋轉');
-      assert.ok(brushRot0.txt.includes('藝·右') && brushRot0.txt.includes('學/工·下'), `Vienna 初始插頭應為藝·右與學/工·下，實際：${brushRot0.txt}`);
-      assert.ok(brushRot0.pips >= 2, '筆刷縮圖應渲染插頭圓點');
+      assert.ok(brushRot0.txt.includes('喜歡🟣藝') && brushRot0.txt.includes('喜歡🔵學/工'), `Vienna 應顯示偏好藝與學/工標籤，實際：${brushRot0.txt}`);
 
       await cdp.click('#btn-rotate');
       await sleep(120);
       const brushRot1 = await cdp.eval(`
-        return document.getElementById('brush-info')?.textContent || '';
+        return {
+          txt: document.getElementById('brush-info')?.textContent || '',
+          rotDisabled: Boolean(document.getElementById('btn-rotate')?.disabled),
+        };
       `);
-      assert.ok(brushRot1.includes('藝·下') && brushRot1.includes('學/工·左'), `順時針旋轉 90° 後 Vienna 插頭應變為藝·下與學/工·左，實際：${brushRot1}`);
+      assert.equal(brushRot1.rotDisabled, false, '旋轉後應仍保持可旋轉');
+      assert.ok(brushRot1.txt.includes('喜歡🟣藝') && brushRot1.txt.includes('喜歡🔵學/工'), `旋轉 90° 後應保留偏好色系標籤，實際：${brushRot1.txt}`);
 
       // 13c. 在 7×7 棋盤上擺出：
       //   (1) Vienna (E:art, S:study_work) 同時對接 鋼琴(W:art) + 挑燈自習(N:study_work) → 多邊雙重共鳴
@@ -1610,9 +1612,9 @@ async function runTests() {
         const r1 = act.placeBlock({ npcId: 'golden_npc_vienna', isNpcBlock: true, r: 0, c: 0, rotation: 0 });
         const r2 = act.placeBlock({ activityId: 'act_music_piano', isNpcBlock: false, r: 0, c: 2, rotation: 0 });
         const r3 = act.placeBlock({ activityId: 'vanilla_act_self_study', isNpcBlock: false, r: 3, c: 1, rotation: 0 });
-        // 下棋放於 (3, 4..6)：先放旋轉 90° 的 Joyce 於 (1, 4)（S:art 對接下棋 N:omni），再放 Klay 於 (4, 4)（N:social 對接下棋 S:omni → 滿員灰鎖）
+        // 下棋放於 (3, 4..6)：先放 Joyce 於 (0, 5, rotation: 0)（僅相鄰下棋、不貼鋼琴），再放 Klay 於 (4, 4)（與下棋相鄰 → 滿員灰鎖）
         const r4 = act.placeBlock({ activityId: 'act_ent_chess', isNpcBlock: false, r: 3, c: 4, rotation: 0 });
-        const r5 = act.placeBlock({ npcId: 'golden_npc_joyce', isNpcBlock: true, r: 1, c: 4, rotation: 1 });
+        const r5 = act.placeBlock({ npcId: 'golden_npc_joyce', isNpcBlock: true, r: 0, c: 5, rotation: 0 });
         const r6 = act.placeBlock({ npcId: 'golden_npc_klay', isNpcBlock: true, r: 4, c: 4, rotation: 0 });
         return { r1, r2, r3, r4, r5, r6 };
       `);
@@ -1626,8 +1628,6 @@ async function runTests() {
         const ev = window.RebirthLife.actions.evaluateBackpack();
         const activeBridges = document.querySelectorAll('#link-layer .port-bridge.is-active').length;
         const overflowBridges = document.querySelectorAll('#link-layer .port-bridge.is-overflow').length;
-        const plugsCount = document.querySelectorAll('#block-layer .port-plug').length;
-        const linkedPlugs = document.querySelectorAll('#block-layer .port-plug.is-linked').length;
         const summaryText = document.getElementById('backpack-summary')?.textContent || '';
         return {
           placedCount: window.RebirthLife.getState().run.backpack.placedBlocks.length,
@@ -1635,8 +1635,6 @@ async function runTests() {
           overflowLinks: ev.overflowLinks.length,
           activeBridges,
           overflowBridges,
-          plugsCount,
-          linkedPlugs,
           hasMultiPortSynergy: summaryText.includes('多邊神級共鳴'),
           hasOverflowText: summaryText.includes('滿員未生效'),
         };
@@ -1647,7 +1645,6 @@ async function runTests() {
       assert.equal(visualCheck.overflowLinks, 1, `下棋限 1 人，後放的 Klay 應為 1 條滿員溢出，實際 ${visualCheck.overflowLinks}`);
       assert.equal(visualCheck.activeBridges, 3, '棋盤光橋層應繪製 3 條發光光橋');
       assert.equal(visualCheck.overflowBridges, 1, '棋盤光橋層應繪製 1 個 🔒滿員 灰鎖');
-      assert.ok(visualCheck.plugsCount >= 10 && visualCheck.linkedPlugs >= 6, '方塊邊緣應繪製插頭凸點並點亮已接通端點');
       assert.equal(visualCheck.hasMultiPortSynergy, true, '右側結算應顯示多邊神級共鳴（Vienna 雙接通）');
       assert.equal(visualCheck.hasOverflowText, true, '右側結算應顯示滿員未生效提示');
 
@@ -3229,7 +3226,7 @@ async function runTests() {
         const effectsCount = document.querySelectorAll('#block-palette .palette-item__effect').length;
         return {
           floatVisible: Boolean(floatEl && !floatEl.hidden),
-          isBackpackBar: Boolean(floatEl?.classList.contains('is-backpack-bar')),
+          isBackpackBoard: Boolean(floatEl?.classList.contains('is-backpack-board')),
           floatText: floatEl?.textContent || '',
           panelCount,
           grid2Count,
@@ -3245,24 +3242,33 @@ async function runTests() {
         };
       `);
       assert.equal(
-        bpUpgradeCheck.floatVisible && bpUpgradeCheck.isBackpackBar && bpUpgradeCheck.floatText.includes('第 2 步') && bpUpgradeCheck.floatText.includes('強制方塊') && bpUpgradeCheck.floatText.includes('逃避不了'),
+        bpUpgradeCheck.floatVisible && bpUpgradeCheck.isBackpackBoard && bpUpgradeCheck.floatText.includes('1. 甚麼是「時間背包」？'),
         true,
-        `打開書檯後教學浮卡應保持可見並進入「第 2 步：強制方塊」且說明無法逃避的責任（實際：${bpUpgradeCheck.floatText}）`
+        `打開書檯後應彈出置中 6 頁時間背包教學資訊板（第 1 頁，實際：${bpUpgradeCheck.floatText}）`
       );
       const spotlightCheck = await cdp.eval(`
         const layer = document.getElementById('tutorial-spotlight-layer');
-        return {
-          visible: Boolean(layer && !layer.hidden),
-          scrims: layer ? layer.querySelectorAll('.tut-spotlight-scrim').length : 0,
-          hasFrame: Boolean(layer && layer.querySelector('.tut-spotlight-frame')),
-          hasGateHint: Boolean(document.querySelector('#tutorial-guide-float .tut-card__gate-hint')),
-        };
+        return { hidden: !layer || Boolean(layer.hidden) };
       `);
-      assert.equal(
-        spotlightCheck.visible && spotlightCheck.scrims === 4 && spotlightCheck.hasFrame && spotlightCheck.hasGateHint,
-        true,
-        `教學應啟用四向灰幕聚焦遮罩並鎖定動作門檻（實際：${JSON.stringify(spotlightCheck)}）`
-      );
+      assert.equal(spotlightCheck.hidden, true, '置中資訊板教學模式應維持對位遮罩隱藏');
+      // 逐頁點擊「下一步 →」驗證第 2～6 頁教學文案，最後點「✓ 開始排程」收起資訊板
+      const expectedBoardTitles = [
+        '2. 甚麼是「固定責任方塊」？',
+        '3. 如何移動、放入與旋轉方塊？',
+        '4. 選擇活動與上方 4 維即時變化',
+        '5. 精力、心態、健康過低的後果',
+        '6. 休息與娛樂活動的重要性',
+      ];
+      for (const expectedTitle of expectedBoardTitles) {
+        await cdp.click('#btn-tut-next');
+        await sleep(90);
+        const pageTxt = await cdp.eval(`return document.getElementById('tutorial-guide-float')?.textContent || '';`);
+        assert.ok(pageTxt.includes(expectedTitle), `教學資訊板應切換至「${expectedTitle}」，實際：${pageTxt}`);
+      }
+      await cdp.click('#btn-tut-finish');
+      await sleep(120);
+      const tutBoardClosed = await cdp.eval(`return Boolean(document.getElementById('tutorial-guide-float')?.hidden);`);
+      assert.equal(tutBoardClosed, true, '點擊「✓ 開始排程」後應收起中央教學資訊板');
       assert.ok(bpUpgradeCheck.panelCount >= 3, `左側應以緊湊分類面板列出已解鎖活動方塊（實際 ${bpUpgradeCheck.panelCount}）`);
       assert.ok(bpUpgradeCheck.grid2Count >= 3, `左側方塊應以緊湊 2 欄格排列（實際 ${bpUpgradeCheck.grid2Count}）`);
       assert.ok(bpUpgradeCheck.rotBtnCount >= 3, `可旋轉方塊卡片應內建 ↻ 原地旋轉按鈕（實際 ${bpUpgradeCheck.rotBtnCount}）`);
@@ -3295,7 +3301,7 @@ async function runTests() {
       assert.equal(hoverCard.ok, true, '滑鼠移到方塊上應顯示該方塊的屬性浮卡');
       assert.ok(hoverCard.text.includes(hoverCard.expected), `屬性浮卡應顯示方塊名稱（預期含「${hoverCard.expected}」）`);
 
-      // 先依第 2 步教學指示，右鍵旋轉強制方塊（或拖移）→ 應自動解鎖進入第 3 步（拖入活動方塊）
+      // 右鍵旋轉強制方塊應可自由調整角度
       const mandTutUnlock = await cdp.eval(`
         const st = window.RebirthLife.getState();
         const school = (st.run.backpack?.placedBlocks || []).find((b) => b && b.isMandatory && b.activityId === 'mandatory_school_class');
@@ -3304,16 +3310,14 @@ async function runTests() {
         if (!school || !inner) return { ok: false, initRot };
         inner.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
         const afterRot = Number(school.rotation || 0);
-        const tutTxt = document.getElementById('tutorial-guide-float')?.textContent || '';
         return {
           ok: afterRot !== initRot,
           initRot,
           afterRot,
-          step3: tutTxt.includes('第 3 步'),
         };
       `);
       assert.notEqual(mandTutUnlock.initRot, 0, `上課強制方塊預設不應以 rotation=0 讓上插頭頂牆（實際 rotation=${mandTutUnlock.initRot}）`);
-      assert.equal(mandTutUnlock.ok && mandTutUnlock.step3, true, `旋轉強制方塊後應成功轉動並自動解鎖第 3 步教學（實際：${JSON.stringify(mandTutUnlock)}）`);
+      assert.equal(mandTutUnlock.ok, true, `右鍵旋轉強制方塊應成功轉動（實際：${JSON.stringify(mandTutUnlock)}）`);
 
       // 切換到「⭐ 推薦」分類：先點卡片右上角 ↻ 原地旋轉 90°，再以 Pointer Events Drag & Drop 拖入空格並驗證旋轉朝向保留
       await cdp.click('#palette-cat-tabs [data-bp-cat="recommended"]');
@@ -3337,26 +3341,17 @@ async function runTests() {
         const placedNow = window.RebirthLife.getState().run.backpack?.placedBlocks || [];
         const afterCount = placedNow.length;
         const lastPlaced = placedNow[placedNow.length - 1];
-        const tutTxt = document.getElementById('tutorial-guide-float')?.textContent || '';
         return {
           ok: afterCount > beforeCount,
           rotAfterClick,
           placedRot: lastPlaced ? Number(lastPlaced.rotation || 0) : -1,
           beforeCount,
           afterCount,
-          tutStep4: tutTxt.includes('第 4 步') && tutTxt.includes('即時結算'),
         };
       `);
       assert.equal(dndRes.rotAfterClick, 1, `點擊卡片內 ↻ 後卡片角度應變為 1（90°），實際 ${dndRes.rotAfterClick}`);
       assert.equal(dndRes.ok, true, `Pointer Events Drag & Drop 應成功將方塊拖入背包：${JSON.stringify(dndRes)}`);
       assert.equal(dndRes.placedRot, 1, `卡片內 ↻ 旋轉後直接拖入棋盤應保留旋轉朝向（預期 1，實際 ${dndRes.placedRot}）`);
-      assert.equal(dndRes.tutStep4, true, '拖入首個活動方塊後新手導引應自動推進至第 4 步（讀懂上下即時結算）');
-
-      // 點「✓ 我懂了」收起教學遮罩，確認灰幕已解除
-      await cdp.click('#btn-tut-finish');
-      await sleep(120);
-      const maskClosed = await cdp.eval(`return Boolean(document.getElementById('tutorial-spotlight-layer')?.hidden);`);
-      assert.equal(maskClosed, true, '點擊「✓ 我懂了」後應解除教學聚焦灰幕遮罩');
 
       // 強制方塊拖離網格放手仍不可被移除（僅能花錢外判免除）
       const mandatoryCheck = await cdp.eval(`
@@ -3468,18 +3463,20 @@ async function runTests() {
       const tut2Check = await cdp.eval(`
         const tut = document.getElementById('tutorial-guide-float');
         const txt = tut?.textContent || '';
-        return { visible: Boolean(tut && !tut.hidden), isCompanion: txt.includes('親友與插頭教學') };
+        return { visible: Boolean(tut && !tut.hidden), isCompanion: txt.includes('親友教學') };
       `);
-      assert.equal(tut2Check.visible && tut2Check.isCompanion, true, '確認同班同學初遇後應自動啟動第 2 回合親友與插頭教學');
+      assert.equal(tut2Check.visible && tut2Check.isCompanion, true, '確認同班同學初遇後應自動啟動第 2 回合親友連攜教學');
 
       await cdp.click('#btn-tut-cta');
       await sleep(240);
       const npcTabCheck = await cdp.eval(`
-        const txt = document.getElementById('tutorial-guide-float')?.textContent || '';
+        const floatEl = document.getElementById('tutorial-guide-float');
+        const txt = floatEl?.textContent || '';
         const cards = Array.from(document.querySelectorAll('#backpack-npc-list .bp-npc-card[data-kind="npc"]'));
         const affs = cards.map((c) => Number((c.querySelector('.bp-npc-card__aff-num')?.textContent || '').replace(/[^0-9]/g, ' ').trim().split(/\s+/)[0]) || 0);
         return {
-          step2Ports: txt.includes('對齊同色插頭'),
+          isBoard: Boolean(floatEl && !floatEl.hidden && floatEl.classList.contains('is-backpack-board')),
+          step2Prefs: txt.includes('喜歡的活動') && txt.includes('光橋'),
           npcBtns: cards.length,
           hasAvatar: cards.some((c) => Boolean(c.querySelector('.bp-npc-card__avatar'))),
           hasShape: cards.some((c) => Boolean(c.querySelector('.palette-item__shape'))),
@@ -3487,7 +3484,9 @@ async function runTests() {
           sortedDesc: affs.every((v, i) => i === 0 || affs[i - 1] >= v),
         };
       `);
-      assert.equal(npcTabCheck.step2Ports, true, '點擊親友教學按鈕應打開背包並引導對齊同色插頭');
+      assert.equal(npcTabCheck.isBoard && npcTabCheck.step2Prefs, true, '點擊親友教學按鈕應打開背包並於中央資訊板說明喜好色系相鄰連攜');
+      await cdp.click('#btn-tut-finish');
+      await sleep(100);
       assert.ok(npcTabCheck.npcBtns >= 2, `右側親友專區應顯示 2 位剛認識的同班同學方塊（實際 ${npcTabCheck.npcBtns}）`);
       assert.equal(
         npcTabCheck.hasAvatar && npcTabCheck.hasShape && npcTabCheck.hasTraitRow && npcTabCheck.sortedDesc,
