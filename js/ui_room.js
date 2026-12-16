@@ -5683,6 +5683,21 @@ export function initRoomUI({ getState, gameData, actions }) {
           if (!choice || choice.disabled) return;
           const applyChoice = (scratchRes) => {
             const res = actions.resolveEvent(ev, choice, scratchRes);
+            if (choice.outcomeCg && !res.died && res.passed !== false) {
+              actions.unlockCg?.(choice.outcomeCg);
+              if (visualEl) {
+                visualEl.hidden = false;
+                const prevCg = visualEl.querySelector('.event-visual__cg');
+                if (prevCg) {
+                  prevCg.src = choice.outcomeCg;
+                } else {
+                  visualEl.insertAdjacentHTML(
+                    'afterbegin',
+                    `<img class="event-visual__cg" src="${esc(choice.outcomeCg)}" alt="${esc(ev.title || '事件插圖')}" loading="lazy">`
+                  );
+                }
+              }
+            }
             for (const b of choicesEl.querySelectorAll('.event-choice')) b.disabled = true;
             if (outcomeEl) {
               outcomeEl.hidden = false;
